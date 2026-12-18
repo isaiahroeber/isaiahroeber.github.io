@@ -1,12 +1,15 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v5';
+const V = 'v6';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
 const TILE_HOSTS = ['basemap.nationalmap.gov', 'server.arcgisonline.com', 'tile.opentopomap.org', 'a.tile.opentopomap.org', 'b.tile.opentopomap.org', 'c.tile.opentopomap.org'];
-const API_HOSTS = ['api.waterdata.usgs.gov', 'dwr.state.co.us', 'api.weather.gov', 'ndismaps.nrel.colostate.edu', 'services.arcgis.com', 'services5.arcgis.com'];
+const API_HOSTS = ['api.waterdata.usgs.gov', 'dwr.state.co.us', 'api.weather.gov', 'ndismaps.nrel.colostate.edu', 'services.arcgis.com', 'services5.arcgis.com',
+  // road ownership records (kept so roads you've looked at still show offline)
+  'dtdapps.codot.gov', 'apps.fs.usda.gov', 'gis.blm.gov', 'carto.nationalmap.gov', 'overpass-api.de', 'maps.mail.ru'];
+const MAX_API = 2500;
 const MAX_TILES = 8000;
 
 self.addEventListener('install', e => {
@@ -48,6 +51,7 @@ async function networkFirst(req, name) {
   try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
   catch (e) { const hit = await c.match(req); return hit || Response.error(); }
 }
+async function trimCache(name, max) { const c = await caches.open(name); const ks = await c.keys(); if (ks.length > max) for (const k of ks.slice(0, ks.length - max)) await c.delete(k); }
 let trimming = false;
 async function trimTiles() {
   if (trimming) return; trimming = true;
@@ -63,7 +67,7 @@ self.addEventListener('fetch', e => {
   }
   if (TILE_HOSTS.includes(u.hostname) && /\/tile\/|\.png$/.test(u.pathname)) { e.respondWith(cacheFirst(req, TILES)); if (Math.random() < .02) trimTiles(); return; }
   if (u.hostname === 'cdnjs.cloudflare.com' || u.hostname.endsWith('gstatic.com') || u.hostname === 'fonts.googleapis.com') return e.respondWith(cacheFirst(req, SHELL));
-  if (API_HOSTS.includes(u.hostname)) return e.respondWith(networkFirst(req, API));
+  if (API_HOSTS.includes(u.hostname)) { e.respondWith(networkFirst(req, API)); if (Math.random() < .02) trimCache(API, MAX_API); return; }
 });
 
 self.addEventListener('message', async e => {

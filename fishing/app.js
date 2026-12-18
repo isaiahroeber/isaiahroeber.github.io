@@ -27,6 +27,9 @@ const usgsUrl = u => usgsKey() ? u + (u.includes('?') ? '&' : '?') + 'api_key=' 
 
 /* ------------------------------------------------------------------ map */
 const map = L.map('map', {zoomControl: false, preferCanvas: true, minZoom: 6, maxZoom: 18, worldCopyJump: false});
+window.__map = map; // handy for debugging from the console
+map.createPane('land').style.zIndex = 350;   // public land shading, under roads
+map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 map.fitBounds([[36.99, -109.05], [41.0, -102.05]], innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, innerHeight * .44]});
 L.control.zoom({position: 'bottomright'}).addTo(map);
 L.control.scale({imperial: true, metric: false, position: 'bottomright'}).addTo(map);
@@ -42,7 +45,7 @@ BASES[baseKey].layer.addTo(map);
 
 // ArcGIS dynamic export as an image overlay (no extra library)
 function dynLayer(url, layers, opacity) {
-  const ov = L.imageOverlay('data:image/gif;base64,R0lGODlhAQABAAAAACw=', map.getBounds(), {opacity, interactive: false, zIndex: 3});
+  const ov = L.imageOverlay('data:image/gif;base64,R0lGODlhAQABAAAAACw=', map.getBounds(), {opacity, interactive: false, zIndex: 3, pane: 'land'});
   let on = false;
   const upd = () => {
     if (!on) return;
@@ -68,6 +71,7 @@ const layerClosures = L.layerGroup().addTo(map);
 const OVER = {
   waters: {name: 'Featured rivers & lakes (colored by conditions)', on: true, add: () => layerWaters.addTo(map), rem: () => map.removeLayer(layerWaters)},
   public: {name: 'Public land & State Wildlife Areas', on: true, add: () => publicLand.add(), rem: () => publicLand.remove()},
+  roads: {name: 'Road access: public vs private roads (zoom in)', on: true, add: () => refreshRoads(), rem: () => { map.removeLayer(layerRoads); map.removeLayer(layerGates); legendRoads(); }},
   gauges: {name: 'All live stream gauges (cfs)', on: true, add: () => { drawGauges(); zoomLayers(); }, rem: () => map.removeLayer(layerGauges)},
   spots: {name: 'CPW fishing spots: streams & all lakes (zoom in)', on: true, add: async () => { await loadSpots(); zoomLayers(); }, rem: () => map.removeLayer(layerSpots)},
   gold: {name: 'Gold Medal water (CPW)', on: false, add: () => layerGold.addTo(map), rem: () => map.removeLayer(layerGold)},
@@ -392,23 +396,415 @@ function closureFor(w) {
   return null;
 }
 
-/* ------------------------------------------------------------------ ownership check on map tap */
-map.on('click', async e => {
-  if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap to check land ownership'); return; }
-  const ll = e.latlng, pt = `${ll.lng},${ll.lat}`;
-  const pop = L.popup({maxWidth: 260}).setLatLng(ll).setContent('<small>Checking land ownership…</small>').openOn(map);
+/* ------------------------------------------------------------------ road access: public vs private roads */
+// Public roads come from official records: CDOT's statewide inventory (state highways plus every county and city road the
+// counties certify as open to the public), the Forest Service Motor Vehicle Use Map and BLM's public routes. Other roads
+// on the map come from USGS/Census and OpenStreetMap: some are marked private there, the rest simply have no public record.
+const RSRC = {
+  cdot: 'https://dtdapps.codot.gov/server/rest/services/Webapps/open_data_sde/MapServer/',
+  mvum: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/1',
+  blm: 'https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/',
+  tnm: 'https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/',
+  osm: ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'],
+};
+const RCAT = {
+  pub: {c: '#15803d', l: 'Public road'},
+  lim: {c: '#d97706', l: 'Public road, closed or limited now'},
+  fsx: {c: '#d97706', l: 'Closed to public vehicles'},
+  pvt: {c: '#dc2626', l: 'Private road'},
+  perm: {c: '#7c3aed', l: 'Private road, owner allows use'},
+  unk: {c: '#44403c', l: 'No public road record'},
+};
+const AUTH = new Set(['cdot', 'mvum', 'blm']);
+const ROADZ = 13, OSMZ = 14, RCELL = 0.06;
+const RD = {cells: new Map(), osmCells: new Map(), feats: new Map(), gates: new Map(), fail: {}, osmDown: 0, ver: 0, busy: 0};
+const CDOTF = 'OBJECTID,ROUTENAME,ADMINCLASS,GOVLEVEL,SURFNAME,FIPSCOUNTY,FORESTROUTE';
+const MVUMF = 'objectid,id,name,symbol,passengervehicle_datesopen,highclearancevehicle_datesopen,operationalmaintlevel';
+const MVUMW = "symbol IN ('1','2','3','4','11','12')";
+const BLMF = 'OBJECTID,ROUTE_PRMRY_NM,PLAN_SEASON_RSTRCT_CODE,OBSRVE_SRFCE_TYPE';
+const TNMF = 'objectid,name,mtfcc_code,county_route,federal_lands_route,source_originator';
+
+// small geometry helpers (meters, good enough at Colorado latitudes)
+const M_LAT = 110540, mLon = lat => 111320 * Math.cos(lat * Math.PI / 180);
+const mDist = (a, b) => Math.hypot((a[0] - b[0]) * M_LAT, (a[1] - b[1]) * mLon(a[0]));
+function segDist(p, a, b) {
+  const kx = mLon(p[0]), ax = (a[1] - p[1]) * kx, ay = (a[0] - p[0]) * M_LAT, bx = (b[1] - p[1]) * kx, by = (b[0] - p[0]) * M_LAT;
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  const t = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
+  const x = ax + t * dx, y = ay + t * dy;
+  return {d: Math.hypot(x, y), q: [p[0] + y / M_LAT, p[1] + x / kx]};
+}
+function lineDist(p, line) {
+  if (line.length === 1) return {d: mDist(p, line[0]), q: line[0]};
+  let best = {d: Infinity, q: null};
+  for (let i = 1; i < line.length; i++) { const r = segDist(p, line[i - 1], line[i]); if (r.d < best.d) best = r; }
+  return best;
+}
+function densify(line, step) {
+  const out = [line[0]];
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], n = Math.max(1, Math.ceil(mDist(a, b) / step));
+    for (let k = 1; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+  }
+  return out;
+}
+function simplifyLine(pts, tol) {
+  if (pts.length < 3) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const perp = (p, a, b) => { const dx = b[1] - a[1], dy = b[0] - a[0], l = Math.hypot(dx, dy); return l ? Math.abs(dx * (a[0] - p[0]) - (a[1] - p[1]) * dy) / l : Math.hypot(p[0] - a[0], p[1] - a[1]); };
+  const st = [[0, pts.length - 1]];
+  while (st.length) { const [a, b] = st.pop(); let md = 0, mi = -1; for (let i = a + 1; i < b; i++) { const d = perp(pts[i], pts[a], pts[b]); if (d > md) { md = d; mi = i; } } if (md > tol) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+  return pts.filter((_, i) => keep[i]);
+}
+const bbOf = lines => { let s = 90, w = 180, n = -90, e = -180; for (const l of lines) for (const [y, x] of l) { if (y < s) s = y; if (y > n) n = y; if (x < w) w = x; if (x > e) e = x; } return [s, w, n, e]; };
+const bbHit = (bb, b) => !(bb[2] < b.getSouth() || bb[0] > b.getNorth() || bb[3] < b.getWest() || bb[1] > b.getEast());
+const tcase = s => String(s || '').toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (m, a, c) => a + c.toUpperCase());
+const pathsOf = g => (g && g.paths || []).map(p => p.map(([x, y]) => [y, x])).filter(p => p.length > 1);
+const fmtMD = s => { const [m, d] = s.split('-'); return MON3[+m - 1] + ' ' + (+d); };
+const fmtDistUS = m => m < 400 ? Math.max(10, Math.round(m * 3.281 / 10) * 10) + ' ft' : (m / 1609).toFixed(1) + ' mi';
+function limiter(n) {
+  let active = 0; const q = [];
+  const next = () => { if (active >= n || !q.length) return; active++; const [fn, res, rej] = q.shift(); fn().then(res, rej).finally(() => { active--; next(); }); };
+  return fn => new Promise((res, rej) => { q.push([fn, res, rej]); next(); });
+}
+const rq = limiter(6), rqOsm = limiter(2), rqLand = limiter(4);
+
+// ---- turning each source's attributes into one road record
+const GOV = {1: 'state highway', 2: 'county road', 3: 'town road', 4: 'city street', 11: 'state park or wildlife area road', 12: 'local park road', 21: 'state agency road', 25: 'local agency road', 26: 'private road', 27: 'railroad', 31: 'toll road', 32: 'toll road', 40: 'public agency road', 50: 'tribal road', 60: 'federal road', 62: 'tribal road', 63: 'wildlife refuge road', 64: 'Forest Service road', 66: 'National Park road', 68: 'BLM road', 69: 'Bureau of Reclamation road', 70: 'Army Corps road'};
+function cdotRoad(a, lyr) {
+  const ac = parseInt(a.ADMINCLASS) || 0, gl = parseInt(a.GOVLEVEL) || 0;
+  if (ac === 4) return null; // proposed, not built
+  const rn = String(a.ROUTENAME || '').trim(), co = tcase(a.FIPSCOUNTY);
+  let name = !rn ? 'Unnamed road' : /^\d/.test(rn) && gl !== 4 && rn.length <= 8 ? `${co ? co + ' County ' : 'County '}Road ${rn}` : tcase(rn);
+  if (a.FORESTROUTE && !/forest/i.test(name)) name += ` (Forest Road ${String(a.FORESTROUTE).trim()})`;
+  const surf = String(a.SURFNAME || '').replace(/^\d+\s*/, '').toLowerCase();
+  let cat = 'pub', note = '';
+  if ([1, 2, 6].includes(ac)) { cat = 'pub'; note = ac === 6 ? 'Toll road.' : 'The county certifies this road as open to the public.'; }
+  else if (gl === 26 || gl === 27) { cat = 'pvt'; note = gl === 27 ? 'Railroad property: stay off the tracks and right-of-way.' : 'Listed as a private road in the county road inventory.'; }
+  else if (gl === 50 || gl === 62) { cat = 'lim'; note = 'Tribal road: tribal permits and rules apply.'; }
+  else if (gl === 64 || gl === 68) { cat = 'fsx'; note = gl === 64 ? 'Forest Service road that is not on the Motor Vehicle Use Map, so it is closed to public vehicles. On National Forest land you can usually still walk it.' : 'BLM road that is not on BLM\'s public route list: it may be closed to vehicles. On BLM land you can usually still walk it.'; }
+  else note = ac === 9 ? 'Public, but not maintained: it may be rough, impassable or closed in winter.' : 'Open to the public under the managing agency\'s posted rules.';
+  return {src: 'cdot', id: `cdot:${lyr}:${a.OBJECTID}`, cat, name, sub: (GOV[gl] || 'public road') + (surf && surf !== 'unknown' ? ', ' + surf : ''), note, how: 'CDOT statewide road inventory'};
+}
+function cdotHwy(a) {
+  const r = String(a.ROUTE || '').replace(/^0+/, '').replace(/[A-Z]$/, ''), s = String(a.ROUTESIGN || '');
+  const name = (/U\.?S/i.test(s) ? 'US ' : /^I/i.test(s) ? 'I-' : 'CO ') + r;
+  return {src: 'cdot', id: 'cdot:7:' + a.OBJECTID, cat: 'pub', name, sub: 'state highway', note: 'Park only where it\'s legal to pull off. The highway right-of-way is narrow and the land past it is often private.', how: 'CDOT statewide road inventory'};
+}
+const MAINT = {1: 'closed to vehicles (stored)', 2: 'high-clearance vehicles', 3: 'passenger cars OK', 4: 'passenger cars OK', 5: 'paved or high standard'};
+const dateRanges = s => [...String(s || '').matchAll(/(\d{2})\/(\d{2})\s*-\s*(\d{2})\/(\d{2})/g)].map(m => [m[1] + '-' + m[2], m[3] + '-' + m[4]]);
+function mvumRoad(a) {
+  const sym = parseInt(a.symbol) || 0, seasonal = [2, 4, 12].includes(sym);
+  const rr = dateRanges(a.passengervehicle_datesopen || a.highclearancevehicle_datesopen);
+  const openNow = !seasonal || !rr.length || rr.some(([f, t]) => inRange(f, t));
+  const span = rr.map(([f, t]) => `${fmtMD(f)} to ${fmtMD(t)}`).join(' and ');
+  const ml = parseInt(a.operationalmaintlevel) || 0;
+  const note = seasonal ? (openNow ? `Seasonal road, open to vehicles ${span}.` : `Closed to motor vehicles right now (open ${span}). You can still walk it on National Forest land.`) : 'Open to the public year-round, though snow can block it in winter.';
+  return {src: 'mvum', id: 'mvum:' + a.objectid, cat: openNow ? 'pub' : 'lim', name: `Forest Road ${a.id}${a.name ? ' · ' + tcase(a.name) : ''}`,
+    sub: 'Forest Service road' + (MAINT[ml] ? ', ' + MAINT[ml] : '') + ([3, 4].includes(sym) ? ', street-legal vehicles only' : ''), note, how: 'USFS Motor Vehicle Use Map'};
+}
+function blmRoad(a, lyr) {
+  const seas = /^Y/i.test(a.PLAN_SEASON_RSTRCT_CODE || '');
+  return {src: 'blm', id: `blm:${lyr}:${a.OBJECTID}`, cat: lyr === 1 || seas ? 'lim' : 'pub', name: a.ROUTE_PRMRY_NM ? 'BLM ' + tcase(a.ROUTE_PRMRY_NM) : 'BLM route',
+    sub: 'BLM road' + (a.OBSRVE_SRFCE_TYPE ? ', ' + String(a.OBSRVE_SRFCE_TYPE).toLowerCase() + ' surface' : ''),
+    note: lyr === 1 ? 'Limited public use: it may need a permit or be closed part of the year. Check with the BLM field office.' : seas ? 'Has a seasonal closure on record (the dates aren\'t in the data; many BLM roads close in winter for wildlife). Check posted signs.' : 'Open to public vehicles.', how: 'BLM transportation data'};
+}
+function tnmRoad(a, lyr) {
+  const fs = /forest service/i.test(a.source_originator || '');
+  const name = a.name ? tcase(a.name) : a.county_route ? 'County Road ' + a.county_route : a.federal_lands_route ? 'Forest Road ' + a.federal_lands_route : fs ? 'Forest Service road' : 'Unnamed road';
+  let cat = 'unk', note = 'Not in any county, state, Forest Service or BLM public road record. Treat it as private unless it\'s signed as a public road.';
+  if (a.mtfcc_code === 'S1740') { cat = 'pvt'; note = 'The Census Bureau classifies this as a private service road (ranch, logging or utility access).'; }
+  else if (fs) { cat = 'fsx'; note = 'Forest Service road that is not on the Motor Vehicle Use Map, so it is closed to public vehicles. On National Forest land you can usually still walk it; where it crosses private land, you can\'t.'; }
+  return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat, name, sub: lyr === 35 ? '4WD road' : 'road', note, how: 'USGS National Map roads (Census and Forest Service)'};
+}
+function osmWay(el) {
+  const t = el.tags || {}, acc = t.access || '', mv = t.motor_vehicle || t.motorcar || '';
+  let cat, note;
+  if (/^(private|no|customers|agricultural|forestry|delivery)$/.test(acc) || mv === 'private') { cat = 'pvt'; note = 'Marked private in OpenStreetMap (usually from a gate or a "private road" sign).'; }
+  else if (acc === 'permissive') { cat = 'perm'; note = 'OpenStreetMap says the owner allows public use. That permission can be withdrawn; obey any signs.'; }
+  else if (acc === 'destination' || mv === 'no' || mv === 'destination') { cat = 'lim'; note = mv === 'no' ? 'Closed to motor vehicles (OpenStreetMap).' : 'Local access only (OpenStreetMap).'; }
+  else return null;
+  const name = t.name || t.ref || ({track: 'Two-track', service: 'Service road', residential: 'Residential road', path: 'Path'}[t.highway]) || 'Road';
+  return {src: 'osm', id: 'osm:' + el.id, cat, name, sub: 'OpenStreetMap ' + (t.highway || 'road'), note, how: 'OpenStreetMap contributors', lines: [el.geometry.map(g => [g.lat, g.lon])]};
+}
+
+// ---- loading, in fixed grid cells so panning reuses what's loaded (and the service worker can keep it offline)
+function esriQ(url, bb, fields, where = '1=1') {
+  return fetchJSON(`${url}/query?where=${encodeURIComponent(where)}&geometry=${bb[1]},${bb[0]},${bb[3]},${bb[2]}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${fields}&returnGeometry=true&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.00002&f=json`, {timeout: 25000})
+    .then(d => { if (d.error) throw new Error(d.error.message || 'query error'); return d.features || []; });
+}
+const ROADQ = [
+  ['cdot', bb => esriQ(RSRC.cdot + '7', bb, 'OBJECTID,ROUTE,ROUTESIGN'), cdotHwy],
+  ['cdot', bb => esriQ(RSRC.cdot + '17', bb, CDOTF), a => cdotRoad(a, 17)],
+  ['cdot', bb => esriQ(RSRC.cdot + '14', bb, CDOTF), a => cdotRoad(a, 14)],
+  ['mvum', bb => esriQ(RSRC.mvum, bb, MVUMF, MVUMW), mvumRoad],
+  ['blm', bb => esriQ(RSRC.blm + '0', bb, BLMF), a => blmRoad(a, 0)],
+  ['tnm', bb => esriQ(RSRC.tnm + '32', bb, TNMF), a => tnmRoad(a, 32)],
+  ['tnm', bb => esriQ(RSRC.tnm + '35', bb, TNMF), a => tnmRoad(a, 35)],
+];
+function addRoad(r, geom) {
+  if (!r || RD.feats.has(r.id)) return;
+  const lines = r.lines || pathsOf(geom); if (!lines.length) return;
+  r.lines = lines; r.bb = bbOf(lines); RD.feats.set(r.id, r);
+}
+const cellsIn = (s, w, n, e) => { const out = []; for (let i = Math.floor(s / RCELL); i <= Math.floor(n / RCELL); i++) for (let j = Math.floor(w / RCELL); j <= Math.floor(e / RCELL); j++) out.push([i, j]); return out; };
+function loadRoadCell([i, j]) {
+  const k = i + ':' + j; if (RD.cells.has(k)) return RD.cells.get(k);
+  const bb = [i * RCELL, j * RCELL, (i + 1) * RCELL, (j + 1) * RCELL];
+  const p = Promise.allSettled(ROADQ.map(([src, q, cls]) => rq(() => q(bb)).then(fs => { RD.fail[src] = false; for (const f of fs) addRoad(cls(f.attributes), f.geometry); }, e => { RD.fail[src] = true; throw e; })))
+    .then(rs => { RD.ver++; if (rs.every(r => r.status === 'rejected')) RD.cells.delete(k); });
+  RD.cells.set(k, p); return p;
+}
+async function overpass(q) {
+  for (const u of RSRC.osm) { try { const d = await fetchJSON(u + '?data=' + encodeURIComponent(q), {timeout: 15000}); if (d && d.elements) return d; } catch (e) {} }
+  throw new Error('overpass unavailable');
+}
+function loadOsmCell([i, j]) {
+  const k = i + ':' + j; if (RD.osmCells.has(k)) return RD.osmCells.get(k);
+  if (Date.now() < RD.osmDown) return Promise.resolve();
+  const b = `(${(i * RCELL).toFixed(4)},${(j * RCELL).toFixed(4)},${((i + 1) * RCELL).toFixed(4)},${((j + 1) * RCELL).toFixed(4)})`;
+  const q = `[out:json][timeout:20];(way["highway"]["access"~"^(private|no|permissive|destination|customers|agricultural|forestry|delivery)$"]${b};way["highway"]["motor_vehicle"~"^(private|no|destination)$"]${b};node["barrier"~"^(gate|lift_gate|swing_gate)$"]${b};);out tags geom qt;`;
+  const p = rqOsm(() => overpass(q)).then(d => {
+    RD.fail.osm = false;
+    for (const el of d.elements) { if (el.type === 'way' && el.geometry) addRoad(osmWay(el)); else if (el.type === 'node') RD.gates.set(el.id, {ll: [el.lat, el.lon], t: el.tags || {}}); }
+    RD.ver++;
+  }, () => { RD.fail.osm = true; RD.osmCells.delete(k); RD.osmDown = Date.now() + 5 * 60e3; });
+  RD.osmCells.set(k, p); return p;
+}
+
+// ---- drawing: official public records on top; a USGS/OSM line that just retraces an official road is hidden
+const roadRenderer = L.canvas({pane: 'roads', padding: 0.3});
+const layerRoads = L.layerGroup(), layerGates = L.layerGroup();
+const IDXC = [4e-4, 5e-4];
+function buildIdx(feats) {
+  const idx = new Map();
+  for (const f of feats) for (const l of f.lines) for (const p of densify(l, 20)) { const k = Math.floor(p[0] / IDXC[0]) + ',' + Math.floor(p[1] / IDXC[1]); let a = idx.get(k); if (!a) idx.set(k, a = []); a.push(p); }
+  return idx;
+}
+function nearIdx(idx, p, tol) {
+  const i0 = Math.floor(p[0] / IDXC[0]), j0 = Math.floor(p[1] / IDXC[1]);
+  for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const a = idx.get((i0 + di) + ',' + (j0 + dj)); if (a) for (const q of a) if (mDist(p, q) <= tol) return true; }
+  return false;
+}
+function matchFrac(f, idx, tol = 30) { let n = 0, m = 0; for (const l of f.lines) for (const p of densify(l, 40)) { n++; if (nearIdx(idx, p, tol)) m++; } return n ? m / n : 0; }
+const isAuth = f => AUTH.has(f.src) && f.cat !== 'fsx';
+const roadsOn = () => overState.roads && map.getZoom() >= ROADZ;
+const ROADSTYLE = {pub: [3.6, null], lim: [3.6, null], fsx: [3, '7 6'], pvt: [3, '7 6'], perm: [3, '7 6'], unk: [3.4, '0.1 6.5']};
+const RORDER = {unk: 0, perm: 1, pvt: 2, fsx: 3, lim: 4, pub: 5};
+function visibleRoads(b) {
+  const z = map.getZoom(), vis = [...RD.feats.values()].filter(f => bbHit(f.bb, b));
+  const aIdx = buildIdx(vis.filter(isAuth)), oIdx = buildIdx(vis.filter(f => f.src === 'osm'));
+  return vis.filter(f => {
+    if (isAuth(f)) return true;
+    if (matchFrac(f, aIdx) >= 0.6) return false; // the official record for the same road wins
+    if (f.src === 'tnm' && matchFrac(f, oIdx) >= 0.6) return false; // OSM says more (private/permissive) about this one
+    return f.cat !== 'unk' || z >= 14;
+  });
+}
+function drawRoads() {
+  layerRoads.clearLayers(); layerGates.clearLayers();
+  if (!roadsOn()) { map.removeLayer(layerRoads); map.removeLayer(layerGates); legendRoads(); return; }
+  layerRoads.addTo(map);
+  const z = map.getZoom(), k = z >= 15 ? 1.25 : 1;
+  const show = visibleRoads(map.getBounds().pad(0.2)).sort((a, b) => RORDER[a.cat] - RORDER[b.cat]);
+  for (const f of show) {
+    const [w, dash] = ROADSTYLE[f.cat] || ROADSTYLE.unk, col = RCAT[f.cat].c;
+    for (const l of f.lines) {
+      if (f.cat !== 'unk') layerRoads.addLayer(L.polyline(l, {renderer: roadRenderer, color: '#fff', weight: w * k + 3.5, opacity: .85, interactive: false}));
+      layerRoads.addLayer(L.polyline(l, {renderer: roadRenderer, color: col, weight: w * k, opacity: f.cat === 'unk' ? .85 : .95, dashArray: dash, lineCap: f.cat === 'unk' ? 'round' : dash ? 'butt' : 'round', interactive: false}));
+    }
+  }
+  if (z >= OSMZ) {
+    const b = map.getBounds().pad(0.1);
+    for (const g of RD.gates.values()) {
+      if (!b.contains(g.ll)) continue;
+      const shut = /^(private|no)$/.test(g.t.access || '') || g.t.locked === 'yes';
+      layerGates.addLayer(L.marker(g.ll, {icon: L.divIcon({className: 'gateIco' + (shut ? ' shut' : ''), iconSize: [14, 14]}), keyboard: false, title: 'Gate'})
+        .bindPopup(`<div class="lp"><b>Gate${shut ? ': private or locked' : ''}</b><small>${esc([g.t.access && 'access: ' + g.t.access, g.t.locked === 'yes' && 'locked', g.t.name].filter(Boolean).join(' · ') || 'No access details recorded')}</small><small>From OpenStreetMap. Gates on public roads can be seasonal closures; a gate marked private means stop unless you have permission.</small></div>`));
+    }
+    layerGates.addTo(map);
+  } else map.removeLayer(layerGates);
+  legendRoads();
+}
+let roadDrawT = 0;
+const scheduleRoadDraw = () => { clearTimeout(roadDrawT); roadDrawT = setTimeout(drawRoads, 120); };
+function legendRoads() {
+  const el = $('#roadLegend'); if (!el) return;
+  if (!overState.roads) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  if (map.getZoom() < 11) { el.style.display = 'none'; return; }
+  if (map.getZoom() < ROADZ) { el.innerHTML = '<span class="rl-hint">Zoom in to see which roads are public</span>'; return; }
+  const down = ['cdot', 'mvum', 'blm'].filter(s => RD.fail[s]);
+  el.innerHTML = `<span><i class="rl" style="background:${RCAT.pub.c}"></i>Public road</span><span><i class="rl" style="background:${RCAT.lim.c}"></i>Closed now / limited</span><span><i class="rl dash" style="color:${RCAT.pvt.c}"></i>Private</span><span><i class="rl dot" style="color:${RCAT.unk.c}"></i>No public record</span>${RD.busy ? '<span class="rl-hint">loading roads…</span>' : ''}${down.length ? `<span class="rl-hint" style="color:#b42318">Some road records didn't load (${down.map(s => ({cdot: 'county/state', mvum: 'Forest Service', blm: 'BLM'}[s])).join(', ')})</span>` : ''}`;
+}
+let roadMoveT = 0;
+async function refreshRoads() {
+  if (!roadsOn()) { drawRoads(); return; }
+  const c = map.getCenter(), b = map.getBounds();
+  if (RD.feats.size > 25000) { const keep = b.pad(1); for (const [k, f] of RD.feats) if (!bbHit(f.bb, keep)) RD.feats.delete(k); RD.cells.clear(); RD.osmCells.clear(); }
+  let cells = cellsIn(b.getSouth(), b.getWest(), b.getNorth(), b.getEast());
+  // big screens: load the 16 cells nearest the center first; the rest load as you pan
+  cells = cells.sort((p, q) => Math.hypot((p[0] + .5) * RCELL - c.lat, (p[1] + .5) * RCELL - c.lng) - Math.hypot((q[0] + .5) * RCELL - c.lat, (q[1] + .5) * RCELL - c.lng)).slice(0, 16);
+  const jobs = cells.map(loadRoadCell);
+  if (map.getZoom() >= OSMZ) cells.forEach(x => jobs.push(loadOsmCell(x)));
+  drawRoads();
+  RD.busy++; legendRoads();
+  jobs.forEach(p => p.then(scheduleRoadDraw, scheduleRoadDraw));
+  await Promise.allSettled(jobs);
+  RD.busy--; drawRoads();
+}
+map.on('moveend', () => { clearTimeout(roadMoveT); roadMoveT = setTimeout(refreshRoads, 250); });
+
+// ---- what's at a tapped spot: the nearest road (if any) and who owns the land
+async function roadAt(p) {
+  const z = map.getZoom(), mpp = 40075016.686 * Math.cos(p[0] * Math.PI / 180) / 2 ** (z + 8), tol = Math.min(120, Math.max(15, 16 * mpp));
+  const dl = tol / M_LAT, dg = tol / mLon(p[0]);
+  const cells = cellsIn(p[0] - dl, p[1] - dg, p[0] + dl, p[1] + dg);
+  const jobs = cells.map(loadRoadCell).concat(z >= 12 ? cells.map(loadOsmCell) : []);
+  await Promise.race([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 14000))]);
+  const cand = [];
+  for (const f of RD.feats.values()) {
+    if (p[0] < f.bb[0] - dl || p[0] > f.bb[2] + dl || p[1] < f.bb[1] - dg || p[1] > f.bb[3] + dg) continue;
+    let d = Infinity; for (const l of f.lines) d = Math.min(d, lineDist(p, l).d);
+    if (d <= tol) cand.push({f, d});
+  }
+  const failed = ['cdot', 'mvum', 'blm'].filter(s => RD.fail[s]);
+  if (!cand.length) return {none: true, tol, failed};
+  cand.sort((a, b) => a.d - b.d);
+  let pick = cand[0];
+  // a USGS or OSM line drawn over an official road is the same road: report the official record
+  if (!isAuth(pick.f)) { const a = cand.find(c => isAuth(c.f)); if (a && a.d - pick.d < 25) pick = a; }
+  if (pick.f.src === 'tnm') { const o = cand.find(c => c.f.src === 'osm'); if (o && o.d - pick.d < 25) pick = o; }
+  const conflict = isAuth(pick.f) && pick.f.cat === 'pub' && cand.some(c => c.f.src === 'osm' && c.f.cat === 'pvt' && Math.abs(c.d - pick.d) < 25);
+  return {f: pick.f, d: pick.d, conflict, failed};
+}
+async function landAt(p) {
+  const pt = `${p[1]},${p[0]}`;
   const q = (url, fields) => fetchJSON(`${url}/query?geometry=${pt}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${fields}&returnGeometry=false&f=json`, {timeout: 12000}).then(d => d.features || []).catch(() => null);
   const [comap, cpw] = await Promise.all([q(NDIS + 'LandAccess2025/MapServer/5', 'NAME,MANAGER_DETAIL,MGMT_DESCRIPTION,PUBLIC_ACCESS'), q(NDIS + 'LandAccess2025/MapServer/0', 'PropName,PropType,CPW_URL')]);
-  let html = '', any = false;
-  for (const f of cpw || []) { const a = f.attributes; any = true; html += `<div><b>${esc(a.PropName)}</b><small> · CPW ${esc(a.PropType)}</small>${a.CPW_URL && /^https:/.test(a.CPW_URL) ? ` <a href="${esc(a.CPW_URL)}" target="_blank" rel="noopener">rules</a>` : ''}</div>`; }
-  for (const f of comap || []) { const a = f.attributes; any = true; html += `<div><b>${esc(a.NAME || a.MANAGER_DETAIL)}</b><small> · ${esc(a.MANAGER_DETAIL)}${a.MGMT_DESCRIPTION ? ' · ' + esc(a.MGMT_DESCRIPTION) : ''} · public access: ${esc(a.PUBLIC_ACCESS || '?')}</small></div>`; }
-  if (comap === null && cpw === null) {
-    const pad = await fetchJSON(`https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/PADUS_Public_Access/FeatureServer/0/query?geometry=${pt}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Unit_Nm,MngNm_Desc,Pub_Access,Category&returnGeometry=false&f=json`).then(d => d.features || []).catch(() => null);
-    if (pad === null) { pop.setContent('<small>Couldn\'t reach land-ownership services (offline?). Turn on the public-land layer while you have signal.</small>'); return; }
-    for (const f of pad) { const a = f.attributes; any = true; html += `<div><b>${esc(a.Unit_Nm)}</b><small> · ${esc(a.MngNm_Desc)} · ${esc({OA: 'open access', RA: 'restricted access', XA: 'closed', UK: 'unknown'}[a.Pub_Access] || a.Pub_Access)}</small></div>`; }
+  const items = [];
+  for (const f of cpw || []) {
+    const a = f.attributes, t = a.PropType || '';
+    const note = t === 'STL' ? 'State Trust Land leased by CPW: closed to the public Mar 1 to Aug 31 unless the property is posted otherwise (some are open year-round for fishing). Check the rules.' : t === 'SFU' ? 'State fish hatchery property: follow posted rules; parts may be closed to fishing.' : '';
+    items.push({name: a.PropName, sub: 'CPW ' + ({STL: 'State Trust Land', SWA: 'State Wildlife Area', SP: 'State Park', SFU: 'State Fish Unit'}[t] || t), url: /^https:/.test(a.CPW_URL || '') ? a.CPW_URL : '', note, pub: t !== 'STL' || inRange('09-01', '02-29')});
   }
-  pop.setContent(`<div class="lp">${any ? '<b style="color:#1f9d55">Public land on record</b>' + html : '<b style="color:#cf3e4f">No public land on record here</b><small>Treat as private. In Colorado the landowner owns the streambed: do not wade, anchor or stand on it without permission.</small>'}
-  <div class="links">${navLinks([ll.lat, ll.lng])}</div><small>COMaP / CPW / PAD-US. Boundaries are approximate; obey posted signs.</small></div>`);
+  for (const f of comap || []) { const a = f.attributes; items.push({name: a.NAME || a.MANAGER_DETAIL, sub: [a.MANAGER_DETAIL, a.MGMT_DESCRIPTION].filter(Boolean).join(' · '), note: a.PUBLIC_ACCESS === 'Seasonal' ? 'Public access is seasonal here.' : '', pub: true}); }
+  let offline = comap === null && cpw === null;
+  if (offline) {
+    const pad = await fetchJSON(`https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/PADUS_Public_Access/FeatureServer/0/query?geometry=${pt}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Unit_Nm,MngNm_Desc,Pub_Access,Category&returnGeometry=false&f=json`).then(d => d.features || []).catch(() => null);
+    if (pad !== null) { offline = false; for (const f of pad) { const a = f.attributes; items.push({name: a.Unit_Nm, sub: [a.MngNm_Desc, {OA: 'open access', RA: 'restricted access', XA: 'closed to the public', UK: 'access unknown'}[a.Pub_Access]].filter(Boolean).join(' · '), pub: a.Pub_Access === 'OA'}); } }
+  }
+  return {items, offline};
+}
+function tapAdvice(road, land) {
+  const pubLand = land.items.some(x => x.pub), cat = road && road.f ? road.f.cat : null;
+  if (cat === 'pvt') return pubLand ? 'Marked as a private road, but the land here is public. Don\'t drive it without permission; you can still walk the public land beside it. Watch for where the public land ends.' : 'Private road: don\'t drive or walk it without the owner\'s permission, even if the gate is open.';
+  if (cat === 'perm') return 'The owner allows use for now. Stay on the road, respect closures and leave gates as you find them.';
+  if (cat === 'unk') return pubLand ? 'This track isn\'t a public road on record, but it\'s on public land, so you can usually walk it. Don\'t drive past closure signs or gates.' : 'This road isn\'t on any public road record and the land around it is private. Treat it as private unless it\'s signed as a public road.';
+  if (cat === 'fsx' || cat === 'lim') return pubLand ? 'Don\'t drive past the closure, but you can walk in from here on public land.' : 'Closed or limited road on private land: don\'t use it without permission.';
+  if (cat === 'pub') return pubLand ? 'Public road through public land: park where it\'s legal and walk to the water.' : 'The road is public but the land beside it is private. Stay on the road; don\'t cross fences or walk the bank. At a bridge only the road right-of-way is public, and its edges aren\'t marked, so don\'t wade up or downstream from it.';
+  return pubLand ? 'Public land: you can walk and fish here, as long as this public land reaches the water.' : 'Treat as private. In Colorado the landowner owns the streambed: don\'t wade, anchor or stand on it without permission.';
+}
+function tapHtml(p, road, land) {
+  let h = '<div class="lp">';
+  if (road && road.f) {
+    const f = road.f, c = RCAT[f.cat];
+    h += `<div class="rhead"><i style="background:${c.c}"></i>${esc(c.l)}</div><b>${esc(f.name)}</b><small>${esc(f.sub)}</small>${f.note ? `<small class="rnote">${esc(f.note)}</small>` : ''}`;
+    if (road.conflict) h += '<small class="rnote">OpenStreetMap marks part of this as private, but the official record lists it as public. Posted signs win.</small>';
+    h += `<small class="srcl">Road record: ${esc(f.how)}</small>`;
+  } else if (road && road.none) h += `<small>No road on record within ${Math.round(road.tol * 3.281 / 10) * 10} ft of this spot.${road.failed.length ? ' (Some road records didn\'t load.)' : ''}</small>`;
+  h += '<div class="rsep"></div>';
+  if (land.offline) h += '<small>Couldn\'t reach the land-ownership services (offline?). Turn on the public-land layer while you have signal.</small>';
+  else if (land.items.length) {
+    const open = land.items.some(x => x.pub);
+    h += `<div class="rhead"><i style="background:${open ? '#2e8b57' : '#d97706'}"></i>${open ? 'Public land here' : 'Public land, but closed to the public right now'}</div>` + land.items.map(x => `<div><b style="display:inline">${esc(x.name)}</b><small>${esc(x.sub)}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">rules</a>` : ''}</small>${x.note ? `<small class="rnote">${esc(x.note)}</small>` : ''}</div>`).join('');
+  } else h += '<div class="rhead"><i style="background:#dc2626"></i>No public land on record here</div>';
+  if (!land.offline) h += `<p class="advice">${esc(tapAdvice(road, land))}</p>`;
+  return h + `<div class="links">${navLinks(p)}</div><small>Road records: CDOT, USFS, BLM, USGS, OpenStreetMap. Land: COMaP, CPW, PAD-US. Both can lag or be off at the edges; posted signs win.</small></div>`;
+}
+
+// ---- "Ways in": where an open public road reaches public land along a water's public stretches
+const WIV = 1, WI = {};
+const identLand = p => rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
+  .then(d => (d.results || []).filter(x => x.layerId !== 0 || (x.attributes.PropType || x.attributes['Property Type']) !== 'STL' || inRange('09-01', '02-29')).map(x => x.attributes.PropName || x.attributes.NAME || x.value).filter(Boolean)));
+async function waysIn(w) {
+  const st = w.pub.filter(s => s.c && s.c.length > 1).map(s => ({s, line: s.c, bb: bbOf([s.c])}));
+  if (!st.length) return [];
+  const geom = JSON.stringify({paths: st.map(x => simplifyLine(x.line, 0.0002).map(([y, x2]) => [x2, y])), spatialReference: {wkid: 4326}});
+  const post = (url, fields, where = '1=1') => fetch(url + '/query', {method: 'POST', body: new URLSearchParams({where, geometry: geom, geometryType: 'esriGeometryPolyline', inSR: '4326', distance: '700', units: 'esriSRUnit_Meter', spatialRel: 'esriSpatialRelIntersects', outFields: fields, returnGeometry: 'true', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.00002', f: 'json'})})
+    .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error.message); return d.features || []; });
+  const Q = [[RSRC.cdot + '7', 'OBJECTID,ROUTE,ROUTESIGN', cdotHwy], [RSRC.cdot + '17', CDOTF, a => cdotRoad(a, 17)], [RSRC.cdot + '14', CDOTF, a => cdotRoad(a, 14)], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)]];
+  const rs = await Promise.allSettled(Q.map(([u, f, cls, wh]) => post(u, f, wh).then(fs => fs.map(x => { const r = cls(x.attributes); if (r) r.lines = pathsOf(x.geometry); return r; }).filter(r => r && r.lines.length && (r.cat === 'pub' || r.cat === 'lim')))));
+  if (rs.every(r => r.status === 'rejected')) throw new Error('offline');
+  const roads = rs.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  const pad = 0.0085, cands = [];
+  for (const r of roads) for (const l of r.lines) {
+    const pts = densify(l, 30);
+    for (const x of st) {
+      let best = null;
+      for (const p of pts) {
+        if (p[0] < x.bb[0] - pad || p[0] > x.bb[2] + pad || p[1] < x.bb[1] - pad * 1.3 || p[1] > x.bb[3] + pad * 1.3) continue;
+        const q = lineDist(p, x.line); if (!best || q.d < best.d) best = {d: q.d, at: p, to: q.q};
+      }
+      if (best && best.d <= 700) cands.push({r, x, ...best});
+    }
+  }
+  // one entry per spot: the best road and the shortest walk; open roads first
+  cands.sort((a, b) => (a.d + (a.r.cat === 'lim' ? 150 : 0)) - (b.d + (b.r.cat === 'lim' ? 150 : 0)));
+  const picked = [];
+  for (const c of cands) { if (picked.some(o => mDist(o.at, c.at) < 350 || (o.r.name === c.r.name && mDist(o.at, c.at) < 1500))) continue; picked.push(c); if (picked.length >= 14) break; }
+  // the road point and the ground between it and the water have to be public, or it isn't a legal way in
+  const checked = await Promise.all(picked.map(async c => {
+    if (c.d <= 45) return {...c, land: c.x.s.name, ok: true};
+    try {
+      const mid = [(c.at[0] + c.to[0]) / 2, (c.at[1] + c.to[1]) / 2];
+      const [a, m] = await Promise.all([identLand(c.at), identLand(mid)]);
+      return {...c, land: a[0] || m[0] || c.x.s.name, ok: a.length > 0 && (m.length > 0 || c.x.s.src === 'PAD-US')};
+    } catch (e) { return {...c, land: c.x.s.name, ok: null}; }
+  }));
+  return checked.filter(c => c.ok !== false).sort((a, b) => (a.r.cat === 'pub' ? 0 : 1) - (b.r.cat === 'pub' ? 0 : 1) || a.d - b.d).slice(0, 8)
+    .map(c => ({name: c.r.name, sub: c.r.sub, cat: c.r.cat, note: c.r.note, how: c.r.how, d: Math.round(c.d), at: c.at.map(v => +v.toFixed(5)), to: c.to.map(v => +v.toFixed(5)), land: c.land, stretch: c.x.s.name, unverified: c.ok === null}));
+}
+const walkTxt = x => x.d <= 45 ? `The road runs right along public water (${x.stretch}).` : `About ${fmtDistUS(x.d)} walk across ${x.land} to public water (${x.stretch}).`;
+function waysHtml(w, items) {
+  if (!w.pub.length) return '<p class="sub">There is no mapped public land along this water, so no public walk-in from a road is on record. Look for CPW easements below or ask a local shop.</p>';
+  if (!items.length) return '<div class="card">No open public road reaches the public land along this water in the road records (within about 0.4 mi). Access may be by trail, by boat, through a CPW easement listed below, or the public land may be cut off by private land.</div>';
+  // one card row per road, with each spot where it reaches public water
+  const groups = [];
+  items.forEach((x, i) => { let g = groups.find(g => g.name === x.name && g.cat === x.cat); if (!g) groups.push(g = {name: x.name, cat: x.cat, note: x.note, spots: []}); g.spots.push([x, i]); });
+  return `<div class="card">${groups.map(g => `<div class="wayRoad"><b>${esc(g.name)}</b> <span class="rtag" style="background:${RCAT[g.cat].c}">${g.cat === 'pub' ? 'Open' : 'Closed or limited now'}</span>${g.cat !== 'pub' ? `<br><small class="sub">${esc(g.note)}</small>` : ''}
+    ${g.spots.map(([x, i], k) => `<div class="seg"><span><small class="sub">${g.spots.length > 1 ? `<b>Spot ${k + 1}:</b> ` : ''}${esc(walkTxt(x))}${x.unverified ? ' Land in between not verified.' : ''}</small></span><button class="btn" data-way="${i}">Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(x.at)}</div>`).join('')}</div>`).join('')}</div>
+  <p class="src">Open public roads: CDOT state &amp; county road inventory, USFS Motor Vehicle Use Map and BLM. The walk is a straight line from the road to the nearest public water, checked for public land at the road and halfway; look at the green shading in between and expect steep banks in canyons.</p>`;
+}
+const layerWay = L.layerGroup().addTo(map);
+function showWay(x) {
+  layerWay.clearLayers();
+  layerWay.addLayer(L.polyline([x.at, x.to], {color: '#111', weight: 3, dashArray: '2 7', lineCap: 'round', interactive: false}));
+  layerWay.addLayer(L.circleMarker(x.at, {radius: 9, color: '#fff', weight: 3, fillColor: RCAT[x.cat].c, fillOpacity: 1}).bindTooltip(esc(x.name), {permanent: true, direction: 'top', offset: [0, -8]}));
+  layerWay.addLayer(L.circleMarker(x.to, {radius: 6, color: '#fff', weight: 2, fillColor: '#1d6fa5', fillOpacity: 1, interactive: false}));
+  map.fitBounds(L.latLngBounds([x.at, x.to]).pad(1.2), {maxZoom: 16, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, 90]});
+  if (innerWidth < 900) setPanel('min');
+}
+function fillWaysIn(w) {
+  const box = $('#waysIn'); if (!box || !w) return;
+  const bind = (b, items) => b.querySelectorAll('[data-way]').forEach(btn => btn.onclick = () => showWay(items[+btn.dataset.way]));
+  const show = items => { const b = $('#waysIn'); if (b && S.sel === w.id) { b.innerHTML = waysHtml(w, items); bind(b, items); } };
+  const c = LS.get('wi.' + w.id, null);
+  if (c && c.v === WIV && Date.now() - c.t < 21 * 864e5) return show(c.items);
+  if (!w.pub.length) return show([]);
+  box.innerHTML = '<p class="sub">Checking which public roads reach the public water…</p>';
+  (WI[w.id] || (WI[w.id] = waysIn(w).then(items => { LS.set('wi.' + w.id, {v: WIV, t: Date.now(), items}); return items; })))
+    .then(show, () => { delete WI[w.id]; const b = $('#waysIn'); if (b && S.sel === w.id) b.innerHTML = '<p class="sub">Couldn\'t reach the road records right now (offline?). Open this tab again when you have signal.</p>'; });
+}
+
+
+/* ------------------------------------------------------------------ road + land check on map tap */
+map.on('click', async e => {
+  if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
+  const ll = e.latlng, p = [ll.lat, ll.lng];
+  const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
+  const [road, land] = await Promise.all([roadAt(p).catch(() => null), landAt(p)]);
+  if (map.hasLayer(pop)) pop.setContent(tapHtml(p, road, land));
 });
 
 /* ------------------------------------------------------------------ filters, list */
@@ -446,6 +842,7 @@ function renderList() {
 /* ------------------------------------------------------------------ detail */
 async function openWater(id, fly = true) {
   const w = S.byId[id]; if (!w) return;
+  if (S.sel !== id) layerWay.clearLayers();
   S.sel = id; drawWaters(); renderPanel(); setPanel(innerWidth >= 900 ? 'mid' : 'mid');
   if (w.isLake && !S.spots) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
   if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .46]});
@@ -595,6 +992,7 @@ function tabFlies(w) {
   ${H.map(b => `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.bug.name.split(' (')[0])}</span>${b.m.map((v, i) => `<span class="c ${i === m ? 'now' : ''}" style="background:${LEVELC[v]}" title="${MONTHS[i]}: ${LEVEL[v] || 'none'}"></span>`).join('')}`).join('')}</div>
   <p class="src">Hatch timing is typical for this type of water and shifts with elevation, weather and snowpack.</p></div>`;
 }
+const roadKey = () => `<div class="card roadKey"><b>Checking a road yourself:</b> zoom in on the map. Roads are colored by who owns them: <span class="rk" style="background:${RCAT.pub.c}"></span>public, <span class="rk" style="background:${RCAT.lim.c}"></span>public but closed now or limited, <span class="rk dash" style="color:${RCAT.pvt.c}"></span>private, <span class="rk dot" style="color:${RCAT.unk.c}"></span>no public record (treat as private). Tap any road to see its record and who owns the land beside it. A public road doesn't make the land beside it public.</div>`;
 function tabAccess(w) {
   const pct = w.mi ? Math.min(100, Math.round(w.pubmi / w.mi * 100)) : 0;
   const short = m => { const [a, b] = String(m || '').split(' - '); return (a || '').replace(/\/.*$/, '').replace(/ - .*$/, '') + (b && !/General/.test(b) ? ' · ' + b : ''); };
@@ -607,10 +1005,13 @@ function tabAccess(w) {
   <div class="sub"><b style="color:var(--pub)">${w.pubmi} mi public</b> of ${w.mi} mi mapped (${pct}%). Green on the map = public stretches; dashed = private or unknown.</div>
   <div class="card">${esc(w.access)}</div>
   <h3>Public stretches</h3>
-  ${segs.length ? `<div class="card">${segs.map(s => `<div class="seg"><span><b>${esc(s.name)}</b><br><small class="sub">${esc(s.mgr)} · ${s.mi.toFixed(1)} mi${s.n > 1 ? ' in ' + s.n + ' pieces' : ''}${s.acc === 'RA' ? ' · restricted access' : ''}</small></span><button class="btn" data-zoom='${esc(JSON.stringify(s.pts))}'>Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(mid(s))}${s.url && /^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">CPW rules</a>` : ''}</div>`).join('')}</div>` : '<p class="sub">No mapped public land along this stretch. Access may exist via easements, town parks or leases; check the notes above and posted signs.</p>'}
+  ${segs.length ? `<div class="card">${segs.map(s => `<div class="seg"><span><b>${esc(s.name)}</b><br><small class="sub">${esc(s.mgr)} · ${s.mi.toFixed(1)} mi${s.n > 1 ? ' in ' + s.n + ' pieces' : ''}${s.acc === 'RA' ? ' · restricted access' : ''}${/STL/.test(s.mgr) ? ' · State Trust Land: closed Mar 1–Aug 31 unless posted otherwise' : ''}</small></span><button class="btn" data-zoom='${esc(JSON.stringify(s.pts))}'>Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(mid(s))}${s.url && /^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">CPW rules</a>` : ''}</div>`).join('')}</div>` : '<p class="sub">No mapped public land along this stretch. Access may exist via easements, town parks or leases; check the notes above and posted signs.</p>'}
+  <h3>Ways in from public roads</h3>
+  <div id="waysIn"><p class="sub">Checking which public roads reach the public water…</p></div>
+  ${roadKey()}
   ${w.spots.length ? `<h3>CPW access points</h3><div class="card">${w.spots.map(s => `<div class="seg"><span><b>${esc(s.n)}</b><br><small class="sub">Access ${esc(s.a || '?')} · pressure ${esc(s.pr || '?')}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(s.ll)}${s.u && /^https:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Info</a>` : ''}</div>`).join('')}</div>` : ''}
   <div class="warn"><b>Colorado stream access:</b> private landowners own the streambed. Floating through without touching the bed or banks is generally tolerated, but you may not wade, anchor, stand on or fish from a private streambed or bank without permission. Public-land lines are approximate. Obey posted boundaries and check onX/CalTopo or CPW maps on the water.</div>
-  <p class="src">Tap anywhere on the map to check land ownership at that spot (COMaP / CPW / PAD-US).</p></div>`;
+  <p class="src">Tap any road or spot on the map to check the road's record and who owns the land there (CDOT, USFS, BLM, USGS, OpenStreetMap; COMaP, CPW, PAD-US).</p></div>`;
 }
 function tabRegs(w) {
   return `<div class="sec"><h3>CPW special regulations</h3>
@@ -790,6 +1191,7 @@ function lakeAccess(w) {
   ${pts.length ? `<h3>CPW access points</h3><div class="card">${pts.map(s => `<div class="seg"><span><b>${esc(s.p || s.n)}</b><br><small class="sub">Access ${esc(s.a || '?')} · pressure ${esc(s.pr || '?')} · boating ${esc(s.b || '?')}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(s.ll)}</div>`).join('')}</div>` : ''}
   <div class="card"><b>From CPW:</b> boating ${esc(w.b || '?')} · access ${esc((w.a || '?').toLowerCase())} · pressure ${esc((w.pr || '?').toLowerCase())}${w.st && w.st !== 'No' ? ' · stocked (' + esc(w.st.toLowerCase()) + ')' : ''}</div>
   ${w.kind === 'alpine' ? '<div class="warn"><b>High lakes:</b> afternoon lightning is common in summer, snow lingers on trails into July, and winter approaches cross avalanche terrain. Wilderness rules apply in many basins.</div>' : ''}
+  ${roadKey()}
   <p class="src">State parks need a park pass; State Wildlife Areas need a license or SWA pass. Some water-supply reservoirs have their own permits and seasons.</p></div>`;
 }
 function lakeRegsTab(w) {
@@ -825,7 +1227,7 @@ function bindPanel() {
   const body = $('#body');
   const sel = $('#sortSel'); if (sel) sel.onchange = e => { S.sort = e.target.value; if (S.sort === 'near' && !S.me) locate(); renderPanel(); };
   body.querySelectorAll('.wrow').forEach(b => b.onclick = () => openWater(b.dataset.id));
-  const back = $('#back'); if (back) back.onclick = () => { S.sel = null; history.replaceState(null, '', location.pathname); drawWaters(); renderPanel(); };
+  const back = $('#back'); if (back) back.onclick = () => { S.sel = null; layerWay.clearLayers(); history.replaceState(null, '', location.pathname); drawWaters(); renderPanel(); };
   const fav = $('#favBtn'); if (fav) fav.onclick = () => { S.fav.has(S.sel) ? S.fav.delete(S.sel) : S.fav.add(S.sel); LS.set('fav', [...S.fav]); renderPanel(true); };
   body.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.tab; $('#tabBody').innerHTML = tabFor(S.tab, S.byId[S.sel]); body.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); bindPanelInner(); });
   bindPanelInner();
@@ -833,6 +1235,7 @@ function bindPanel() {
 function bindPanelInner() {
   $('#body').querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); openWater(a.dataset.go); });
   $('#body').querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { map.fitBounds(L.latLngBounds(JSON.parse(b.dataset.zoom)).pad(.3)); if (innerWidth < 900) setPanel('min'); });
+  if ($('#waysIn')) fillWaysIn(S.byId[S.sel]);
 }
 // drag handle for the bottom sheet
 (() => {
@@ -891,6 +1294,8 @@ $('#btnSaveArea').onclick = async () => {
   if (urls.length > 3000) return toast(`That's ${urls.length} tiles. Zoom in closer (max 3,000).`, 4000);
   $('#offlineProg').textContent = `Saving ${urls.length} tiles…`;
   navigator.serviceWorker.controller.postMessage({type: 'prefetch', urls});
+  // road ownership for the same area (the service worker keeps these responses)
+  if (overState.roads) cellsIn(bnd.getSouth(), bnd.getWest(), bnd.getNorth(), bnd.getEast()).slice(0, 40).forEach(loadRoadCell);
 };
 $('#btnClearTiles').onclick = () => { navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({type: 'clearTiles'}); $('#offlineProg').textContent = 'Saved tiles cleared.'; };
 if ('serviceWorker' in navigator) {

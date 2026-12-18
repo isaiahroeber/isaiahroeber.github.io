@@ -66,6 +66,7 @@ a{color:var(--river)}
 </header>
 <nav id="chips" aria-label="Filters"></nav>
 <div id="status" aria-live="polite">Loading live flows…</div>
+<div id="roadLegend" aria-label="Road ownership legend"></div>
 
 <style>
 #layers{position:fixed;z-index:30;right:10px;top:calc(64px + var(--safe-top));width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:none}
@@ -85,6 +86,26 @@ a{color:var(--river)}
 .alert.info{background:#e4f0fb;border-left-color:#2f6f9f;color:#0f2e4a}
 @media (prefers-color-scheme:dark){.alert.info{background:#16283a;color:#cfe4f7}.lkb{background:#123d3d;color:#bdeeee}}
 details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
+#roadLegend{position:fixed;z-index:18;left:10px;top:calc(138px + var(--safe-top));max-width:calc(100vw - 20px);background:var(--card);border-radius:12px;padding:5px 10px;font-size:11.5px;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.1);display:none;line-height:1.5}
+#roadLegend span{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
+.rl{display:inline-block;width:18px;height:4px;border-radius:2px}
+.rl.dash,.rk.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)!important}
+.rl.dot,.rk.dot{height:4px;background:radial-gradient(circle,currentColor 1.8px,transparent 2.2px) 0 50%/7px 4px repeat-x!important}
+.rl-hint{color:var(--mute)}
+.rk{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:3px;margin:0 3px 0 2px}
+.rtag{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;border-radius:5px;padding:0 6px;vertical-align:1px}
+.roadKey{font-size:13px}
+.wayRoad{padding:4px 0 2px;border-bottom:1px solid var(--line)}.wayRoad:last-child{border-bottom:0}.wayRoad .seg{border-bottom:0;padding:6px 0 2px}
+.gateIco{background:#fff;border:2px solid #444;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.gateIco.shut{border-color:#dc2626;background:#fde2e2}
+.lp .rhead{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;margin-bottom:2px}
+.lp .rhead i{width:10px;height:10px;border-radius:50%;flex:none}
+.lp small{display:block}
+.lp .rnote{color:#333;margin-top:2px}
+.lp .srcl{color:#777;margin-top:2px}
+.lp .rsep{border-top:1px solid #ddd;margin:8px 0 6px}
+.lp .advice{margin:8px 0 2px;font-weight:700;font-size:12.5px;line-height:1.35}
+@media (min-width:900px){#roadLegend{left:436px;top:calc(108px + var(--safe-top));max-width:calc(100vw - 640px)}}
 
 </style>
 <div id="layers" role="dialog" aria-label="Map layers">
@@ -92,7 +113,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
   <div id="baseList"></div>
   <h3>Overlays</h3>
   <div id="overList"></div>
-  <p class="note">Public land shading comes from CPW's Colorado Fishing Atlas (COMaP + State Wildlife Areas). Tap any spot on the map to check who owns it.</p>
+  <p class="note">Public land shading comes from CPW's Colorado Fishing Atlas (COMaP + State Wildlife Areas). Road access colors come from CDOT's state and county road inventory, the Forest Service Motor Vehicle Use Map, BLM, USGS and OpenStreetMap. Tap any road or spot on the map to check who owns it.</p>
   <h3>Offline</h3>
   <p class="note">Saves USGS topo tiles for what's on screen (this zoom +3 levels), plus the guide's data, so the map works without signal.</p>
   <div class="row"><button class="btn primary" id="btnSaveArea">Save this area</button><button class="btn" id="btnClearTiles">Clear saved tiles</button></div>
@@ -106,6 +127,8 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
     <li><b>Shop reports beat flow numbers:</b> when a recent shop report says a water is poor, iced or should be skipped, the map shows that instead of the flow rating.</li>
     <li><b>Lakes:</b> ice status is the typical season for the lake's elevation, not a measurement. Only a dated report tells you about actual ice; always drill test holes.</li>
     <li><b>Public land</b> is from state and federal maps and can be wrong at the edges. Posted signs win. In Colorado you may not wade or stand on a private streambed.</li>
+    <li><b>Roads</b> (zoom in): <b style="color:#15803d">green</b> = public road (state, county, city, or a Forest Service/BLM road open to vehicles); <b style="color:#d97706">amber</b> = public but closed now or limited (dashed amber = closed to vehicles, usually walkable on public land); <b style="color:#dc2626">red dashed</b> = private on record; <b style="color:#44403c">dark dotted</b> = no public road record, so treat it as private unless it's signed. Tap a road to see its record and who owns the land beside it. A public road doesn't make the land next to it public, and at bridges only the road right-of-way is public.</li>
+    <li><b>Ways in</b> (a river's Access tab) lists spots where an open public road reaches public land along that river, with the walk to the water.</li>
     <li><b>Fly reports</b> refresh once a day from shop reports. Hatch charts are typical for the month, not live.</li>
     <li><b>Regulations</b> are CPW's special regs as of the last data update (Dec 2026). Check the current CPW brochure before you keep fish; new regs start April 1.</li>
   </ul></details>
