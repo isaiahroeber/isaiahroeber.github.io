@@ -1,6 +1,6 @@
-# Colorado Trout Water
+# Colorado Fishing Map
 
-A mobile-first map of Colorado trout streams. It runs entirely in the browser and works offline once saved.
+A mobile-first map of Colorado trout streams and lakes. It runs entirely in the browser and works offline once saved.
 
 ## What it does
 - **Live flows** from the USGS Water Data API (`api.waterdata.usgs.gov`) and Colorado DWR telemetry (`dwr.state.co.us`), refreshed every 15 minutes, plus USGS water temperature where a gauge reports it.
@@ -10,13 +10,16 @@ A mobile-first map of Colorado trout streams. It runs entirely in the browser an
 - **Public vs. private access**: each reach is intersected with CPW State Wildlife Areas, COMaP v10 public land and PAD-US. Public stretches are drawn solid, private or unknown dashed. Tap the map (zoomed in) to check ownership at any point.
 - **CPW special regulations**: CPW's official text for each reach, plus live CPW drought or voluntary closures.
 - **Flies and tactics**: hatch calendars by water type, what's hatching this month, fly patterns with sizes, and tactics adjusted for today's flow, temperature and season.
-- **Fly-shop reports**: a daily scheduled Claude task summarizes the latest public shop reports into `data/reports.json`.
+- **Fly-shop reports**: a daily scheduled Claude task summarizes the latest public shop reports into `data/reports.json`. Each report can carry a verdict (good / fair / poor / avoid / closed). A recent poor, avoid or closed verdict overrides the flow-based rating, so a creek with an OK flow but a shop saying "skip it" shows as skip it.
+- **Seasonal access**: `data/seasonal.json` lists dated road and area closures (East Portal Road, Chukar Road, Spinney Mountain SP, Independence Pass, etc.). Date-bounded closures in CPW regulation text are detected automatically.
+- **Lakes**: 82 curated lakes and reservoirs (major reservoirs, Gold Medal lakes and popular alpine lakes) with CPW outlines, species, ice-fishing flag and special regulations, nearby boat ramps, Colorado DWR reservoir storage, a typical ice season by elevation (bigger lakes freeze later) and fly / spin / ice tactics by species and season. All 889 CPW lake points also show species, ice-fishing flag and regulations in their popups.
 - **Maps**: USGS Topo, USGS Imagery+Topo, Esri satellite and OpenTopoMap base layers, with links out to Google Earth, Google Maps directions and CalTopo.
 - **Offline**: a service worker caches the app and data. "Save this area" stores USGS topo tiles for the current view.
 
 ## Data refresh
 - `data/reports.json`: updated daily by the scheduled task.
 - `data/waters.json`, `spots.json`, `goldmedal.json`, `ramps.json`, `stats/`, `medians.json`: rebuilt by `_build/build.py` and `_build/stats.py` (run yearly, or after CPW's April 1 regulation change).
+- `data/lakes.json`, `lakeregs.json` and the species in `spots.json`: rebuilt by `_build/lakes.py` (run after `build.py`). Lake text lives in `_build/lakes_curated.py`; tactics in `data/laketactics.json`.
 - To add or edit a reach, change `_build/reaches.py` and re-run `python3 _build/build.py --only=<id>`.
 
 ## Sources

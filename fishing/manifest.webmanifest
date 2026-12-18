@@ -1,7 +1,7 @@
 {
-  "name": "Colorado Trout Water",
-  "short_name": "CO Trout",
-  "description": "Live flows, public access, regulations and fly recommendations for Colorado trout water.",
+  "name": "Colorado Fishing Map",
+  "short_name": "CO Fishing",
+  "description": "Live flows, lakes, public access, regulations and fly recommendations for Colorado fishing.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

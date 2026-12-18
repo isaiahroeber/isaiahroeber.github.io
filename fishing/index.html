@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Colorado Trout Water: live flows, access & flies</title>
-<meta name="description" content="Interactive map of Colorado trout streams with live USGS and Colorado DWR flows, flow estimates for ungauged water, public vs. private access, CPW regulations, hatch charts and fly recommendations by season.">
+<title>Colorado Fishing Map: rivers, lakes, live flows & flies</title>
+<meta name="description" content="Interactive map of Colorado trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, CPW regulations, hatch charts and fly recommendations by season.">
 <meta name="theme-color" content="#12261f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -58,7 +58,7 @@ a{color:var(--river)}
 <header id="top">
   <div id="searchWrap">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <input id="search" type="search" placeholder="Search rivers, gauges, access points" autocomplete="off" aria-label="Search">
+    <input id="search" type="search" placeholder="Search rivers, lakes, gauges, access points" autocomplete="off" aria-label="Search">
     <div id="results" role="listbox"></div>
   </div>
   <button class="fab" id="btnLocate" aria-label="Show my location" title="My location"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -78,6 +78,14 @@ a{color:var(--river)}
 .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #offlineProg{font-size:13px;color:var(--mute);margin-top:6px}
+.lkPin i{display:block;width:13px;height:13px;margin:2px;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.lkPin.sel i{width:16px;height:16px;margin:0}
+.lkb{display:inline-block;font-size:10.5px;font-weight:800;color:#0d4d4d;background:#c9eeee;border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.wrow .q .qs{font-size:12.5px;font-weight:700;color:var(--mute)}
+.alert.info{background:#e4f0fb;border-left-color:#2f6f9f;color:#0f2e4a}
+@media (prefers-color-scheme:dark){.alert.info{background:#16283a;color:#cfe4f7}.lkb{background:#123d3d;color:#bdeeee}}
+details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
+
 </style>
 <div id="layers" role="dialog" aria-label="Map layers">
   <h3>Base map</h3>
@@ -94,7 +102,9 @@ a{color:var(--river)}
   <details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">How to read this map</summary>
   <ul class="note" style="padding-left:18px;margin-top:8px">
     <li><b>Flow numbers:</b> plain = live gauge; <b>*</b> = estimated from nearby gauges; <b>~</b> = typical flow for today's date (the gauge is offline or iced).</li>
-    <li><b>Colors:</b> green = prime, amber = low or high, blue = cold/icy, red = poor, unsafe or closed, gray = no data.</li>
+    <li><b>Colors:</b> green = prime or a shop says it's fishing well, amber = low or high, blue = cold or ice season, teal = open-water lake, red/orange = poor, closed or unsafe, gray = no data or snowbound.</li>
+    <li><b>Shop reports beat flow numbers:</b> when a recent shop report says a water is poor, iced or should be skipped, the map shows that instead of the flow rating.</li>
+    <li><b>Lakes:</b> ice status is the typical season for the lake's elevation, not a measurement. Only a dated report tells you about actual ice; always drill test holes.</li>
     <li><b>Public land</b> is from state and federal maps and can be wrong at the edges. Posted signs win. In Colorado you may not wade or stand on a private streambed.</li>
     <li><b>Fly reports</b> refresh once a day from shop reports. Hatch charts are typical for the month, not live.</li>
     <li><b>Regulations</b> are CPW's special regs as of the last data update (Dec 2026). Check the current CPW brochure before you keep fish; new regs start April 1.</li>

@@ -1,0 +1,130 @@
+{
+"black-canyon-eastportal": [
+{
+"from": "11-15",
+"to": "04-15",
+"level": "closed",
+"label": "Road closed for winter",
+"text": "East Portal Road, the only road to this water, is closed to vehicles in winter (typically mid-November to mid-April).",
+"url": "https://www.nps.gov/blca/planyourvisit/eastportal.htm"
+}
+],
+"gunnison-gorge": [
+{
+"from": "12-01",
+"to": "03-15",
+"level": "limited",
+"label": "Chukar road closed to vehicles",
+"text": "BLM seasonal closure: the Chukar Road and trail area is closed to motor vehicles and bikes from Dec 1 to Mar 15 (foot and horse travel allowed). The other trail roads are rough 4WD and impassable when wet or snowy.",
+"url": "https://blm.gov/sites/default/files/docs/2025-01/Map%205-UFO%20Seasonal%20Closure-Gunnison%20Gorge%20NCA.pdf"
+},
+{
+"from": "03-15",
+"to": "05-15",
+"level": "limited",
+"label": "Chukar area closed",
+"text": "BLM seasonal closure: the Chukar area is closed to all uses from Mar 15 to May 15. Use the Bobcat, Duncan or Ute trails, or fish the lower gorge.",
+"url": "https://blm.gov/sites/default/files/docs/2025-01/Map%205-UFO%20Seasonal%20Closure-Gunnison%20Gorge%20NCA.pdf"
+}
+],
+"cimarron": [
+{
+"from": "12-01",
+"to": "05-15",
+"level": "limited",
+"label": "Limited winter access",
+"text": "Big Cimarron Road (CR 858) is not kept open to Silver Jack in winter: vehicle access ends at the forest boundary, so the river near the dam takes skis, snowshoes or a snowmobile.",
+"url": "https://campflare.com/campground/jackson-guard-station-289"
+}
+],
+"conejos": [
+{
+"from": "12-01",
+"to": "05-15",
+"level": "limited",
+"label": "Upper road snowbound",
+"text": "FR 250 up the Conejos toward Platoro is closed by snow in winter, and most forest roads in the district close by the end of December. Fish the lower river near CO 17.",
+"url": "https://fs.usda.gov/r02/riogrande/conditions/conejos-peak-ranger-district-current-roads-status"
+}
+],
+"waterton": [
+{
+"from": "04-20",
+"to": "05-20",
+"level": "info",
+"label": "Spring weekday closure",
+"text": "Denver Water closes Waterton Canyon on weekdays for about two weeks each spring for dust work (late April to May in recent years). Check Denver Water before you go.",
+"url": "https://www.denverwater.org/tap/trails-and-tribulations-waterton-canyon"
+}
+],
+"spinney-res": [
+{
+"from": "11-15",
+"to": "04-15",
+"level": "closed",
+"label": "Park closed for winter",
+"text": "Spinney Mountain State Park closes from ice-on to ice-off (about Nov 15 to Apr 15), and ice fishing is prohibited. The Dream Stream below the dam stays open.",
+"url": "https://cpw.state.co.us/placestogo/parks/SpinneyMountain/Pages/Winter.aspx"
+}
+],
+"lost-man-res": [
+{
+"from": "11-01",
+"to": "05-28",
+"level": "closed",
+"label": "Highway closed for winter",
+"text": "CO 82 over Independence Pass, the road to the Lost Man trailhead, is closed for winter (early November to late May).",
+"url": "https://www.codot.gov/news/2026/november2026news/co82-independencepass-close-for-winter"
+}
+],
+"platoro-res": [
+{
+"from": "12-01",
+"to": "05-31",
+"level": "closed",
+"label": "Road snowbound",
+"text": "FR 250 to Platoro is impassable in winter, and most forest roads in the district close by the end of December.",
+"url": "https://fs.usda.gov/r02/riogrande/conditions/conejos-peak-ranger-district-current-roads-status"
+}
+],
+"road-canyon-res": [
+{
+"from": "12-01",
+"to": "03-31",
+"level": "info",
+"label": "Road plowed in winter",
+"text": "The county plows the road to Road Canyon Reservoir in winter for reservoir access.",
+"url": "https://www.fs.usda.gov/r02/riogrande/conditions/divide-ranger-district-current-roads-status"
+}
+],
+"beaver-creek-res": [
+{
+"from": "12-01",
+"to": "03-31",
+"level": "info",
+"label": "Road plowed in winter",
+"text": "The county plows the road to Beaver Creek Reservoir in winter for reservoir access.",
+"url": "https://www.fs.usda.gov/r02/riogrande/conditions/divide-ranger-district-current-roads-status"
+}
+],
+"rampart-res": [
+{
+"from": "12-01",
+"to": "04-30",
+"level": "info",
+"label": "Check winter road access",
+"text": "Rampart Range Road (FSR 300) is under a seasonal winter closure order; check the Pikes Peak Ranger District for current access to the reservoir.",
+"url": "https://www.fs.usda.gov/r02/psicc/alerts/rampart-range-road-300-winter-closure"
+}
+],
+"brainard-lake": [
+{
+"from": "11-01",
+"to": "06-15",
+"level": "limited",
+"label": "Road closed for winter",
+"text": "Brainard Lake Road is closed to cars in winter; ski or snowshoe in from the winter trailhead.",
+"url": "https://www.fs.usda.gov/r02/arp"
+}
+]
+}
