@@ -724,7 +724,7 @@ function tapHtml(p, road, land) {
 }
 
 // ---- "Ways in": where an open public road reaches public land along a water's public stretches
-const WIV = 2, WI = {};
+const WIV = 3, WI = {};
 const identLand = p => rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
   .then(d => (d.results || []).filter(x => x.layerId !== 0 || (x.attributes.PropType || x.attributes['Property Type']) !== 'STL' || inRange('09-01', '02-29')).map(x => x.attributes.PropName || x.attributes.NAME || x.value).filter(Boolean)));
 async function waysIn(w) {
@@ -741,20 +741,23 @@ async function waysIn(w) {
   for (const r of roads) for (const l of r.lines) {
     const pts = densify(l, 30);
     for (const x of st) {
-      let best = null;
+      // a few spread-out spots per road and stretch, so a spot that turns out to be on private ground has a fallback
+      const near = [];
       for (const p of pts) {
         if (p[0] < x.bb[0] - pad || p[0] > x.bb[2] + pad || p[1] < x.bb[1] - pad * 1.3 || p[1] > x.bb[3] + pad * 1.3) continue;
-        const q = lineDist(p, x.line); if (!best || q.d < best.d) best = {d: q.d, at: p, to: q.q};
+        const q = lineDist(p, x.line); if (q.d <= 700) near.push({d: q.d, at: p, to: q.q});
       }
-      if (best && best.d <= 700) cands.push({r, x, ...best});
+      near.sort((m, n) => m.d - n.d);
+      const keep = [];
+      for (const n of near) { if (keep.some(k => mDist(k.at, n.at) < 150)) continue; keep.push(n); if (keep.length >= 6) break; }
+      for (const n of keep) cands.push({r, x, ...n});
     }
   }
-  // one entry per spot: the best road and the shortest walk; open roads first
+  // open roads and short walks first; one spot per road every mile or so
   cands.sort((a, b) => (a.d + (a.r.cat === 'lim' ? 150 : 0)) - (b.d + (b.r.cat === 'lim' ? 150 : 0)));
-  const picked = [];
-  for (const c of cands) { if (picked.some(o => mDist(o.at, c.at) < 350 || (o.r.name === c.r.name && mDist(o.at, c.at) < 1500))) continue; picked.push(c); if (picked.length >= 14) break; }
+  const clash = (c, list) => list.some(o => mDist(o.at, c.at) < 350 || (o.r.name === c.r.name && mDist(o.at, c.at) < 1500));
   // the road point and the ground between it and the water have to be public, or it isn't a legal way in
-  const checked = await Promise.all(picked.map(async c => {
+  const check = async c => {
     try {
       const mid = [(c.at[0] + c.to[0]) / 2, (c.at[1] + c.to[1]) / 2];
       const [a, m] = await Promise.all([identLand(c.at), identLand(mid)]);
@@ -762,7 +765,21 @@ async function waysIn(w) {
       const ok = a.length > 0 ? (c.d <= 45 || m.length > 0 || c.x.s.src === 'PAD-US') : (c.d <= 45 && m.length > 0);
       return {...c, land: a[0] || m[0] || c.x.s.name, ok};
     } catch (e) { return {...c, land: c.x.s.name, ok: null}; }
-  }));
+  };
+  const checked = [], done = new Set(), bad = [];
+  while (checked.length < 8 && done.size < 32) {
+    const batch = [];
+    for (const c of cands) {
+      if (batch.length >= 6) break;
+      if (done.has(c) || clash(c, checked) || clash(c, batch) || bad.some(o => mDist(o.at, c.at) < 100)) continue;
+      batch.push(c);
+    }
+    if (!batch.length) break;
+    batch.forEach(c => done.add(c));
+    for (const c of await Promise.all(batch.map(check))) {
+      if (c.ok === false) bad.push(c); else if (!clash(c, checked)) checked.push(c);
+    }
+  }
   return checked.filter(c => c.ok !== false).sort((a, b) => (a.r.cat === 'pub' ? 0 : 1) - (b.r.cat === 'pub' ? 0 : 1) || a.d - b.d).slice(0, 8)
     .map(c => ({name: c.r.name, sub: c.r.sub, cat: c.r.cat, note: c.r.note, how: c.r.how, d: Math.round(c.d), at: c.at.map(v => +v.toFixed(5)), to: c.to.map(v => +v.toFixed(5)), land: c.land, stretch: c.x.s.name, unverified: c.ok === null}));
 }
