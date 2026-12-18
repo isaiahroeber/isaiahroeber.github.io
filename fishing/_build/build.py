@@ -21,6 +21,7 @@ to_m = Transformer.from_crs('EPSG:4326', 'EPSG:26913', always_xy=True).transform
 to_ll = Transformer.from_crs('EPSG:26913', 'EPSG:4326', always_xy=True).transform
 
 NHD = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query'
+WB = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query'
 RIVERS = 'https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Rivers_and_Streams/FeatureServer/0/query'
 PADUS = 'https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/PADUS_Public_Access/FeatureServer/0/query'
 CPWPROP = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/LandAccess2025/MapServer/0/query'
@@ -95,7 +96,7 @@ def river_path(reach):
     where_nhd = '(' + ' OR '.join("gnis_name='%s'" % n.replace("'", "''") for n in nhd_names) + ")"
     feats = []
     try:
-        feats = q(NHD, where=where_nhd, bbox=bb, fields='gnis_name')
+        feats = q(NHD, where=where_nhd, bbox=bb, fields='gnis_name,ftype')
     except Exception as ex:
         print('  NHD failed', ex)
     src = 'NHD'
@@ -107,22 +108,21 @@ def river_path(reach):
     lines = []
     for f in feats:
         g = shape(f['geometry'])
-        if g.geom_type == 'LineString':
-            lines.append(g)
-        elif g.geom_type == 'MultiLineString':
-            lines += list(g.geoms)
+        art = (f.get('properties') or {}).get('ftype') in (558, '558')  # NHD ArtificialPath (through reservoirs)
+        for ls in ([g] if g.geom_type == 'LineString' else list(getattr(g, 'geoms', []))):
+            lines.append((ls, art))
     if not lines:
         raise RuntimeError('no river lines for ' + reach['id'])
     G = nx.Graph()
     def nk(c):
         return (round(c[0], 5), round(c[1], 5))
     allpts = []
-    for ln in lines:
+    for ln, art in lines:
         cs = list(ln.coords)
         for i in range(len(cs) - 1):
             a, b = nk(cs[i]), nk(cs[i + 1])
             d = math.dist(to_m(*a), to_m(*b))
-            G.add_edge(a, b, w=d)
+            G.add_edge(a, b, w=d, art=art)
         allpts += [nk(c) for c in cs]
     # connect near-touching endpoints (gaps between features)
     nodes = list(G.nodes)
@@ -168,6 +168,23 @@ def river_path(reach):
                             if best is None or d < best[0]:
                                 best = (d, n1, n2)
                 G.add_edge(best[1], best[2], w=best[0])
+    # trim the ends where the routed line runs out into a lake or reservoir: fishable water starts at the dam/inlet
+    try:
+        wb = q(WB, where="ftype IN (390,436) AND areasqkm > 0.05", bbox=bb, fields='ftype,gnis_name')
+        polys = [make_valid(shape(f['geometry'])) for f in wb]
+        if polys:
+            lake = unary_union(polys)
+            inside = lambda c: lake.contains(Point(c))
+            i0, i1 = 0, len(path) - 1
+            while i0 < i1 - 1 and inside(path[i0]):
+                i0 += 1
+            while i1 > i0 + 1 and inside(path[i1]):
+                i1 -= 1
+            if (i0 or i1 < len(path) - 1) and i1 - i0 >= 2:
+                reach['_trim'] = [i0, len(path) - 1 - i1]
+                path = path[i0:i1 + 1]
+    except Exception as ex:
+        print('  waterbody trim failed', ex)
     line = LineString(path)
     lm = transform(to_m, line)
     return line, lm, da, db

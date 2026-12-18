@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const LS = {get(k, d) { try { const v = localStorage.getItem('cofish.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
             set(k, v) { try { localStorage.setItem('cofish.' + k, JSON.stringify(v)); } catch {} }};
 const CO_BBOX = [-109.1, 36.95, -102.0, 41.05];
-const COLORS = {prime: '#1f9d55', lowok: '#d99a00', high: '#d99a00', low: '#cf3e4f', blown: '#cf3e4f', hot: '#cf3e4f', ice: '#4b7bb8', unk: '#8b939c', closed: '#cf3e4f'};
+const COLORS = {prime: '#1f9d55', cold: '#4b7bb8', lowok: '#d99a00', high: '#d99a00', low: '#cf3e4f', blown: '#cf3e4f', hot: '#cf3e4f', ice: '#4b7bb8', unk: '#8b939c', closed: '#cf3e4f'};
 const LEVEL = ['', 'Light', 'Good', 'Peak'];
 const LEVELC = ['#eee', '#cfe6d6', '#7cc596', '#1f9d55'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -131,7 +131,7 @@ async function loadLive() {
   const st = $('#status'); st.textContent = 'Updating flows…';
   const bb = CO_BBOX.join(',');
   const usgs = fetchJSON(usgsUrl(`https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&bbox=${bb}&parameter_code=00060,00010&limit=10000&skipGeometry=true&properties=monitoring_location_id,parameter_code,value,time,qualifier`), {timeout: 25000});
-  const dwr = fetchJSON('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&parameter=DISCHRG&pageSize=50000&fields=abbrev,stationName,latitude,longitude,measValue,measDateTime,stationType,usgsStationId', {timeout: 25000});
+  const dwr = fetchJSON('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&parameter=DISCHRG&pageSize=50000&fields=abbrev,stationName,latitude,longitude,measValue,measDateTime,stationType,usgsStationId,parameter', {timeout: 25000});
   const [u, d] = await Promise.allSettled([usgs, dwr]);
   let ok = 0; const live = {}, temps = {}, dwrMeta = {};
   if (u.status === 'fulfilled') {
@@ -147,7 +147,8 @@ async function loadLive() {
   if (d.status === 'fulfilled') {
     ok++;
     for (const s of d.value.ResultList || []) {
-      if (s.stationType !== 'Stream Gage' && s.stationType !== 'Storage Structure') continue;
+      // the API also returns reservoir STORAGE (acre-feet) and secondary sensors: keep primary discharge at stream gages only
+      if (s.stationType !== 'Stream Gage' || s.parameter !== 'DISCHRG') continue;
       const id = 'DWR:' + s.abbrev; dwrMeta[id] = s;
       if (s.measValue == null) continue;
       // DWR times are local (Mountain) with offset
@@ -213,12 +214,13 @@ function condition(w, f, temp) {
   else if (q < hi) c = {code: 'high', label: 'High: fish edges'};
   else c = {code: 'blown', label: 'Blown out / unsafe'};
   const mo = now().getMonth(), tail = /tailwater/i.test(w.type);
-  if (c.code === 'prime' && [11, 0, 1].includes(mo) && !tail) c.label = 'Fishable (cold, check ice)';
+  // Dec-Feb: freestones run cold with shelf ice; fishable on warm afternoons but not "fishing well"
+  if (['prime', 'lowok'].includes(c.code) && [11, 0, 1].includes(mo) && !tail) c = {code: 'cold', label: c.code === 'prime' ? 'Fishable (cold, check ice)' : 'Low & cold (check ice)'};
   if (temp && temp.f >= 70) c = {code: 'hot', label: 'Too warm for trout'};
   c.color = COLORS[c.code];
   return c;
 }
-const BASESCORE = {prime: 80, lowok: 62, high: 52, low: 30, blown: 8, hot: 5, ice: 35, unk: 40, closed: 0};
+const BASESCORE = {prime: 80, cold: 48, lowok: 62, high: 52, low: 30, blown: 8, hot: 5, ice: 35, unk: 40, closed: 0};
 function score(w) {
   const m = now().getMonth();
   const bugs = hatchList(w).map(b => b.m[m]).sort((a, b) => b - a).slice(0, 3);
@@ -226,7 +228,7 @@ function score(w) {
   if (w.temp && w.temp.f >= 66) s -= 10;
   // season: tailwaters carry winter and runoff; freestones shine summer-fall
   const tail = /tailwater/i.test(w.type);
-  if ([11, 0, 1].includes(m)) s += tail ? 12 : -8;
+  if ([11, 0, 1].includes(m)) s += tail ? 10 : -10;
   if ([4, 5].includes(m)) s += tail ? 10 : -4;
   if (w.f && w.f.est) s -= 3;
   return Math.max(0, Math.min(100, Math.round(s)));
@@ -366,7 +368,7 @@ function renderList() {
   return `<div class="listHead"><h2>${esc(label === 'All waters' ? 'Colorado trout water' : label)}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="sub">${list.length} waters · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
-  <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data</span><span>Solid line = public · dashed = private/unknown</span></div>
+  <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / icy</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data</span><span>Solid line = public · dashed = private/unknown</span></div>
   ${list.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
     <span><b>${esc(w.name)}${w.gm ? '<span class="gm">GOLD</span>' : ''}</b><small>${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
     <span class="q">${w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
@@ -461,7 +463,7 @@ function renderDetail() {
   const wx = S.wx[w.id];
   let pctTxt = '';
   if (f && med && !f.typical) { const p = f.q / med; pctTxt = `${Math.round(p * 100)}% of normal for ${MONTHS[now().getMonth()]} ${now().getDate()}` + (pc ? ` (typical range ${fmtQ(pc[1])}–${fmtQ(pc[3])} cfs, ${st.n} yrs)` : ''); }
-  const verdict = {prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.typical ? 'The gauge is offline for the season, so the number shown is the typical flow for this date, not a live reading.' : 'No live reading. Check the gauge link or a shop report.', closed: 'There is a CPW closure or advisory on this water.'}[c.code];
+  const verdict = {prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.typical ? 'The gauge is offline for the season, so the number shown is the typical flow for this date, not a live reading.' : 'No live reading. Check the gauge link or a shop report.', closed: 'There is a CPW closure or advisory on this water.'}[c.code];
   const tabs = [['flies', 'Flies'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>

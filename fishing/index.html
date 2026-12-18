@@ -91,6 +91,14 @@ a{color:var(--river)}
   <div id="offlineProg"></div>
   <h3 style="margin-top:14px">Settings</h3>
   <label style="display:block">USGS API key (optional, raises rate limits)<input id="usgsKey" type="text" style="width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-top:4px;background:var(--paper)" placeholder="Paste key from api.waterdata.usgs.gov/signup"></label>
+  <details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">How to read this map</summary>
+  <ul class="note" style="padding-left:18px;margin-top:8px">
+    <li><b>Flow numbers:</b> plain = live gauge; <b>*</b> = estimated from nearby gauges; <b>~</b> = typical flow for today's date (the gauge is offline or iced).</li>
+    <li><b>Colors:</b> green = prime, amber = low or high, blue = cold/icy, red = poor, unsafe or closed, gray = no data.</li>
+    <li><b>Public land</b> is from state and federal maps and can be wrong at the edges. Posted signs win. In Colorado you may not wade or stand on a private streambed.</li>
+    <li><b>Fly reports</b> refresh once a day from shop reports. Hatch charts are typical for the month, not live.</li>
+    <li><b>Regulations</b> are CPW's special regs as of the last data update (Dec 2026). Check the current CPW brochure before you keep fish; new regs start April 1.</li>
+  </ul></details>
 </div>
 
 <style>

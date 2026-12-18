@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v2';
+const V = 'v3';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
@@ -29,6 +29,20 @@ async function staleWhileRevalidate(req, name) {
   const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => null);
   return hit || (await net) || Response.error();
 }
+// app files and baked data: always try the network first so updates show on the next load,
+// but give up after a few seconds (weak signal in the field) and use the saved copy
+async function freshFirst(req, name, ms = 4000) {
+  const c = await caches.open(name);
+  const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  const timer = new Promise(res => setTimeout(() => res(null), ms));
+  try {
+    const r = await Promise.race([net, timer]);
+    if (r) return r;
+  } catch (e) {}
+  const hit = await caches.match(req, {ignoreSearch: true});
+  if (hit) return hit;
+  try { return await net; } catch (e) { return Response.error(); }
+}
 async function networkFirst(req, name) {
   const c = await caches.open(name);
   try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
@@ -44,9 +58,8 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (u.pathname.endsWith('/data/reports.json')) return e.respondWith(networkFirst(req, DATA));
-    if (u.pathname.includes('/data/')) return e.respondWith(staleWhileRevalidate(req, DATA));
-    return e.respondWith(staleWhileRevalidate(req, SHELL));
+    if (u.pathname.includes('/data/')) return e.respondWith(freshFirst(req, DATA));
+    return e.respondWith(freshFirst(req, SHELL));
   }
   if (TILE_HOSTS.includes(u.hostname) && /\/tile\/|\.png$/.test(u.pathname)) { e.respondWith(cacheFirst(req, TILES)); if (Math.random() < .02) trimTiles(); return; }
   if (u.hostname === 'cdnjs.cloudflare.com' || u.hostname.endsWith('gstatic.com') || u.hostname === 'fonts.googleapis.com') return e.respondWith(cacheFirst(req, SHELL));
