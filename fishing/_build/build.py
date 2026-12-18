@@ -20,6 +20,7 @@ exec(open(os.path.join(HERE, 'reaches.py')).read())
 to_m = Transformer.from_crs('EPSG:4326', 'EPSG:26913', always_xy=True).transform
 to_ll = Transformer.from_crs('EPSG:26913', 'EPSG:4326', always_xy=True).transform
 
+NHD = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query'
 RIVERS = 'https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Rivers_and_Streams/FeatureServer/0/query'
 PADUS = 'https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/PADUS_Public_Access/FeatureServer/0/query'
 CPWPROP = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/LandAccess2025/MapServer/0/query'
@@ -87,8 +88,22 @@ def river_path(reach):
     s, e = reach['start'], reach['end']
     bb = bbox_of(s, e, 0.05)
     names = reach['river']
-    where = '(' + ' OR '.join("Name='%s'" % n.replace("'", "''") for n in names) + ") AND State='CO'"
-    feats = q(RIVERS, where=where, bbox=bb, fields='Name,Feature')
+    alt = {'Lake Fork': ['Lake Fork Gunnison River'], 'North Saint Vrain Creek': ['North Saint Vrain Creek'], 'Williams Fork': ['Williams Fork', 'Williams Fork River']}
+    nhd_names = []
+    for n in names:
+        nhd_names += [n] + alt.get(n, [])
+    where_nhd = '(' + ' OR '.join("gnis_name='%s'" % n.replace("'", "''") for n in nhd_names) + ")"
+    feats = []
+    try:
+        feats = q(NHD, where=where_nhd, bbox=bb, fields='gnis_name')
+    except Exception as ex:
+        print('  NHD failed', ex)
+    src = 'NHD'
+    if not feats:
+        src = 'Esri'
+        where = '(' + ' OR '.join("Name='%s'" % n.replace("'", "''") for n in names) + ") AND State='CO'"
+        feats = q(RIVERS, where=where, bbox=bb, fields='Name,Feature')
+    reach['_src'] = src
     lines = []
     for f in feats:
         g = shape(f['geometry'])
@@ -119,11 +134,12 @@ def river_path(reach):
             if d < 60:
                 G.add_edge(a, b, w=d)
     comps = list(nx.connected_components(G))
+    proj = {n: to_m(*n) for n in G.nodes}
     def nearest(pt):
         pm = to_m(pt[1], pt[0])
         best, bd = None, 1e18
-        for n in G.nodes:
-            d = (to_m(*n)[0] - pm[0]) ** 2 + (to_m(*n)[1] - pm[1]) ** 2
+        for n, m in proj.items():
+            d = (m[0] - pm[0]) ** 2 + (m[1] - pm[1]) ** 2
             if d < bd:
                 bd, best = d, n
         return best, math.sqrt(bd)
@@ -255,12 +271,21 @@ def reach_regs(line_m, bb, names):
         loc = f['properties']['LOC_ID']
         found[loc] = found.get(loc, 0) + ov
     out = []
+    GENERIC = {'river', 'creek', 'the', 'of', 'r', 'la', 'cache', 'saint', 'st'}
+    DIR = {'north', 'south', 'middle', 'east', 'west', 'fork', 'lake'}
     def words(n):
-        return set(w for w in re.sub(r'[^a-z ]', ' ', n.lower()).split() if w not in ('river', 'creek', 'the', 'of', 'r'))
-    want = [words(n) for n in names]
+        return set(w for w in re.sub(r'[^a-z ]', ' ', n.lower()).split() if w not in GENERIC)
+    def match(reach_name, reg_name):
+        a, b = words(reach_name), words(re.sub(r'\((north|south) and (north|south)\)', 'north south both', reg_name, flags=re.I))
+        if 'both' in b:
+            b -= {'north', 'south', 'both'}
+        key = a - DIR
+        if not (key & b) and not (a and a <= b):
+            return False
+        return not ((b - a) & DIR)   # reg names a fork/branch the reach doesn't
     for loc, ov in sorted(found.items(), key=lambda kv: -kv[1]):
         t = reg_text(loc)
-        if t and t['regs'] and any(wn and wn <= words(t['water']) for wn in want):
+        if t and t['regs'] and any(match(n, t['water']) for n in names):
             t = dict(t); t['loc'] = loc; t['mi'] = round(ov / 1609.34, 1)
             out.append(t)
     return out
@@ -326,13 +351,13 @@ def main():
                 near.append({'n': s['p'] or s['n'], 'w': s['w'], 'll': s['ll'], 'a': s['a'], 'pr': s['pr'], 'u': s['u'], 'd': round(lm.project(pm) / 1609.34, 2)})
         near.sort(key=lambda x: x['d'])
         coords = list(line.coords)
-        step = max(1, len(coords) // 900)
+        step = max(1, len(coords) // 1500)
         geo = rnd([(y, x) for x, y in coords[::step]] + [(coords[-1][1], coords[-1][0])])
-        w = {k: v for k, v in reach.items() if k not in ('start', 'end')}
+        w = {k: v for k, v in reach.items() if k not in ('start', 'end', '_src')}
         w.update({'geo': geo, 'mi': total_mi, 'pubmi': pub_mi, 'pub': segs, 'regs': regs, 'spots': near,
                   'snap': [round(da), round(db)]})
         out.append(w)
-        print(f"{reach['id']:24s} {total_mi:6.1f} mi  public {pub_mi:5.1f}  regs {len(regs)}  spots {len(near)}  snap {da:.0f}/{db:.0f} m  {time.time()-t0:.0f}s", flush=True)
+        print(f"{reach['id']:24s} {reach.get('_src','?'):4s} {total_mi:6.1f} mi  public {pub_mi:5.1f}  regs {len(regs)}  spots {len(near)}  snap {da:.0f}/{db:.0f} m  {time.time()-t0:.0f}s", flush=True)
     order = {r['id']: i for i, r in enumerate(R)}
     out.sort(key=lambda w: order.get(w['id'], 999))
     json.dump(out, open(pth, 'w'), separators=(',', ':'))

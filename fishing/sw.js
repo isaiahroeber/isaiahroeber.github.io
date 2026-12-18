@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v1';
+const V = 'v2';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
@@ -44,6 +44,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
+    if (u.pathname.endsWith('/data/reports.json')) return e.respondWith(networkFirst(req, DATA));
     if (u.pathname.includes('/data/')) return e.respondWith(staleWhileRevalidate(req, DATA));
     return e.respondWith(staleWhileRevalidate(req, SHELL));
   }

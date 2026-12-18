@@ -608,7 +608,7 @@ r(id="north-platte", name="North Platte: Northgate Canyon", river=["North Platte
   shops=["North Park Anglers"], profile="north_platte")
 
 r(id="yampa-stagecoach", name="Yampa: Stagecoach tailwater", river=["Yampa River"],
-  region="North & Northwest", start=(40.2865, -106.8291), end=(40.293, -106.826),
+  region="North & Northwest", start=(40.2858, -106.8296), end=(40.2893, -106.8175),
   gm=False, rating=3.5, type="Short tailwater", pressure="High",
   species=["Rainbow", "Brown"],
   gauge="USGS-09237500", flow=[20, 40, 150, 300],
