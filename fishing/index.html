@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colorado Trout Water: live flows, access & flies</title>
+<meta name="description" content="Interactive map of Colorado trout streams with live USGS and Colorado DWR flows, flow estimates for ungauged water, public vs. private access, CPW regulations, hatch charts and fly recommendations by season.">
+<meta name="theme-color" content="#12261f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ink:#12261f;--ink2:#3d5249;--mute:#6b7b74;--paper:#fbfaf6;--card:#ffffff;--line:#e3e0d6;
+  --river:#1d6fa5;--gold:#c9971c;--prime:#1f9d55;--fair:#d99a00;--poor:#cf3e4f;--unk:#8b939c;--pub:#2e8b57;--cold:#4b7bb8;
+  --shadow:0 6px 24px rgba(18,38,31,.18);--r:14px;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root{--ink:#eef3ef;--ink2:#c6d3cc;--mute:#93a39b;--paper:#121b17;--card:#1a2520;--line:#2b3832;--shadow:0 6px 24px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 Overpass,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+a{color:var(--river)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#map{position:fixed;inset:0;z-index:1;background:#dfe6df}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{font-size:10px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of Colorado trout waters"></div>
+
+<style>
+#top{position:fixed;z-index:20;left:10px;right:10px;top:calc(10px + var(--safe-top));display:flex;gap:8px;align-items:center}
+#searchWrap{flex:1;position:relative}
+#search{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 16px 0 42px;font-size:16px;box-shadow:var(--shadow)}
+#searchWrap svg{position:absolute;left:14px;top:13px;opacity:.6}
+#results{position:absolute;top:52px;left:0;right:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);max-height:55vh;overflow:auto;display:none}
+#results button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-bottom:1px solid var(--line)}
+#results button small{display:block;color:var(--mute)}
+.fab{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
+.fab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#chips{position:fixed;z-index:19;left:0;right:0;top:calc(64px + var(--safe-top));display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:14px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#status{position:fixed;z-index:18;right:10px;top:calc(108px + var(--safe-top));background:var(--card);border-radius:12px;padding:4px 10px;font-size:12px;color:var(--mute);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+#status.off{background:#fde8e8;color:#8a1f2b}
+</style>
+<header id="top">
+  <div id="searchWrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <input id="search" type="search" placeholder="Search rivers, gauges, access points" autocomplete="off" aria-label="Search">
+    <div id="results" role="listbox"></div>
+  </div>
+  <button class="fab" id="btnLocate" aria-label="Show my location" title="My location"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="fab" id="btnLayers" aria-label="Map layers" aria-expanded="false" title="Layers"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="currentColor"/><path d="m2 13 10 5 10-5M2 17.5l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+</header>
+<nav id="chips" aria-label="Filters"></nav>
+<div id="status" aria-live="polite">Loading live flows…</div>
+
+<style>
+#layers{position:fixed;z-index:30;right:10px;top:calc(64px + var(--safe-top));width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:none}
+#layers.open{display:block}
+#layers h3{margin:4px 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+#layers label{display:flex;gap:10px;align-items:center;padding:7px 0;min-height:40px}
+#layers input{width:20px;height:20px;accent-color:var(--ink)}
+#layers .note{font-size:12px;color:var(--mute);margin:6px 0 10px}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#offlineProg{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<div id="layers" role="dialog" aria-label="Map layers">
+  <h3>Base map</h3>
+  <div id="baseList"></div>
+  <h3>Overlays</h3>
+  <div id="overList"></div>
+  <p class="note">Public land shading comes from CPW's Colorado Fishing Atlas (COMaP + State Wildlife Areas). Tap any spot on the map to check who owns it.</p>
+  <h3>Offline</h3>
+  <p class="note">Saves USGS topo tiles for what's on screen (this zoom +3 levels), plus the guide's data, so the map works without signal.</p>
+  <div class="row"><button class="btn primary" id="btnSaveArea">Save this area</button><button class="btn" id="btnClearTiles">Clear saved tiles</button></div>
+  <div id="offlineProg"></div>
+  <h3 style="margin-top:14px">Settings</h3>
+  <label style="display:block">USGS API key (optional, raises rate limits)<input id="usgsKey" type="text" style="width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-top:4px;background:var(--paper)" placeholder="Paste key from api.waterdata.usgs.gov/signup"></label>
+</div>
+
+<style>
+#panel{position:fixed;z-index:25;left:0;right:0;bottom:0;height:calc(100% - 66px - var(--safe-top));background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(calc(100% - 46vh));transition:transform .28s ease;display:flex;flex-direction:column}
+#panel.full{transform:translateY(0)}
+#panel.min{transform:translateY(calc(100% - 92px - var(--safe-bot)))}
+#grab{flex:none;height:26px;display:grid;place-items:center;touch-action:none;cursor:grab;border:0;background:none;width:100%}
+#grab::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--line)}
+#body{flex:1;overflow:auto;padding:0 16px calc(24px + var(--safe-bot));overscroll-behavior:contain}
+@media (min-width:900px){
+  #panel,#panel.full,#panel.min{left:0;top:0;bottom:0;right:auto;width:420px;height:100%;border-radius:0;transform:none;box-shadow:4px 0 24px rgba(0,0,0,.14)}
+  #grab{display:none}
+  #body{padding-top:calc(118px + var(--safe-top))}
+  #top{left:436px}
+  #chips{left:426px}
+  .leaflet-left{left:420px}
+}
+</style>
+<aside id="panel" aria-label="Waters">
+  <button id="grab" aria-label="Expand or collapse panel"></button>
+  <div id="body"></div>
+</aside>
+
+<style>
+.listHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 8px}
+.listHead h2{margin:0;font-size:20px;line-height:1.1;font-weight:800}
+.listHead select{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:0 8px}
+.wrow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 2px}
+.dot{width:12px;height:12px;border-radius:50%}
+.wrow b{display:block;font-size:15px;line-height:1.2}
+.wrow small{color:var(--mute);font-size:12.5px}
+.wrow .q{text-align:right;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.wrow .q small{display:block;font-weight:600}
+.gm{display:inline-block;font-size:10.5px;font-weight:800;color:#5a4206;background:#f6e3a8;border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin:10px 0 4px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+</style>
+
+<style>
+.dHead{display:flex;gap:8px;align-items:flex-start;margin:4px 0 6px}
+.dHead h2{margin:0;font-size:24px;line-height:1.1;font-weight:800;flex:1}
+.iconBtn{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.meta{color:var(--mute);font-size:13px;margin-bottom:10px}
+.stars{color:var(--gold);letter-spacing:1px}
+.hero{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px}
+.hero .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hero .cfs{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;color:#fff}
+.sub{color:var(--mute);font-size:13px}
+.scale{position:relative;height:14px;border-radius:7px;margin:14px 0 4px;background:linear-gradient(90deg,var(--poor) 0 12%,var(--fair) 12% 30%,var(--prime) 30% 70%,var(--fair) 70% 88%,var(--poor) 88% 100%)}
+.scale i{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.scaleLbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.facts div{background:var(--paper);border-radius:10px;padding:8px}
+.facts b{display:block;font-size:16px}
+.facts small{color:var(--mute);font-size:11.5px}
+.verdict{margin:12px 0 0;font-weight:600}
+.spark{width:100%;height:90px;display:block;margin-top:10px}
+.tabs{display:flex;gap:4px;position:sticky;top:0;background:var(--paper);padding:6px 0;z-index:2;overflow-x:auto}
+.tab{flex:1;height:40px;border:0;border-radius:10px;background:none;font-weight:800;color:var(--mute);white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.sec{margin:12px 0}
+.sec h3{font-size:16px;margin:16px 0 6px;font-weight:800}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.bug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.bug b{font-size:15px}
+.lvl{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;align-self:start}
+.flies{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fly{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--paper)}
+.fly em{font-style:normal;color:var(--mute)}
+.cal{display:grid;grid-template-columns:110px repeat(12,minmax(0,1fr));gap:2px;font-size:11px;align-items:center}
+.cal .h{color:var(--mute);text-align:center}
+.cal .c{height:16px;border-radius:3px}
+.cal .now{outline:2px solid var(--ink);outline-offset:-1px}
+.pubbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:repeating-linear-gradient(45deg,#c9c3b4 0 6px,#ddd8cb 6px 12px);margin:8px 0 4px}
+.pubbar span{background:var(--pub)}
+.seg{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.seg:last-child{border-bottom:0}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.links a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--paper);color:var(--ink)}
+.warn{background:#fff3d6;border-left:4px solid var(--fair);color:#4a3700;border-radius:8px;padding:10px 12px;margin:8px 0}
+.alert{background:#fde3e6;border-left:4px solid var(--poor);color:#5c0f1a;border-radius:8px;padding:10px 12px;margin:8px 0}
+@media (prefers-color-scheme:dark){.warn{background:#3a3115;color:#ffe7a6}.alert{background:#3d1a20;color:#ffc9d1}}
+ul.tight{margin:6px 0;padding-left:18px}ul.tight li{margin:4px 0}
+.src{font-size:12px;color:var(--mute)}
+.wx{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.wx div{flex:none;background:var(--paper);border-radius:10px;padding:6px 9px;font-size:12px;min-width:94px}
+.wx b{display:block;font-size:14px}
+#toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(48vh + 10px);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px;font-size:14px;display:none;max-width:90vw}
+.lp b{display:block;font-size:14px}.lp small{color:#555}
+.leaflet-popup-content{margin:10px 12px;font:13px/1.4 Overpass,system-ui,sans-serif}
+.gaugeLbl{background:rgba(255,255,255,.88);border:0;box-shadow:none;font-weight:800;font-size:11px;padding:0 4px;border-radius:4px;color:#12261f}
+.gaugeLbl::before{display:none}
+</style>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

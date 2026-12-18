@@ -1,0 +1,25 @@
+# Colorado Trout Water
+
+A mobile-first map of Colorado trout streams. It runs entirely in the browser and works offline once saved.
+
+## What it does
+- **Live flows** from the USGS Water Data API (`api.waterdata.usgs.gov`) and Colorado DWR telemetry (`dwr.state.co.us`), refreshed every 15 minutes, plus USGS water temperature where a gauge reports it.
+- **Flow estimates** for reaches whose gauge is offline, iced or seasonal. Depending on the reach, the estimate uses an index gauge (scaled by the two gauges' long-term medians for the date), the sum of upstream gauges, the difference between two gauges, or a fixed fraction of a nearby gauge. Estimated values are marked with `*`.
+- **% of normal** and typical range for the date, from USGS day-of-year percentiles.
+- **Stream quality ratings** (1-5) for 57 curated reaches, with Gold Medal / CPW Quality Water status.
+- **Public vs. private access**: each reach is intersected with CPW State Wildlife Areas, COMaP v10 public land and PAD-US. Public stretches are drawn solid, private or unknown dashed. Tap the map (zoomed in) to check ownership at any point.
+- **CPW special regulations**: CPW's official text for each reach, plus live CPW drought or voluntary closures.
+- **Flies and tactics**: hatch calendars by water type, what's hatching this month, fly patterns with sizes, and tactics adjusted for today's flow, temperature and season.
+- **Fly-shop reports**: a daily scheduled Claude task summarizes the latest public shop reports into `data/reports.json`.
+- **Maps**: USGS Topo, USGS Imagery+Topo, Esri satellite and OpenTopoMap base layers, with links out to Google Earth, Google Maps directions and CalTopo.
+- **Offline**: a service worker caches the app and data. "Save this area" stores USGS topo tiles for the current view.
+
+## Data refresh
+- `data/reports.json`: updated daily by the scheduled task.
+- `data/waters.json`, `spots.json`, `goldmedal.json`, `ramps.json`, `stats/`, `medians.json`: rebuilt by `_build/build.py` and `_build/stats.py` (run yearly, or after CPW's April 1 regulation change).
+- To add or edit a reach, change `_build/reaches.py` and re-run `python3 _build/build.py --only=<id>`.
+
+## Sources
+USGS Water Data for the Nation · Colorado Division of Water Resources (HydroBase/telemetry) · Colorado Parks & Wildlife Colorado Fishing Atlas (fishing points, State Wildlife Areas, special regulations, Gold Medal waters) · COMaP v10 (CSU) · USGS PAD-US 4 · Esri USA Rivers & Streams (NHD) · National Weather Service · local fly-shop reports (linked).
+
+Ratings, ideal flow ranges and hatch timing are a guide's judgment, not official CPW values. Always confirm regulations and posted boundaries on the water.

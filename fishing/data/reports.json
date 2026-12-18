@@ -1,0 +1,161 @@
+{
+ "updated": "2026-12-17T20:35:00-07:00",
+ "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
+ "items": {
+  "deckers": [
+   {
+    "date": "2026-12-08",
+    "source": "Blue Quill Angler",
+    "url": "https://bluequillangler.com/pages/river-page-deckers",
+    "summary": "Flows came up to roughly 127 cfs by Dec 10, an improvement over November's shallow water, giving fish more winter habitat. Expect sporadic midge hatches.",
+    "flies": []
+   }
+  ],
+  "cheesman-canyon": [
+   {
+    "date": "2026-12-08",
+    "source": "Blue Quill Angler (Deckers report, just downstream)",
+    "url": "https://bluequillangler.com/pages/river-page-deckers",
+    "summary": "Blue Quill's Deckers report had flows near 127 cfs on Dec 10, up from November's skinny water, with sporadic midge hatches. Cheesman runs on the same dam releases.",
+    "flies": []
+   }
+  ],
+  "dream-stream": [
+   {
+    "date": "2026-11-25",
+    "source": "Angler's Covey",
+    "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/",
+    "summary": "Holding around 112 cfs, but Spinney's fall turnover had reduced clarity. The shop's dry-fly pick was a small parachute midge.",
+    "flies": [
+     "Parachute Midge #20-24"
+    ]
+   }
+  ],
+  "fryingpan": [
+   {
+    "date": "2026-12-07",
+    "source": "Taylor Creek Fly Shops (via Orvis)",
+    "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
+    "summary": "Upper river at about 39 cfs and cloudy in the top two miles below the dam; they rated it 6/10. BWOs are among the food sources, and the lower river suits euro-nymphing and streamers.",
+    "flies": []
+   }
+  ],
+  "roaring-fork-upper": [
+   {
+    "date": "2026-11-23",
+    "source": "Taylor Creek Fly Shops (via Orvis)",
+    "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+    "summary": "About 115 cfs below Maroon Creek and clear, rated 7/10. The shop says low flows make the river more technical; BWOs, golden stoneflies and midges are present.",
+    "flies": []
+   }
+  ],
+  "ark-salida": [
+   {
+    "date": "2026-12-03",
+    "source": "Cutthroat Anglers",
+    "url": "https://fishcolorado.com/pages/arkansas-salida",
+    "summary": "About 215-226 cfs near Salida with good clarity. The shop reports the Ark near Salida is fishing great and usually stays productive through winter.",
+    "flies": []
+   }
+  ],
+  "ark-pueblo": [
+   {
+    "date": "2026-11-15",
+    "source": "Angler's Covey",
+    "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo",
+    "summary": "Releases dropped to roughly 125 cfs, low and clear, as winter water storage began. Steady releases should keep midday midge and baetis windows predictable; the shop suggests long leaders (9-12 ft) and 5x-6x fluorocarbon.",
+    "flies": []
+   }
+  ],
+  "blue-silverthorne": [
+   {
+    "date": "2026-12-01",
+    "source": "Cutthroat Anglers: December outlook",
+    "url": "https://fishcolorado.com/blogs/cutthroat-anglers-blog/fishing-outlook-december",
+    "summary": "Cutthroat Anglers calls the Blue below Dillon one of its most consistent December fisheries.",
+    "flies": []
+   }
+  ],
+  "colorado-gm-upper": [
+   {
+    "date": "2026-12-01",
+    "source": "Cutthroat Anglers: December outlook",
+    "url": "https://fishcolorado.com/blogs/cutthroat-anglers-blog/fishing-outlook-december",
+    "summary": "Cutthroat Anglers lists the Colorado below the Williams Fork confluence (Parshall) as a December favorite: warmer reservoir water keeps it ice-free, and it runs a few degrees warmer than Silverthorne.",
+    "flies": []
+   }
+  ],
+  "williams-fork": [
+   {
+    "date": "2026-12-01",
+    "source": "Cutthroat Anglers: December outlook",
+    "url": "https://fishcolorado.com/blogs/cutthroat-anglers-blog/fishing-outlook-december",
+    "summary": "Cutthroat Anglers notes the Williams Fork's reservoir release runs warmer than uncontrolled water, which keeps the Colorado below the confluence ice-free in December.",
+    "flies": []
+   }
+  ],
+  "taylor-hogtrough": [
+   {
+    "date": "2026-12",
+    "source": "Willowfly Anglers (via Orvis)",
+    "url": "https://fishingreports.orvis.com/west/colorado/taylor-river",
+    "summary": "The catch-and-release section below the dam was running about 60 cfs with water near 39\u00b0F, typical winter tailwater conditions.",
+    "flies": []
+   }
+  ],
+  "gunnison-almont": [
+   {
+    "date": "2026-12",
+    "source": "Willowfly Anglers (via Orvis)",
+    "url": "https://fishingreports.orvis.com/west/colorado/upper-gunnison-river",
+    "summary": "About 219 cfs at Gunnison, and the shop says winter has arrived on the upper Gunnison.",
+    "flies": []
+   }
+  ],
+  "black-canyon-eastportal": [
+   {
+    "date": "2026-11-11",
+    "source": "Ed's Fly Shop",
+    "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+    "summary": "East Portal release around 205 cfs, which the shop describes as the quiet season. (Note: East Portal Road usually closes for winter; check NPS road status.)",
+    "flies": []
+   }
+  ],
+  "gunnison-gorge": [
+   {
+    "date": "2026-11-11",
+    "source": "Ed's Fly Shop",
+    "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+    "summary": "The Gorge was running about 205 cfs. The shop called this quiet season one of the area's better-kept secrets.",
+    "flies": []
+   }
+  ],
+  "animas-durango": [
+   {
+    "date": "December (seasonal)",
+    "source": "Duranglers: December report",
+    "url": "https://duranglers.com/?p=19246",
+    "summary": "Duranglers' December guide lists the Animas winter menu as caddis nymphs, midges, sculpins, aquatic worms and mayfly nymphs.",
+    "flies": []
+   }
+  ],
+  "san-juan-pagosa": [
+   {
+    "date": "December (seasonal)",
+    "source": "Duranglers: December report",
+    "url": "https://duranglers.com/?p=19246",
+    "summary": "Duranglers' December guide lists the upper San Juan winter menu as midges, worms, stonefly nymphs, baitfish, and mayfly and caddis nymphs.",
+    "flies": []
+   }
+  ],
+  "dolores-mcphee": [
+   {
+    "date": "December (seasonal)",
+    "source": "Duranglers: December report",
+    "url": "https://duranglers.com/?p=19246",
+    "summary": "Duranglers' December guide lists the Dolores below the dam as midges, mayfly nymphs, sculpins and baitfish.",
+    "flies": []
+   }
+  ]
+ }
+}

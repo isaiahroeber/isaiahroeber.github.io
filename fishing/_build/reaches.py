@@ -1,0 +1,652 @@
+# Curated Colorado trout waters.
+# Each reach: upstream point -> downstream point (lat, lon); snapped to the river line at build time.
+# flow = [low, ideal_lo, ideal_hi, high] in cfs (approximate wade/fish ranges; "high" = blown out or unsafe to wade).
+# gauge = primary live gauge. est = how to estimate flow when the primary gauge is offline or absent.
+#   {"m":"index","ref":gauge}         -> Q = Q_ref_now * median_primary(doy) / median_ref(doy)
+#   {"m":"sum","refs":[g1,g2,..]}     -> Q = sum of live gauges (upstream tributaries)
+#   {"m":"diff","a":g1,"b":g2}        -> Q = Q_a - Q_b
+#   {"m":"scale","ref":g,"k":0.6}     -> Q = k * Q_ref
+# Gauge ids: "USGS-xxxxxxxx" (USGS Water Data API) or "DWR:ABBREV" (Colorado DWR telemetry).
+
+R = []
+def r(**k): R.append(k)
+
+# ------------------------------------------------------------------ SOUTH PLATTE & FRONT RANGE
+r(id="dream-stream", name="Dream Stream (Charlie Meyers SWA)", river=["South Platte River"],
+  region="South Platte & Front Range", start=(38.977, -105.637), end=(38.9678, -105.5815),
+  gm=True, rating=5, type="Tailwater meadow", pressure="Very high",
+  species=["Rainbow", "Brown", "Cutbow", "Kokanee (fall)"],
+  gauge="DWR:PLAHARCO", flow=[30, 50, 200, 350],
+  best="Spring (rainbow/cutbow run up from Elevenmile, Mar-May) and fall (browns & kokanee, Sep-Nov)",
+  summary="Four miles of spring-creek-like meadow water between Spinney and Elevenmile reservoirs. Lake-run trout push up in spring and fall and some exceed 25 inches. Wind is constant; the fish see flies all day.",
+  tactics=["Fish deep undercut banks and the bend pools; sight-fish when the wind lets you.",
+           "Long leaders (10-12 ft) and 6x-7x fluorocarbon; small midges and baetis do most of the work.",
+           "Spring: egg + midge/baetis rigs for lake-run rainbows. Fall: egg or small streamer for kokanee-following browns.",
+           "Don't walk on spawning redds (gravel ovals) in spring and fall; fish the runs below them instead."],
+  access="Entirely public within Charlie Meyers State Wildlife Area; several parking lots off the Spinney Mountain State Park road. Spinney SP requires a park pass for its lots.",
+  shops=["Anglers All", "Mountain Angler", "Royal Gorge Anglers"], profile="tailwater_platte")
+
+r(id="elevenmile-canyon", name="Elevenmile Canyon", river=["South Platte River"],
+  region="South Platte & Front Range", start=(38.9065, -105.4810), end=(38.968, -105.374),
+  gm=False, rating=4, type="Tailwater canyon", pressure="High",
+  species=["Rainbow", "Brown", "Cutthroat", "Kokanee (fall)"],
+  gauge="DWR:PLAGEOCO", flow=[40, 70, 250, 450],
+  best="Year-round; best Apr-Jun before releases climb and Sep-Nov",
+  summary="Granite canyon below Elevenmile Dam with pocket water, long pools and a dirt road the whole way. The upper mile below the dam holds the biggest fish.",
+  tactics=["The water nearest the dam holds the largest fish; small midges, scuds and baetis. Parts of the canyon have special regulations. Check the Regs tab.",
+           "Pocket water downstream fishes well with a dry-dropper in summer (caddis, PMD, Yellow Sally).",
+           "Look for fish holding in slack water behind granite boulders."],
+  access="Public (Pike National Forest) along Elevenmile Canyon Road from Lake George; USFS day-use fee area, campgrounds. Road may close in winter near the dam.",
+  shops=["Royal Gorge Anglers", "Anglers All"], profile="tailwater_platte")
+
+r(id="cheesman-canyon", name="Cheesman Canyon", river=["South Platte River"],
+  region="South Platte & Front Range", start=(39.2086, -105.2735), end=(39.236, -105.243),
+  gm=True, rating=5, type="Tailwater canyon", pressure="High",
+  species=["Rainbow", "Brown"],
+  gauge="DWR:PLACHECO", flow=[60, 100, 400, 700],
+  best="Year-round tailwater; Tricos Aug-Oct, BWO spring & fall, midges all winter",
+  summary="A technical, hike-in tailwater with very selective trout in slow, glassy granite pools. The trout are wild and the fishing is demanding.",
+  tactics=["Approach low and slow; spot fish before you cast. Long leaders, 6x-7x, tiny flies (#20-26).",
+           "Midge larvae/pupa in slow tailouts; baetis nymphs spring/fall; Trico spinners on late-summer mornings.",
+           "Use as little weight as possible and adjust depth often."],
+  access="Gill Trail trailhead off CR 126 (Pike National Forest). About a mile hike in. The Wigwam Club below the canyon is PRIVATE. Do not fish or cross it.",
+  shops=["Anglers All", "Trouts Fly Fishing", "Front Range Anglers"], profile="tailwater_platte")
+
+r(id="deckers", name="Deckers to Trumbull", river=["South Platte River"],
+  region="South Platte & Front Range", start=(39.246, -105.233), end=(39.3302, -105.1822),
+  gm=True, rating=4.5, type="Tailwater", pressure="Very high",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-06701900", flow=[80, 125, 450, 800],
+  best="Year-round; best Mar-May and Sep-Nov. Summer weekends are crowded.",
+  summary="Roadside tailwater with lots of fish and easy access, an hour from Denver. Gold Medal from the Wigwam down to Scraggy View.",
+  tactics=["Fish the seams and riffle drop-offs with a two-fly nymph rig: attractor (#16-18) + midge or baetis (#20-24).",
+           "Summer dry-dropper: PMD, caddis, Yellow Sally; Trico spinner falls on calm mornings Aug-Oct.",
+           "On crowded days, walk away from the parking pullouts; fish move into skinny water at dawn."],
+  access="Mostly public (Pike National Forest) along CR 67 between Deckers and Trumbull with many pullouts. Some private parcels and cabins near Deckers and Trumbull are posted.",
+  shops=["Flies and Lies (Deckers)", "Anglers All", "Trouts Fly Fishing"], profile="tailwater_platte")
+
+r(id="waterton", name="Waterton Canyon", river=["South Platte River"],
+  region="South Platte & Front Range", start=(39.4351, -105.1238), end=(39.485, -105.1041),
+  gm=False, rating=3.5, type="Canyon tailwater", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="DWR:PLASTRCO", flow=[40, 80, 300, 600],
+  best="Spring and fall; bike in to reach fish few people work",
+  summary="Six miles of canyon below Strontia Springs Dam on a closed Denver Water road. You have to walk or bike in, so the upper canyon sees little pressure.",
+  tactics=["Bike to the upper canyon near the dam for the best water.", "Nymph rigs (midges, baetis, scuds) in runs; dry-dropper in summer."],
+  access="Public trail on Denver Water land from the Waterton Canyon trailhead (Kassler). No dogs and no private vehicles; open dawn to dusk. Bighorn sheep.",
+  shops=["Trouts Fly Fishing", "Anglers All"], profile="tailwater_platte")
+
+r(id="nf-sp-bailey", name="North Fork South Platte: Bailey to Pine", river=["North Fork South Platte River"],
+  region="South Platte & Front Range", start=(39.4048, -105.4738), end=(39.4075, -105.3192),
+  gm=False, rating=3, type="Freestone (with transmountain releases)", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="DWR:PLABAICO", est={"m": "scale", "ref": "DWR:PLAGRACO", "k": 1.1}, flow=[50, 80, 250, 450],
+  best="Spring and fall; summer flows can run high from Roberts Tunnel releases",
+  summary="A small river along US 285 and CR 68/Wellington Lake Road, stocked plus some wild browns. Its flow depends on Denver Water's transmountain releases.",
+  tactics=["High tunnel releases: fish the edges and soft inside bends with heavier nymphs.", "Normal flows: dry-dropper and attractor nymphs in the pocket water."],
+  access="Mixed. Public at Pine Valley Ranch Park (Jefferson County Open Space) and Pike National Forest parcels; much of the river between Bailey and Pine is private. Fish only where posted public.",
+  shops=["Trouts Fly Fishing", "Anglers All"], profile="freestone_front")
+
+r(id="nf-sp-buffalo", name="North Fork South Platte: Pine to South Platte", river=["North Fork South Platte River"],
+  region="South Platte & Front Range", start=(39.4075, -105.3192), end=(39.4088, -105.1699),
+  gm=False, rating=3, type="Freestone canyon", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-06706400", est={"m": "diff", "a": "DWR:PLASPLCO", "b": "USGS-06701900"}, flow=[60, 100, 300, 500],
+  best="Spring and fall",
+  summary="Canyon water through Buffalo Creek and Ferndale down to the confluence at South Platte (town), mostly in Pike National Forest.",
+  tactics=["Pocket water: dry-dropper or high-stick nymphing.", "Look for rising fish in the slower runs on BWO days."],
+  access="Mostly public through Pike National Forest (Buffalo Creek recreation area, CR 96). Watch for private inholdings near Buffalo Creek and South Platte.",
+  shops=["Trouts Fly Fishing", "Anglers All"], profile="freestone_front")
+
+r(id="middle-fork-sp", name="Middle Fork South Platte (Gold Medal meadows)", river=["Middle Fork South Platte River", "South Platte River"],
+  region="South Platte & Front Range", start=(39.1097, -105.8905), end=(38.9968, -105.6806),
+  gm=True, rating=4, type="Meadow stream", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:MFKSTMCO", est={"m": "scale", "ref": "DWR:PLASPICO", "k": 0.75}, flow=[15, 30, 120, 250],
+  best="Jun-Oct; hoppers in late summer",
+  summary="Meandering South Park meadow stream with undercut banks full of wild browns. State Wildlife Areas and leases make up the public water.",
+  tactics=["Stay well back from the bank; fish blow up from heavy footsteps.", "Hoppers and beetles Jul-Sep; small baetis and PMD the rest of the season.", "Wind is the rule: use a shorter, stiffer leader on blustery afternoons."],
+  access="Public only on State Wildlife Areas and CPW leases (e.g. Tomahawk SWA). Much of South Park is private ranch land. Respect boundary signs.",
+  shops=["Mountain Angler", "Anglers All"], profile="freestone_meadow")
+
+r(id="tarryall", name="Tarryall Creek below Tarryall Reservoir", river=["Tarryall Creek"],
+  region="South Platte & Front Range", start=(39.2205, -105.6020), end=(39.185, -105.540),
+  gm=False, rating=2.5, type="Small tailwater / meadow", pressure="Low",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:TARTARCO", flow=[10, 20, 80, 150],
+  best="Jun-Oct",
+  summary="Small creek below Tarryall Reservoir with browns in the pools and undercuts. Few people fish it.",
+  tactics=["Small attractor dries and droppers.", "Approach from downstream; fish are skittish in low water."],
+  access="Public at Tarryall Reservoir State Wildlife Area; downstream access is a mix of Pike National Forest and private.",
+  shops=["Mountain Angler"], profile="freestone_meadow")
+
+r(id="clear-creek", name="Clear Creek Canyon", river=["Clear Creek"],
+  region="South Platte & Front Range", start=(39.7464, -105.4361), end=(39.7531, -105.2347),
+  gm=False, rating=3, type="Freestone pocket water", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-06719505", flow=[15, 30, 150, 400],
+  best="Pre-runoff (Mar-Apr) and post-runoff (Jul-Oct)",
+  summary="Fast, boulder-strewn creek along US 6 and I-70 with lots of small wild browns. Runoff can make it dangerous in May and June.",
+  tactics=["Short-line nymph or dry-dropper in pockets; cover water quickly.", "Caddis and Yellow Sally dries in summer; tiny baetis in spring and fall."],
+  access="Much of the canyon is public through Clear Creek Canyon Park (Jefferson County) and Clear Creek County open space; watch for private lots near Idaho Springs. Pull-offs along US 6 are narrow; park safely.",
+  shops=["Blue Quill Angler", "Golden Fly Shop"], profile="freestone_front")
+
+r(id="bear-creek", name="Bear Creek (Evergreen to Morrison)", river=["Bear Creek"],
+  region="South Platte & Front Range", start=(39.6332, -105.3369), end=(39.653, -105.1956),
+  gm=False, rating=2.5, type="Small freestone", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:BCRMORCO", flow=[5, 10, 60, 150],
+  best="Spring and fall; warm summer afternoons stress fish",
+  summary="Foothills creek with a decent wild brown population through Jefferson County open space parks.",
+  tactics=["Small dries and droppers; fish early on hot days.", "Watch water temps in July-August."],
+  access="Public at Lair o' the Bear and O'Fallon parks (Jefferson County Open Space) and Morrison; private through much of Evergreen and Idledale.",
+  shops=["Blue Quill Angler"], profile="freestone_front")
+
+r(id="big-thompson", name="Big Thompson below Olympus Dam", river=["Big Thompson River"],
+  region="South Platte & Front Range", start=(40.3756, -105.4877), end=(40.4149, -105.2510),
+  gm=False, rating=3.5, type="Tailwater canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:BTBLESCO", flow=[20, 40, 150, 300],
+  best="Year-round below the dam; spring and fall throughout the canyon",
+  summary="Bottom-release tailwater from Lake Estes through the Big Thompson Canyon, rebuilt after the 2013 flood, with lots of small to mid-size browns.",
+  tactics=["Upper canyon below the dam: midges, baetis, small PT's year-round.", "Summer: caddis and Yellow Sally dry-dropper in the pocket water."],
+  access="Public at many pull-offs along US 34 (Roosevelt National Forest, Larimer County parks); private cabins and lots are posted.",
+  shops=["Kirks Flyshop", "St. Peter's Fly Shop", "Elkhorn Fly Rod & Reel"], profile="tailwater_front")
+
+r(id="rmnp-moraine", name="Big Thompson in Moraine Park (RMNP)", river=["Big Thompson River"],
+  region="South Platte & Front Range", start=(40.3585, -105.6250), end=(40.3539, -105.5841),
+  gm=False, rating=3, type="Meadow (national park)", pressure="Moderate",
+  species=["Brown", "Brook", "Greenback/Colorado River cutthroat"],
+  gauge="USGS-402114105350101", flow=[5, 10, 60, 150],
+  best="Jul-Oct",
+  summary="Meandering meadow stream in Rocky Mountain National Park with elk, mountain views and eager browns and brookies.",
+  tactics=["Hoppers, ants and small attractor dries along grassy banks.", "Some RMNP waters are catch-and-release for cutthroat; check park rules."],
+  access="Public (National Park; entry pass and timed-entry permit may be required in season). Colorado fishing license required.",
+  shops=["Kirks Flyshop", "Estes Angler"], profile="freestone_highcountry")
+
+r(id="poudre", name="Cache la Poudre Canyon", river=["Cache la Poudre River"],
+  region="South Platte & Front Range", start=(40.698, -105.580), end=(40.6645, -105.2242),
+  gm=False, rating=3.5, type="Freestone canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:CLAFTCCO", flow=[50, 100, 400, 800],
+  best="Jul-Oct after runoff; spring pre-runoff",
+  summary="Colorado's only nationally designated Wild & Scenic river, running 40+ miles along CO 14 with lots of wild browns and several catch-and-release / flies-and-lures stretches.",
+  tactics=["Post-runoff: caddis, PMD, Yellow Sally dries; nymph the pocket water.", "Fall: BWO and small streamers in the deeper runs."],
+  access="Largely public (Roosevelt National Forest) along CO 14 with many pull-offs and campgrounds; private inholdings and cabins are posted.",
+  shops=["St. Peter's Fly Shop", "Elkhorn Fly Rod & Reel"], profile="freestone_front")
+
+r(id="nsv-buttonrock", name="North St. Vrain below Button Rock", river=["North Saint Vrain Creek", "North St Vrain Creek", "North St. Vrain Creek"],
+  region="South Platte & Front Range", start=(40.2157, -105.3634), end=(40.218, -105.262),
+  gm=False, rating=3, type="Small tailwater", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:NSVBBRCO", flow=[8, 15, 60, 120],
+  best="Spring and fall",
+  summary="Short tailwater below Ralph Price (Button Rock) Reservoir in a City of Longmont preserve with good wild brown numbers.",
+  tactics=["Small dries and nymphs; fish are wary in clear water."],
+  access="Public within Button Rock Preserve (City of Longmont). Preserve rules apply (hours, parking, special fishing regulations). Check posted rules.",
+  shops=["St. Vrain Angler"], profile="tailwater_front")
+
+r(id="boulder-creek", name="Boulder Canyon", river=["Boulder Creek", "Middle Boulder Creek"],
+  region="South Platte & Front Range", start=(39.9617, -105.5045), end=(40.0065, -105.3305),
+  gm=False, rating=2.5, type="Freestone canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-06727000", est={"m": "index", "ref": "DWR:BOCMIDCO"}, flow=[10, 20, 80, 200],
+  best="Spring and fall",
+  summary="Roadside canyon creek along CO 119 with small wild browns and stocked rainbows.",
+  tactics=["Dry-dropper in the pockets; small baetis and caddis."],
+  access="Mostly public along CO 119 (City of Boulder and Boulder County land, Roosevelt NF); some private near Nederland.",
+  shops=["Rocky Mountain Anglers"], profile="freestone_front")
+
+# ------------------------------------------------------------------ CENTRAL MOUNTAINS
+r(id="blue-silverthorne", name="Blue River at Silverthorne (Dillon tailwater)", river=["Blue River"],
+  region="Central Mountains", start=(39.6235, -106.0655), end=(39.665, -106.077),
+  gm=True, rating=4, type="Tailwater (mysis)", pressure="Very high",
+  species=["Rainbow", "Brown", "Cutbow"],
+  gauge="USGS-09050700", flow=[30, 50, 300, 600],
+  best="Year-round; best winter-spring",
+  summary="Gold Medal tailwater through the Silverthorne outlet stores. Mysis shrimp from Dillon grow some very large trout, and they've seen every fly.",
+  tactics=["Mysis shrimp (#16-18) dead-drifted near the bottom, especially after release changes.", "Midges and small baetis in the slower water; sight-fish and change flies often."],
+  access="Public through the town of Silverthorne below the dam (Blue River trail, outlet mall parking). Some posted private stretches downstream. Know the boundaries.",
+  shops=["Cutthroat Anglers", "Mountain Angler"], profile="tailwater_mysis")
+
+r(id="blue-middle", name="Blue River: Silverthorne to Green Mountain", river=["Blue River"],
+  region="Central Mountains", start=(39.665, -106.077), end=(39.8319, -106.2228),
+  gm=False, rating=3.5, type="Freestone/tailwater", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09053500", est={"m": "index", "ref": "USGS-09050700"}, flow=[60, 100, 500, 900],
+  best="Spring and fall; float during runoff",
+  summary="Valley water along CO 9 with several Blue River State Wildlife Area units. It lost Gold Medal status in 2016 but still fishes well.",
+  tactics=["Nymph the riffles (stoneflies, caddis, baetis); hoppers along the banks late summer."],
+  access="Public at Blue River SWA units and USFS parcels along CO 9; much of the valley is private.",
+  shops=["Cutthroat Anglers", "Mountain Angler"], profile="freestone_mid")
+
+r(id="blue-lower", name="Lower Blue (Green Mountain to Kremmling)", river=["Blue River"],
+  region="Central Mountains", start=(39.8803, -106.3339), end=(40.045, -106.397),
+  gm=True, rating=4, type="Tailwater canyon", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09057500", flow=[150, 250, 700, 1500],
+  best="Spring and fall; summer releases make it float water",
+  summary="Gold Medal stretch from Green Mountain Dam to the Colorado River, mostly through BLM land and a rugged lower canyon.",
+  tactics=["Stoneflies, caddis and baetis nymphs; streamers in the fall.", "Higher releases: fish soft edges or float."],
+  access="Public at the BLM access below Green Mountain Dam and the BLM lower Blue access off CR 1; private ranch land in between. Watch for signs.",
+  shops=["Cutthroat Anglers", "Mo Henry's Trout Shop"], profile="freestone_mid")
+
+r(id="williams-fork", name="Williams Fork tailwater", river=["Williams Fork"],
+  region="Central Mountains", start=(40.0359, -106.205), end=(40.056, -106.181),
+  gm=False, rating=4, type="Short tailwater", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09038500", flow=[30, 60, 250, 500],
+  best="Spring and fall; big browns move up from the Colorado River in fall",
+  summary="About two miles of tailwater from Williams Fork Dam to the Colorado River near Parshall. It's small water with surprisingly big fish.",
+  tactics=["Small midges and baetis; scuds.", "Fall: browns run up from the Colorado. Fish small streamers and eggs, and avoid redds."],
+  access="Public via the Williams Fork State Wildlife Area / BLM access from CR 3 near Parshall. Walk in from the parking area.",
+  shops=["Mo Henry's Trout Shop"], profile="tailwater_front")
+
+r(id="colorado-gm-upper", name="Colorado River: Windy Gap to Troublesome", river=["Colorado River"],
+  region="Central Mountains", start=(40.1083, -106.0042), end=(40.058, -106.300),
+  gm=True, rating=4, type="Freestone valley + Byers Canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09034500", flow=[80, 150, 600, 1200],
+  best="Jun salmonfly/stonefly, Jul-Oct dry fly, fall streamers",
+  summary="Gold Medal water through Hot Sulphur Springs, Byers Canyon and Parshall with a string of State Wildlife Areas. It holds big browns.",
+  tactics=["Golden stones and caddis in June-July; PMD and hoppers summer.", "Fall: streamers for browns, BWO afternoons."],
+  access="Public at Hot Sulphur Springs SWA, Byers Canyon (roadside), Paul Gilbert/Lone Buck SWA and Kemp-Breeze SWA units; private ranch land between. Stay within signed boundaries.",
+  shops=["Mo Henry's Trout Shop"], profile="freestone_mid")
+
+r(id="colorado-pumphouse", name="Colorado River: Pumphouse to State Bridge", river=["Colorado River"],
+  region="Central Mountains", start=(39.985, -106.515), end=(39.857, -106.649),
+  gm=True, rating=4, type="Big river canyon (float)", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09058000", est={"m": "index", "ref": "USGS-09085100"},
+  flow=[500, 700, 2000, 4000],
+  best="Floating Apr-Oct; wade the edges at Pumphouse/Radium at lower flows",
+  summary="Gold Medal canyon water below Gore Canyon, mostly floated (Pumphouse, Radium, Rancho del Rio, State Bridge). Wading the edges at Pumphouse and Radium works at lower flows.",
+  tactics=["Float: hopper-dropper and stonefly nymphs along the banks; streamers on cloudy days.", "Wade: fish the slower inside edges and eddy lines at Pumphouse and Radium."],
+  access="Public at BLM Pumphouse and Radium recreation sites and Radium SWA; boat ramps at Pumphouse, Radium, Rancho del Rio, State Bridge (BLM fees at some).",
+  shops=["Mo Henry's Trout Shop", "Vail Valley Anglers"], profile="freestone_big")
+
+r(id="colorado-glenwood", name="Colorado River: Glenwood Springs to Silt", river=["Colorado River"],
+  region="Central Mountains", start=(39.555, -107.3376), end=(39.546, -107.660),
+  gm=False, rating=3.5, type="Big river (float)", pressure="Low-moderate",
+  species=["Brown", "Rainbow", "Whitefish"],
+  gauge="USGS-09085100", flow=[800, 1200, 3500, 6000],
+  best="Early spring (Mar-Apr) and fall float trips; winter midges",
+  summary="Big river below the Roaring Fork confluence. Mostly floated, it has big browns and a strong spring caddis and baetis season.",
+  tactics=["Float: nymph rigs along seams and drop-offs; streamers in fall.", "Mother's Day caddis can be very good in April."],
+  access="Mostly private banks; public boat ramps (e.g. Two Rivers Park in Glenwood, South Canyon, New Castle, Silt). Wade only near public ramps and parks.",
+  shops=["Roaring Fork Anglers", "Taylor Creek Fly Shop"], profile="freestone_big")
+
+r(id="fraser-canyon", name="Fraser River Canyon", river=["Fraser River"],
+  region="Central Mountains", start=(40.0069, -105.8483), end=(40.088, -105.935),
+  gm=False, rating=3, type="Freestone canyon", pressure="Low",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09033300", flow=[20, 40, 200, 400],
+  best="Jul-Oct",
+  summary="Canyon stretch between Tabernash and Granby with good brown numbers. Diversions keep its flows low.",
+  tactics=["Dry-dropper in pocket water; hoppers late summer.", "Low flows: fish early and late."],
+  access="Mixed: public on BLM/Fraser Canyon parcels and Grand County access points; private near Tabernash and Granby.",
+  shops=["Mo Henry's Trout Shop"], profile="freestone_mid")
+
+r(id="eagle-river", name="Eagle River: Avon to Gypsum", river=["Eagle River"],
+  region="Central Mountains", start=(39.6317, -106.5225), end=(39.6494, -106.9537),
+  gm=False, rating=3.5, type="Freestone", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09070000", flow=[150, 250, 1000, 1800],
+  best="Late Jun-Oct; floats during the tail of runoff",
+  summary="A CPW Quality Water freestone along I-70 and US 6, best known for its caddis hatches and early-summer floats.",
+  tactics=["Caddis everything May-Aug; stoneflies in June.", "Fall: BWO and small streamers in the deeper runs."],
+  access="Many public access points along US 6 (Eagle County, BLM, CPW leases e.g. Edwards, Wolcott, Eagle, Gypsum); posted private between.",
+  shops=["Vail Valley Anglers", "Gore Creek Fly Fisherman"], profile="freestone_mid")
+
+r(id="gore-creek", name="Gore Creek (Vail)", river=["Gore Creek"],
+  region="Central Mountains", start=(39.6411, -106.3942), end=(39.6094, -106.4478),
+  gm=True, rating=3.5, type="Freestone (town)", pressure="Moderate",
+  species=["Brown", "Rainbow", "Cutthroat", "Brook"],
+  gauge="USGS-09066325", flow=[15, 30, 150, 400],
+  best="Jul-Oct",
+  summary="Gold Medal creek running through the town of Vail. The pocket water holds more fish than you'd expect.",
+  tactics=["Dry-dropper with caddis/PMD and a small bead-head.", "Fish fast; cover lots of pockets."],
+  access="Public along the Vail recreation path (Town of Vail) through much of the reach; respect private backyards.",
+  shops=["Gore Creek Fly Fisherman", "Vail Valley Anglers"], profile="freestone_mid")
+
+r(id="roaring-fork-upper", name="Roaring Fork: Aspen to Basalt", river=["Roaring Fork River"],
+  region="Central Mountains", start=(39.192, -106.818), end=(39.368, -107.030),
+  gm=False, rating=3.5, type="Freestone", pressure="Moderate",
+  species=["Brown", "Rainbow", "Whitefish"],
+  gauge="USGS-09076300", est={"m": "diff", "a": "USGS-09081000", "b": "USGS-09080400"}, flow=[80, 150, 500, 900],
+  best="Jul-Oct; green drakes late Jul-Aug",
+  summary="Upper Roaring Fork from Aspen through Woody Creek and Snowmass to Basalt, with catch-and-release stretches near Aspen and strong drake hatches.",
+  tactics=["Green drake dries and nymphs late summer; caddis and PMD otherwise.", "High-stick the pocket water upstream of Woody Creek."],
+  access="Public via Pitkin County open space and the Rio Grande Trail corridor; lots of private land. Use county access points.",
+  shops=["Taylor Creek Fly Shop", "Aspen Outfitting", "Crystal Fly Shop"], profile="roaringfork")
+
+r(id="roaring-fork-basalt", name="Roaring Fork: Basalt to Carbondale", river=["Roaring Fork River"],
+  region="Central Mountains", start=(39.368, -107.032), end=(39.4105, -107.200),
+  gm=True, rating=4.5, type="Freestone (Gold Medal)", pressure="High",
+  species=["Brown", "Rainbow", "Whitefish"],
+  gauge="USGS-09081000", flow=[150, 250, 900, 1500],
+  best="Mar-May pre-runoff, Jul-Nov",
+  summary="Gold Medal water below the Fryingpan confluence. It's a big, fertile river with excellent green drake, caddis and PMD hatches.",
+  tactics=["Wade at <900 cfs; nymph runs with stonefly + caddis/baetis.", "Green drakes Jul-Aug; fall BWO and streamers."],
+  access="Public at Rio Grande Trail access points, Basalt and Carbondale town parks, and CPW/county easements; much private bank. Floating opens up more water.",
+  shops=["Taylor Creek Fly Shop", "Roaring Fork Anglers", "Crystal Fly Shop"], profile="roaringfork")
+
+r(id="roaring-fork-glenwood", name="Roaring Fork: Carbondale to Glenwood", river=["Roaring Fork River"],
+  region="Central Mountains", start=(39.4105, -107.200), end=(39.5467, -107.3308),
+  gm=True, rating=4, type="Big freestone (float)", pressure="High",
+  species=["Brown", "Rainbow", "Whitefish"],
+  gauge="USGS-09085000", flow=[300, 500, 2000, 3500],
+  best="Floating Mar-Nov; wade at low flows",
+  summary="Gold Medal float water. The flows get big enough that most anglers fish it from a drift boat.",
+  tactics=["Float: double nymph rigs or dry-dropper; streamers on overcast days.", "Wading: soft edges near access points at lower flows."],
+  access="Public boat ramps and county parks (e.g. Westbank, Veltus Park); private banks elsewhere.",
+  shops=["Roaring Fork Anglers", "Taylor Creek Fly Shop"], profile="roaringfork")
+
+r(id="fryingpan", name="Fryingpan River (Ruedi tailwater)", river=["Fryingpan River"],
+  region="Central Mountains", start=(39.3655, -106.8256), end=(39.3685, -107.030),
+  gm=True, rating=5, type="Tailwater (mysis)", pressure="Very high",
+  species=["Rainbow", "Brown", "Cutbow", "Brook"],
+  gauge="USGS-09080400", flow=[60, 100, 300, 450],
+  best="Year-round; green drakes Jul-Aug, BWO spring/fall, mysis at the dam all year",
+  summary="One of Colorado's best-known tailwaters. Mysis from Ruedi feed huge trout in the first quarter mile, and the 14 miles below have prolific hatches.",
+  tactics=["Toilet Bowl / dam: mysis patterns (#16-18) dead-drifted; sight fishing to big fish.", "Lower river: PMD and green drake (Jul-Aug), BWO (spring/fall), midges in winter.", "Fish move to slower water and riffles as flows change; adjust weight constantly."],
+  access="Public at many signed pullouts along Frying Pan Road (CPW easements and White River NF); private stretches are posted with fences.",
+  shops=["Taylor Creek Fly Shop", "Frying Pan Anglers", "Crystal Fly Shop"], profile="tailwater_mysis")
+
+r(id="crystal-river", name="Crystal River: Redstone to Carbondale", river=["Crystal River"],
+  region="Central Mountains", start=(39.2326, -107.2275), end=(39.408, -107.2303),
+  gm=False, rating=3, type="Freestone", pressure="Low-moderate",
+  species=["Brown", "Rainbow", "Whitefish"],
+  gauge="DWR:CRYDOWCO", est={"m": "scale", "ref": "USGS-09081600", "k": 1.3}, flow=[40, 80, 400, 800],
+  best="Jul-Oct",
+  summary="Freestone valley along CO 133. Fish counts are modest and the scenery is great, with a few good public pullouts.",
+  tactics=["Dry-dropper with attractors; nymph the deeper runs."],
+  access="Mixed: public at White River NF parcels and CPW access near Redstone and the Carbondale fish hatchery area; much private.",
+  shops=["Crystal Fly Shop", "Roaring Fork Anglers"], profile="freestone_mid")
+
+r(id="ark-leadville", name="Arkansas: Leadville to Granite (Hayden Ranch)", river=["Arkansas River"],
+  region="Central Mountains", start=(39.249, -106.3481), end=(39.0428, -106.2659),
+  gm=True, rating=3.5, type="Upper freestone/meadow", pressure="Low-moderate",
+  species=["Brown"],
+  gauge="DWR:ARKGRNCO", est={"m": "index", "ref": "DWR:ARKSALCO"}, flow=[100, 150, 500, 900],
+  best="Jul-Oct",
+  summary="High-elevation upper Arkansas with the Hayden Ranch meadows and canyon pocket water. It's full of browns and sees far fewer anglers than the lower river.",
+  tactics=["Hoppers and caddis in the Hayden meadows; dry-dropper in the canyon.", "Cold mornings at 9,000+ ft; fish late morning to evening in spring/fall."],
+  access="Public at Hayden Meadows (BLM/CPW) and the Arkansas Headwaters Recreation Area (AHRA) sites; private parcels near Leadville and Granite.",
+  shops=["ArkAnglers", "Royal Gorge Anglers"], profile="arkansas")
+
+r(id="ark-granite-bv", name="Arkansas: Granite to Buena Vista", river=["Arkansas River"],
+  region="Central Mountains", start=(39.0428, -106.2659), end=(38.8492, -106.1247),
+  gm=True, rating=3.5, type="Freestone canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-07087200", est={"m": "index", "ref": "DWR:ARKSALCO"}, flow=[150, 250, 700, 1200],
+  best="Apr-May (caddis), Jul-Oct",
+  summary="Pocket-water canyon (Pine Creek, The Numbers) known for whitewater, with good fishing in the soft water along the edges.",
+  tactics=["Short-line nymph the edges; stay out of the heavy water.", "Caddis and stonefly dry-dropper in summer."],
+  access="Public at AHRA sites (Railroad Bridge, Elephant Rock, etc.) and BLM land; some private near Buena Vista.",
+  shops=["ArkAnglers", "Royal Gorge Anglers"], profile="arkansas")
+
+r(id="ark-browns", name="Arkansas: Browns Canyon", river=["Arkansas River"],
+  region="Central Mountains", start=(38.8492, -106.1247), end=(38.546, -106.0107),
+  gm=True, rating=4, type="Canyon freestone", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:ARKSALCO", flow=[200, 300, 900, 1600],
+  best="Apr-May caddis, Jun stonefly, Sep-Oct BWO",
+  summary="Browns Canyon National Monument between Buena Vista and Salida. Hike-in or float, with fewer people than the Salida stretch.",
+  tactics=["Mother's Day caddis late Apr-May: pupa + dry.", "Fall: BWO dries and small streamers."],
+  access="Public (Browns Canyon National Monument / BLM) via Ruby Mountain and Hecla Junction; AHRA boat ramps.",
+  shops=["ArkAnglers", "Royal Gorge Anglers"], profile="arkansas")
+
+r(id="ark-salida", name="Arkansas: Salida to Cotopaxi", river=["Arkansas River"],
+  region="Central Mountains", start=(38.546, -106.0107), end=(38.374, -105.694),
+  gm=True, rating=4.5, type="Freestone", pressure="High",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:ARKWELCO", flow=[200, 300, 900, 1600],
+  best="Mar-May (BWO, Mother's Day caddis), Jul-Oct",
+  summary="The core of the 102-mile Gold Medal Arkansas with high densities of wild browns along US 50. It includes a special-regulation stretch below Salida.",
+  tactics=["Mother's Day caddis (late Apr-mid May): pupa under a dry; fish the evening egg-laying.", "Summer: Yellow Sally, PMD, hoppers. Fall: BWO and streamers.", "Winter: midges on warm afternoons. The Arkansas fishes well year-round."],
+  access="Public at many AHRA sites, BLM land and CPW easements along US 50 (e.g. Salida East, Rincon, Vallie Bridge, Texas Creek); private parcels are posted.",
+  shops=["ArkAnglers", "Royal Gorge Anglers"], profile="arkansas")
+
+r(id="ark-bighorn", name="Arkansas: Bighorn Sheep Canyon", river=["Arkansas River"],
+  region="Central Mountains", start=(38.374, -105.694), end=(38.4872, -105.3731),
+  gm=True, rating=4, type="Canyon freestone", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-07094500", est={"m": "index", "ref": "DWR:ARKCANCO"}, flow=[250, 350, 1000, 1800],
+  best="Feb-May and Sep-Dec; earliest spring fishing on the river",
+  summary="Lower-elevation canyon from Cotopaxi to Parkdale. It warms first in spring, so BWO and caddis hatches start here.",
+  tactics=["Early season: BWO and midges; first caddis of the year.", "Fish deep slots along US 50; high-stick in pocket water."],
+  access="Public at numerous AHRA/BLM pull-offs along US 50; some private parcels.",
+  shops=["Royal Gorge Anglers", "ArkAnglers"], profile="arkansas")
+
+r(id="ark-pueblo", name="Arkansas: Pueblo tailwater", river=["Arkansas River"],
+  region="Central Mountains", start=(38.2717, -104.718), end=(38.2536, -104.6056),
+  gm=False, rating=3.5, type="Tailwater", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="DWR:ARKPUECO", flow=[50, 100, 500, 1000],
+  best="Winter (Nov-Mar), when the high country is frozen",
+  summary="Restored tailwater below Pueblo Dam through Lake Pueblo State Park and the city, often the best winter option in southern Colorado.",
+  tactics=["Midges and small baetis; scuds and eggs.", "Look for winter midge hatches on warm afternoons."],
+  access="Public through Lake Pueblo State Park (park pass required) and the Pueblo River Trail system.",
+  shops=["Royal Gorge Anglers"], profile="tailwater_front")
+
+r(id="taylor-hogtrough", name="Taylor River: Hog Trough (C&R below dam)", river=["Taylor River"],
+  region="Gunnison & Southwest", start=(38.8183, -106.6092), end=(38.8142, -106.6150),
+  gm=True, rating=4.5, type="Tailwater (mysis)", pressure="Very high",
+  species=["Rainbow", "Brown", "Cutbow"],
+  gauge="USGS-09109000", flow=[50, 80, 300, 500],
+  best="Year-round (road access can be snowy)",
+  summary="The short catch-and-release section just below Taylor Park Dam, famous for very large mysis-fed trout that see a lot of anglers.",
+  tactics=["Sight-fish with mysis (#16-18) and tiny midges; long fluorocarbon leaders.", "Change angle and depth before changing flies."],
+  access="Public (Gunnison National Forest) below the dam off Taylor Canyon Road (CR 742).",
+  shops=["Dragonfly Anglers", "Willowfly Anglers", "Three Rivers Resort"], profile="tailwater_mysis")
+
+r(id="taylor-canyon", name="Taylor Canyon to Almont", river=["Taylor River"],
+  region="Gunnison & Southwest", start=(38.8135, -106.618), end=(38.6644, -106.8447),
+  gm=True, rating=4, type="Freestone canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09109000", flow=[60, 100, 350, 600],
+  best="Jun-Oct",
+  summary="Gold Medal canyon pocket water along CR 742 down to Almont. Its many campgrounds give easy access.",
+  tactics=["Dry-dropper with caddis/PMD; stonefly nymphs in early summer.", "Fall: BWO and small streamers."],
+  access="Mostly public (Gunnison NF) with campgrounds and pull-offs; private lodges and cabins near Almont are posted.",
+  shops=["Dragonfly Anglers", "Willowfly Anglers"], profile="freestone_mid")
+
+r(id="east-river", name="East River (Crested Butte to Almont)", river=["East River"],
+  region="Gunnison & Southwest", start=(38.7842, -106.8703), end=(38.6644, -106.8475),
+  gm=False, rating=3, type="Meadow freestone", pressure="Low-moderate",
+  species=["Brown", "Rainbow", "Kokanee (fall)"],
+  gauge="USGS-09112500", est={"m": "index", "ref": "USGS-09114500"}, flow=[50, 100, 400, 800],
+  best="Jul-Oct; kokanee run Sep",
+  summary="Meandering valley river, mostly through private ranches. Roaring Judy SWA near Almont is the main public access.",
+  tactics=["Hoppers along undercut banks; caddis and PMD dries.", "Fall: browns follow the kokanee run near Roaring Judy."],
+  access="Public at Roaring Judy SWA and a few NF parcels; most of the valley is private.",
+  shops=["Dragonfly Anglers", "Willowfly Anglers"], profile="freestone_meadow")
+
+r(id="gunnison-almont", name="Gunnison: Almont to Gunnison", river=["Gunnison River"],
+  region="Gunnison & Southwest", start=(38.6644, -106.8447), end=(38.5419, -106.9498),
+  gm=True, rating=4, type="Freestone (float/wade)", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09114500", flow=[150, 250, 800, 1500],
+  best="Jun stoneflies, Jul-Oct dry flies, fall streamers",
+  summary="A 12.5-mile Gold Medal section (since 2023) between Almont and Twin Bridges. It's productive water for floating and wading.",
+  tactics=["Float or wade riffles with stonefly + caddis nymph; hopper-dropper late summer.", "Fall: browns on streamers."],
+  access="Public at several BLM/CPW/NF access points along CO 135; private ranch land between (floating is the best way to cover it).",
+  shops=["Dragonfly Anglers", "Gunnison River Fly Shop"], profile="freestone_mid")
+
+r(id="black-canyon-eastportal", name="Gunnison: East Portal (Black Canyon NP)", river=["Gunnison River"],
+  region="Gunnison & Southwest", start=(38.511, -107.624), end=(38.530, -107.650),
+  gm=True, rating=4, type="Tailwater canyon", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09128000", flow=[150, 250, 1000, 2000],
+  best="Apr-Oct (East Portal Road closed in winter)",
+  summary="Drive-in access to the Gunnison below Crystal Dam at East Portal. Dramatic canyon water with big trout.",
+  tactics=["Nymph deep runs (stoneflies, worms, baetis).", "June: salmonfly/golden stone activity."],
+  access="Public (Black Canyon of the Gunnison NP/Curecanti NRA). Steep East Portal Road (no vehicles over 22 ft); park entrance fee.",
+  shops=["Gunnison Gorge Anglers", "Dragonfly Anglers"], profile="gunnison_gorge")
+
+r(id="gunnison-gorge", name="Gunnison Gorge", river=["Gunnison River"],
+  region="Gunnison & Southwest", start=(38.600, -107.799), end=(38.7799, -107.8356),
+  gm=True, rating=5, type="Remote canyon (hike/float)", pressure="Low",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09128000", flow=[300, 400, 1200, 2500],
+  best="Late May-Jun salmonfly, Jul-Oct",
+  summary="A remote Gold Medal wilderness canyon in the Gunnison Gorge NCA, reached by steep trails or a multi-day float. The salmonfly hatch is legendary.",
+  tactics=["Salmonflies (late May-June): big foam dries along the banks.", "Rest of season: double nymph rigs in deep runs; hopper-dropper late summer."],
+  access="Public (BLM Gunnison Gorge NCA). Hike in via Chukar, Bobcat, Duncan or Ute trails (4WD roads, BLM fees); float takeout at Pleasure Park near the North Fork confluence.",
+  shops=["Gunnison Gorge Anglers", "Black Canyon Anglers"], profile="gunnison_gorge")
+
+r(id="lake-fork-gunnison", name="Lake Fork of the Gunnison", river=["Lake Fork", "Lake Fork Gunnison River"],
+  region="Gunnison & Southwest", start=(37.9844, -107.2921), end=(38.2989, -107.2301),
+  gm=False, rating=3.5, type="Freestone canyon", pressure="Low-moderate",
+  species=["Brown", "Rainbow", "Cutthroat"],
+  gauge="USGS-09124500", est={"m": "index", "ref": "USGS-09123450"}, flow=[40, 70, 250, 500],
+  best="Jul-Oct",
+  summary="A CPW Quality Water running from Lake City down to Gateview and Blue Mesa through scenic canyons. Its browns grow big in fall.",
+  tactics=["Dry-dropper in summer; stoneflies early.", "Fall: browns up from Blue Mesa below Gateview."],
+  access="Public at BLM sites (e.g. Gateview, Red Bridge), Gunnison NF and Lake City-area access; private ranches between.",
+  shops=["Dan's Fly Shop (Lake City)", "Dragonfly Anglers"], profile="freestone_mid")
+
+r(id="cimarron", name="Cimarron River below Silver Jack", river=["Cimarron River"],
+  region="Gunnison & Southwest", start=(38.2582, -107.5461), end=(38.4469, -107.5552),
+  gm=False, rating=3, type="Small tailwater/freestone", pressure="Low",
+  species=["Rainbow", "Brown", "Cutthroat"],
+  gauge="USGS-09126000", est={"m": "index", "ref": "USGS-09114500"}, flow=[20, 40, 150, 300],
+  best="Jul-Sep",
+  summary="Remote creek below Silver Jack Reservoir on the Uncompahgre Plateau with willing fish and few people.",
+  tactics=["Attractor dries and small nymphs."],
+  access="Public (Uncompahgre NF) below Silver Jack; lower valley private. Gravel road access.",
+  shops=["Gunnison Gorge Anglers", "Ridgway's RIGS Fly Shop"], profile="freestone_highcountry")
+
+r(id="uncompahgre-pcp", name="Uncompahgre: Pa-Co-Chu-Puk tailwater", river=["Uncompahgre River"],
+  region="Gunnison & Southwest", start=(38.2406, -107.7603), end=(38.262, -107.764),
+  gm=False, rating=3.5, type="Tailwater", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09147025", flow=[30, 60, 250, 500],
+  best="Year-round",
+  summary="Short tailwater below Ridgway Reservoir within Ridgway State Park, with large stocked and holdover trout and engineered pools.",
+  tactics=["Midges, small baetis, eggs and scuds; sight-fish in the clear pools."],
+  access="Public (Ridgway State Park, Pa-Co-Chu-Puk area); park pass required.",
+  shops=["Ridgway's RIGS Fly Shop"], profile="tailwater_front")
+
+r(id="animas-durango", name="Animas River through Durango (Gold Medal)", river=["Animas River"],
+  region="Gunnison & Southwest", start=(37.2792, -107.8797), end=(37.235, -107.868),
+  gm=True, rating=3.5, type="Freestone (town)", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-09361500", flow=[150, 250, 800, 2000],
+  best="Mar-Apr, Jul-Nov",
+  summary="Four Gold Medal miles through town. It recovered from mining pollution and now has big browns within walking distance of coffee shops.",
+  tactics=["Stonefly and caddis nymphs; streamers in fall and high water.", "Caddis and PMD dries in summer evenings."],
+  access="Public through the Durango Animas River Trail and city parks; some private banks downstream.",
+  shops=["Duranglers", "Animas Valley Anglers"], profile="animas")
+
+r(id="san-juan-pagosa", name="San Juan River at Pagosa Springs", river=["San Juan River"],
+  region="Gunnison & Southwest", start=(37.2699, -107.0033), end=(37.250, -107.0121),
+  gm=False, rating=2.5, type="Freestone (town)", pressure="Moderate",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09342500", flow=[60, 100, 400, 1000],
+  best="Jul-Oct",
+  summary="Town water with stocked rainbows and some browns next to the hot springs. The forks upstream (East/West Fork) are wilder.",
+  tactics=["Nymphs and attractor dries; fish the town park runs."],
+  access="Public through the town Riverwalk and parks.",
+  shops=["Duranglers"], profile="animas")
+
+r(id="dolores-mcphee", name="Dolores River below McPhee", river=["Dolores River"],
+  region="Gunnison & Southwest", start=(37.5754, -108.5772), end=(37.665, -108.735),
+  gm=False, rating=3.5, type="Tailwater canyon", pressure="Low",
+  species=["Brown", "Rainbow", "Cutthroat"],
+  gauge="DWR:DOLBMCCO", flow=[20, 40, 150, 400],
+  best="Year-round; flows depend heavily on McPhee releases",
+  summary="Remote tailwater canyon (CPW Quality Water) down to Bradfield Bridge, with special regulations and large, wary fish at low winter flows.",
+  tactics=["Small midges and baetis in low water; long leaders.", "Higher spring releases: nymph the seams."],
+  access="Public (San Juan NF/BLM) along the Lone Dome road from the dam to Bradfield Bridge.",
+  shops=["Duranglers"], profile="tailwater_front")
+
+r(id="rio-grande-creede", name="Rio Grande: Creede to South Fork", river=["Rio Grande"],
+  region="Gunnison & Southwest", start=(37.815, -106.930), end=(37.700, -106.6875),
+  gm=False, rating=4, type="Freestone valley", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:RIOWAGCO", flow=[100, 200, 800, 1600],
+  best="Late May-Jun salmonfly, Jul-Oct",
+  summary="A CPW Quality Water through Wagon Wheel Gap and Coller SWA, with a famous salmonfly/stonefly hatch and big browns.",
+  tactics=["Salmonflies late May-June: big foam dries and Pat's Rubber Legs.", "Summer: caddis/PMD; fall: streamers."],
+  access="Public at Coller SWA, Rio Grande NF parcels and a few bridges; much private ranch land. Floating covers more water.",
+  shops=["Rio Grande Angler"], profile="rio_grande")
+
+r(id="rio-grande-gm", name="Rio Grande: South Fork to Del Norte (Gold Medal)", river=["Rio Grande"],
+  region="Gunnison & Southwest", start=(37.6697, -106.6403), end=(37.690, -106.475),
+  gm=True, rating=4, type="Big freestone (float)", pressure="Moderate",
+  species=["Brown", "Rainbow"],
+  gauge="DWR:RIODELCO", flow=[150, 300, 1200, 2500],
+  best="Late May-Jun salmonfly, Sep-Oct",
+  summary="17 Gold Medal miles below South Fork, mostly floated, with big browns.",
+  tactics=["Float: stonefly nymphs and streamers along banks; salmonfly dries in June."],
+  access="Public boat ramps and a few CPW/BLM access points; banks largely private.",
+  shops=["Rio Grande Angler"], profile="rio_grande")
+
+r(id="conejos", name="Conejos River (Platoro to Mogote)", river=["Conejos River"],
+  region="Gunnison & Southwest", start=(37.3549, -106.5442), end=(37.054, -106.187),
+  gm=False, rating=3.5, type="Freestone canyon/meadow", pressure="Low-moderate",
+  species=["Brown", "Rainbow", "Rio Grande cutthroat"],
+  gauge="DWR:CONMOGCO", flow=[40, 80, 350, 700],
+  best="Jul-Oct",
+  summary="A CPW Quality Water with long canyon and meadow sections through the Rio Grande National Forest, including the Menkhaven/Pinnacles areas.",
+  tactics=["Dry-dropper; hoppers in the meadows; stoneflies early summer."],
+  access="Public through much of the Rio Grande NF along CO 17 and FR 250; private lodges and ranches are posted.",
+  shops=["Conejos River Anglers", "Rio Grande Angler"], profile="freestone_mid")
+
+# ------------------------------------------------------------------ NORTH / NORTHWEST
+r(id="north-platte", name="North Platte: Northgate Canyon", river=["North Platte River"],
+  region="North & Northwest", start=(40.9179, -106.3483), end=(40.9953, -106.3461),
+  gm=True, rating=4, type="Canyon (hike/float)", pressure="Low",
+  species=["Brown", "Rainbow"],
+  gauge="USGS-06620000", flow=[200, 300, 1200, 2500],
+  best="Jun stoneflies, Jul-Sep",
+  summary="Gold Medal canyon from the Routt NF boundary to the Wyoming line with big stoneflies and remote water.",
+  tactics=["Stonefly nymphs and foam dries in June; caddis/PMD summer."],
+  access="Public (Routt NF/BLM) via Northgate Canyon trails and the Six Mile Gap/Routt access; whitewater floats.",
+  shops=["North Park Anglers"], profile="north_platte")
+
+r(id="yampa-stagecoach", name="Yampa: Stagecoach tailwater", river=["Yampa River"],
+  region="North & Northwest", start=(40.2865, -106.8291), end=(40.293, -106.826),
+  gm=False, rating=3.5, type="Short tailwater", pressure="High",
+  species=["Rainbow", "Brown"],
+  gauge="USGS-09237500", flow=[20, 40, 150, 300],
+  best="Year-round",
+  summary="A half mile of tailwater below Stagecoach Dam in the state park with big rainbows and browns. The fish are very selective.",
+  tactics=["Midges, small baetis and mysis-style patterns; sight fishing."],
+  access="Public (Stagecoach State Park); park pass required.",
+  shops=["Steamboat Flyfisher", "Straightline"], profile="tailwater_front")
+
+r(id="yampa-steamboat", name="Yampa through Steamboat Springs", river=["Yampa River"],
+  region="North & Northwest", start=(40.4750, -106.8250), end=(40.500, -106.8626),
+  gm=False, rating=3, type="Freestone (town)", pressure="Moderate",
+  species=["Rainbow", "Brown", "Whitefish"],
+  gauge="USGS-09240020", flow=[60, 100, 600, 1500],
+  best="Jul-Sep (watch for voluntary closures in hot, low water)",
+  summary="Town water with good numbers of fish. CPW often requests voluntary closures in late summer drought.",
+  tactics=["Caddis and PMD dry-dropper; streamers in high water."],
+  access="Public via the Yampa River Core Trail and city parks.",
+  shops=["Steamboat Flyfisher", "Straightline"], profile="freestone_mid")
+
+r(id="elk-river", name="Elk River (Clark to Milner)", river=["Elk River"],
+  region="North & Northwest", start=(40.7175, -106.9159), end=(40.5147, -106.954),
+  gm=False, rating=3.5, type="Freestone", pressure="Low",
+  species=["Rainbow", "Brown", "Cutthroat"],
+  gauge="USGS-09242500", flow=[100, 150, 700, 1500],
+  best="Jul-Oct",
+  summary="A CPW Quality Water freestone north of Steamboat. Public access is limited but the fishing is good.",
+  tactics=["Stoneflies early; caddis/PMD summer; hoppers Aug."],
+  access="Public at a few CPW leases and Routt NF upstream of Clark; most of the valley is private.",
+  shops=["Steamboat Flyfisher"], profile="freestone_mid")
+
+r(id="white-river", name="White River (Buford to Meeker)", river=["White River"],
+  region="North & Northwest", start=(39.950, -107.6948), end=(40.0336, -107.8624),
+  gm=False, rating=3.5, type="Freestone valley", pressure="Low",
+  species=["Rainbow", "Brown", "Whitefish", "Cutthroat"],
+  gauge="USGS-09304500", flow=[100, 200, 700, 1500],
+  best="Jul-Oct",
+  summary="Remote valley river with lots of whitefish and trout below the Flat Tops. Most banks are private.",
+  tactics=["Nymph rigs and dry-dropper; streamers in fall."],
+  access="Public at several CPW State Wildlife Areas/leases and BLM parcels; private ranches between.",
+  shops=["Meeker Sporting Goods"], profile="freestone_mid")
