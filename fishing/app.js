@@ -313,7 +313,7 @@ function drawWaters() {
   for (const w of S.lakes) {
     if (!ids.has(w.id)) continue;
     const col = w.c.color, sel = S.sel === w.id;
-    const open = e => { L.DomEvent.stopPropagation(e); openWater(w.id); };
+    const open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
     if (w.poly) {
       const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sel ? 4 : w.gm ? 3 : 2, opacity: .95, fillColor: col, fillOpacity: sel ? .38 : .22, bubblingMouseEvents: false});
       pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); layerWaters.addLayer(pg);
@@ -329,7 +329,7 @@ function drawWaters() {
     layerWaters.addLayer(L.polyline(lineOf(w), {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false}));
     for (const p of w.pub) layerWaters.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false}));
     const hit = L.polyline(lineOf(w), {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false});
-    hit.on('click', e => { L.DomEvent.stopPropagation(e); openWater(w.id); });
+    hit.on('click', e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); });
     hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : 'no data'}`, {sticky: true});
     layerWaters.addLayer(hit);
     // label marker at low zoom
@@ -799,13 +799,15 @@ function fillWaysIn(w) {
 
 
 /* ------------------------------------------------------------------ road + land check on map tap */
-map.on('click', async e => {
+map.on('click', e => tapCheck(e.latlng));
+// tapping the open water's own line checks that spot too (the first tap on a water opens it)
+async function tapCheck(ll) {
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
-  const ll = e.latlng, p = [ll.lat, ll.lng];
+  const p = [ll.lat, ll.lng];
   const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
   const [road, land] = await Promise.all([roadAt(p).catch(() => null), landAt(p)]);
   if (map.hasLayer(pop)) pop.setContent(tapHtml(p, road, land));
-});
+}
 
 /* ------------------------------------------------------------------ filters, list */
 const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'North & Northwest'];
