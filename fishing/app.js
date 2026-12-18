@@ -96,10 +96,10 @@ map.on('click', () => $('#layers').classList.remove('open'));
 
 /* ------------------------------------------------------------------ data loading */
 async function loadStatic() {
-  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt] = await Promise.all(
-    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
+  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo] = await Promise.all(
+    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
   S.waters = waters || []; S.gauges = gauges || {}; S.usgsSites = usgsSites || {}; S.medians = medians || {}; S.hatches = hatches; S.reports = reports || {items: {}}; S.gold = gold || [];
-  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt;
+  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {};
   S.waters.forEach(w => { S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; });
   S.lakes = (lakes || []).map(l => { l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
     l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[l.wc] = l.id; return l; });
@@ -175,7 +175,26 @@ async function loadLive() {
   computeAll(); drawWaters(); if (overState.gauges) drawGauges(); renderPanel();
 }
 const fresh = g => !!g && g.q != null && g.q >= 0 && (Date.now() - g.t) < 36 * 3600e3;
-const medianFor = (gid, d = doy()) => { const meta = S.gauges[gid]; const u = meta && meta.usgs || (gid.startsWith('USGS-') ? gid : null); const arr = u && S.medians[u]; return arr ? arr[d] : null; };
+const medianFor = (gid, d = doy()) => { const meta = S.gauges[gid]; const u = meta && meta.usgs || (gid.startsWith('USGS-') ? gid : null); const arr = (u && S.medians[u]) || S.medians[gid]; return arr ? arr[d] : null; };
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = t => { const d = new Date(t); return `${MON3[d.getMonth()]} ${d.getDate()}${d.getFullYear() !== now().getFullYear() ? ', ' + d.getFullYear() : ''}`; };
+// why a gauge has no usable live number right now: {kind, short, long}
+function gaugeWhy(gid) {
+  if (!gid) return null;
+  const g = S.live[gid], qual = (g && g.qual) || '', m = now().getMonth() + 1, info = S.ginfo[gid] || {}, dm = S.dwrMeta && S.dwrMeta[gid];
+  const name = gName(gid);
+  if (g && !/ICE|SEASONAL|BACKWATER|DISCONTINUED/i.test(qual) && Date.now() - g.t < 36 * 3600e3 && g.q != null && g.q >= 0) return null;
+  const lastT = g && g.t ? g.t : info.last ? Date.parse(info.last[0] + 'T12:00:00-07:00') : dm && dm.measDateTime ? Date.parse(dm.measDateTime) : null;
+  const lastQ = g && g.q != null && g.q >= 0 ? g.q : info.last ? info.last[1] : null;
+  const lastTxt = lastT && lastQ != null ? ` Last reading: ${fmtQ(lastQ)} cfs on ${fmtDate(lastT)}.` : '';
+  const season = info.season && info.season.length && info.season.length < 12 ? info.season : null;
+  const back = season ? MON3[season[0] - 1] : 'spring';
+  if (lastT && Date.now() - lastT > 400 * 864e5) return {kind: 'retired', short: 'Gauge retired', long: `${name} stopped reporting in ${new Date(lastT).getFullYear()}, so this water is always estimated from nearby gauges.`};
+  if (/SEASONAL/i.test(qual) || (season && !season.includes(m))) return {kind: 'seasonal', short: 'Gauge off for winter', long: `${name} only runs part of the year${season ? ` (about ${MON3[season[0] - 1]}–${MON3[season[season.length - 1] - 1]})` : ''} and is off now; it should be back around ${back}.${lastTxt}`};
+  if (/ICE|BACKWATER/i.test(qual)) return {kind: 'ice', short: 'Gauge iced', long: `${name} is flagged ice-affected by USGS, so it isn't reporting a number. That means ice at the gauge, and usually shelf ice along the river too.`};
+  if (dm && dm.measValue == null && dm.measDateTime && Date.now() - Date.parse(dm.measDateTime) < 3 * 864e5) return {kind: 'ice', short: [11, 12, 1, 2, 3].includes(m) ? 'Gauge iced' : 'Gauge not reporting', long: `${name} is online but not reporting flow${[11, 12, 1, 2, 3].includes(m) ? ', which in winter almost always means ice at the gauge' : ''}.${lastTxt}`};
+  return {kind: 'offline', short: 'Gauge offline', long: `${name} hasn't reported recently.${lastTxt}`};
+}
 
 function flowFor(w) {
   const g = S.live[w.gauge];
@@ -184,22 +203,41 @@ function flowFor(w) {
   const e = w.est;
   const base = {est: true, gauge: w.gauge, qual};
   if (e) {
-    const L1 = id => fresh(S.live[id]) && !/ICE|SEASONAL/i.test(S.live[id].qual || '') ? S.live[id] : null;
+    // a reading older than 36 h (up to 7 days) still beats no estimate; it is flagged in the text
+    const ok = g2 => g2 && g2.q != null && g2.q >= 0 && !/ICE|SEASONAL|BACKWATER/i.test(g2.qual || '');
+    const L1 = id => { const r = S.live[id]; return ok(r) && (fresh(r) || Date.now() - r.t < 7 * 864e5) ? r : null; };
+    const old = rs => { const t = Math.min(...rs.filter(Boolean).map(r => r.t)); return Date.now() - t > 36 * 3600e3 ? ` (uses a reading from ${Math.round((Date.now() - t) / 864e5)} days ago)` : ''; };
     if (e.m === 'index') {
       const r = L1(e.ref), mP = medianFor(w.gauge), mR = medianFor(e.ref);
-      if (r && mP && mR) return {...base, q: r.q * mP / mR, t: r.t, how: `Estimated from ${gName(e.ref)} (${fmtQ(r.q)} cfs) using the two gauges' long-term medians for today.`, ref: e.ref};
+      if (r && mP && mR) return {...base, q: r.q * mP / mR, t: r.t, how: `Estimated from ${gName(e.ref)} (${fmtQ(r.q)} cfs) using the two gauges' long-term medians for today${old([r])}.`, ref: e.ref};
     } else if (e.m === 'sum') {
-      const rs = e.refs.map(L1); if (rs.every(Boolean)) return {...base, q: rs.reduce((a, r) => a + r.q, 0), t: Math.min(...rs.map(r => r.t)), how: 'Estimated by adding upstream gauges: ' + e.refs.map(gName).join(' + ') + '.', ref: e.refs[0]};
+      const rs = e.refs.map(L1);
+      if (rs.every(Boolean)) return {...base, q: rs.reduce((a, r) => a + r.q, 0), t: Math.min(...rs.map(r => r.t)), how: 'Estimated by adding gauges: ' + e.refs.map(gName).join(' + ') + old(rs) + '.', ref: e.refs[0]};
+      // some gauges iced or off: use their typical flow for today in place of the missing reading
+      const meds = e.refs.map((id, i) => rs[i] ? null : medianFor(id));
+      if (rs.some(Boolean) && rs.every((r, i) => r || meds[i] != null))
+        return {...base, q: rs.reduce((a, r, i) => a + (r ? r.q : meds[i]), 0), t: Math.min(...rs.filter(Boolean).map(r => r.t)), partial: true, ref: e.refs.find((id, i) => rs[i]),
+          how: 'Estimated by adding ' + e.refs.map((id, i) => rs[i] ? `${gName(id)} (live ${fmtQ(rs[i].q)} cfs)` : `${gName(id)} (typical ${fmtQ(meds[i])} cfs for today; gauge not reporting)`).join(' + ') + old(rs) + '.'};
     } else if (e.m === 'diff') {
-      const a = L1(e.a), b = L1(e.b); if (a && b) return {...base, q: Math.max(0, a.q - b.q), t: Math.min(a.t, b.t), how: `Estimated as ${gName(e.a)} minus ${gName(e.b)}.`, ref: e.a};
+      const a = L1(e.a), b = L1(e.b); if (a && b) return {...base, q: Math.max(0, a.q - b.q), t: Math.min(a.t, b.t), how: `Estimated as ${gName(e.a)} minus ${gName(e.b)}${old([a, b])}.`, ref: e.a};
     } else if (e.m === 'scale') {
-      const r = L1(e.ref); if (r) return {...base, q: r.q * e.k, t: r.t, how: `Estimated as ${Math.round(e.k * 100)}% of ${gName(e.ref)} (${fmtQ(r.q)} cfs).`, ref: e.ref};
+      const r = L1(e.ref); if (r) return {...base, q: r.q * e.k, t: r.t, how: `Estimated as ${Math.round(e.k * 100)}% of ${gName(e.ref)} (${fmtQ(r.q)} cfs)${old([r])}.`, ref: e.ref};
     }
   }
   if (g && g.q != null && g.q >= 0 && !/ICE|SEASONAL|DISCONTINUED/i.test(qual) && Date.now() - g.t < 30 * 864e5) return {q: g.q, t: g.t, est: false, stale: !fresh(g), gauge: w.gauge, qual};
   // last resort: seasonal median at the primary gauge
+  const info = S.ginfo[w.gauge];
+  // a real reading from the last three weeks beats a long-term typical value
+  if (info && info.last) { const lt = Date.parse(info.last[0] + 'T12:00:00-07:00');
+    if (Date.now() - lt < 21 * 864e5 && Date.now() - lt > 36 * 3600e3) return {...base, q: info.last[1], t: null, typical: true, winterEst: true, how: `Rough estimate: the gauge's last reading (${fmtQ(info.last[1])} cfs on ${fmtDate(lt)}) before it stopped reporting.`}; }
   const m = medianFor(w.gauge);
-  if (m != null) return {...base, q: m, t: null, how: `No live reading${qual ? ' (gauge: ' + qual.toLowerCase() + ')' : ''}. Showing the long-term median for today's date, which is typical, not current.`, typical: true};
+  if (m != null) return {...base, q: m, t: null, how: `Showing the long-term median for today's date: typical, not current.`, typical: true};
+  // gauge off for the season with no winter record: the last reading before it shut off is the best guide to baseflow
+  if (info && info.last) {
+    const lt = Date.parse(info.last[0] + 'T12:00:00-07:00');
+    if (Date.now() - lt < 200 * 864e5) return {...base, q: info.last[1], t: null, typical: true, winterEst: true, how: `Rough estimate: the last reading before the gauge shut off (${fmtQ(info.last[1])} cfs on ${fmtDate(lt)}). Winter baseflow is usually at or a little below late-fall flow, and ice can hold some water back.`};
+    if (info.fall != null) return {...base, q: info.fall, t: null, typical: true, winterEst: true, how: `Rough estimate from this gauge's typical late-season flow (${fmtQ(info.fall)} cfs).`};
+  }
   return null;
 }
 const gName = id => (S.gauges[id] && S.gauges[id].name) || (S.usgsSites[id] && S.usgsSites[id][0]) || (S.dwrMeta && S.dwrMeta[id] && S.dwrMeta[id].stationName) || id;
@@ -207,14 +245,15 @@ const tempFor = w => { const ids = [w.gauge, S.gauges[w.gauge] && S.gauges[w.gau
 
 function flowCondition(w, f, temp) {
   if (closureFor(w)) return {code: 'closed', label: 'Closure / advisory', color: COLORS.closed};
-  if (!f || f.typical) return {code: 'unk', label: f ? 'Typical (no live data)' : 'No flow data', color: COLORS.unk};
+  if (!f || f.typical) { const why = gaugeWhy(w.gauge); return {code: 'unk', label: why ? why.short : f ? 'Typical (no live data)' : 'No flow data', color: COLORS.unk}; }
   if (/ICE/i.test(f.qual || '') && !f.est) return {code: 'ice', label: 'Ice-affected gauge', color: COLORS.ice};
   const [lo, ilo, ihi, hi] = w.flow, q = f.q;
   let c;
   const med = medianFor(w.gauge);
   if (q < ilo) {
     // seasonal context: winter base flows are naturally below summer "ideal" ranges
-    if (q < lo && !(med && q >= 0.4 * med)) c = {code: 'low', label: 'Very low'};
+    // no typical value for winter (seasonal gauge): don't call normal winter baseflow "very low"
+    if (q < lo && !(med && q >= 0.4 * med) && !(med == null && [10, 11, 0, 1, 2].includes(now().getMonth()))) c = {code: 'low', label: 'Very low'};
     else { const mon = MONTHS[now().getMonth()], r = med ? q / med : 0;
       c = {code: 'lowok', label: r >= 1.25 ? `Above normal for ${mon}` : r >= 0.85 ? `Typical ${mon} flow` : 'Low & clear'}; }
   }
@@ -490,6 +529,15 @@ function tips(w) {
 function alternatives(w) {
   return S.waters.filter(o => o.id !== w.id && ['prime', 'good'].includes(o.c.code)).map(o => ({o, d: km(w.mid, o.mid)})).sort((a, b) => a.d - b.d).slice(0, 3);
 }
+function gStatus(w) {
+  const f = w.f;
+  if (f && !f.est && !f.typical && !f.stale) return '';
+  const why = gaugeWhy(w.gauge);
+  const m = now().getMonth(), tail = /tailwater/i.test(w.type);
+  const icy = !tail && [10, 11, 0, 1, 2].includes(m) && why && ['ice', 'seasonal'].includes(why.kind);
+  return (why ? `<p class="src"><b style="display:inline">Gauge status:</b> ${esc(why.long)}</p>` : '')
+    + (icy ? `<p class="src"><b style="display:inline">Ice outlook:</b> in winter this water is often partly or mostly iced over. Open water is mostly in riffles, spring-fed runs and below dams. Check the latest report on the Flies tab before you drive.</p>` : '');
+}
 function renderDetail() {
   const w = S.byId[S.sel]; if (!w) return renderList();
   if (w.isLake) return renderLake(w);
@@ -503,7 +551,7 @@ function renderDetail() {
   let pctTxt = '';
   if (f && med && !f.typical) { const p = f.q / med; pctTxt = `${Math.round(p * 100)}% of normal for ${MONTHS[now().getMonth()]} ${now().getDate()}` + (pc ? ` (typical range ${fmtQ(pc[1])}–${fmtQ(pc[3])} cfs, ${st.n} yrs)` : ''); }
   const rv = w.rv, al = w.alerts || [];
-  const verdict = {good: c.lowFlow ? 'A recent shop report says it is fishing well even though the gauge reads low (winter gauges are often ice-affected).' : 'A recent shop report says it is fishing well.', poor: `A recent shop report rates it poor right now. ${rv ? rv.r.summary : ''}`, avoid: `A recent shop report asks anglers to skip it for now. ${rv ? rv.r.summary : ''}`, prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.typical ? 'The gauge is offline for the season, so the number shown is the typical flow for this date, not a live reading.' : 'No live reading. Check the gauge link or a shop report.', closed: closure ? 'There is a CPW closure or advisory on this water.' : (al.find(a => a.level === 'closed') || {}).text || (rv ? rv.r.summary : 'Closed.')}[c.code];
+  const verdict = {good: c.lowFlow ? 'A recent shop report says it is fishing well even though the gauge reads low (winter gauges are often ice-affected).' : 'A recent shop report says it is fishing well.', poor: `A recent shop report rates it poor right now. ${rv ? rv.r.summary : ''}`, avoid: `A recent shop report asks anglers to skip it for now. ${rv ? rv.r.summary : ''}`, prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.winterEst ? 'No live reading. The number shown is a rough estimate, not a measurement.' : f && f.typical ? 'No live reading, so the number shown is the typical flow for this date, not a measurement.' : 'No live reading and no good estimate. Check a shop report (Flies tab).', closed: closure ? 'There is a CPW closure or advisory on this water.' : (al.find(a => a.level === 'closed') || {}).text || (rv ? rv.r.summary : 'Closed.')}[c.code];
   const tabs = [['flies', 'Flies'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
@@ -511,7 +559,7 @@ function renderDetail() {
   ${closure ? `<div class="alert">${closureHtml(closure)}</div>` : ''}
   ${alertsHtml(al)}
   <div class="hero">
-    <div class="big"><span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>
+    <div class="big"><span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>
       <span class="pill" style="background:${c.color}">${esc(c.label)}</span>${tr && f && !f.typical ? `<span class="sub">${tr.arrow} ${tr.label} (24 h)</span>` : ''}</div>
     ${scaleBar(w)}
     ${pctTxt ? `<div class="sub" style="margin-top:6px">${esc(pctTxt)}</div>` : ''}
@@ -519,7 +567,8 @@ function renderDetail() {
     ${f && !f.typical ? sparkSVG(series, w) : ''}
     <p class="verdict">${esc(verdict)}</p>
     ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
-    ${f && f.how && !f.typical ? `<p class="src">${esc(f.how)}</p>` : ''}
+    ${f && f.how ? `<p class="src">${esc(f.how)}</p>` : ''}
+    ${gStatus(w)}
     <p class="src">Gauge: <a href="${esc(meta.url || '#')}" target="_blank" rel="noopener">${esc(gName(w.gauge))}</a>${f && f.qual ? ' · ' + esc(f.qual) : ''}${f && f.stale ? ' · reading is old' : ''}</p>
     ${wx ? `<div class="wx">${wx.map(p => `<div><b>${esc(p.name)}</b>${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.windSpeed)}<br>${esc(p.shortForecast)}</div>`).join('')}</div>` : ''}
     <p class="src">${wx ? 'Forecast: National Weather Service · ' : ''}<a href="https://forecast.weather.gov/MapClick.php?lat=${w.mid[0]}&lon=${w.mid[1]}" target="_blank" rel="noopener">${wx ? 'full forecast' : 'NWS forecast for this spot'}</a></p>

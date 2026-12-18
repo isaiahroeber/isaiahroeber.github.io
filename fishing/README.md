@@ -19,6 +19,7 @@ A mobile-first map of Colorado trout streams and lakes. It runs entirely in the 
 ## Data refresh
 - `data/reports.json`: updated daily by the scheduled task.
 - `data/waters.json`, `spots.json`, `goldmedal.json`, `ramps.json`, `stats/`, `medians.json`: rebuilt by `_build/build.py` and `_build/stats.py` (run yearly, or after CPW's April 1 regulation change).
+- `data/medians.json`, `gaugeinfo.json`: rebuilt by `_build/gauge_extra.py` (typical flows and seasons for Colorado DWR gauges, used when a gauge is iced or off for winter).
 - `data/lakes.json`, `lakeregs.json` and the species in `spots.json`: rebuilt by `_build/lakes.py` (run after `build.py`). Lake text lives in `_build/lakes_curated.py`; tactics in `data/laketactics.json`.
 - To add or edit a reach, change `_build/reaches.py` and re-run `python3 _build/build.py --only=<id>`.
 
