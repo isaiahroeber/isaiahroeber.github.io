@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body><pre id="o">running…</pre><script>
+const env = '-105.62,39.17,-105.52,39.24';
+const T = [
+ ['cdot14', `https://dtdapps.codot.gov/server/rest/services/Webapps/open_data_sde/MapServer/14/query?where=1%3D1&geometry=${env}&geometryType=esriGeometryEnvelope&inSR=4326&outFields=ROUTENAME&returnGeometry=true&outSR=4326&f=json`],
+ ['cdot7', `https://dtdapps.codot.gov/server/rest/services/Webapps/open_data_sde/MapServer/7/query?where=1%3D1&geometry=-105.3,39.4,-105.2,39.5&geometryType=esriGeometryEnvelope&inSR=4326&outFields=ROUTE,ROUTESIGN&returnGeometry=false&f=json`],
+ ['mvum', `https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/1/query?where=1%3D1&geometry=${env}&geometryType=esriGeometryEnvelope&inSR=4326&outFields=name&returnGeometry=false&f=json`],
+ ['blm', `https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer/0/query?where=1%3D1&geometry=-108.0,38.5,-107.7,38.75&geometryType=esriGeometryEnvelope&inSR=4326&outFields=ROUTE_PRMRY_NM&returnGeometry=false&f=json`],
+ ['tnm', `https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/32/query?where=1%3D1&geometry=${env}&geometryType=esriGeometryEnvelope&inSR=4326&outFields=name,mtfcc_code&returnGeometry=false&f=json`],
+ ['tnm36', `https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/36/query?where=1%3D1&geometry=${env}&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&returnGeometry=false&resultRecordCount=3&f=json`],
+ ['ovp', 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:20];way["highway"]["access"~"^(private|no)$"](39.17,-105.62,39.24,-105.52);out tags 5;')],
+ ['ovp2', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:20];way["highway"]["access"~"^(private|no)$"](39.17,-105.62,39.24,-105.52);out tags 5;')],
+ ['ndis-id', `https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/LandAccess2025/MapServer/identify?geometry=-105.58,39.216&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=0&mapExtent=-105.6,39.2,-105.56,39.23&imageDisplay=400,400,96&returnGeometry=false&f=json`],
+];
+(async () => {
+  const out = [];
+  for (const [k, u] of T) {
+    const t0 = performance.now();
+    try { const r = await fetch(u); const txt = await r.text(); let n = '?'; try { const j = JSON.parse(txt); n = (j.features || j.elements || j.results || []).length + (j.error ? ' ERR ' + JSON.stringify(j.error).slice(0, 120) : ''); if (k === 'tnm36') n += ' ' + JSON.stringify((j.features||[]).map(f => f.attributes)).slice(0, 600); if (k === 'ndis-id') n += ' ' + JSON.stringify((j.results||[]).map(x => [x.layerId, x.attributes.NAME || x.attributes.PropName])); } catch (e) { n = 'nonjson ' + txt.slice(0, 80); } out.push(`${k}: OK ${r.status} n=${n} ${Math.round(performance.now() - t0)}ms`); }
+    catch (e) { out.push(`${k}: FAIL ${e}`); }
+    document.getElementById('o').textContent = out.join('\n');
+  }
+  out.push('done'); document.getElementById('o').textContent = out.join('\n');
+})();
+// POST test
+setTimeout(async () => {
+  try {
+    const body = new URLSearchParams({where: '1=1', geometry: JSON.stringify({paths: [[[-105.585, 39.21677], [-105.57, 39.212]]], spatialReference: {wkid: 4326}}), geometryType: 'esriGeometryPolyline', inSR: '4326', distance: '800', units: 'esriSRUnit_Meter', outFields: 'ROUTENAME', returnGeometry: 'false', f: 'json'});
+    const r = await fetch('https://dtdapps.codot.gov/server/rest/services/Webapps/open_data_sde/MapServer/17/query', {method: 'POST', body});
+    const j = await r.json(); document.getElementById('o').textContent += '\nPOST cdot17: ' + (j.features || []).length;
+  } catch (e) { document.getElementById('o').textContent += '\nPOST FAIL ' + e; }
+}, 100);
+</script></body></html>
