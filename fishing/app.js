@@ -724,7 +724,7 @@ function tapHtml(p, road, land) {
 }
 
 // ---- "Ways in": where an open public road reaches public land along a water's public stretches
-const WIV = 1, WI = {};
+const WIV = 2, WI = {};
 const identLand = p => rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
   .then(d => (d.results || []).filter(x => x.layerId !== 0 || (x.attributes.PropType || x.attributes['Property Type']) !== 'STL' || inRange('09-01', '02-29')).map(x => x.attributes.PropName || x.attributes.NAME || x.value).filter(Boolean)));
 async function waysIn(w) {
@@ -755,11 +755,12 @@ async function waysIn(w) {
   for (const c of cands) { if (picked.some(o => mDist(o.at, c.at) < 350 || (o.r.name === c.r.name && mDist(o.at, c.at) < 1500))) continue; picked.push(c); if (picked.length >= 14) break; }
   // the road point and the ground between it and the water have to be public, or it isn't a legal way in
   const checked = await Promise.all(picked.map(async c => {
-    if (c.d <= 45) return {...c, land: c.x.s.name, ok: true};
     try {
       const mid = [(c.at[0] + c.to[0]) / 2, (c.at[1] + c.to[1]) / 2];
       const [a, m] = await Promise.all([identLand(c.at), identLand(mid)]);
-      return {...c, land: a[0] || m[0] || c.x.s.name, ok: a.length > 0 && (m.length > 0 || c.x.s.src === 'PAD-US')};
+      // right beside the water, public ground halfway is enough (public-land lines often stop short of the road right-of-way)
+      const ok = a.length > 0 ? (c.d <= 45 || m.length > 0 || c.x.s.src === 'PAD-US') : (c.d <= 45 && m.length > 0);
+      return {...c, land: a[0] || m[0] || c.x.s.name, ok};
     } catch (e) { return {...c, land: c.x.s.name, ok: null}; }
   }));
   return checked.filter(c => c.ok !== false).sort((a, b) => (a.r.cat === 'pub' ? 0 : 1) - (b.r.cat === 'pub' ? 0 : 1) || a.d - b.d).slice(0, 8)
