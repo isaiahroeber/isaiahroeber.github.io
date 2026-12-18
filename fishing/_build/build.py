@@ -323,8 +323,10 @@ def main():
                       'b': p.get('BOATING'), 't': p.get('LOC_TYPE'), 'co': p.get('COUNTYNAME'), 'u': p.get('PROP_URL') or '',
                       'sv': p.get('SURVEY_URL') or '', 'q': p.get('Quality'), 'gm': p.get('GoldMedal'), 'ada': p.get('HANDI_PIER'),
                       'll': [round(c[1], 5), round(c[0], 5)]})
-    json.dump(spots, open(os.path.join(OUT, 'spots.json'), 'w'), separators=(',', ':'))
-    print('spots', len(spots))
+    # lakes.py rewrites spots.json with CPW species and lake regs; only write the plain version on a full build
+    if not only:
+        json.dump(spots, open(os.path.join(OUT, 'spots.json'), 'w'), separators=(',', ':'))
+    print('spots', len(spots), '(not written: --only build)' if only else '')
     # boat ramps
     ramps = []
     for f in q(RAMPS, fields='FeatureName,Property,Manager,Water_Type,Notes,SHOW'):
