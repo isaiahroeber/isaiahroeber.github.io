@@ -183,6 +183,7 @@ SRC = {
  'tu': ('Colorado Trout Unlimited, Gold Medal waters', 'https://coloradogoldmedalwater.tu.org/gold-medal-waters/'),
  'cbs': ('CBS News Colorado, on CPW stocking', 'https://www.cbsnews.com/colorado/news/trout-stocked-in-winter-have-better-chance-of-survival'),
  'ne': ('CPW Northeast Region hot spots', 'https://cpw.state.co.us:443/Documents/Fishing/WhereToGo/HotSpots/NEColoradoHotSpots.pdf'),
+ 'gf': ('Game & Fish magazine', 'https://www.gameandfishmag.com/editorial/fishing_trout-fishing_rm_aa054504a/194579'),
  'rec': ('CPW state fish records', 'https://cpw.state.co.us/fishing/awards-and-records'),
 }
 NOTES = {
@@ -196,7 +197,8 @@ NOTES = {
   ('CPW: some of the biggest kokanee in the state are caught here.', 'ne')],
  'fryingpan': [
   ('CPW sampling found the river about 97% brown trout and 2% rainbows, with the average brown only about 11 in. The very large, mysis-fed fish live in the first stretch below Ruedi Dam.', 'aj')],
- 'taylor-hogtrough': [('In 2021 CPW measured more than 400 lb of trout per acre in the Taylor tailwater.', 'gct')],
+ 'taylor-hogtrough': [('In 2021 CPW measured more than 400 lb of trout per acre in the Taylor tailwater.', 'gct'),
+  ('The mysis-fed rainbows in the catch-and-release water below the dam are some of the largest river trout in the country, and among the hardest to fool.', 'gf')],
  'taylor-canyon': [('In 2021 CPW measured more than 400 lb of trout per acre in the Taylor tailwater upstream.', 'gct')],
  'gunnison-almont': [('In 2021 CPW measured more than 200 lb of trout per acre near Almont, with more than 70 trout of 14 in or longer per acre.', 'gct')],
  'dream-stream': [('CPW calls the South Platte in South Park one of Colorado\u2019s best for quality-size rainbow, brown and cutthroat trout, and says the best water is between Spinney Mountain and Elevenmile reservoirs.', 'ne')],
@@ -235,6 +237,13 @@ def segd(p, a, b):
 def survey_name(u):
     f = u.rsplit('/', 1)[-1].replace('.pdf', '')
     return re.sub(r'(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=[A-Z][a-z])', ' ', f).replace(' At ', ' at ').replace(' The ', ' the ').replace(' Below ', ' below ').replace('below', 'below')
+SVFIX = {'Animas River Durango': 'Animas River, Durango', 'Colorado River State Bridge Dotsero': 'Colorado River from Kremmling to Dotsero',
+         'Colorado Rivernear Parshall': 'Colorado River at Parshall', 'Gunnison Riverat Gunnison': 'Gunnison River at Gunnison',
+         'Mc Phee Reservoir': 'McPhee Reservoir', 'Taylor Riverbelow Taylor Park Res': 'Taylor River below Taylor Park Reservoir',
+         'East Delaney Buttes Lake': 'East Delaney Butte Lake', 'North Delaney Buttes Lake': 'North Delaney Butte Lake', 'South Delaney Buttes Lake': 'South Delaney Butte Lake',
+         'San Juan River Pagosa Springs': 'San Juan River, Pagosa Springs'}
+_sn = survey_name
+survey_name = lambda u: SVFIX.get(_sn(u), _sn(u))
 STOCK = {'Catchable trout': 'catchable trout (about 10 in)', 'Sub-catchables': 'small fingerling trout', 'Warmwater': 'warmwater fish'}
 def stock_txt(vals):
     out = []
