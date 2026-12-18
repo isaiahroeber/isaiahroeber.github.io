@@ -100,10 +100,10 @@ map.on('click', () => $('#layers').classList.remove('open'));
 
 /* ------------------------------------------------------------------ data loading */
 async function loadStatic() {
-  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo] = await Promise.all(
-    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
+  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo, fish] = await Promise.all(
+    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo', 'fish'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
   S.waters = waters || []; S.gauges = gauges || {}; S.usgsSites = usgsSites || {}; S.medians = medians || {}; S.hatches = hatches; S.reports = reports || {items: {}}; S.gold = gold || [];
-  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {};
+  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {}; S.fish = fish;
   S.waters.forEach(w => { S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; });
   S.lakes = (lakes || []).map(l => { l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
     l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[l.wc] = l.id; return l; });
@@ -969,7 +969,7 @@ function renderDetail() {
   if (f && med && !f.typical) { const p = f.q / med; pctTxt = `${Math.round(p * 100)}% of normal for ${MONTHS[now().getMonth()]} ${now().getDate()}` + (pc ? ` (typical range ${fmtQ(pc[1])}–${fmtQ(pc[3])} cfs, ${st.n} yrs)` : ''); }
   const rv = w.rv, al = w.alerts || [];
   const verdict = {good: c.lowFlow ? 'A recent shop report says it is fishing well even though the gauge reads low (winter gauges are often ice-affected).' : 'A recent shop report says it is fishing well.', poor: `A recent shop report rates it poor right now. ${rv ? rv.r.summary : ''}`, avoid: `A recent shop report asks anglers to skip it for now. ${rv ? rv.r.summary : ''}`, prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.winterEst ? 'No live reading. The number shown is a rough estimate, not a measurement.' : f && f.typical ? 'No live reading, so the number shown is the typical flow for this date, not a measurement.' : 'No live reading and no good estimate. Check a shop report (Flies tab).', closed: closure ? 'There is a CPW closure or advisory on this water.' : (al.find(a => a.level === 'closed') || {}).text || (rv ? rv.r.summary : 'Closed.')}[c.code];
-  const tabs = [['flies', 'Flies'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
+  const tabs = [['flies', 'Flies'], ['fish', 'Species'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
   <div class="meta">${esc(w.region)} · ${esc(w.type)}${w.gm ? ' · <span class="gm">GOLD MEDAL</span>' : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())} · ${w.mi} mi mapped</div>
@@ -1168,7 +1168,7 @@ function lakeVerdict(w) {
 function renderLake(w) {
   const c = w.c, rv = w.rv, al = w.alerts || [], wx = S.wx[w.id], b = band(w.el);
   const iceSeason = ['ice', 'freeze', 'thaw'].includes(w.season);
-  const tabs = [['flies', 'Tactics'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
+  const tabs = [['flies', 'Tactics'], ['fish', 'Species'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
   <div class="meta">${esc(w.region)} · ${esc(w.type)}${w.gm ? ' · <span class="gm">GOLD MEDAL</span>' : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · ${w.el ? w.el.toLocaleString() + ' ft' : ''}${w.acres ? ' · ' + w.acres.toLocaleString() + ' acres' : ''}</div>
@@ -1229,9 +1229,42 @@ function lakeAbout(w) {
   <h3>Open this spot in</h3><div class="links">${navLinks(w.mid, 14)}</div>
   <p class="src" style="margin-top:14px">Outline, species, ice-fishing flag and regulations: CPW Colorado Fishing Atlas. Storage: Colorado DWR. Typical ice seasons are estimates by elevation.</p></div>`;
 }
+/* ------------------------------------------------------------------ species & sizes */
+const FISHKIND = {small: 'a small stream', river: 'a river this size', tail: 'a tailwater', lake: 'a mountain lake or reservoir', alpine: 'a high alpine lake', warm: 'a low-elevation reservoir'};
+const fmtNum = v => String(Math.round(v * 100) / 100);
+function tabFish(w) {
+  const F = S.fish, d = F && F.w && F.w[w.id];
+  if (!d || !d.f.length) return `<div class="sec"><p class="sub">${F ? 'No fish list for this water yet.' : 'The fish list didn\'t load. Check your connection and open this tab again.'}</p></div>`;
+  const cite = k => F.src[k] ? ` <a class="cite" href="${esc(F.src[k][1])}" target="_blank" rel="noopener">${esc(F.src[k][0])}</a>` : '';
+  const scale = Math.max(20, ...d.f.map(([k]) => (F.sp[k].sz[d.k] || [0, 0, 0])[2])) * 1.1;
+  const pct = v => (v / scale * 100).toFixed(1) + '%';
+  const card = ([k, main, sub]) => {
+    const s = F.sp[k], z = s.sz[d.k], r = s.rec || {};
+    const rec = [r.lb ? `${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : '', r.inch ? `${fmtNum(r.inch[0])} in, caught and released (${r.inch[1]}, ${esc(r.inch[2])})` : ''].filter(Boolean).join(' · ');
+    return `<div class="card fish"><div><b>${esc(sub || s.n)}</b>${main ? '' : ' <span class="sub">· also listed by CPW</span>'}</div>
+      ${z ? `<div class="fbar" aria-hidden="true"><i style="left:${pct(z[0])};width:${pct(z[1] - z[0])}"></i><u style="left:${pct(z[2])}"></u></div>
+      <div class="fsz"><b>${z[0]}–${z[1]} in</b> is typical · <b>${z[2]} in+</b> is a big one here</div>` : ''}
+      <div class="sub">${esc(s.id)}</div>
+      <div class="fmeta"><span>${esc(s.nat)}</span><span>Spawns: ${esc(s.sp)}</span></div>
+      ${s.note ? `<div class="fmeta">${esc(s.note)}</div>` : ''}
+      ${rec ? `<div class="frec">Colorado record: ${rec}</div>` : ''}</div>`;
+  };
+  const items = [
+    w.gm ? `<li><b>Gold Medal water.</b> CPW only gives this status where its surveys keep finding at least 60 lb of trout per acre and an average of 12 or more trout of 14 in or longer per acre.${cite('gm')}</li>` : '',
+    ...d.n.map(([t, k]) => `<li>${esc(t)}${cite(k)}</li>`),
+    d.r.length ? `<li><b>State records from here:</b> ${d.r.map(esc).join('; ')}.${cite('rec')}</li>` : '',
+    d.st.length ? `<li>CPW stocks ${esc(d.st.join(' and '))} here.</li>` : ''].filter(Boolean).join('');
+  return `<div class="sec">
+  ${items ? `<h3>On this water</h3><ul class="tight">${items}</ul>` : ''}
+  <h3>What lives here</h3>
+  <p class="sub">The size bars show what's typical for ${FISHKIND[d.k]} in Colorado (blue) and what counts as a big one (orange mark). They're a general guide, not survey numbers for this water${d.n.length || d.r.length || w.gm ? '; the notes above are specific to it' : ''}.</p>
+  ${d.f.map(card).join('')}
+  ${d.sv ? `<div class="card">CPW has a fish survey for this water with measured lengths. Look for <b>${esc(d.sv)}</b> in <a href="https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries" target="_blank" rel="noopener">CPW Fishery Survey Summaries</a>.</div>` : ''}
+  <p class="src">Species: ${w.isLake ? 'CPW Colorado Fishing Atlas' : 'our river guide plus every species the CPW Colorado Fishing Atlas lists along this reach'}. Records: <a href="https://cpw.state.co.us/fishing/awards-and-records" target="_blank" rel="noopener">CPW state record tables</a> (${esc(F.asof)}); length records are fish measured and released.</p></div>`;
+}
 function tabFor(k, w) {
-  if (w.isLake) return ({flies: lakeTactics, access: lakeAccess, regs: lakeRegsTab, about: lakeAbout}[k] || lakeTactics)(w);
-  return ({flies: tabFlies, access: tabAccess, regs: tabRegs, about: tabAbout}[k] || tabFlies)(w);
+  if (w.isLake) return ({flies: lakeTactics, fish: tabFish, access: lakeAccess, regs: lakeRegsTab, about: lakeAbout}[k] || lakeTactics)(w);
+  return ({flies: tabFlies, fish: tabFish, access: tabAccess, regs: tabRegs, about: tabAbout}[k] || tabFlies)(w);
 }
 
 /* ------------------------------------------------------------------ panel */
