@@ -1005,7 +1005,7 @@ function tabFlies(w) {
   <h3>Tactics for today's conditions</h3><ul class="tight">${t.map(x => `<li>${esc(x)}</li>`).join('')}${w.tactics.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   ${alt.length ? `<div class="warn"><b>Fishing well nearby:</b> ${alt.map(a => `<a href="#w=${a.o.id}" data-go="${a.o.id}">${esc(a.o.name)}</a> (${Math.round(a.d * .621)} mi)`).join(' · ')}</div>` : ''}
   <h3>What's hatching in ${MONTHS[m]}</h3>
-  ${nowB.map(b => `<div class="card"><div class="bug"><b>${esc(b.bug.name)}</b><span class="lvl" style="background:${LEVELC[b.m[m]]};color:${b.m[m] >= 3 ? '#fff' : '#12261f'}">${LEVEL[b.m[m]]}</span></div>
+  ${nowB.map(b => `<div class="card"><div class="bug"><b>${esc(b.bug.name)}</b><span class="lvl" style="background:${LEVELC[b.m[m]]};color:${b.m[m] >= 3 ? '#fff' : '#1c3d63'}">${LEVEL[b.m[m]]}</span></div>
     <p class="sub" style="margin:4px 0">${esc(b.bug.tip)}</p><div class="flies">${b.bug.flies.map(flyRow).join('')}</div></div>`).join('')}
   <h3>Hatch calendar</h3>
   <div class="cal"><span></span>${MONTHS.map((x, i) => `<span class="h" style="${i === m ? 'font-weight:800;color:inherit' : ''}">${x[0]}</span>`).join('')}

@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Colorado Fishing Map: rivers, lakes, live flows & flies</title>
 <meta name="description" content="Interactive map of Colorado trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, CPW regulations, hatch charts and fly recommendations by season.">
-<meta name="theme-color" content="#12261f">
-<script>/* blue look preview: open the app with ?blue */
-try{if(/[?&]blue\b/.test(location.search)){document.documentElement.classList.add('blue');document.querySelector('meta[name=theme-color]').setAttribute("content","#1c3d63")}}catch(e){}</script>
+<meta name="theme-color" content="#1c3d63">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/blue-192.png">
 <link rel="apple-touch-icon" href="icons/blue-180.png">
@@ -20,16 +18,12 @@ try{if(/[?&]blue\b/.test(location.search)){document.documentElement.classList.ad
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
-  --ink:#12261f;--ink2:#3d5249;--mute:#6b7b74;--paper:#fbfaf6;--card:#ffffff;--line:#e3e0d6;
+  --ink:#1c3d63;--ink2:#3b5170;--mute:#68778b;--paper:#fbfaf6;--card:#ffffff;--line:#e3e0d6;
   --river:#1d6fa5;--gold:#c9971c;--prime:#1f9d55;--fair:#d99a00;--poor:#cf3e4f;--unk:#8b939c;--pub:#2e8b57;--cold:#4b7bb8;
-  --shadow:0 6px 24px rgba(18,38,31,.18);--r:14px;
+  --shadow:0 6px 24px rgba(28,61,99,.2);--r:14px;
   --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root{--ink:#eef3ef;--ink2:#c6d3cc;--mute:#93a39b;--paper:#121b17;--card:#1a2520;--line:#2b3832;--shadow:0 6px 24px rgba(0,0,0,.5)}}
-html.blue{--ink:#1c3d63;--ink2:#3b5170;--mute:#68778b;--shadow:0 6px 24px rgba(28,61,99,.2)}
-@media (prefers-color-scheme:dark){html.blue{--ink:#eef2f8;--ink2:#c6d0dd;--mute:#93a0b1;--paper:#0f1a2a;--card:#172437;--line:#27374d;--shadow:0 6px 24px rgba(0,0,0,.5)}}
-html.blue #map{background:#dfe5ee}
-html.blue .gaugeLbl{color:#1c3d63}
+@media (prefers-color-scheme:dark){:root{--ink:#eef2f8;--ink2:#c6d0dd;--mute:#93a0b1;--paper:#0f1a2a;--card:#172437;--line:#27374d;--shadow:0 6px 24px rgba(0,0,0,.5)}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 Overpass,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
@@ -37,7 +31,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--river);outline-offset:2px}
 a{color:var(--river)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#map{position:fixed;inset:0;z-index:1;background:#dfe6df}
+#map{position:fixed;inset:0;z-index:1;background:#dfe5ee}
 .leaflet-container{font:inherit}
 .leaflet-control-attribution{font-size:10px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
@@ -224,7 +218,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
 @media (prefers-color-scheme:dark){.warn{background:#3a3115;color:#ffe7a6}.alert{background:#3d1a20;color:#ffc9d1}}
 ul.tight{margin:6px 0;padding-left:18px}ul.tight li{margin:4px 0}
 .src{font-size:12px;color:var(--mute)}
-.fish .fbar{position:relative;height:8px;background:#e9ece7;border-radius:4px;margin:9px 0 5px}
+.fish .fbar{position:relative;height:8px;background:#e6eaf0;border-radius:4px;margin:9px 0 5px}
 .fish .fbar i{position:absolute;top:0;bottom:0;background:#2f6f9f;border-radius:4px}
 .fish .fbar u{position:absolute;top:-3px;width:3px;height:14px;margin-left:-1px;background:#d97706;border-radius:2px}
 .fsz{font-size:13px;margin-bottom:3px}
@@ -239,7 +233,7 @@ ul.tight{margin:6px 0;padding-left:18px}ul.tight li{margin:4px 0}
 #toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(48vh + 10px);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px;font-size:14px;display:none;max-width:90vw}
 .lp b{display:block;font-size:14px}.lp small{color:#555}
 .leaflet-popup-content{margin:10px 12px;font:13px/1.4 Overpass,system-ui,sans-serif}
-.gaugeLbl{background:rgba(255,255,255,.88);border:0;box-shadow:none;font-weight:800;font-size:11px;padding:0 4px;border-radius:4px;color:#12261f}
+.gaugeLbl{background:rgba(255,255,255,.88);border:0;box-shadow:none;font-weight:800;font-size:11px;padding:0 4px;border-radius:4px;color:#1c3d63}
 .gaugeLbl::before{display:none}
 </style>
 <div id="toast" role="status"></div>
