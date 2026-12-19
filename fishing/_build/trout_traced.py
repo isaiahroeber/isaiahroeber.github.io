@@ -87,8 +87,20 @@ def find_spots(photo='photo.png', min_area=55, max_area=360):
             out.append((x, y, (area / 3.1416) ** .5))
     return out
 
-def svg(frac=.88, overlay=None, angle=15.8, depth=1.0, spots=True):
-    ink, fill = '#f2e6c8', '#213c2e'
+def contours():
+    o = []
+    for i in range(9):
+        r = 70 + i * 34; pts = []
+        for k in range(73):
+            t = k / 72 * 2 * math.pi
+            rr = r * (1 + .10 * math.sin(3 * t + i * .7) + .06 * math.sin(5 * t + 1.3 + i * .4))
+            pts.append((330 + rr * math.cos(t) * 1.15, 380 + rr * math.sin(t) * .82))
+        o.append(f'<path d="M{" L".join(f"{x:.1f},{y:.1f}" for x, y in pts)}Z" fill="none" stroke="#bcd6f0" '
+                 f'stroke-opacity="{.13 if i % 4 else .22}" stroke-width="{1.5 if i % 4 else 2.4}"/>')
+    return ''.join(o)
+
+def svg(frac=.88, overlay=None, angle=15.8, depth=1.0, spots=False):
+    ink, fill = '#f4ecd8', '#1d3a5c'
     a = math.radians(angle)
     rot = lambda p: (p[0] * math.cos(a) - p[1] * math.sin(a), p[0] * math.sin(a) + p[1] * math.cos(a))
     P = [rot(p) for p in all_pts()]
@@ -112,9 +124,9 @@ def svg(frac=.88, overlay=None, angle=15.8, depth=1.0, spots=True):
         tail = '</g></svg>'
     else:
         hdr = ('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>'
-               '<radialGradient id="bg" cx="45%" cy="38%" r="78%"><stop offset="0" stop-color="#2a4636"/>'
-               '<stop offset=".7" stop-color="#1a3024"/><stop offset="1" stop-color="#12231a"/></radialGradient></defs>'
-               '<rect width="512" height="512" fill="url(#bg)"/>'
+               '<radialGradient id="bg" cx="42%" cy="38%" r="78%"><stop offset="0" stop-color="#2d5885"/>'
+               '<stop offset=".65" stop-color="#1c3d63"/><stop offset="1" stop-color="#122a47"/></radialGradient></defs>'
+               '<rect width="512" height="512" fill="url(#bg)"/>' + contours() +
                f'<g fill="none" stroke="{ink}" stroke-linejoin="round" stroke-linecap="round">')
         fill2 = fill
         tail = '</g></svg>'

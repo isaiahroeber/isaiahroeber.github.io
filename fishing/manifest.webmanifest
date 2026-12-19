@@ -9,19 +9,19 @@
   "theme_color": "#12261f",
   "icons": [
     {
-      "src": "icons/fins-192.png",
+      "src": "icons/blue-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/fins-512.png",
+      "src": "icons/blue-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/fins-maskable-512.png",
+      "src": "icons/blue-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

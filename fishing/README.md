@@ -30,4 +30,4 @@ A mobile-first map of Colorado trout streams and lakes. It runs entirely in the 
 USGS Water Data for the Nation · Colorado Division of Water Resources (HydroBase/telemetry) · Colorado Parks & Wildlife Colorado Fishing Atlas (fishing points, State Wildlife Areas, special regulations, Gold Medal waters) · COMaP v10 (CSU) · USGS PAD-US 4 · Esri USA Rivers & Streams (NHD) · National Weather Service · local fly-shop reports (linked).
 
 Ratings, ideal flow ranges and hatch timing are a guide's judgment, not official CPW values. Always confirm regulations and posted boundaries on the water.
-- **Icon**: line drawing traced from the owner's own photo of a big male brown trout, including its spot pattern (`_build/trout_traced.py`, rendered to `icons/fins-*.png`). The photo itself is not in the repo.
+- **Icon**: line drawing traced from the owner's own photo of a big male brown trout, on a blue contour-line background (`_build/trout_traced.py`, rendered to `icons/blue-*.png`). The photo itself is not in the repo.
