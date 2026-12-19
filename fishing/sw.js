@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v21';
+const V = 'v22';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/blue-180.png', 'icons/blue-192.png', 'icons/blue-512.png', 'icons/blue-maskable-512.png',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
