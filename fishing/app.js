@@ -927,7 +927,36 @@ function scaleBar(w) {
   const [lo, ilo, ihi, hi] = w.flow; const q = w.f && w.f.q;
   // piecewise positions: 0..lo -> 0..12%, lo..ilo -> 12..30, ilo..ihi -> 30..70, ihi..hi -> 70..88, >hi -> 88..100
   const pos = v => v <= lo ? v / lo * 12 : v <= ilo ? 12 + (v - lo) / (ilo - lo) * 18 : v <= ihi ? 30 + (v - ilo) / (ihi - ilo) * 40 : v <= hi ? 70 + (v - ihi) / (hi - ihi) * 18 : Math.min(99, 88 + (v - hi) / hi * 12);
-  return `<div class="scale">${q != null ? `<i style="left:${pos(q).toFixed(1)}%"></i>` : ''}</div><div class="scaleLbl"><span>${fmtQ(lo)}</span><span>${fmtQ(ilo)}</span><span>${fmtQ(ihi)}</span><span>${fmtQ(hi)} cfs</span></div>`;
+  const med = w.f && !w.f.typical ? medianFor(w.gauge) : null;
+  return `<div class="scale">${med ? `<b class="med" style="left:${pos(med).toFixed(1)}%" title="Normal for today"></b>` : ''}${q != null ? `<i style="left:${pos(q).toFixed(1)}%"></i>` : ''}</div><div class="scaleLbl"><span>${fmtQ(lo)}</span><span>${fmtQ(ilo)}</span><span>${fmtQ(ihi)}</span><span>${fmtQ(hi)} cfs</span></div>${med ? '<div class="medLbl">▼ normal for today</div>' : ''}`;
+}
+// what the flow bar alone says (segment the marker sits in), independent of reports, season and temperature
+function flowBand(w) {
+  const q = w.f && w.f.q; if (q == null || !w.flow) return null;
+  const [lo, ilo, ihi, hi] = w.flow;
+  if (q < lo) return {word: 'very low', color: COLORS.low};
+  if (q < ilo) return {word: 'a bit below the ideal range', color: COLORS.lowok};
+  if (q <= ihi) return {word: 'in the ideal range', color: COLORS.prime};
+  if (q < hi) return {word: 'above the ideal range', color: COLORS.high};
+  return {word: 'blown out', color: COLORS.blown};
+}
+// when the overall rating and the flow bar disagree, say why in plain words
+function flowNote(w) {
+  const b = flowBand(w), c = w.c, f = w.f; if (!b || b.color === c.color) return '';
+  const rv = w.rv, q = fmtQ(f.q);
+  const dt = s => { const m = /^\d{4}-(\d\d)-(\d\d)/.exec(s || ''); return m ? `${MONTHS[+m[1] - 1]} ${+m[2]}` : s; };
+  const src = rv ? `a ${dt(rv.r.date)} report from ${rv.r.source.replace(/\s*\(via [^)]*\)|:.*$/g, '')}` : '';
+  const med = medianFor(w.gauge), pct = med && !f.typical ? Math.round(f.q / med * 100) : null;
+  const today = `${MONTHS[now().getMonth()]} ${now().getDate()}`;
+  let t;
+  if (f.winterEst || f.typical || c.code === 'unk') t = `The gauge isn't reporting right now, so ${q} cfs is an estimate and the bar is only a rough guide.`;
+  else if (c.code === 'closed') t = rv && rv.v === 'closed' ? `The flow is ${b.word}, but ${src} says it is closed.` : `The flow is ${b.word}, but this water is closed right now (see the notice above).`;
+  else if (['poor', 'avoid'].includes(c.code) && rv) t = `The flow is ${b.word}, but ${src} ${rv.v === 'avoid' ? 'asks anglers to skip it for now' : 'says it is fishing poorly'}. Shop reports count more than flow, so it is rated ${rv.v === 'avoid' ? '"skip it"' : 'poor'}.`;
+  else if (c.code === 'good' && rv) t = `The flow is ${b.word}, but ${src} says it is fishing well anyway. Shop reports count more than flow.`;
+  else if (c.code === 'hot') t = `The flow is ${b.word}, but the water is ${w.temp ? w.temp.f.toFixed(0) + '°F' : 'warm'}, too warm to fish for trout.`;
+  else if (c.code === 'cold' && b.color === COLORS.prime) t = `The flow is in the ideal range, but in winter freestone rivers run near freezing with shelf ice, so it is rated cold. Fish midday and watch for ice.`;
+  else t = `The bar's colors are the ideal range for the main season, when rivers run higher. In winter most rivers sit below it${pct ? `, and ${q} cfs is ${pct >= 80 && pct <= 125 ? 'about normal' : pct < 80 ? 'lower than normal' : 'higher than normal'} for ${today} (${pct}% of normal, marked on the bar)` : ''}. So it is rated "${c.label}"${pct && pct < 80 ? '' : ' for the season instead of low'}.`;
+  return `<p class="flowNote" style="border-color:${c.color}">${esc(t)}</p>`;
 }
 function tips(w) {
   const t = [], c = w.c.code, m = now().getMonth(), tf = w.temp && w.temp.f;
@@ -978,9 +1007,10 @@ function renderDetail() {
   <div class="hero">
     <div class="big"><span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>
       <span class="pill" style="background:${c.color}">${esc(c.label)}</span>${tr && f && !f.typical ? `<span class="sub">${tr.arrow} ${tr.label} (24 h)</span>` : ''}</div>
-    ${scaleBar(w)}
+    ${w.f && w.flow ? '<div class="scaleCap">Flow only</div>' : ''}${scaleBar(w)}
     ${pctTxt ? `<div class="sub" style="margin-top:6px">${esc(pctTxt)}</div>` : ''}
-    <div class="facts"><div><b>${w.temp ? w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${w.score}</b><small>fish-now score</small></div></div>
+    ${flowNote(w)}
+    <div class="facts"><div><b>${w.temp ? w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
     ${f && !f.typical ? sparkSVG(series, w) : ''}
     <p class="verdict">${esc(verdict)}</p>
     ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
@@ -1175,7 +1205,7 @@ function renderLake(w) {
   ${alertsHtml(al)}
   <div class="hero">
     <div class="big"><span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
-    <div class="facts"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing (CPW)</small></div><div><b>${w.score}</b><small>fish-now score</small></div></div>
+    <div class="facts"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing (CPW)</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
     <p class="verdict">${esc(lakeVerdict(w))}</p>
     ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
     <p class="src">Typical ice season at ${w.el ? w.el.toLocaleString() + ' ft' : 'this elevation'}: ${esc(ICEWIN[b])}. This is a typical window for the elevation, not a live ice report.</p>
