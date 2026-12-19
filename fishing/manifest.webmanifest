@@ -9,19 +9,19 @@
   "theme_color": "#12261f",
   "icons": [
     {
-      "src": "icons/kype-192.png",
+      "src": "icons/hook-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/kype-512.png",
+      "src": "icons/hook-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/kype-maskable-512.png",
+      "src": "icons/hook-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
