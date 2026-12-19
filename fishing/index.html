@@ -6,6 +6,8 @@
 <title>Colorado Fishing Map: rivers, lakes, live flows & flies</title>
 <meta name="description" content="Interactive map of Colorado trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, CPW regulations, hatch charts and fly recommendations by season.">
 <meta name="theme-color" content="#12261f">
+<script>/* blue look preview: open the app with ?blue */
+try{if(/[?&]blue\b/.test(location.search)){document.documentElement.classList.add('blue');document.querySelector('meta[name=theme-color]').setAttribute('content','#13294a')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/blue-192.png">
 <link rel="apple-touch-icon" href="icons/blue-180.png">
@@ -24,6 +26,10 @@
   --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root{--ink:#eef3ef;--ink2:#c6d3cc;--mute:#93a39b;--paper:#121b17;--card:#1a2520;--line:#2b3832;--shadow:0 6px 24px rgba(0,0,0,.5)}}
+html.blue{--ink:#13294a;--ink2:#3c4d63;--mute:#6a7688;--shadow:0 6px 24px rgba(19,41,74,.18)}
+@media (prefers-color-scheme:dark){html.blue{--ink:#eef2f8;--ink2:#c6d0dd;--mute:#93a0b1;--paper:#0f1a2a;--card:#172437;--line:#27374d;--shadow:0 6px 24px rgba(0,0,0,.5)}}
+html.blue #map{background:#dfe5ee}
+html.blue .gaugeLbl{color:#13294a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 Overpass,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
