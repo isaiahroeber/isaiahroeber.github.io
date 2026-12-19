@@ -9,19 +9,19 @@
   "theme_color": "#12261f",
   "icons": [
     {
-      "src": "icons/hook-192.png",
+      "src": "icons/paint-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/hook-512.png",
+      "src": "icons/paint-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/hook-maskable-512.png",
+      "src": "icons/paint-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
