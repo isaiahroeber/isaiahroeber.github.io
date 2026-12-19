@@ -11,11 +11,6 @@ const CO_BBOX = [-109.1, 36.95, -102.0, 41.05];
 const COLORS = {prime: '#1f9d55', good: '#1f9d55', open: '#178f8f', poor: '#d9622b', avoid: '#cf3e4f', unsafe: '#d9622b', snow: '#8b939c', noice: '#8b939c', cold: '#4b7bb8', lowok: '#d99a00', high: '#d99a00', low: '#cf3e4f', blown: '#cf3e4f', hot: '#cf3e4f', ice: '#4b7bb8', unk: '#8b939c', closed: '#cf3e4f'};
 const LEVEL = ['', 'Light', 'Good', 'Peak'];
 const LEVELC = ['#eee', '#cfe6d6', '#7cc596', '#1f9d55'];
-// the "field" look (index-new.html) uses muted map colors
-if (document.documentElement.classList.contains('fl')) {
-  Object.assign(COLORS, {prime: '#3c7a43', good: '#3c7a43', open: '#2f7c80', poor: '#b0532e', avoid: '#a33f33', unsafe: '#b0532e', snow: '#8a8f88', noice: '#8a8f88', cold: '#4a72a0', lowok: '#b0801f', high: '#b0801f', low: '#a33f33', blown: '#a33f33', hot: '#a33f33', ice: '#4a72a0', unk: '#8a8f88', closed: '#a33f33'});
-  LEVELC.splice(0, 4, '#ecebe4', '#d6e2cf', '#9cbd96', '#4c7b52');
-}
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const S = {waters: [], byId: {}, gauges: {}, usgsSites: {}, medians: {}, hatches: null, reports: {items: {}}, gold: [], spots: null, ramps: null,
   live: {}, temps: {}, liveAt: 0, offline: false, me: null, filter: 'all', sort: 'best', sel: null, tab: 'flies', fav: new Set(LS.get('fav', [])),
