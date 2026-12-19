@@ -1,7 +1,7 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v30';
+const V = 'v31';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
-const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/blue-180.png', 'icons/blue-192.png', 'icons/blue-512.png', 'icons/blue-maskable-512.png', 'kype-fish.svg', 'kype-topo.svg',
+const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
