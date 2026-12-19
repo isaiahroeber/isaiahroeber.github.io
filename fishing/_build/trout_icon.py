@@ -21,9 +21,13 @@ a[ndimage.binary_erosion(~bg, iterations=4)] = 1
 rgb = (im - (1 - a[..., None]) * 255) / np.maximum(a[..., None], .05)   # take the white fringe out
 rgb = np.clip(rgb, 0, 255)
 fish = Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8), 'RGBA')
+sys.path.insert(0, __file__.rsplit('/', 1)[0] or '.')
+from recolor import recolor
+fish = recolor(fish)
+fish.save(f'{out}/fish_spawn.png')
 fish = fish.crop(fish.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
-f_rgb = ImageEnhance.Contrast(ImageEnhance.Color(fish.convert('RGB')).enhance(1.12)).enhance(1.05)
-fish = Image.merge('RGBA', (*f_rgb.split(), fish.getchannel('A'))).transpose(Image.FLIP_LEFT_RIGHT)  # face right
+f_rgb = ImageEnhance.Contrast(ImageEnhance.Color(fish.convert('RGB')).enhance(1.0)).enhance(1.03)
+fish = Image.merge('RGBA', (*f_rgb.split(), fish.getchannel('A')))
 print('fish', fish.size)
 
 S = 1024
@@ -44,10 +48,10 @@ def background():
     subprocess.run(['python3', '/home/claude/cofish/art/render.py', f'{out}/bg.svg', f'{out}/bg.png', str(S)], check=True)
     return Image.open(f'{out}/bg.png').convert('RGBA')
 
-def compose(base, length, angle=22, cy=.5):
+def compose(base, length, angle=0, cy=.5):
     k = length / fish.width
     f = fish.resize((round(fish.width * k), round(fish.height * k)), Image.LANCZOS)
-    f = f.rotate(angle, resample=Image.BICUBIC, expand=True)
+    if angle: f = f.rotate(angle, resample=Image.BICUBIC, expand=True)
     canvas = base.copy()
     x, y = (S - f.width) // 2, round(S * cy - f.height / 2)
     sh = Image.new('RGBA', f.size, (6, 14, 9, 0)); sh.putalpha(f.getchannel('A').point(lambda v: v * .55))
@@ -58,7 +62,7 @@ def compose(base, length, angle=22, cy=.5):
 
 base = background()
 full = compose(base, S * .9)
-mask = compose(base, S * .7)
+mask = compose(base, S * .74)
 full.save(f'{out}/master.png')
 for s in (180, 192, 512):
     full.resize((s, s), Image.LANCZOS).save(f'{out}/trout-{s}.png')
