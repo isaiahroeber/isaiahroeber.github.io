@@ -25,6 +25,8 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0] or '.')
 from recolor import recolor
 fish = recolor(fish)
 fish.save(f'{out}/fish_spawn.png')
+from edit import reshape
+fish = reshape(fish)
 fish = fish.crop(fish.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
 f_rgb = ImageEnhance.Contrast(ImageEnhance.Color(fish.convert('RGB')).enhance(1.0)).enhance(1.03)
 fish = Image.merge('RGBA', (*f_rgb.split(), fish.getchannel('A')))

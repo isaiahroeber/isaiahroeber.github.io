@@ -50,6 +50,9 @@ def envelope(alpha, x0, x1, top=True):
         keep = (r > -4) if top else (r < 4)        # fins stick out above the top / below the bottom
     return p
 
+PECT = [(181, 222), (190, 210), (212, 202), (240, 194), (265, 187), (283, 185), (280, 197), (262, 211),
+        (240, 221), (218, 229), (198, 232), (185, 229)]
+
 def recolor(fish):
     a = np.asarray(fish.getchannel('A')).astype(float) / 255
     rgb = np.asarray(fish.convert('RGB')).astype(float)
@@ -108,10 +111,9 @@ def recolor(fish):
     below = np.clip((Y - bot) / 4, 0, 1) * (a > 0)
     dorsal = soft(above * (X > 330) * (X < 520), 1.5)
     adipose = soft(above * (X > 580) * (X < 690), 1.5)
-    lower = soft(below * (X > 360) * (X < 700), 1.5)
-    tail = soft((X > 712).astype(float), 11) * (a > 0)
-    pect = soft(poly_mask(a.shape, [(176, 220), (196, 204), (228, 192), (262, 186), (286, 184), (282, 196),
-                                    (262, 210), (236, 222), (206, 232), (186, 232)]), 2)
+    lower = soft(below * (X > 360) * (X < 682), 1.5)
+    tail = soft((X > 700).astype(float), 7) * (a > 0)
+    pect = soft(poly_mask(a.shape, PECT), 1.5)
     for m, f in ((dorsal, fin('#68664a', 1.2)), (adipose, fin('#cf5428')), (lower, fin('#ee861c', 1.25, 2)),
                  (pect, fin('#e98321', 1.25)), (tail, fin('#cf4527', 1.2, -2))):
         out = out * (1 - m[..., None]) + f * m[..., None]
