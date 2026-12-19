@@ -97,8 +97,7 @@ a{color:var(--river)}
   document.getElementById('wGo').onclick=hide;
   w.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   window.showWelcome=show;
-  var seen;try{seen=localStorage.getItem(k)}catch(e){}
-  if(!seen||/[?&]welcome\b/.test(location.search))show();
+  show();
 })();
 </script>
 <div id="map" role="application" aria-label="Map of Colorado trout waters"></div>
