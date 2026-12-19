@@ -9,19 +9,19 @@
   "theme_color": "#12261f",
   "icons": [
     {
-      "src": "icons/trout-192.png",
+      "src": "icons/brown-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/trout-512.png",
+      "src": "icons/brown-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/trout-maskable-512.png",
+      "src": "icons/brown-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

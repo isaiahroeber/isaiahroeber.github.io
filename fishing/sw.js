@@ -1,7 +1,7 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v11';
+const V = 'v12';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
-const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/trout-180.png', 'icons/trout-192.png', 'icons/trout-512.png', 'icons/trout-maskable-512.png',
+const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/brown-180.png', 'icons/brown-192.png', 'icons/brown-512.png', 'icons/brown-maskable-512.png',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
