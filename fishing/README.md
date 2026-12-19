@@ -32,4 +32,4 @@ USGS Water Data for the Nation · Colorado Division of Water Resources (HydroBas
 Ratings, ideal flow ranges and hatch timing are a guide's judgment, not official CPW values. Always confirm regulations and posted boundaries on the water.
 
 ## Looks
-- `index.html` is the classic look. `index-new.html` is the "field" look (topo-map styling, brown trout icon), built from index.html by `_build/make_preview.py` plus `look-field.css`; both share app.js and data. The classic look is also tagged in git as `classic-look-2026-12-18`.
+- `index.html` is the classic look. `index-new.html` is the "field" look (topo-map styling, brown trout icon), built from index.html by `_build/make_preview.py` plus `look-field.css`; both share app.js and data. The classic version of the whole app as of Dec 18, 2026 is also saved in the `classic-look` branch.
