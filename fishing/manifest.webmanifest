@@ -1,7 +1,7 @@
 {
-  "name": "Colorado Fishing Map",
-  "short_name": "CO Fishing",
-  "description": "Live flows, lakes, public access, regulations and fly recommendations for Colorado fishing.",
+  "name": "Kype",
+  "short_name": "Kype",
+  "description": "Kype: Colorado fishing map with live flows, lakes, public access, regulations and fly recommendations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
