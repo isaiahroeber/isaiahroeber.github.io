@@ -115,6 +115,8 @@ def stocking():
     for row in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S | re.I):
         cells = re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', row, re.S | re.I)
         if len(cells) < 3: continue
+        # each cell repeats its column name in a hidden span for small screens: drop it
+        cells = [re.sub(r'<span aria-hidden="true">.*?</span>', ' ', c, flags=re.S) for c in cells]
         txt = [html.unescape(re.sub(r'<[^>]+>', ' ', c)).strip() for c in cells]
         txt = [re.sub(r'\s+', ' ', t) for t in txt]
         m = re.match(r'(\d{1,2})/(\d{1,2})/(\d{4})', txt[2]) or re.match(r'(\d{4})-(\d{2})-(\d{2})', txt[2])
