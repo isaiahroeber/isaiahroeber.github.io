@@ -123,7 +123,9 @@ def stocking():
         else: d = dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
         link = re.search(r'href="([^"]+)"', cells[3] if len(cells) > 3 else '')
         items.append({'name': txt[0], 'region': txt[1].lower(), 'date': str(d), 'link': html.unescape(link.group(1)) if link else None})
-    if not items: raise RuntimeError('no rows found in the CPW stocking table')
+    if not items:
+        i = page.find('Body of Water')
+        raise RuntimeError(f'no rows found in the CPW stocking table (page {len(page)} chars; near header: ' + re.sub(r'\s+', ' ', page[max(0, i - 200):i + 1500] if i >= 0 else page[:1500]) + ')')
     save('stocking.json', {'updated': status['run'], 'source': 'https://cpw.state.co.us/fish-stocking-report', 'items': items})
     return len(items)
 
@@ -134,6 +136,6 @@ if __name__ == '__main__':
         try:
             status['parts'][name] = {'ok': True, 'n': fn()}
         except Exception as e:
-            status['parts'][name] = {'ok': False, 'error': f'{type(e).__name__}: {e}'[:300]}
+            status['parts'][name] = {'ok': False, 'error': f'{type(e).__name__}: {e}'[:2500]}
         print(name, status['parts'][name], flush=True)
     save('update_status.json', status)
