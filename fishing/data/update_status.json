@@ -1,0 +1,1 @@
+{"run":"2026-12-20T03:37:37+00:00","parts":{"weather":{"ok":true,"n":139},"snow":{"ok":true,"n":137},"stocking":{"ok":false,"error":"RuntimeError: no rows found in the CPW stocking table"}}}
