@@ -306,39 +306,46 @@ function hatchList(w) {
 
 /* ------------------------------------------------------------------ drawing */
 const lineOf = w => w.geo;
-function drawWaters() {
-  layerWaters.clearLayers(); layerGold.clearLayers();
-  for (const g of S.gold) layerGold.addLayer(L.polyline(g.c, {color: '#c9971c', weight: 7, opacity: .55, interactive: false}));
-  const vis = filtered();
-  const ids = new Set(vis.map(w => w.id));
-  for (const w of S.lakes) {
-    if (!ids.has(w.id)) continue;
-    const col = w.c.color, sel = S.sel === w.id;
+// each water gets its own layer group so selecting one only redraws that one, not the whole map
+const waterGroups = {};
+function waterGroup(w) {
+  const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id;
+  if (w.isLake) {
     const open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
     if (w.poly) {
       const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sel ? 4 : w.gm ? 3 : 2, opacity: .95, fillColor: col, fillOpacity: sel ? .38 : .22, bubblingMouseEvents: false});
-      pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); layerWaters.addLayer(pg);
+      pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); g.addLayer(pg);
     }
     const mk = L.marker(w.center || w.ll, {icon: L.divIcon({className: 'lkPin' + (sel ? ' sel' : ''), html: `<i style="background:${col}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9]}), keyboard: false});
-    mk.on('click', open); mk.bindTooltip(esc(w.name), {direction: 'top', offset: [0, -8]}); layerWaters.addLayer(mk);
+    mk.on('click', open); mk.bindTooltip(esc(w.name), {direction: 'top', offset: [0, -8]}); g.addLayer(mk);
+    return g;
   }
-  for (const w of S.waters) {
-    if (!ids.has(w.id)) continue;
-    const col = w.c.color, sel = S.sel === w.id;
-    if (w.gm) layerWaters.addLayer(L.polyline(lineOf(w), {color: '#c9971c', weight: sel ? 13 : 10, opacity: .55, interactive: false}));
-    // whole reach (unknown / private) dashed, public stretches solid
-    layerWaters.addLayer(L.polyline(lineOf(w), {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false}));
-    for (const p of w.pub) layerWaters.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false}));
-    const hit = L.polyline(lineOf(w), {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false});
-    hit.on('click', e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); });
-    hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : 'no data'}`, {sticky: true});
-    layerWaters.addLayer(hit);
-    // label marker at low zoom
-    const mk = L.circleMarker(w.mid, {radius: sel ? 9 : 7, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
-    mk.on('click', e => { L.DomEvent.stopPropagation(e); openWater(w.id); });
-    mk.bindTooltip(esc(w.name), {direction: 'top'});
-    layerWaters.addLayer(mk);
-  }
+  const line = lineOf(w), sf = 1.6;
+  if (w.gm) g.addLayer(L.polyline(line, {color: '#c9971c', weight: sel ? 13 : 10, opacity: .55, interactive: false, smoothFactor: sf}));
+  // whole reach (unknown / private) dashed, public stretches solid
+  g.addLayer(L.polyline(line, {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false, smoothFactor: sf}));
+  for (const p of w.pub) g.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
+  const hit = L.polyline(line, {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false, smoothFactor: 3});
+  hit.on('click', e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); });
+  hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : 'no data'}`, {sticky: true});
+  g.addLayer(hit);
+  const mk = L.circleMarker(w.mid, {radius: sel ? 9 : 7, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
+  mk.on('click', e => { L.DomEvent.stopPropagation(e); openWater(w.id); });
+  mk.bindTooltip(esc(w.name), {direction: 'top'});
+  g.addLayer(mk);
+  return g;
+}
+function drawWaters() {
+  layerWaters.clearLayers(); layerGold.clearLayers();
+  for (const g of S.gold) layerGold.addLayer(L.polyline(g.c, {color: '#c9971c', weight: 7, opacity: .55, interactive: false, smoothFactor: 1.6}));
+  const ids = new Set(filtered().map(w => w.id));
+  // lakes first so river lines draw on top
+  for (const w of S.lakes.concat(S.waters)) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
+}
+// redraw just the waters whose selection state changed
+function redrawWater(id) {
+  const w = S.byId[id], old = waterGroups[id]; if (!w || !old) return;
+  layerWaters.removeLayer(old); layerWaters.addLayer(waterGroups[id] = waterGroup(w));
 }
 let gaugeDrawn = false;
 function drawGauges() {
@@ -348,16 +355,26 @@ function drawGauges() {
     const med = medianFor(id); const pct = med ? g.q / med : null;
     const col = pct == null ? '#2f6f9f' : pct < .5 ? '#cf3e4f' : pct < .8 ? '#d99a00' : pct <= 1.5 ? '#1f9d55' : '#2f6f9f';
     const m = L.circleMarker(ll, {radius: 4.5, color: '#fff', weight: 1.5, fillColor: col, fillOpacity: .95, bubblingMouseEvents: false});
-    m.bindTooltip(`${fmtQ(g.q)} cfs`, {permanent: map.getZoom() >= 11, direction: 'right', className: 'gaugeLbl', offset: [4, 0]});
+    m._lbl = `${fmtQ(g.q)} cfs`; m.bindTooltip(m._lbl, {direction: 'right', className: 'gaugeLbl', offset: [4, 0]});
     m.bindPopup(() => gaugePopup(id, name, g, med));
     layerGauges.addLayer(m);
   };
   for (const [id, v] of Object.entries(S.usgsSites)) add(id, [v[1], v[2]], v[0]);
   const seen = new Set(Object.keys(S.usgsSites).map(k => k.slice(5)));
   for (const [id, s] of Object.entries(S.dwrMeta || {})) { if (s.stationType !== 'Stream Gage' || (s.usgsStationId && seen.has(s.usgsStationId))) continue; add(id, [s.latitude, s.longitude], s.stationName); }
-  gaugeDrawn = true;
+  gaugeDrawn = true; gaugeLabels();
 }
-map.on('zoomend', () => { if (overState.gauges && gaugeDrawn) { const z = map.getZoom(); layerGauges.eachLayer(l => { const t = l.getTooltip(); if (!t) return; l.unbindTooltip(); l.bindTooltip(t.getContent(), {permanent: z >= 11, direction: 'right', className: 'gaugeLbl', offset: [4, 0]}); }); } });
+// permanent cfs labels only for gauges on screen (hundreds of off-screen labels made panning and zooming stutter)
+function gaugeLabels() {
+  if (!overState.gauges || !gaugeDrawn) return;
+  const on = map.getZoom() >= 11, b = map.getBounds().pad(.15); let n = 0;
+  layerGauges.eachLayer(l => {
+    const want = on && n < 80 && b.contains(l.getLatLng()), t = l.getTooltip(), is = !!(t && t.options.permanent);
+    if (want) n++;
+    if (want !== is) { l.unbindTooltip(); l.bindTooltip(l._lbl, {permanent: want, direction: 'right', className: 'gaugeLbl', offset: [4, 0]}); }
+  });
+}
+map.on('moveend', gaugeLabels);
 function gaugePopup(id, name, g, med) {
   const url = id.startsWith('USGS-') ? `https://waterdata.usgs.gov/monitoring-location/${id}/` : `https://dwr.state.co.us/Tools/Stations/${id.slice(4)}`;
   const t = S.temps[id] && S.temps[id].c != null ? S.temps[id] : null;
@@ -865,7 +882,7 @@ function renderList() {
 async function openWater(id, fly = true) {
   const w = S.byId[id]; if (!w) return;
   if (S.sel !== id) layerWay.clearLayers();
-  S.sel = id; drawWaters(); renderPanel(); setPanel(innerWidth >= 900 ? 'mid' : 'mid');
+  const prev = S.sel; S.sel = id; if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
   if (w.isLake && !S.spots) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
   if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .46]});
   history.replaceState(null, '', '#w=' + id);
@@ -1390,7 +1407,7 @@ function bindPanel() {
   const body = $('#body');
   const sel = $('#sortSel'); if (sel) sel.onchange = e => { S.sort = e.target.value; if (S.sort === 'near' && !S.me) locate(); renderPanel(); };
   body.querySelectorAll('.wrow').forEach(b => b.onclick = () => openWater(b.dataset.id));
-  const back = $('#back'); if (back) back.onclick = () => { S.sel = null; layerWay.clearLayers(); history.replaceState(null, '', location.pathname); drawWaters(); renderPanel(); };
+  const back = $('#back'); if (back) back.onclick = () => { layerWay.clearLayers(); history.replaceState(null, '', location.pathname); const prev = S.sel; S.sel = null; redrawWater(prev); renderPanel(); };
   const fav = $('#favBtn'); if (fav) fav.onclick = () => { S.fav.has(S.sel) ? S.fav.delete(S.sel) : S.fav.add(S.sel); LS.set('fav', [...S.fav]); renderPanel(true); };
   body.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.tab; $('#tabBody').innerHTML = tabFor(S.tab, S.byId[S.sel]); body.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); bindPanelInner(); });
   bindPanelInner();

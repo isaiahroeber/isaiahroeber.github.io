@@ -1,9 +1,9 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v33';
+const V = 'v34';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
-  'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json',
+  'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json', 'data/wx.json', 'data/snow.json', 'data/stocking.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
 const TILE_HOSTS = ['basemap.nationalmap.gov', 'server.arcgisonline.com', 'tile.opentopomap.org', 'a.tile.opentopomap.org', 'b.tile.opentopomap.org', 'c.tile.opentopomap.org'];
 const API_HOSTS = ['api.waterdata.usgs.gov', 'dwr.state.co.us', 'api.weather.gov', 'ndismaps.nrel.colostate.edu', 'services.arcgis.com', 'services5.arcgis.com',
@@ -28,7 +28,7 @@ async function cacheFirst(req, name) {
 }
 async function staleWhileRevalidate(req, name) {
   const c = await caches.open(name);
-  const hit = await c.match(req, {ignoreSearch: true});
+  const hit = await caches.match(req, {ignoreSearch: true});   // any cache: the install step saves data in the shell cache
   const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => null);
   return hit || (await net) || Response.error();
 }
@@ -62,8 +62,11 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (u.pathname.includes('/data/')) return e.respondWith(freshFirst(req, DATA));
-    return e.respondWith(freshFirst(req, SHELL));
+    // data that changes during the day: try the network briefly; everything else opens instantly from the saved copy
+    // and refreshes in the background (new versions show on the next open)
+    if (/\/data\/(reports|wx|snow|stocking|update_status)\.json/.test(u.pathname)) return e.respondWith(freshFirst(req, DATA, 2500));
+    if (u.pathname.includes('/data/')) return e.respondWith(staleWhileRevalidate(req, DATA));
+    return e.respondWith(freshFirst(req, SHELL, 2500));
   }
   if (TILE_HOSTS.includes(u.hostname) && /\/tile\/|\.png$/.test(u.pathname)) { e.respondWith(cacheFirst(req, TILES)); if (Math.random() < .02) trimTiles(); return; }
   if (u.hostname === 'cdnjs.cloudflare.com' || u.hostname.endsWith('gstatic.com') || u.hostname === 'fonts.googleapis.com') return e.respondWith(cacheFirst(req, SHELL));
