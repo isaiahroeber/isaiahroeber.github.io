@@ -30,6 +30,6 @@ A mobile-first map of Colorado trout streams and lakes. It runs entirely in the 
 USGS Water Data for the Nation · Colorado Division of Water Resources (HydroBase/telemetry) · Colorado Parks & Wildlife Colorado Fishing Atlas (fishing points, State Wildlife Areas, special regulations, Gold Medal waters) · COMaP v10 (CSU) · USGS PAD-US 4 · Esri USA Rivers & Streams (NHD) · National Weather Service · local fly-shop reports (linked).
 
 Ratings, ideal flow ranges and hatch timing are a guide's judgment, not official CPW values. Always confirm regulations and posted boundaries on the water.
-- Icon and welcome art: the owner's own brown trout drawing (`_build/trout_drawing.png`), recolored cream and navy on a blue contour background by `_build/kype_art.py` into `icons/kype-*.png`, `kype-fish.png` and `kype-share.png`.
+- Icon and welcome art: the owner's own brown trout drawing (`_build/trout_drawing.png`), recolored cream and navy on a blue contour background by `_build/kype_art.py` into `icons/kype-*.png`, `kype-fish.png` and `kype-preview.png`.
 - **Colors**: navy blue to match the icon. The previous green look is saved on the `green-look` branch.
-- **Name and link preview**: the app is called Kype (page title, home-screen name, manifest). `kype-share.png` is the image shown when the link is shared, made by `_build/share_image.py`.
+- **Name and link preview**: the app is called Kype (page title, home-screen name, manifest). `kype-preview.png` is the image shown when the link is shared, made by `_build/share_image.py`.
