@@ -1,0 +1,35 @@
+name: Kype data refresh
+# Snowpack, weather and CPW stocking for the Kype map (fishing/). Runs twice a day.
+on:
+  schedule:
+    - cron: '17 11 * * *'   # 4:17 am Mountain
+    - cron: '43 22 * * *'   # 3:43 pm Mountain
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['fishing/_build/update_data.py', '.github/workflows/kype-data.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: kype-data, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Fetch data
+        run: python3 fishing/_build/update_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name "kype-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fishing/data/wx.json fishing/data/snow.json fishing/data/stocking.json fishing/data/update_status.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Kype data refresh (snowpack, weather, stocking)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Rebuild the site
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
