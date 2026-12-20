@@ -100,10 +100,10 @@ map.on('click', () => $('#layers').classList.remove('open'));
 
 /* ------------------------------------------------------------------ data loading */
 async function loadStatic() {
-  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo, fish] = await Promise.all(
-    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo', 'fish'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
+  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo, fish, wxd, snow, stock] = await Promise.all(
+    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo', 'fish', 'wx', 'snow', 'stocking'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
   S.waters = waters || []; S.gauges = gauges || {}; S.usgsSites = usgsSites || {}; S.medians = medians || {}; S.hatches = hatches; S.reports = reports || {items: {}}; S.gold = gold || [];
-  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {}; S.fish = fish;
+  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {}; S.fish = fish; S.wxd = wxd; S.snow = snow; S.stock = stock;
   S.waters.forEach(w => { S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; });
   S.lakes = (lakes || []).map(l => { l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
     l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[l.wc] = l.id; return l; });
@@ -245,7 +245,7 @@ function flowFor(w) {
   return null;
 }
 const gName = id => (S.gauges[id] && S.gauges[id].name) || (S.usgsSites[id] && S.usgsSites[id][0]) || (S.dwrMeta && S.dwrMeta[id] && S.dwrMeta[id].stationName) || id;
-const tempFor = w => { const ids = [w.gauge, S.gauges[w.gauge] && S.gauges[w.gauge].usgs].filter(Boolean); for (const id of ids) { const t = S.temps[id]; if (t && t.c != null && Date.now() - t.t < 36 * 3600e3) return t; } return null; };
+const tempFor = w => { const ids = [w.gauge, S.gauges[w.gauge] && S.gauges[w.gauge].usgs].filter(Boolean); for (const id of ids) { const t = S.temps[id]; if (t && t.c != null && Date.now() - t.t < 36 * 3600e3) return t; } return tempEst(w); };
 
 function flowCondition(w, f, temp) {
   if (closureFor(w)) return {code: 'closed', label: 'Closure / advisory', color: COLORS.closed};
@@ -265,9 +265,10 @@ function flowCondition(w, f, temp) {
   else if (q < hi) c = {code: 'high', label: 'High: fish edges'};
   else c = {code: 'blown', label: 'Blown out / unsafe'};
   const mo = now().getMonth(), tail = /tailwater/i.test(w.type);
+  if (!tail && [3, 4, 5, 6].includes(mo) && (c.code === 'high' || c.code === 'blown')) c.label = c.code === 'high' ? 'Runoff: high, fish edges' : 'Runoff: blown out';
   // Dec-Feb: freestones run cold with shelf ice; fishable on warm afternoons but not "fishing well"
   if (['prime', 'lowok'].includes(c.code) && [11, 0, 1].includes(mo) && !tail) c = {code: 'cold', label: c.code === 'prime' ? 'Fishable (cold, check ice)' : 'Low & cold (check ice)'};
-  if (temp && temp.f >= 70) c = {code: 'hot', label: 'Too warm for trout'};
+  if (temp && !temp.est && temp.f >= 70) c = {code: 'hot', label: 'Too warm for trout'};
   c.color = COLORS[c.code];
   return c;
 }
@@ -829,13 +830,13 @@ async function tapCheck(ll) {
 
 /* ------------------------------------------------------------------ filters, list */
 const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'North & Northwest'];
-const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal'], ['tail', 'Tailwaters'], ...REGIONS.map(r => ['r:' + r, r])];
+const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal'], ['tail', 'Tailwaters'], ...REGIONS.map(r => ['r:' + r, r])];
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
 function filtered() {
   const f = S.filter;
   return S.all.filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && w.gm) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
-    || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'alpine' && w.isLake && w.kind === 'alpine') || (f.startsWith('r:') && w.region === f.slice(2)));
+    || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'stock' && stockRecent(w)) || (f === 'alpine' && w.isLake && w.kind === 'alpine') || (f.startsWith('r:') && w.region === f.slice(2)));
 }
 function buildChips() {
   $('#chips').innerHTML = CHIPS.map(([k, l]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
@@ -851,11 +852,12 @@ function renderList() {
   const label = (CHIPS.find(c => c[0] === S.filter) || [])[1];
   return `<div class="listHead"><h2>${esc(label === 'All waters' ? 'Colorado rivers & lakes' : label)}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-  <div class="sub">${list.length} ${['lakes', 'alpine'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
+  <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
   <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span></div>
   ${list.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
     <span><b>${esc(w.name)}${w.gm ? '<span class="gm">GOLD</span>' : ''}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
     <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
+  ${S.filter === 'stock' ? stockOthers() : ''}
   <p class="src" style="margin-top:14px">Rivers: * estimated flow · ~ typical for today (gauge offline or iced). Lakes: ice status is the typical season for the lake's elevation unless a dated report says otherwise. Flows: USGS Water Data &amp; Colorado DWR (live). Access: CPW Fishing Atlas, COMaP, PAD-US. Regulations: CPW. Fly reports: local shops, summarized daily. Always confirm regulations and posted boundaries on the water.</p>`;
 }
 
@@ -896,11 +898,89 @@ async function fetchSeries(id) {
   const d = await fetchJSON(`https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?format=json&abbrev=${id.slice(4)}&parameter=DISCHRG&startDate=${ds}&fields=measDate,measValue&pageSize=5000`);
   return (d.ResultList || []).filter(r => r.measValue != null).map(r => [Date.parse(r.measDate + '-07:00'), r.measValue]);
 }
+/* ------------------------------------------------------------------ weather, water temperature, snowpack, stocking */
+const WMO = c => c == null ? '' : c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorms';
+const ymd = (d = now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// fresh forecast for one water (Open-Meteo); the twice-daily file is the fallback
 async function fetchWx(w) {
-  const p = w.mid.map(v => v.toFixed(4));
-  const pt = await fetchJSON(`https://api.weather.gov/points/${p[0]},${p[1]}`, {timeout: 12000});
-  const fc = await fetchJSON(pt.properties.forecast, {timeout: 12000});
-  return fc.properties.periods.slice(0, 6);
+  const q = new URLSearchParams({latitude: w.mid[0].toFixed(4), longitude: w.mid[1].toFixed(4), forecast_days: 4, timezone: 'America/Denver', temperature_unit: 'fahrenheit', wind_speed_unit: 'mph',
+    daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,weather_code', current: 'temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code'});
+  const r = await fetchJSON('https://api.open-meteo.com/v1/forecast?' + q, {timeout: 12000});
+  const d = r.daily, c = r.current || {};
+  return {dates: d.time, tx: d.temperature_2m_max, tn: d.temperature_2m_min, pp: d.precipitation_probability_max, ws: d.wind_speed_10m_max, wg: d.wind_gusts_10m_max, wc: d.weather_code,
+    cur: c.temperature_2m != null ? {t: c.temperature_2m, ws: c.wind_speed_10m, wg: c.wind_gusts_10m, wc: c.weather_code} : null, live: true};
+}
+function wxFor(w) {
+  if (S.wx[w.id]) return S.wx[w.id];
+  const x = S.wxd && S.wxd.w && S.wxd.w[w.id]; if (!x) return null;
+  return {dates: S.wxd.dates, tx: x.tx, tn: x.tn, pp: x.pp, ws: x.ws, wg: x.wg, wc: x.wc, cur: null, live: false, at: S.wxd.updated};
+}
+function wxHtml(w) {
+  const x = wxFor(w), t = ymd();
+  const link = `<a href="https://forecast.weather.gov/MapClick.php?lat=${w.mid[0]}&lon=${w.mid[1]}" target="_blank" rel="noopener">NWS forecast</a>`;
+  if (!x) return `<p class="src">${link}</p>`;
+  const days = x.dates.map((d, i) => ({d, i})).filter(o => o.d >= t).slice(0, 4);
+  if (!days.length) return `<p class="src">${link}</p>`;
+  const wd = d => d === t ? 'Today' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T12:00:00').getDay()];
+  const r = v => v == null ? '–' : Math.round(v);
+  const cards = days.map(({d, i}, k) => `<div><b>${wd(d)}</b>${r(x.tx[i])}° / ${r(x.tn[i])}°<br>${esc(WMO(x.wc[i]))}<br>Wind ${r(x.ws[i])} mph${x.wg[i] >= 25 ? `, gusts ${r(x.wg[i])}` : ''}${x.pp[i] >= 20 ? `<br>${x.pp[i]}% chance of ${x.tx[i] <= 36 ? 'snow' : 'rain'}` : ''}${k === 0 && x.cur ? `<br><i>Now ${r(x.cur.t)}°, wind ${r(x.cur.ws)} mph</i>` : ''}</div>`).join('');
+  const windy = days.slice(0, 2).find(({i}) => x.wg[i] >= 35);
+  const warn = windy ? `<p class="wxWarn">Windy ${wd(windy.d) === 'Today' ? 'today' : wd(windy.d)}: gusts to ${r(x.wg[windy.i])} mph. Casting gets hard; look for canyon stretches out of the wind${w.isLake ? ', and boats should stay off big water' : ''}.</p>` : '';
+  return `<div class="wxHead">Weather here</div><div class="wx">${cards}</div>${warn}<p class="src">Forecast: Open-Meteo${x.live ? '' : `, updated ${ago(Date.parse(x.at))}`} · ${link}</p>`;
+}
+// water temperature estimate when no gauge measures it
+function tempEst(w) {
+  if (w.isLake) return null;
+  if (/tailwater/i.test(w.type)) {
+    const f = 44 + 6 * Math.cos(2 * Math.PI * (doy() - 235) / 365);   // coldest ~Feb, warmest ~late Aug
+    return {f, est: true, how: 'Estimated: bottom-release dams keep tailwaters cold and steady, about 38–40°F in winter and 48–52°F in late summer. No gauge measures water temperature here.'};
+  }
+  const x = S.wxd && S.wxd.w && S.wxd.w[w.id]; if (!x) return null;
+  const i = S.wxd.dates.indexOf(ymd()); if (i < 0) return null;
+  const means = []; for (let k = Math.max(0, i - 4); k <= i; k++) if (x.tx[k] != null && x.tn[k] != null) means.push((x.tx[k] + x.tn[k]) / 2);
+  if (means.length < 3) return null;
+  const taF = means.reduce((a, b) => a + b, 0) / means.length, ta = (taF - 32) * 5 / 9;
+  // logistic air-to-stream relation (Mohseni et al.) tuned for Colorado mountain streams
+  let tc = 0.5 + (21 - 0.5) / (1 + Math.exp(0.2 * (12 - ta)));
+  if ([4, 5].includes(now().getMonth())) tc -= 2;   // snowmelt keeps runoff colder than the air suggests
+  tc = Math.max(0.3, tc);
+  return {f: tc * 9 / 5 + 32, est: true, how: `Estimated from the last five days of air temperature here (average ${Math.round(taF)}°F). No gauge measures water temperature on this stretch, so treat it as a rough guide.`};
+}
+// snowpack and runoff outlook
+const snowFor = w => (S.snow && S.snow.w && S.snow.w[w.id]) || null;
+function runoffHtml(w) {
+  const s = snowFor(w), m = now().getMonth(), tail = /tailwater/i.test(w.type);
+  if (!s || ([7, 8, 9].includes(m) && s.swe < .5)) return '';
+  const md = o => o ? `${MON3[o.month - 1]} ${o.day}` : null, pk = md(s.peak), mo = md(s.melt), pct = s.pct;
+  const size = pct == null ? '' : pct >= 120 ? 'above normal' : pct >= 90 ? 'about normal' : pct >= 70 ? 'below normal' : 'well below normal';
+  let t;
+  if ([3, 4, 5, 6].includes(m)) {
+    if (s.swe < .3) t = 'The snow at the nearby stations has melted out, so runoff is winding down. Flows should keep dropping and clearing.';
+    else if (s.d7 <= -.3) t = `Snow is melting: ${Math.abs(s.d7)} in. of snow water gone in the last week, ${s.swe} in. left. ${tail ? 'The reservoir catches most of it, so this tailwater stays clear, but dam releases can rise.' : `Expect high, off-color water until most of it is gone, usually around ${mo}.`}`;
+    else t = `The snow hasn't started melting much yet${pk ? ` (it usually peaks around ${pk})` : ''}. ${tail ? 'This tailwater stays fishable through runoff.' : 'Fish it now, before runoff starts.'}`;
+  } else {
+    t = tail ? `Snowpack is ${size} so far. Runoff can push dam releases up in May and June, but this tailwater usually stays fishable.`
+      : `Snowpack is ${size} so far. Freestones like this usually rise in late April or May and run high until the snow is mostly gone${mo ? ` (around ${mo} at the nearby stations)` : ''}.${pct >= 120 ? ' A big snow year usually means a longer, higher runoff.' : pct != null && pct < 70 ? ' A thin snowpack usually means a short runoff and low, warm water by late summer.' : ''}`;
+  }
+  return `<div class="snow"><b>Snowpack nearby: ${s.swe} in. of snow water${pct != null ? `, ${pct}% of normal for today` : ''}</b><p>${esc(t)}</p><p class="src">NRCS SNOTEL: ${esc(s.st.join(', '))} (closest ${Math.round(s.km * .621)} mi away)${S.snow.date ? ` · ${fmtDate(Date.parse(S.snow.date + 'T12:00:00'))}` : ''}</p></div>`;
+}
+// CPW stocking report
+const stockKey = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(reservoir|reservoirs|lakes?|state park|ponds?|res)\b/g, '').replace(/[^a-z]/g, '');
+const stockFor = w => { if (!S.stock || !w.isLake) return []; const k = stockKey(w.name); return k.length > 2 ? S.stock.items.filter(i => stockKey(i.name) === k) : []; };
+const stockRecent = w => stockFor(w).some(i => Date.now() - Date.parse(i.date + 'T12:00:00') < 45 * 864e5);
+function stockHtml(w) {
+  const it = stockFor(w); if (!it.length) return '';
+  const dates = [...new Set(it.map(i => i.date))].sort().reverse().map(d => fmtDate(Date.parse(d + 'T12:00:00')));
+  const link = it.find(i => i.link);
+  return `<div class="stock"><b>Stocked by CPW: ${esc(dates.join(', '))}</b><p>Catchable-size trout, about 10 in. Fresh stockers bite well for a week or two: try PowerBait, small spinners or a woolly bugger near the stocking area.</p><p class="src"><a href="${esc(S.stock.source)}" target="_blank" rel="noopener">CPW stocking report</a>${link ? ` · <a href="${esc(link.link)}" target="_blank" rel="noopener">CPW Fishing Atlas</a>` : ''}</p></div>`;
+}
+function stockOthers() {
+  if (!S.stock) return '';
+  const mine = new Set(S.lakes.flatMap(l => stockFor(l)).map(i => i.name + i.date));
+  const rest = S.stock.items.filter(i => !mine.has(i.name + i.date));
+  if (!rest.length) return '';
+  return `<h3 style="margin:18px 0 6px">Other waters on CPW's report</h3><ul class="stockList">${rest.map(i => `<li><b>${esc(i.name)}</b> <span class="sub">${esc(i.region)} · ${fmtDate(Date.parse(i.date + 'T12:00:00'))}</span>${i.link ? ` · <a href="${esc(i.link)}" target="_blank" rel="noopener">map</a>` : ''}</li>`).join('')}</ul>
+    <p class="src">From the <a href="${esc(S.stock.source)}" target="_blank" rel="noopener">CPW stocking report</a>, updated Fridays during the season. Dates are when CPW added the water to the report.</p>`;
 }
 function trend(series) {
   if (!series || series.length < 4) return null;
@@ -963,7 +1043,7 @@ function tips(w) {
   if (c === 'blown') { t.push('Above the safe wading range. Stay off the water or fish only soft edges from the bank. Tailwaters are the best bet during runoff.'); }
   if (c === 'high') t.push('Higher than ideal: fish soft edges, inside bends and seams behind structure. Go heavier (stonefly + worm or streamer) on 3x-4x.');
   if (c === 'low' || c === 'lowok') t.push('Low, clear water: lengthen leaders (10-12 ft), drop to 6x-7x, downsize flies, approach from downstream and keep a low profile.');
-  if (c === 'hot' || (tf && tf >= 66)) t.push(`Water is ${tf ? tf.toFixed(0) + '°F' : 'warm'}: fish dawn to late morning, land fish fast, keep them wet. Stop fishing trout at 70°F.`);
+  if (c === 'hot' || (tf && tf >= 66)) t.push(`Water is ${tf ? (w.temp.est ? 'probably about ' : '') + tf.toFixed(0) + '°F' : 'warm'}: fish dawn to late morning, land fish fast, keep them wet. Stop fishing trout at 70°F.`);
   if ((tf && tf < 40) || [11, 0, 1].includes(m)) t.push('Cold water: fish 10 am–3 pm when it warms, slow and deep in walking-speed runs. Midges rule; watch for rising fish in slick water mid-day.');
   if ([2, 3].includes(m)) t.push('Pre-runoff: cloudy afternoons bring BWOs; rainbows spawn. Fish eggs and nymphs below gravel redds, never on them.');
   if ([4, 5].includes(m) && !/tailwater/i.test(w.type)) t.push('Runoff season on freestones: if it\'s high and brown, head to a tailwater. As it drops and clears it can fish great.');
@@ -993,7 +1073,6 @@ function renderDetail() {
   const series = S.series[(f && f.est && f.ref && !fresh(S.live[w.gauge])) ? f.ref : w.gauge];
   const tr = trend(series);
   const closure = closureFor(w);
-  const wx = S.wx[w.id];
   let pctTxt = '';
   if (f && med && !f.typical) { const p = f.q / med; pctTxt = `${Math.round(p * 100)}% of normal for ${MONTHS[now().getMonth()]} ${now().getDate()}` + (pc ? ` (typical range ${fmtQ(pc[1])}–${fmtQ(pc[3])} cfs, ${st.n} yrs)` : ''); }
   const rv = w.rv, al = w.alerts || [];
@@ -1010,15 +1089,16 @@ function renderDetail() {
     ${w.f && w.flow ? '<div class="scaleCap">Flow only</div>' : ''}${scaleBar(w)}
     ${pctTxt ? `<div class="sub" style="margin-top:6px">${esc(pctTxt)}</div>` : ''}
     ${flowNote(w)}
-    <div class="facts"><div><b>${w.temp ? w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
+    <div class="facts"><div><b>${w.temp ? (w.temp.est ? '~' : '') + w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp${w.temp && w.temp.est ? ' (est.)' : ''}</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
     ${f && !f.typical ? sparkSVG(series, w) : ''}
     <p class="verdict">${esc(verdict)}</p>
     ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
     ${f && f.how ? `<p class="src">${esc(f.how)}</p>` : ''}
+    ${w.temp && w.temp.est ? `<p class="src">${esc(w.temp.how)}</p>` : ''}
     ${gStatus(w)}
     <p class="src">Gauge: <a href="${esc(meta.url || '#')}" target="_blank" rel="noopener">${esc(gName(w.gauge))}</a>${f && f.qual ? ' · ' + esc(f.qual) : ''}${f && f.stale ? ' · reading is old' : ''}</p>
-    ${wx ? `<div class="wx">${wx.map(p => `<div><b>${esc(p.name)}</b>${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.windSpeed)}<br>${esc(p.shortForecast)}</div>`).join('')}</div>` : ''}
-    <p class="src">${wx ? 'Forecast: National Weather Service · ' : ''}<a href="https://forecast.weather.gov/MapClick.php?lat=${w.mid[0]}&lon=${w.mid[1]}" target="_blank" rel="noopener">${wx ? 'full forecast' : 'NWS forecast for this spot'}</a></p>
+    ${runoffHtml(w)}
+    ${wxHtml(w)}
   </div>
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
   <div id="tabBody">${tabFor(S.tab, w)}</div>`;
@@ -1196,7 +1276,7 @@ function lakeVerdict(w) {
   return {spring: 'Open water. The weeks after ice-off are prime on most lakes, with fish cruising the shallows.', summer: 'Open water. Fish early and late; go deeper at midday.', fall: 'Open water. Fish move shallow and feed as the water cools.'}[w.season] || '';
 }
 function renderLake(w) {
-  const c = w.c, rv = w.rv, al = w.alerts || [], wx = S.wx[w.id], b = band(w.el);
+  const c = w.c, rv = w.rv, al = w.alerts || [], b = band(w.el);
   const iceSeason = ['ice', 'freeze', 'thaw'].includes(w.season);
   const tabs = [['flies', 'Tactics'], ['fish', 'Species'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1211,8 +1291,8 @@ function renderLake(w) {
     <p class="src">Typical ice season at ${w.el ? w.el.toLocaleString() + ' ft' : 'this elevation'}: ${esc(ICEWIN[b])}. This is a typical window for the elevation, not a live ice report.</p>
     ${iceSeason && !w.noIce && w.kind !== 'alpine' ? `<div class="warn"><b>Ice safety (CPW rule of thumb):</b> 2 in. or less, stay off · 4 in. of good, clear ice for one person on foot · 6 in. for a snowmobile or ATV. Ice varies across a lake: drill test holes as you go and stay away from inlets, outlets, springs and pressure ridges. <a href="https://cpw.state.co.us/icefishingsafety" target="_blank" rel="noopener">CPW ice safety</a></div>` : ''}
     ${storageHtml(w)}
-    ${wx ? `<div class="wx">${wx.map(p => `<div><b>${esc(p.name)}</b>${esc(p.temperature)}°${esc(p.temperatureUnit)} · ${esc(p.windSpeed)}<br>${esc(p.shortForecast)}</div>`).join('')}</div>` : ''}
-    <p class="src">${wx ? 'Forecast: National Weather Service · ' : ''}<a href="https://forecast.weather.gov/MapClick.php?lat=${w.mid[0]}&lon=${w.mid[1]}" target="_blank" rel="noopener">${wx ? 'full forecast' : 'NWS forecast for this spot'}</a></p>
+    ${stockHtml(w)}
+    ${wxHtml(w)}
   </div>
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
   <div id="tabBody">${tabFor(S.tab, w)}</div>`;
