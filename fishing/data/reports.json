@@ -1,8 +1,21 @@
 {
-  "updated": "2026-12-19T05:59:34-07:00",
+  "updated": "2026-12-20T06:03:45-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
+      {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-deckers",
+        "summary": "Flows climbed from about 90 to roughly 118 cfs below Brush Creek, near the seasonal median. Work deeper runs and soft seams in the warmest hours with small midges and emergers; fish dries only to actual risers and stay off spawning gravel.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Mercury RS2 #20-24",
+          "Juju Baetis #20-22",
+          "Top Secret Midge #20-22"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-08",
         "source": "Blue Quill Angler",
@@ -10,24 +23,22 @@
         "summary": "Flows came up to roughly 127 cfs by Dec 10, an improvement over November's shallow water, giving fish more winter habitat. Expect sporadic midge hatches.",
         "flies": [],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Golden Fly Shop",
-        "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
-        "summary": "Very low releases from Cheesman, but still fishable. Small nymphs behind a jig, midge larvae and eggs work best; watch for midday midge hatches. Long drifts, fine tippet and tiny flies needed.",
-        "flies": [
-          "Tungsten Zebra Midge",
-          "Mercury Midge",
-          "Juan's Irish Ale Midge",
-          "Sunny Side Up egg",
-          "Morgan's Para-Midge"
-        ],
-        "verdict": "fair",
-        "rating": "3/5"
       }
     ],
     "cheesman-canyon": [
+      {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler (Deckers report, just downstream)",
+        "url": "https://bluequillangler.com/pages/river-page-deckers",
+        "summary": "Deckers report notes about 105 cfs leaving Cheesman (guide figure) and roughly 118 cfs downstream after a bump. Midge-focused nymphing in deeper water during midday; avoid spawning redds.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Mercury RS2 #20-24",
+          "Juju Baetis #20-22",
+          "Griffith Gnat #20-24"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-08",
         "source": "Blue Quill Angler (Deckers report, just downstream)",
@@ -35,21 +46,6 @@
         "summary": "Blue Quill's Deckers report had flows near 127 cfs on Dec 10, up from November's skinny water, with sporadic midge hatches. Cheesman runs on the same dam releases.",
         "flies": [],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Golden Fly Shop (Deckers report, notes Cheesman releases)",
-        "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
-        "summary": "Shop's South Platte report notes low releases at Cheesman; water is very low but fishable. Tiny midges, jigged nymphs and eggs with careful drifts.",
-        "flies": [
-          "Tungsten Zebra Midge",
-          "Mercury Midge",
-          "Black Beauty",
-          "Otter's Embryo Egg",
-          "Griffith's Gnat"
-        ],
-        "verdict": "fair",
-        "rating": "3/5"
       }
     ],
     "dream-stream": [
@@ -107,6 +103,20 @@
     ],
     "roaring-fork-upper": [
       {
+        "date": "2026-12-14",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+        "summary": "Upper river near 115 cfs and clear, rated 7/10. Trout hold in the fastest, best-oxygenated water; small BWO and midge hatches morning and evening, plus tiny flashy nymphs in deeper runs.",
+        "flies": [
+          "Fly Formerly Known As Prince #14-16",
+          "Sparkle Dun #22-24",
+          "Birchell's Hatching Midge #20",
+          "BLM #18-20"
+        ],
+        "verdict": "fair",
+        "rating": "7/10"
+      },
+      {
         "date": "2026-12-07",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
@@ -119,18 +129,22 @@
         ],
         "verdict": "fair",
         "rating": "7/10"
-      },
-      {
-        "date": "2026-11-23",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 115 cfs below Maroon Creek and clear, rated 7/10. The shop says low flows make the river more technical; BWOs, golden stoneflies and midges are present.",
-        "flies": [],
-        "verdict": "fair",
-        "rating": "7/10"
       }
     ],
     "ark-salida": [
+      {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-arkansas-middle",
+        "summary": "Middle Arkansas near 271 cfs at Salida after low readings earlier in the week. Expect near-freezing water, morning slush and shelf ice; fish sunny, lower stretches midday, focusing on deep runs and soft seams.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Juju Baetis #20-22",
+          "Golden stonefly nymph",
+          "Jigged CDC Pheasant Tail"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-15",
         "source": "ArkAnglers (via Orvis)",
@@ -143,14 +157,6 @@
           "Beadhead Caddis Larva #14-16"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-03",
-        "source": "Cutthroat Anglers",
-        "url": "https://fishcolorado.com/pages/arkansas-salida",
-        "summary": "About 215-226 cfs near Salida with good clarity. The shop reports the Ark near Salida is fishing great and usually stays productive through winter.",
-        "flies": [],
-        "verdict": "good"
       }
     ],
     "ark-pueblo": [
@@ -244,6 +250,19 @@
     ],
     "williams-fork": [
       {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-williams-fork",
+        "summary": "Releases below the reservoir rose from about 32 to 40 cfs, still under half the seasonal median. Shop and guide both suggest resting the river since ice and low water squeeze trout into little holding water; anyone going should fish slow, deep pools.",
+        "flies": [
+          "Jujubaetis #20-22",
+          "Mercury Pheasant Tail #18-20",
+          "Mercury Midge #20-22",
+          "Sparkle Wing RS2 #20-22"
+        ],
+        "verdict": "avoid"
+      },
+      {
         "date": "2026-12-01",
         "source": "Cutthroat Anglers: December outlook",
         "url": "https://fishcolorado.com/blogs/cutthroat-anglers-blog/fishing-outlook-december",
@@ -328,6 +347,14 @@
     ],
     "bear-creek": [
       {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-bear-creek",
+        "summary": "Around 14 cfs at Morrison (12/15 reading) with heavy ice and little open water. The shop asks anglers to give Bear Creek a rest until flows and connected habitat improve, and to leave shelf ice, gravel and refuge pools undisturbed.",
+        "flies": [],
+        "verdict": "avoid"
+      },
+      {
         "date": "2026-12-16",
         "source": "Front Range Anglers",
         "url": "https://frontrangeanglers.com/pages/bear-creek",
@@ -335,15 +362,6 @@
         "flies": [],
         "verdict": "poor",
         "rating": "2/5"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Golden Fly Shop",
-        "url": "https://www.goldenflyshop.com/river-report/bear-creek-morrison/",
-        "summary": "Rated 0/5. Water temperatures are back to safe levels, but after a hard year for the creek the shop asks anglers to fish somewhere else so the trout can recover.",
-        "flies": [],
-        "verdict": "avoid",
-        "rating": "0/5"
       }
     ],
     "clear-creek": [
@@ -461,6 +479,20 @@
     "big-thompson": [
       {
         "date": "2026-12-16",
+        "source": "Front Range Anglers",
+        "url": "https://frontrangeanglers.com/pages/big-thompson-river",
+        "summary": "About 19 cfs, lightly stained, water mid-30s. Most of the canyon is iced over; best bets are toward Loveland and near Estes Park. Expect small midge and nymph fishing. Guide rating 4/5.",
+        "flies": [
+          "Juju Baetis",
+          "RS-2",
+          "Zebra Midge",
+          "Griffith's Gnat"
+        ],
+        "verdict": "fair",
+        "rating": "4/5"
+      },
+      {
+        "date": "2026-12-16",
         "source": "Sunrise Anglers (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
         "summary": "Browns are done spawning. Below Lake Estes, midges, egg patterns, small scuds and soft hackles are working, with an occasional BWO hatch. The tailrace right below the dam holds the most fish but draws a crowd.",
@@ -487,6 +519,19 @@
     ],
     "ark-browns": [
       {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-arkansas-middle",
+        "summary": "Middle Arkansas near 271 cfs at Salida after low readings earlier in the week. Expect near-freezing water, morning slush and shelf ice; fish sunny, lower stretches midday, focusing on deep runs and soft seams.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Juju Baetis #20-22",
+          "Golden stonefly nymph",
+          "Jigged CDC Pheasant Tail"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-15",
         "source": "ArkAnglers (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/arkansas-river",
@@ -498,22 +543,22 @@
           "Beadhead Caddis Larva #14-16"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-11-24",
-        "source": "ArkAnglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/arkansas-river",
-        "summary": "Conditions rated excellent: clear water and mild weather. Fish feed best in sunny, slower water from about 10 am to 4 pm, and the middle and lower river fish best.",
-        "flies": [
-          "Black Beauty #18-20",
-          "Zebra Midge #16-20",
-          "Biot Epoxy Stone #8-14",
-          "Beadhead caddis larva #14-16"
-        ],
-        "verdict": "good"
       }
     ],
     "ark-granite-bv": [
+      {
+        "date": "2026-12-18",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-arkansas-middle",
+        "summary": "Middle Arkansas near 271 cfs at Salida after low readings earlier in the week. Expect near-freezing water, morning slush and shelf ice; fish sunny, lower stretches midday, focusing on deep runs and soft seams.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Juju Baetis #20-22",
+          "Golden stonefly nymph",
+          "Jigged CDC Pheasant Tail"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-11-24",
         "source": "ArkAnglers (via Orvis)",
@@ -648,6 +693,20 @@
     ],
     "roaring-fork-basalt": [
       {
+        "date": "2026-12-14",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+        "summary": "About 245 cfs at Basalt, clear, rated 7/10. Small worm and egg patterns trailed by a bright nymph are working; fish are spread through riffles and tailouts, so use short rigs at this low water.",
+        "flies": [
+          "Fly Formerly Known As Prince #14-16",
+          "TH 20 Incher #20-22",
+          "Buckskin #16-18",
+          "BLM #18-20"
+        ],
+        "verdict": "fair",
+        "rating": "7/10"
+      },
+      {
         "date": "2026-12-07",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
@@ -663,6 +722,20 @@
       }
     ],
     "roaring-fork-glenwood": [
+      {
+        "date": "2026-12-14",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+        "summary": "About 561 cfs at Glenwood, rated 6/10. Mostly indicator nymphing: stonefly nymphs over small baetis or midge droppers run deep through the middle, with a hopper-dropper along shelves.",
+        "flies": [
+          "TH 20 Incher #20-22",
+          "BLM #18-20",
+          "Tungsten Cone Head Woolly Bugger #4-8",
+          "Buckskin #16-18"
+        ],
+        "verdict": "fair",
+        "rating": "6/10"
+      },
       {
         "date": "2026-12-07",
         "source": "Taylor Creek Fly Shops (via Orvis)",
@@ -780,6 +853,19 @@
       }
     ],
     "uncompahgre-pcp": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://www.edsflyshop.com/fishing-reports/",
+        "summary": "Paco Chu Puk tailwater holding near 141 cfs and fishing slowly in the cold; the Montrose town reach (about 139 cfs, 42°F) is called the easiest winter option, with shelf ice on shaded banks.",
+        "flies": [
+          "Tungsten Zebra Midge #18-22",
+          "Juan's Ale Midge #16-20",
+          "Juan's Sniper #20-24",
+          "RS2 #18-22"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-07",
         "source": "Montrose Anglers (via Orvis)",
@@ -943,6 +1029,43 @@
         "summary": "Shop says Big Creek has capped over with ice; call the shop for current jig and fly suggestions.",
         "flies": [],
         "ice": "3-5 in. reported 12/15"
+      }
+    ],
+    "blue-mesa-res": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://www.edsflyshop.com/fishing-reports/",
+        "summary": "Boat ramps are closed for the season, so it is shore fishing only. Wind can turn the day quickly; work points, rocky shorelines and inlets with leech and baitfish patterns on a sink-tip line.",
+        "flies": [
+          "Leech pattern",
+          "Baitfish streamer"
+        ]
+      }
+    ],
+    "green-mountain-res": [
+      {
+        "date": "2026-12-11",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Frozen at the inlet end, and a guide saw anglers ice fishing there. Shop suggests tube jigs, paddle tails and spoons, and reminds anglers to look for at least 4 in. of ice and carry a spud bar and picks.",
+        "flies": [
+          "Tube jig 2.75-4 in.",
+          "Paddle-tail swimbait",
+          "Spoon",
+          "Jake's Tube 2.75 in."
+        ],
+        "ice": "12/11: frozen at the inlet; no thickness reported"
+      }
+    ],
+    "twin-lakes": [
+      {
+        "date": "2026-12-11",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Upper lake is starting to ice over while the lower lake remains open water. No fishing details given yet.",
+        "flies": [],
+        "ice": "12/11: upper lake forming ice, lower lake open; no thickness reported"
       }
     ]
   }
