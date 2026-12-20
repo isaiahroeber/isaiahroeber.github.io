@@ -1,0 +1,10 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>cors test</title><pre id=o></pre><script>
+const U={
+ meteo:'https://api.open-meteo.com/v1/forecast?latitude=39.74&longitude=-105.34&daily=temperature_2m_max,temperature_2m_min&past_days=3&forecast_days=2&timezone=America%2FDenver&temperature_unit=fahrenheit',
+ snotel:'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=335:CO:SNTL&elements=WTEQ&duration=DAILY&beginDate=2026-12-15&endDate=2026-12-19&centralTendencyType=MEDIAN',
+ snotelStations:'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=*:CO:SNTL&returnForecastPointMetadata=false&returnReservoirMetadata=false&returnStationElements=false',
+ nws:'https://api.weather.gov/points/39.74,-105.34'
+};
+const o=document.getElementById('o');
+for(const [k,u] of Object.entries(U)){fetch(u).then(r=>r.text().then(t=>o.textContent+=k+': OK '+r.status+' '+t.length+' '+t.slice(0,160).replace(/\s+/g,' ')+'\n')).catch(e=>o.textContent+=k+': FAIL '+e+'\n')}
+</script>
