@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T06:03:45-07:00",
+  "updated": "2026-12-21T05:58:42-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -506,6 +506,20 @@
     ],
     "poudre": [
       {
+        "date": "2026-12-20",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
+        "summary": "Upper canyon has frozen over, so trout are in the lower stretches; canyon mouth about 71 cfs. Target slower, deeper runs with small midge nymphs, adding BWOs on milder days. Gateway Natural Area has more open water in cold spells.",
+        "flies": [
+          "Ext. Body BWO #18",
+          "Q's Split Flag Adams #18",
+          "Frenchie #18",
+          "Two Bit Hooker (purple) #16",
+          "Tung Rainbow Warrior #20"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-14",
         "source": "Sunrise Anglers (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/cache-la-poudre",
@@ -560,20 +574,33 @@
         "verdict": "fair"
       },
       {
-        "date": "2026-11-24",
+        "date": "2026-12-15",
         "source": "ArkAnglers (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/arkansas-river",
-        "summary": "Clear upper river, but it runs colder than the water downstream, so the daily feeding window is shorter; sunny, slower runs beat shaded ones.",
+        "summary": "Icy flows after cold nights, and water above Buena Vista may be tough. Nymph sunny spots from about 10 am to 3 pm once slush clears; shaded banks are icing. Much colder weather is forecast from Dec 22.",
         "flies": [
           "Black Beauty #18-20",
           "Zebra Midge #16-20",
           "Biot Epoxy Stone #8-14",
-          "Beadhead caddis larva #14-16"
+          "Beadhead Caddis Larva #14-16"
         ],
         "verdict": "fair"
       }
     ],
     "ark-leadville": [
+      {
+        "date": "2026-12-15",
+        "source": "ArkAnglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/arkansas-river",
+        "summary": "Single-digit nights may make the river above Buena Vista tough. The shop favors the middle and lower river, from about 10 am to 3 pm once slush clears. Much colder weather is forecast from Dec 22.",
+        "flies": [
+          "Black Beauty #18-20",
+          "Zebra Midge #16-20",
+          "Biot Epoxy Stone #8-14",
+          "Beadhead Caddis Larva #14-16"
+        ],
+        "verdict": "poor"
+      },
       {
         "date": "2026-11-24",
         "source": "ArkAnglers (via Orvis)",
@@ -665,15 +692,19 @@
         "verdict": "fair"
       },
       {
-        "date": "2026-11-24",
-        "source": "Sunrise Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
-        "summary": "Entering winter; the canyon was expected to start freezing. Pick sunny days and nymph or fish small dries in the pockets.",
+        "date": "2026-12-16",
+        "source": "Front Range Anglers",
+        "url": "https://frontrangeanglers.com/pages/boulder-creek",
+        "summary": "Low and clear at about 30 cfs near Orodell (ice-affected), water in the mid 30s. The creek is mostly frozen west of Boulder, so stick to the in-town water. Midges are the main hatch. Guide rating 3/5.",
         "flies": [
-          "BWO Parachute #18",
-          "Griffith's Gnat #18",
-          "RS2 #18-20"
-        ]
+          "Zebra Midge",
+          "Juju Baetis",
+          "Black Beauty",
+          "RS-2",
+          "Griffith's Gnat"
+        ],
+        "verdict": "fair",
+        "rating": "3/5"
       }
     ],
     "colorado-pumphouse": [
@@ -1066,6 +1097,218 @@
         "summary": "Upper lake is starting to ice over while the lower lake remains open water. No fishing details given yet.",
         "flies": [],
         "ice": "12/11: upper lake forming ice, lower lake open; no thickness reported"
+      }
+    ],
+    "poudre-fort-collins": [
+      {
+        "date": "2026-12-20",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
+        "summary": "About 46 cfs in Fort Collins. The shop points to the town water as a more open option on colder days. Fish small midges in slow, deep runs; try a small dry with an emerger behind it for risers. Colder weather is coming.",
+        "flies": [
+          "Ext. Body BWO #18",
+          "Q's Split Flag Adams #18",
+          "Frenchie #18",
+          "Two Bit Hooker (purple) #16",
+          "Tung Rainbow Warrior #20"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "colorado-glenwood": [
+      {
+        "date": "2026-12-15",
+        "source": "Roaring Fork Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river-lower-colorado",
+        "summary": "Report covers Dotsero to Rifle. Typical winter pattern: cloudy or snowy days run warmer than bright ones. Fish the middle of overcast days, drifting small midge and mayfly nymphs along the bottom of slow, deep pools.",
+        "flies": [
+          "Bead Head Barr Emerger BWO #18-20",
+          "Soft Hackle Pheasant Tail #18-20",
+          "TH 20 Incher #10-12",
+          "Woolly Bugger #8-10",
+          "Pat's Rubber Legs #10-12"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "colorado-glenwood-canyon": [
+      {
+        "date": "2026-12-15",
+        "source": "Roaring Fork Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river-lower-colorado",
+        "summary": "Report covers Dotsero to Rifle. Typical winter pattern: cloudy or snowy days run warmer than bright ones. Fish the middle of overcast days, drifting small midge and mayfly nymphs along the bottom of slow, deep pools.",
+        "flies": [
+          "Bead Head Barr Emerger BWO #18-20",
+          "Soft Hackle Pheasant Tail #18-20",
+          "TH 20 Incher #10-12",
+          "Woolly Bugger #8-10",
+          "Pat's Rubber Legs #10-12"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "colorado-silt-debeque": [
+      {
+        "date": "2026-12-15",
+        "source": "Roaring Fork Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river-lower-colorado",
+        "summary": "Report covers Dotsero to Rifle. Typical winter pattern: cloudy or snowy days run warmer than bright ones. Fish the middle of overcast days, drifting small midge and mayfly nymphs along the bottom of slow, deep pools.",
+        "flies": [
+          "Bead Head Barr Emerger BWO #18-20",
+          "Soft Hackle Pheasant Tail #18-20",
+          "TH 20 Incher #10-12",
+          "Woolly Bugger #8-10",
+          "Pat's Rubber Legs #10-12"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "colorado-statebridge": [
+      {
+        "date": "2026-11-23",
+        "source": "Fly Fishing Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river-middle-colorado",
+        "summary": "Thanksgiving-week report, so conditions have likely turned colder since. Flows were low, roughly 150-300 cfs above Dotsero, and the shop rated wade fishing very good, especially from late morning on.",
+        "flies": [
+          "Zebra Midge #18-22",
+          "Barr's Emerger #16-20",
+          "Sparkle Dun #18-22",
+          "Egg #10-18"
+        ]
+      }
+    ],
+    "san-miguel": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/fishing-reports",
+        "summary": "Low and cold at about 97 cfs, with ice affecting the gauge and shelf ice along the river. Wild trout; the shop lists it as catch and release. Small nymphs and midges.",
+        "flies": [
+          "RS2 #18-22",
+          "Tungsten Zebra Midge #18-22",
+          "Parachute Adams #16-20",
+          "Flashback Pheasant Tail #16-18"
+        ],
+        "verdict": "fair"
+      },
+      {
+        "date": "2026-12-07",
+        "source": "RIGS Fly Shop (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/san-miguel-river",
+        "summary": "Excellent clarity and flows near normal for the season. Trout are in winter mode; look for sunny stretches and slower, deeper pools from late morning into early afternoon, using small midges, BWOs and worms.",
+        "flies": [
+          "Vernille San Juan Worm",
+          "I Can See It Midge",
+          "Tungsten Twisted Tactical May",
+          "TH Duracell Jig"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "gunnison-pleasure-park": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "Walk-and-wade water is cold with shelf ice on the edges. Fish the middle of the day, slowly and near the bottom. The North Fork gauge has been iced since Dec 12, so its flow is unknown.",
+        "flies": [
+          "Tungsten Zebra Midge #18-22",
+          "Beadhead Epoxyback #14-18",
+          "Flashback Pheasant Tail #14-18",
+          "RS2 #18-22",
+          "Beadhead Hare's Ear #12-16"
+        ],
+        "verdict": "fair"
+      },
+      {
+        "date": "2026-12-07",
+        "source": "RIGS Fly Shop (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/lower-gunnison-river",
+        "summary": "Clarity remains good. Trout are in winter feeding mode, browns have finished with their redds, and some midges show in the afternoon.",
+        "flies": [
+          "TH Duracell Jig",
+          "Tactical TH Hot Spot Nymph"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "gunnison-dominguez": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "About 390 cfs at Delta and 35°F at noon, the coldest water in the shop's report. It expects sluggish fish and suggests the Gorge or the Uncompahgre instead.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "uncompahgre-montrose-delta": [
+      {
+        "date": "2026-12-16",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/uncompahgre-river-fishing-report",
+        "summary": "Montrose town water is steady near 139 cfs and reached 42°F at noon. The shop considers it the simplest winter water to fit into a day; watch for shelf ice on shaded banks.",
+        "flies": [
+          "Flexi Girdle Bug #8-12",
+          "Beadhead 20 Incher #8-12",
+          "Flashback Pheasant Tail #14-18",
+          "Beadhead Hare's Ear #12-16",
+          "Tungsten Zebra Midge #16-20"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "animas-lower": [
+      {
+        "date": "2026-12-14",
+        "source": "Heads Up Flyfishing (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/animas-river",
+        "summary": "River-wide report, not specific to this reach. Rain has ended and the water is starting to clear, with improvement expected. Fish are slow in the cold; nymph from midday to mid-afternoon.",
+        "flies": [
+          "Tunghead Prince #16",
+          "Flashback Baetis Nymph #18",
+          "Soft Hackle Pheasant Tail #18",
+          "Grey foam wing emerger #18"
+        ]
+      }
+    ],
+    "animas-upper": [
+      {
+        "date": "2026-12-14",
+        "source": "Heads Up Flyfishing (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/animas-river",
+        "summary": "River-wide report, not specific to this reach. Rain has ended and the water is starting to clear, with improvement expected. Fish are slow in the cold; nymph from midday to mid-afternoon.",
+        "flies": [
+          "Tunghead Prince #16",
+          "Flashback Baetis Nymph #18",
+          "Soft Hackle Pheasant Tail #18",
+          "Grey foam wing emerger #18"
+        ]
+      }
+    ],
+    "rio-grande-upper": [
+      {
+        "date": "2026-12-01",
+        "source": "Duranglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/rio-grande-headwaters-to-del-norte",
+        "summary": "Slightly high for the season with water near 39°F. Trout were moving into deeper winter holds, and the shop expected the river to start freezing soon.",
+        "flies": [
+          "Pat's Rubberlegs #6-10",
+          "RS2 #16-20",
+          "Rainbow Warrior #18-22",
+          "San Juan Worm #12-16"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "cowdrey-lake": [
+      {
+        "date": "2026-12-15",
+        "source": "North Park Anglers",
+        "url": "https://northparkanglers.com/fishing-report/",
+        "summary": "Ice fishing season is underway in North Park, with early and late in the day best. The shop advises going on foot with a spud bar and keeping snowmobiles, ATVs and trucks off the ice.",
+        "flies": [],
+        "ice": "About 6 in. depending on spot, reported 12/15; shop does not recommend vehicles or snowmobiles"
       }
     ]
   }
