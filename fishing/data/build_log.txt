@@ -1,0 +1,282 @@
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/build.py:348: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  spot_pts = [(s, transform(to_m, Point(s['ll'][1], s['ll'][0]))) for s in spots]
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/build.py:189: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  lm = transform(to_m, line)
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/build.py:234: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  pm = transform(to_m, poly).buffer(25)  # 25 m tolerance: river centerline vs. boundary along bank
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/build.py:248: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  ll = transform(to_ll, part)
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/build.py:284: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(to_m, shape(f['geometry']))
+spots 1287 (not written: --only build)
+ramps 219
+gold lines 19
+colorado-statebridge     NHD    46.4 mi  public  28.8  regs 1  spots 3  snap 78/43 m  44s
+colorado-glenwood-canyon NHD    17.5 mi  public  13.3  regs 1  spots 0  snap 43/300 m  56s
+colorado-silt-debeque    NHD    40.6 mi  public   2.4  regs 2  spots 4  snap 452/391 m  10s
+colorado-debeque-canyon  NHD    22.7 mi  public   7.3  regs 1  spots 3  snap 391/697 m  7s
+colorado-grand-junction  NHD    24.5 mi  public   7.5  regs 1  spots 10  snap 2472/1407 m  9s
+colorado-ruby-horsethief NHD    19.7 mi  public  18.9  regs 1  spots 1  snap 1407/2243 m  17s
+gunnison-pleasure-park   NHD    17.5 mi  public   7.0  regs 2  spots 2  snap 74/1005 m  6s
+gunnison-dominguez       NHD    56.7 mi  public  34.6  regs 1  spots 1  snap 1005/1602 m  27s
+north-fork-gunnison      NHD    17.8 mi  public   2.3  regs 2  spots 0  snap 838/345 m  7s
+uncompahgre-montrose-delta NHD    28.5 mi  public   0.9  regs 3  spots 3  snap 651/479 m  6s
+san-miguel               NHD    10.5 mi  public   9.6  regs 0  spots 0  snap 131/2712 m  5s
+dolores-upper            NHD    39.4 mi  public  12.9  regs 1  spots 2  snap 284/43 m  13s
+dolores-slickrock        NHD    48.3 mi  public  38.8  regs 1  spots 0  snap 42/10 m  4s
+animas-upper             NHD    19.2 mi  public   0.4  regs 1  spots 0  snap 113/341 m  6s
+animas-lower             NHD    20.1 mi  public   0.0  regs 2  spots 0  snap 75/2079 m  5s
+piedra                   NHD    17.0 mi  public   1.6  regs 1  spots 0  snap 152/814 m  6s
+los-pinos                NHD    14.1 mi  public   0.3  regs 1  spots 0  snap 734/508 m  6s
+rio-grande-upper         NHD    31.3 mi  public  14.6  regs 1  spots 1  snap 23/44 m  9s
+south-fork-rio-grande    NHD    13.3 mi  public   8.8  regs 0  spots 1  snap 1685/31 m  8s
+rio-grande-valley        NHD    59.4 mi  public  13.8  regs 1  spots 3  snap 437/803 m  16s
+yampa-milner-craig       NHD    42.3 mi  public   9.0  regs 1  spots 3  snap 379/555 m  8s
+yampa-craig-maybell      NHD    39.2 mi  public  12.7  regs 2  spots 2  snap 555/1626 m  23s
+white-meeker-rangely     NHD    60.4 mi  public  25.7  regs 1  spots 2  snap 31/4784 m  29s
+eagle-minturn            NHD     6.8 mi  public   4.2  regs 1  spots 2  snap 202/39 m  16s
+michigan-river           NHD    35.7 mi  public   6.1  regs 1  spots 3  snap 258/1149 m  23s
+poudre-fort-collins      NHD    17.2 mi  public   8.7  regs 0  spots 13  snap 19/31 m  7s
+st-vrain-lyons           NHD    11.4 mi  public   2.4  regs 1  spots 11  snap 608/209 m  6s
+south-platte-denver      NHD    21.4 mi  public  10.4  regs 2  spots 16  snap 373/47 m  13s
+south-platte-plains      NHD    50.9 mi  public   3.9  regs 0  spots 0  snap 1850/352 m  7s
+south-platte-sterling    NHD    48.0 mi  public  19.2  regs 0  spots 4  snap 352/1810 m  5s
+ark-royal-gorge          NHD     8.4 mi  public   4.4  regs 0  spots 1  snap 60/325 m  6s
+ark-canon-florence       NHD    15.7 mi  public   1.8  regs 0  spots 8  snap 325/2051 m  7s
+ark-plains               NHD    83.3 mi  public   3.9  regs 0  spots 7  snap 39/288 m  23s
+purgatoire-trinidad      NHD     3.2 mi  public   0.1  regs 0  spots 2  snap 579/398 m  3s
+waters 91
+gauges 92
+  stats USGS-07097000 47 yrs
+  stats USGS-06617100 27 yrs
+  stats USGS-06759910 6 yrs
+  no stats USGS-06694920
+  no stats USGS-06707501
+  stats USGS-08223000 74 yrs
+  stats USGS-08213500 89 yrs
+  stats USGS-08219500 82 yrs
+  stats USGS-06711565 43 yrs
+  stats USGS-06725450 39 yrs
+  stats USGS-06752260 51 yrs
+  stats USGS-06759500 40 yrs
+  stats USGS-07109500 75 yrs
+  stats USGS-07124410 50 yrs
+  stats USGS-09064600 37 yrs
+  stats USGS-09070500 86 yrs
+  stats USGS-09092570 3 yrs
+  stats USGS-09095500 93 yrs
+  stats USGS-09136100 17 yrs
+  stats USGS-09144250 51 yrs
+  stats USGS-09149500 88 yrs
+  stats USGS-09152500 118 yrs
+  stats USGS-09163500 75 yrs
+  stats USGS-09166500 116 yrs
+  stats USGS-09169500 60 yrs
+  stats USGS-09172500 90 yrs
+  stats USGS-09244490 22 yrs
+  stats USGS-09251000 110 yrs
+  stats USGS-09304800 65 yrs
+  stats USGS-09349800 64 yrs
+  stats USGS-09353800 27 yrs
+  stats USGS-09362520 19 yrs
+stats files 83
+DWR:ARKCANCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 325.0] fall 427.6 yrs 21 median-Dec18 (usgs)
+DWR:ARKGRNCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-16', 244.0] fall 194.1 yrs 21 median-Dec18 (usgs)
+DWR:ARKPORCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 278.0] fall 465.6 yrs 21 median-Dec18 (usgs)
+DWR:ARKPUECO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 65.4] fall 74.3 yrs 21 median-Dec18 (usgs)
+DWR:ARKSALCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 282.0] fall 331.7 yrs 21 median-Dec18 (usgs)
+DWR:ARKWELCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 270.0] fall 392.6 yrs 21 median-Dec18 (usgs)
+DWR:BCRMORCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 10.2] fall 12.7 yrs 21 median-Dec18 (usgs)
+DWR:BOCMIDCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 3.7] fall 7.2 yrs 21 median-Dec18 (usgs)
+DWR:BTBLESCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 15.5] fall 22.6 yrs 21 median-Dec18 (usgs)
+DWR:CLAFTCCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 83.9] fall 47.9 yrs 21 median-Dec18 (usgs)
+DWR:CONMOGCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 74.8] fall 50.3 yrs 21 median-Dec18 (usgs)
+DWR:CRYDOWCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 93.6] fall 82.8 yrs 20 median-Dec18 77.0
+DWR:DOLBMCCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 5.0] fall 27.7 yrs 21 median-Dec18 28.0
+DWR:MFKSTMCO season [5, 6, 7, 8, 9] last ['2026-10-21', 14.9] fall 26.7 yrs 21 median-Dec18 None
+DWR:MICWLDCO season [5, 6, 7, 8, 9, 10] last ['2026-11-04', 11.4] fall 13.5 yrs 20 median-Dec18 (usgs)
+DWR:NSVBBRCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 12.4] fall 19.5 yrs 14 median-Dec18 20.0
+DWR:PLABAICO season [4, 5, 6, 7, 8, 9, 10] last ['2026-11-10', 70.7] fall 108.6 yrs 21 median-Dec18 90.0
+DWR:PLABALCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 6.1] fall 270.6 yrs 21 median-Dec18 (usgs)
+DWR:PLACHECO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 114.0] fall 125.3 yrs 21 median-Dec18 (usgs)
+DWR:PLAGEOCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 80.3] fall 70.0 yrs 21 median-Dec18 (usgs)
+DWR:PLAGRACO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 79.6] fall 40.6 yrs 21 median-Dec18 53.0
+DWR:PLAHARCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 74.4] fall 78.0 yrs 21 median-Dec18 (usgs)
+DWR:PLASPICO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-14', 16.7] fall 21.7 yrs 21 median-Dec18 25.0
+DWR:PLASPLCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 215.0] fall 205.0 yrs 21 median-Dec18 (usgs)
+DWR:PLASTRCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 135.0] fall 67.0 yrs 21 median-Dec18 66.0
+DWR:RIOALACO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 430.0] fall 178.6 yrs 21 median-Dec18 (usgs)
+DWR:RIODELCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 570.0] fall 180.7 yrs 21 median-Dec18 (usgs)
+DWR:RIOMILCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 6.2] fall 3.6 yrs 21 median-Dec18 (usgs)
+DWR:RIOSFKCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 167.0] fall 41.4 yrs 21 median-Dec18 (usgs)
+DWR:RIOWAGCO season [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] last ['2026-12-19', 237.0] fall 114.3 yrs 21 median-Dec18 (usgs)
+DWR:TARTARCO season [4, 5, 6, 7, 8, 9, 10, 11] last ['2026-12-12', 4.5] fall 10.1 yrs 21 median-Dec18 8.9
+medians 101 gaugeinfo 31
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/lakes.py:155: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  d = transform(B.to_m, g).distance(transform(B.to_m, pt))
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/lakes.py:161: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  gm = transform(B.to_m, best)
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/lakes.py:179: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  gmeter = transform(B.to_m, best) if poly else transform(B.to_m, pt).buffer(400)
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/lakes.py:182: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  d = gmeter.distance(transform(B.to_m, Point(r['ll'][1], r['ll'][0])))
+/home/runner/work/isaiahroeber.github.io/isaiahroeber.github.io/fishing/_build/lakes.py:188: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  d = gmeter.distance(transform(B.to_m, Point(s['longitude'], s['latitude'])))
+cpw points 1287
+species lists 1201 of 1201
+spots 1287 lake reg sets 186
+dwr storage stations 153
+spinney-res            el 8691  acres 2002  sp 5  ice No      regs 1 ramps 2 dwr SPIRESCO  outline Spinney Mountain Reservoir
+elevenmile-res         el 8565  acres 3351  sp 8  ice Yes     regs 1 ramps 3 dwr None  outline Elevenmile Canyon Reservoir
+antero-res             el 8945  acres 1383  sp 9  ice Yes     regs 1 ramps 1 dwr None  outline Antero Reservoir
+tarryall-res           el 8864  acres 189  sp 4  ice Yes     regs 0 ramps 2 dwr TARRESCO  outline Tarryall Reservoir
+jefferson-lake         el 10692  acres 89  sp 4  ice Yes     regs 0 ramps 0 dwr JEFLAKCO  outline Jefferson Lake
+georgetown-lake        el 8449  acres 52  sp 3  ice Yes     regs 0 ramps 0 dwr GEOLAKCO  outline Georgetown Lake
+evergreen-lake         el 7075  acres 41  sp 4  ice Yes     regs 0 ramps 0 dwr None  outline Evergreen Lake
+chatfield-res          el 5435  acres 704  sp 9  ice Yes     regs 1 ramps 3 dwr CHARESCO  outline Chatfield Lake
+cherry-creek-res       el 5550  acres 881  sp 8  ice Yes     regs 1 ramps 2 dwr CHRRESCO  outline Cherry Creek Lake
+standley-lake          el 5509  acres 1220  sp 10  ice No      regs 1 ramps 1 dwr None  outline Standley Lake
+horsetooth-res         el 5433  acres 1819  sp 12  ice No      regs 1 ramps 4 dwr HORTOOCO  outline Horsetooth Reservoir
+carter-lake            el 5762  acres 1120  sp 10  ice No      regs 1 ramps 1 dwr CARTERCO  outline Carter Lake Reservoir
+lake-estes             el 7470  acres 135  sp 5  ice No      regs 0 ramps 0 dwr OLYDAMCO  outline Lake Estes
+rampart-res            el 9004  acres 443  sp 4  ice No      regs 1 ramps 1 dwr None  outline Rampart Reservoir
+chicago-lakes          el 11425  acres 23  sp 1  ice No      regs 0 ramps 0 dwr None  outline Chicago Lakes
+echo-lake-mbs          el 10601  acres 22  sp 1  ice No      regs 0 ramps 0 dwr None  outline Echo Lake
+brainard-lake          el 10340  acres 16  sp 2  ice Yes     regs 0 ramps 0 dwr None  outline Brainard Lake
+long-lake-ip           el 10526  acres 41  sp 2  ice Yes     regs 0 ramps 0 dwr None  outline Long Lake
+mitchell-lake          el 10699  acres 13  sp 2  ice Yes     regs 0 ramps 0 dwr None  outline Mitchell Lake
+blue-lake-ip           el 11310  acres 23  sp 1  ice No      regs 0 ramps 0 dwr None  outline Blue Lake
+isabelle-lake          el 10873  acres 34  sp 2  ice No      regs 0 ramps 0 dwr None  outline Lake Isabelle
+lost-lake-hessie       el 9784  acres 5  sp 3  ice No      regs 0 ramps 0 dwr None  outline Lost Lake
+jasper-lake            el 10819  acres 18  sp 2  ice No      regs 0 ramps 0 dwr None  outline Jasper Lake
+devils-thumb-lake      el 11145  acres 11  sp 1  ice No      regs 0 ramps 0 dwr None  outline Devils Thumb Lake
+crater-lakes-jp        el 10470  acres 3  sp 1  ice No      regs 0 ramps 0 dwr None  outline Crater Lake #4, Lower
+abyss-lake             el 12655  acres 14  sp 1  ice Yes     regs 0 ramps 0 dwr None  outline Abyss Lake
+silver-dollar-lake     el 11956  acres 17  sp 1  ice No      regs 0 ramps 0 dwr None  outline Silver Dollar Lake
+murray-lake            el 12105  acres 9  sp 1  ice No      regs 0 ramps 0 dwr None  outline Murry Reservoir
+dillon-res             el 9022  acres 3293  sp 4  ice Yes     regs 1 ramps 2 dwr DILRESCO  outline Dillon Reservoir
+green-mountain-res     el 7952  acres 2100  sp 6  ice Yes     regs 1 ramps 2 dwr GRERESCO  outline Green Mountain Reservoir
+lake-granby            el 8284  acres 6982  sp 6  ice Yes     regs 0 ramps 3 dwr GRARESCO  outline Lake Granby
+grand-lake             el 8371  acres 487  sp 6  ice Yes     regs 1 ramps 2 dwr None  outline Grand Lake
+shadow-mountain-res    el 8371  acres 1312  sp 7  ice Yes     regs 1 ramps 2 dwr SHARESCO  outline Shadow Mountain Lake
+williams-fork-res      el 7807  acres 1555  sp 5  ice Yes     regs 2 ramps 1 dwr WLFRESCO  outline Williams Fork Reservoir
+wolford-res            el 7410  acres 1366  sp 5  ice Yes     regs 1 ramps 1 dwr None  outline Wolford Mountain Reservoir
+turquoise-lake         el 9873  acres 1748  sp 4  ice Yes     regs 1 ramps 1 dwr TURQLACO  outline Turquoise Lake
+twin-lakes             el 9204  acres 1633  sp 5  ice Yes     regs 1 ramps 1 dwr TWIRESCO  outline Lower Twin Lake
+clear-creek-res        el 8880  acres 404  sp 6  ice Yes     regs 1 ramps 1 dwr CLRRESCO  outline Clear Creek Reservoir
+ruedi-res              el 7771  acres 785  sp 6  ice Yes     regs 0 ramps 1 dwr RUERESCO  outline Ruedi Reservoir
+sylvan-lake            el 8516  acres 43  sp 4  ice Yes     regs 1 ramps 0 dwr None  outline Sylvan Lake
+rifle-gap-res          el 5963  acres 245  sp 9  ice Yes     regs 1 ramps 1 dwr RIFRESCO  outline Rifle Gap Reservoir
+vega-res               el 7968  acres 856  sp 5  ice Yes     regs 1 ramps 3 dwr None  outline Vega Reservoir
+pueblo-res             el 4825  acres 3364  sp 13  ice Limited regs 1 ramps 2 dwr None  outline Pueblo Reservoir
+monarch-lake           el 8345  acres 141  sp 3  ice Yes     regs 0 ramps 0 dwr None  outline Monarch Lake
+lost-man-res           el 10587  acres 6  sp 3  ice No      regs 0 ramps 0 dwr None  outline Lost Man Reservoir
+south-colony-lakes     el 11650  acres 9  sp 1  ice No      regs 0 ramps 0 dwr None  outline South Colony Lakes
+lake-of-the-clouds     el 11461  acres 6  sp 1  ice No      regs 0 ramps 0 dwr None  outline Lake Of The Clouds Lower
+venable-lakes          el 11990  acres 6  sp 1  ice No      regs 0 ramps 0 dwr None  outline Venable Lakes
+comanche-lake          el 11657  acres 7  sp 1  ice No      regs 0 ramps 0 dwr None  outline Comanche Lake
+blue-mesa-res          el 7523  acres 8967  sp 6  ice Yes     regs 1 ramps 5 dwr BLMRESCO  outline Blue Mesa Reservoir
+taylor-park-res        el 9335  acres 2038  sp 5  ice Yes     regs 1 ramps 1 dwr None  outline Taylor Park Reservoir
+crawford-res           el 6557  acres 325  sp 6  ice Yes     regs 1 ramps 2 dwr None  outline Crawford Reservoir
+ridgway-res            el 6770  acres 968  sp 7  ice No      regs 1 ramps 1 dwr None  outline Ridgway Reservoir
+vallecito-res          el 7669  acres 2474  sp 7  ice Yes     regs 0 ramps 1 dwr VALRESCO  outline Vallecito Reservoir
+mcphee-res             el 6927  acres 4283  sp 10  ice No      regs 1 ramps 2 dwr MCPRESCO  outline McPhee Reservoir
+navajo-res             el 6089  acres 2708  sp 8  ice No      regs 0 ramps 1 dwr None  outline Navajo Reservoir
+road-canyon-res        el 9278  acres 153  sp 5  ice Yes     regs 0 ramps 1 dwr None  outline Road Canyon Reservoir Number 1
+platoro-res            el 9975  acres 747  sp 5  ice No      regs 0 ramps 0 dwr PLARESCO  outline Platoro Reservoir
+big-meadows-res        el 9216  acres 113  sp 3  ice Yes     regs 0 ramps 1 dwr 2003589A  outline Big Meadows Reservoir
+beaver-creek-res       el 8768  acres 102  sp 4  ice Yes     regs 1 ramps 1 dwr BEVRESCO  outline Beaver Creek Reservoir
+lemon-res              el 8129  acres 637  sp 4  ice Yes     regs 0 ramps 0 dwr None  outline Lemon Reservoir
+jackson-gulch-res      el 7829  acres 222  sp 3  ice Yes     regs 1 ramps 1 dwr JACRESCO  outline Jackson Gulch Reservoir
+groundhog-res          el 8724  acres 590  sp 2  ice Yes     regs 1 ramps 1 dwr GRORESCO  outline Groundhog Reservoir
+miramonte-res          el 7701  acres 419  sp 2  ice Yes     regs 0 ramps 2 dwr 6003512A  outline Miramonte Reservoir
+trout-lake             el 9715  acres 130  sp 1  ice Yes     regs 0 ramps 0 dwr TROUTLVL  outline Trout Lake
+haviland-lake          el 8110  acres 63  sp 2  ice Limited regs 0 ramps 1 dwr HAVRESCO  outline Haviland Lake
+paonia-res             el 6455  acres 319  sp 1  ice No      regs 1 ramps 1 dwr None  outline Paonia Reservoir
+island-lake-gm         el 10228  acres 144  sp 6  ice Yes     regs 0 ramps 0 dwr None  outline Island Lake
+molas-lake             el 10516  acres 23  sp 1  ice Yes     regs 0 ramps 0 dwr None  outline Molas Lake
+andrews-lake           el 10749  acres 13  sp 3  ice Yes     regs 0 ramps 0 dwr None  outline Andrews Lake
+navajo-lake-sj         el 11159  acres 9  sp 1  ice No      regs 1 ramps 0 dwr None  outline Navajo Lake
+emerald-lake-wem       el 10038  acres 284  sp 3  ice No      regs 1 ramps 0 dwr None  outline Emerald Lake
+north-delaney          el 8150  acres 234  sp 3  ice Yes     regs 1 ramps 3 dwr None  outline North Delaney Lake
+south-delaney          el 8120  acres 157  sp 4  ice Yes     regs 1 ramps 3 dwr None  outline South Delaney Lake
+east-delaney           el 8117  acres 68  sp 3  ice Yes     regs 1 ramps 3 dwr None  outline East Delaney Lake
+lake-john              el 8052  acres 571  sp 3  ice Yes     regs 1 ramps 2 dwr None  outline Lake John
+steamboat-lake         el 8031  acres 968  sp 2  ice Yes     regs 1 ramps 2 dwr STELAKCO  outline Steamboat Lake
+pearl-lake             el 8054  acres 177  sp 2  ice Yes     regs 1 ramps 1 dwr PEARLACO  outline Pearl Lake
+stagecoach-res         el 7140  acres 765  sp 3  ice Yes     regs 1 ramps 2 dwr None  outline Stagecoach Reservoir
+elkhead-res            el 6310  acres 257  sp 7  ice Yes     regs 1 ramps 1 dwr None  outline Elkhead Reservoir
+trappers-lake          el 9632  acres 325  sp 2  ice No      regs 1 ramps 0 dwr None  outline Trappers Lake
+big-creek-lakes        el 9001  acres 363  sp 5  ice Yes     regs 1 ramps 0 dwr None  outline Big Creek Lakes
+john-martin-res        el 3853  acres 11691  sp 13  ice Limited regs 1 ramps 3 dwr JMRCADCO  outline John Martin Reservoir
+queens-res             el 3876  acres 914  sp 10  ice Limited regs 1 ramps 3 dwr None  outline Neeskah Reservoir
+nee-noshe-res          el 3923  acres 1665  sp 10  ice Limited regs 1 ramps 3 dwr None  outline Neenoshe Reservoir
+nee-gronda-res         el 3878  acres 1199  sp 10  ice Limited regs 1 ramps 1 dwr None  outline Neegronda Reservoir
+jackson-res            el 4440  acres 2423  sp 11  ice Yes     regs 1 ramps 2 dwr None  outline Jackson Reservoir
+north-sterling-res     el 4069  acres 2748  sp 12  ice Yes     regs 1 ramps 2 dwr None  outline North Sterling Reservoir
+prewitt-res            el 4087  acres 2123  sp 12  ice Yes     regs 1 ramps 1 dwr None  outline Prewitt Reservoir
+jumbo-res              el 3706  acres 830  sp 14  ice Yes     regs 1 ramps 4 dwr None  outline Julesburg Reservoir
+trinidad-res           el 6233  acres 839  sp 12  ice Yes     regs 1 ramps 1 dwr None  outline Trinidad Lake
+lathrop-martin         el 6409  acres 170  sp 13  ice No      regs 1 ramps 3 dwr None  outline Martin Lake Reservoir
+lathrop-horseshoe      el 6447  acres 163  sp 10  ice No      regs 1 ramps 3 dwr None  outline Horseshoe Lake Reservoir
+monument-res-trinidad  el 8588  acres 87  sp 6  ice Yes     regs 1 ramps 0 dwr None  outline Monument Lake
+meredith-res           el 4256  acres 5116  sp 10  ice No      regs 1 ramps 0 dwr MERRESCO  outline Lake Meredith
+henry-lake             el 4368  acres 1195  sp 11  ice No      regs 1 ramps 0 dwr HENRESCO  outline Lake Henry
+two-buttes-black-hole  el 4159  acres 1  sp 5  ice Limited regs 0 ramps 1 dwr TWBTRSCO  outline Black Hole At Two Buttes
+stalker-lake           el 3567  acres 19  sp 6  ice Yes     regs 1 ramps 1 dwr None  outline Stalker Lake
+boyd-lake              el 4959  acres 1572  sp 11  ice Yes     regs 1 ramps 2 dwr None  outline Boyd Lake
+lon-hagler-res         el 5147  acres 175  sp 11  ice Yes     regs 1 ramps 2 dwr None  outline Lon Hagler Reservoir
+barr-lake              el 5098  acres 1722  sp 9  ice Yes     regs 1 ramps 2 dwr None  outline Barr Lake
+aurora-res             el 5934  acres 762  sp 8  ice Yes     regs 1 ramps 1 dwr None  outline Aurora Reservoir
+quincy-res             el 5717  acres 128  sp 5  ice No      regs 1 ramps 1 dwr None  outline Quincy Reservoir
+bear-creek-lake        el 5553  acres 103  sp 8  ice Yes     regs 1 ramps 1 dwr BCRRESCO  outline Bear Creek Lake
+union-res              el 4958  acres 749  sp 12  ice No      regs 1 ramps 0 dwr UNIRESCO  outline Calkins Lake
+gross-res              el 7290  acres 417  sp 9  ice No      regs 1 ramps 0 dwr GROSRECO  outline Gross Reservoir
+barker-res             el 8187  acres 199  sp 9  ice No      regs 1 ramps 0 dwr None  outline Barker Reservoir
+button-rock-res        el 6403  acres 218  sp 5  ice No      regs 1 ramps 0 dwr BRKDAMCO  outline Button Rock Reservoir
+joe-wright-res         el 9920  acres 150  sp 3  ice Yes     regs 1 ramps 0 dwr None  outline Joe Wright Reservoir
+chambers-lake          el 9156  acres 243  sp 3  ice Yes     regs 0 ramps 0 dwr None  outline Chambers Lake
+prospect-lake          el 6078  acres 48  sp 11  ice No      regs 0 ramps 0 dwr None  outline Prospect Lake
+quail-lake             el 5938  acres 16  sp 12  ice No      regs 0 ramps 0 dwr None  outline South Lake
+monument-lake-ep       el 6944  acres 32  sp 7  ice Yes     regs 0 ramps 0 dwr None  outline Monument Lake
+manitou-res            el 7739  acres 17  sp 2  ice Yes     regs 0 ramps 0 dwr None  outline Manitou Park Lake
+rosemont-res           el 9659  acres 48  sp 5  ice No      regs 1 ramps 0 dwr ROMOCOCO  outline Penrose-Rosemont Reservoir
+skaguay-res            el 8915  acres 109  sp 4  ice Yes     regs 0 ramps 1 dwr SKGRESCO  outline Skaguay Reservoir
+catamount-north        el 9354  acres 236  sp 5  ice No      regs 2 ramps 0 dwr None  outline North Catamount Reservoir
+catamount-south        el 9228  acres 92  sp 5  ice No      regs 0 ramps 0 dwr None  outline South Catamount Reservoir
+brush-hollow-res       el 5495  acres 97  sp 9  ice No      regs 1 ramps 1 dwr BVRWP2CO  outline Brush Hollow Reservoir
+deweese-res            el 7669  acres 321  sp 5  ice Yes     regs 0 ramps 1 dwr DEWRESCO  outline Deweese-Dye Reservoir
+ohaver-lake            el 9130  acres 15  sp 4  ice Yes     regs 0 ramps 0 dwr OHVRRSCO  outline Lake O'Haver
+north-fork-res-chaffee el 11413  acres 23  sp 3  ice No      regs 0 ramps 0 dwr NSARESCO  outline North Fork Reservoir
+sanchez-res            el 8272  acres 1346  sp 5  ice Yes     regs 0 ramps 1 dwr SANRESCO  outline Sanchez Reservoir
+smith-res              el 7725  acres 279  sp 1  ice Yes     regs 0 ramps 2 dwr None  outline Smith Reservoir
+mountain-home-res      el 8149  acres 208  sp 1  ice Yes     regs 0 ramps 2 dwr MTNRESCO  outline Mountain Home Reservoir
+san-luis-lake          el 7525  acres 530  sp 1  ice Limited regs 1 ramps 1 dwr None  outline San Luis Lake
+morrow-point-res       el 7165  acres 458  sp 5  ice No      regs 1 ramps 1 dwr None  outline Morrow Point Reservoir
+crystal-res            el 6756  acres 248  sp 4  ice No      regs 1 ramps 0 dwr None  outline Crystal Reservoir
+san-cristobal          el 9001  acres 326  sp 5  ice Yes     regs 0 ramps 0 dwr None  outline Lake San Cristobal
+spring-creek-res       el 9921  acres 53  sp 3  ice No      regs 0 ramps 0 dwr SPCRESCO  outline Spring Creek Reservoir
+ward-lake              el 10108  acres 74  sp 4  ice Yes     regs 0 ramps 0 dwr None  outline Deep Ward Lake
+eggleston-lake         el 10129  acres 131  sp 4  ice Yes     regs 0 ramps 0 dwr None  outline Eggleston Lake
+totten-res             el 6153  acres 226  sp 7  ice Yes     regs 1 ramps 0 dwr None  outline Totten Lake
+narraguinnep-res       el 6684  acres 532  sp 4  ice Yes     regs 0 ramps 0 dwr None  outline Narraguinnep Reservoir
+puett-res              el 7272  acres 154  sp 4  ice Limited regs 0 ramps 2 dwr None  outline Puett Reservoir
+summit-res-montezuma   el 7389  acres 281  sp 7  ice Yes     regs 1 ramps 1 dwr None  outline Summit Reservoir
+highline-lake          el 4693  acres 168  sp 9  ice Yes     regs 1 ramps 6 dwr None  outline Highline Lake
+mack-mesa-lake         el 4733  acres 20  sp 8  ice Yes     regs 1 ramps 6 dwr None  outline Mack Mesa Lake
+juniata-res            el 5703  acres 137  sp 6  ice No      regs 1 ramps 0 dwr None  outline Juniata Reservoir
+harvey-gap-res         el 6404  acres 202  sp 9  ice Yes     regs 1 ramps 0 dwr None  outline Grass Valley Reservoir
+sweitzer-lake          el 5123  acres 133  sp 2  ice No      regs 1 ramps 1 dwr None  outline Sweitzer Lake
+kenney-res             el 5277  acres 337  sp 6  ice Unsure  regs 1 ramps 1 dwr None  outline Kenney Reservoir
+rio-blanco-lake        el 5760  acres 108  sp 7  ice Yes     regs 1 ramps 1 dwr None  outline Rio Blanco Lake
+yamcolo-res            el 9501  acres 185  sp 4  ice Yes     regs 0 ramps 1 dwr YAMRESCO  outline Yamcolo Reservoir
+cowdrey-lake           el 7932  acres 71  sp 3  ice Yes     regs 0 ramps 1 dwr None  outline Cowdrey Reservoir
+meadow-creek-res       el 9948  acres 105  sp 3  ice Yes     regs 1 ramps 0 dwr None  outline Meadow Creek Reservoir
+lakes 146
+waters 237 missing aliases []
+no species: []
+surveys: 90
+64071 bytes
+weather {'ok': True, 'n': 237}
+snow {'ok': True, 'n': 215}
+stocking {'ok': True, 'n': 29}
