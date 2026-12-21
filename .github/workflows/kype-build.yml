@@ -1,0 +1,47 @@
+name: Kype map build
+# Rebuilds river lines, public-land stretches, CPW regulations, gauge statistics, lakes and fish data
+# for the Kype map. Triggered by editing fishing/_build/BUILD_REQUEST (first line: only=<reach ids> or only=all).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['fishing/_build/BUILD_REQUEST']
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: kype-build, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install
+        run: pip install -q shapely pyproj networkx
+      - name: Build
+        run: |
+          set -o pipefail
+          ln -s . fishing/site          # build scripts write to _build/../site/data
+          mkdir -p fishing/_build/cache
+          ONLY=$(sed -n 's/^only=//p' fishing/_build/BUILD_REQUEST | head -1)
+          cd fishing/_build
+          if [ "$ONLY" = "all" ]; then python3 build.py 2>&1 | tee ../data/build_log.txt; else python3 build.py --only=$ONLY 2>&1 | tee ../data/build_log.txt; fi
+          python3 stats.py 2>&1 | tail -40 | tee -a ../data/build_log.txt
+          python3 gauge_extra.py 2>&1 | tail -40 | tee -a ../data/build_log.txt
+          python3 lakes.py 2>&1 | tee -a ../data/build_log.txt
+          cd .. && python3 _build/fish.py 2>&1 | tee -a data/build_log.txt
+          python3 _build/update_data.py 2>&1 | tee -a data/build_log.txt
+      - name: Commit
+        run: |
+          rm -f fishing/site
+          git config user.name "kype-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fishing/data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "Kype map build: $(sed -n 1p fishing/_build/BUILD_REQUEST | cut -c1-60)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Rebuild the site
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true

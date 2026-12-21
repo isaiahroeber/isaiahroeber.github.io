@@ -157,8 +157,35 @@ SP = {
    id='Humped back, silvery body and a rounded tail.',
    sz=dict(warm=[12, 16, 20], lake=[12, 16, 20], river=[12, 16, 20], small=[10, 14, 18], tail=[12, 16, 20], alpine=[10, 14, 18]),
    rec=dict(lb=[17.19, 1978, 'Lonetree Reservoir'])),
+ # native big-river fish of the Colorado basin (West Slope warmwater reaches)
+ 'pikeminnow': dict(n='Colorado pikeminnow', g=11, nat='Native and federally endangered: release it right away', sp='Jun–Jul',
+   id='Long, slim, olive-silver body with a big, toothless mouth; looks like an outsized minnow.',
+   sz=dict(warm=[12, 20, 30], river=[12, 20, 30], lake=[12, 20, 30], small=[8, 12, 16], tail=[12, 20, 30], alpine=[8, 12, 16]),
+   note='Endangered: it is illegal to keep one. Unhook it in the water and let it go.'),
+ 'razorback': dict(n='Razorback sucker', g=11, nat='Native and federally endangered: release it right away', sp='Apr–Jun',
+   id='Sucker mouth and a sharp, keel-like hump behind the head.',
+   sz=dict(warm=[14, 20, 26], river=[14, 20, 26], lake=[14, 20, 26], small=[10, 14, 18], tail=[14, 20, 26], alpine=[10, 14, 18]),
+   note='Endangered: it is illegal to keep one.'),
+ 'humpbackchub': dict(n='Humpback chub', g=11, nat='Native and federally threatened: release it right away', sp='May–Jun',
+   id='Big hump behind the small head, small eyes and a forked tail.',
+   sz=dict(warm=[8, 12, 16], river=[8, 12, 16], lake=[8, 12, 16], small=[6, 9, 12], tail=[8, 12, 16], alpine=[6, 9, 12]),
+   note='Protected: it is illegal to keep one.'),
+ 'roundtail': dict(n='Roundtail chub', g=11, nat='Native to West Slope rivers; a species of concern', sp='May–Jul',
+   id='Silver, streamlined chub with a deeply forked tail.',
+   sz=dict(warm=[8, 13, 18], river=[8, 13, 18], lake=[8, 13, 18], small=[6, 9, 12], tail=[8, 13, 18], alpine=[6, 9, 12]),
+   note='Check the Regs tab: CPW protects roundtail chub in many waters; release them unless the regulations say otherwise.'),
+ 'flannelmouth': dict(n='Flannelmouth sucker', g=11, nat='Native to West Slope rivers; a species of concern', sp='Apr–Jun',
+   id='Sucker with big, fleshy lips and a long, slender body.',
+   sz=dict(warm=[12, 18, 24], river=[12, 18, 24], lake=[12, 18, 24], small=[8, 12, 16], tail=[12, 18, 24], alpine=[8, 12, 16]),
+   note='Native fish: please release it.'),
+ 'bluehead': dict(n='Bluehead sucker', g=11, nat='Native to West Slope rivers; a species of concern', sp='May–Jul',
+   id='Sucker with a bluish head and a mouth built for scraping algae off rocks.',
+   sz=dict(warm=[8, 12, 16], river=[8, 12, 16], lake=[8, 12, 16], small=[6, 9, 12], tail=[8, 12, 16], alpine=[6, 9, 12]),
+   note='Native fish: please release it.'),
 }
 ALIAS = {
+ 'Colorado pikeminnow': 'pikeminnow', 'Razorback sucker': 'razorback', 'Humpback chub': 'humpbackchub', 'Roundtail chub': 'roundtail',
+ 'Flannelmouth sucker': 'flannelmouth', 'Bluehead sucker': 'bluehead', 'Northern Pike': 'pike', 'Mountain Whitefish': 'whitefish',
  'Brown': 'brown', 'Brown trout': 'brown', 'Rainbow': 'rainbow', 'Rainbow trout': 'rainbow', 'Trout': None,
  'Cutthroat': 'cutthroat', 'Cutthroat trout': 'cutthroat', 'Greenback/Colorado River cutthroat': 'cutthroat', 'Rio Grande cutthroat': 'cutthroat',
  'Snake River cutthroat': 'snake', 'Cutbow': 'cutbow', 'Brook': 'brook', 'Brook trout': 'brook', 'Tiger trout': 'tiger', 'Splake': 'splake',
@@ -256,6 +283,7 @@ streams = [s for s in S if s['t'] == 'Stream or River']
 lw = {s['wc']: s for s in S if s.get('wc')}
 def kind_river(w):
     t = w['type'].lower()
+    if re.search(r'warmwater|plains|urban|desert', t): return 'warm'
     if re.search(r'small|meadow stream|national park', t): return 'small'
     if re.search(r'tailwater|mysis', t): return 'tail'
     return 'river'

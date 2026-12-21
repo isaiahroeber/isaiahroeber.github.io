@@ -368,3 +368,276 @@ lk(id="trappers-lake", wc="70552", name="Trappers Lake", region=NNW, kind="natur
 lk(id="big-creek-lakes", wc="53974", name="Big Creek Lakes", region=NNW, kind="natural", rating=3,
    summary="North Park lakes near the Wyoming line.",
    tips=["Shore and float-tube fishing for trout."], access="Routt National Forest; long dirt-road drive.", best="June-September", shops=["North Park Anglers"])
+
+# ================================================================== STATEWIDE COVERAGE (Dec 2026)
+GV, EP = "Grand Valley & Western Slope", "Eastern Plains & Southeast"
+PLAINS_LEVELS = "Water levels swing a lot with irrigation and drought; in dry years plains reservoirs can drop sharply or nearly empty, so check conditions before a long drive."
+
+# ------------------------------------------------------------------ EASTERN PLAINS & SOUTHEAST
+lk(id="john-martin-res", wc="79524", name="John Martin Reservoir", region=EP, kind="reservoir", rating=3.5,
+   summary="The largest reservoir on the southeastern plains, in John Martin Reservoir State Park near Hasty. A warmwater fishery for walleye, wiper, saugeye, crappie, white bass and catfish. " + PLAINS_LEVELS,
+   tips=["Walleye and saugeye: jigs or crankbaits along points and the old river channel in spring and fall.",
+         "Wiper and white bass: watch for surface feeding on summer evenings and throw small spoons or swimbaits.",
+         "Catfish: cut bait near the inflow after rises in the river."],
+   access="State park (park pass required) with boat ramps and campgrounds; Lake Hasty below the dam is stocked with trout.",
+   best="April-June and September-October", shops=[])
+lk(id="queens-res", wc="79699", name="Queens Reservoir", region=EP, kind="reservoir", rating=2.5,
+   summary="One of the Great Plains Reservoirs near Eads, managed as a State Wildlife Area. Walleye, wiper, saugeye, crappie and catfish when it holds water. " + PLAINS_LEVELS,
+   tips=["Walleye on jigs and crawler harnesses along the dam in spring.", "Crappie around flooded brush when the water is up."],
+   access="State Wildlife Area (license or SWA pass required); primitive ramps and shoreline access.", best="Spring and fall", shops=[])
+lk(id="nee-noshe-res", wc="79625", name="Nee Noshe Reservoir", region=EP, kind="reservoir", rating=2.5,
+   summary="Great Plains Reservoir near Eads. Walleye, wiper, saugeye and catfish in good water years; it can drop very low in drought. " + PLAINS_LEVELS,
+   tips=["Walleye and saugeye along the dam and points; catfish on cut bait."],
+   access="State Wildlife Area; primitive access.", best="Spring and fall", shops=[])
+lk(id="nee-gronda-res", wc="79613", name="Nee Gronda Reservoir", region=EP, kind="reservoir", rating=2.5,
+   summary="The largest of the Great Plains Reservoirs near Eads; walleye, wiper, saugeye and catfish when water allows. " + PLAINS_LEVELS,
+   tips=["Walleye and wiper in spring and fall; catfish all summer."],
+   access="State Wildlife Area; primitive access.", best="Spring and fall", shops=[])
+lk(id="jackson-res", wc="53037", name="Jackson Reservoir", region=EP, kind="reservoir", rating=3,
+   summary="Jackson Lake State Park near Orchard: a popular plains reservoir with walleye, wiper, crappie, bass and catfish, and good ice fishing in cold winters. " + PLAINS_LEVELS,
+   tips=["Walleye on jigs and crawler harnesses in spring.", "Ice: jig for walleye and crappie when the ice is safe."],
+   access="State park (park pass required) with boat ramps and campgrounds.", best="Spring, fall and safe ice", shops=[])
+lk(id="north-sterling-res", wc="53328", name="North Sterling Reservoir", region=EP, kind="reservoir", rating=3,
+   summary="North Sterling State Park: walleye, wiper, crappie, bass and catfish in a big irrigation reservoir north of Sterling. " + PLAINS_LEVELS,
+   tips=["Walleye along the dam and rocky points in spring.", "Wiper chase shad near the surface on summer evenings."],
+   access="State park (park pass required) with boat ramps and campgrounds.", best="Spring and fall", shops=[])
+lk(id="prewitt-res", wc="53354", name="Prewitt Reservoir", region=EP, kind="reservoir", rating=2.5,
+   summary="Plains State Wildlife Area reservoir near Merino with walleye, crappie, catfish and wiper. " + PLAINS_LEVELS,
+   tips=["Walleye on jigs in spring; catfish on cut bait in summer."],
+   access="State Wildlife Area; ramp and shoreline access.", best="Spring and summer", shops=[])
+lk(id="jumbo-res", wc="53063", name="Jumbo Reservoir", region=EP, kind="reservoir", rating=2.5,
+   summary="Jumbo (Julesburg) Reservoir State Wildlife Area in the far northeast corner: walleye, wiper, crappie and catfish. " + PLAINS_LEVELS,
+   tips=["Walleye and wiper in spring; catfish through summer."],
+   access="State Wildlife Area; ramps and shoreline access.", best="Spring and summer", shops=[])
+lk(id="trinidad-res", wc="81911", name="Trinidad Lake", region=EP, kind="reservoir", rating=3,
+   summary="Trinidad Lake State Park west of Trinidad: trout, walleye, bass and catfish in a canyon reservoir on the Purgatoire.",
+   tips=["Trout from shore in spring and fall; bass and walleye along rocky points in summer."],
+   access="State park (park pass required) with boat ramp and campgrounds.", best="Spring and fall", shops=[])
+lk(id="lathrop-martin", wc="79841", name="Martin Lake (Lathrop State Park)", region=EP, kind="reservoir", rating=2.5,
+   summary="The larger lake at Lathrop State Park near Walsenburg, with stocked trout and warmwater fish and views of the Spanish Peaks.",
+   tips=["Trout from shore in cool months; bass and panfish in summer."],
+   access="State park (park pass required); ramp and shore access.", best="Spring and fall", shops=[])
+lk(id="lathrop-horseshoe", wc="79803", name="Horseshoe Lake (Lathrop State Park)", region=EP, kind="reservoir", rating=2.5,
+   summary="Smaller, quieter lake at Lathrop State Park with trout and warmwater species.",
+   tips=["Shore fishing for trout in spring and fall; bass along weed edges in summer."],
+   access="State park (park pass required).", best="Spring and fall", shops=[])
+lk(id="monument-res-trinidad", wc="79865", name="Monument Lake (Stonewall)", region=EP, kind="reservoir", rating=2.5,
+   summary="City of Trinidad mountain lake west of town on the Highway of Legends, regularly stocked with trout.",
+   tips=["Shore fishing for stocked trout with bait or small spinners."],
+   access="City of Trinidad park with campground; check city rules and fees.", best="May-October", shops=[])
+lk(id="meredith-res", wc="79586", name="Lake Meredith", region=EP, kind="reservoir", rating=2,
+   summary="Large, shallow plains reservoir near Ordway with warmwater fish. " + PLAINS_LEVELS,
+   tips=["Catfish and walleye; wind makes it rough most afternoons."],
+   access="State Wildlife Area / public access around the reservoir; check posted rules.", best="Spring", shops=[])
+lk(id="henry-lake", wc="79473", name="Lake Henry", region=EP, kind="reservoir", rating=2,
+   summary="Plains reservoir near Ordway with warmwater species. " + PLAINS_LEVELS,
+   tips=["Crappie, bass and catfish when the water is up."],
+   access="State Wildlife Area / public access; check posted rules.", best="Spring", shops=[])
+lk(id="two-buttes-black-hole", wc="81799", name="Two Buttes (Black Hole)", region=EP, kind="reservoir", rating=2,
+   summary="The Black Hole below Two Buttes Reservoir in Baca County: a small pond in the canyon that CPW stocks with trout in cool months.",
+   tips=["Shore fishing for stocked trout in winter and spring."],
+   access="Two Buttes State Wildlife Area.", best="Winter and spring", shops=[])
+lk(id="stalker-lake", wc="56590", name="Stalker Lake", region=EP, kind="reservoir", rating=2,
+   summary="Small lake at Wray Fish Unit near Wray, stocked with trout and holding bass and panfish.",
+   tips=["Bait or small spinners for stocked trout; panfish in summer."],
+   access="Public; check posted rules.", best="Spring and fall", shops=[])
+
+# ------------------------------------------------------------------ FRONT RANGE (Denver, Boulder, Colorado Springs, Poudre)
+lk(id="boyd-lake", wc="52491", name="Boyd Lake", region=SPFR, kind="reservoir", rating=3,
+   summary="Boyd Lake State Park in Loveland: walleye, wiper, bass, catfish and stocked trout in a busy recreation lake.",
+   tips=["Trout from shore in spring and fall; walleye at dawn along the dam.", "Summer: wiper and bass; fish early before boat traffic."],
+   access="State park (park pass required) with boat ramps and swim beach.", best="Spring and fall", shops=["St. Peter's Fly Shop"])
+lk(id="lon-hagler-res", wc="55562", name="Lon Hagler Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="State Wildlife Area reservoir west of Loveland, stocked with trout and holding bass and walleye.",
+   tips=["Stocked trout from shore in spring and fall; bass along the rocky banks in summer."],
+   access="State Wildlife Area with ramp (license or SWA pass required).", best="Spring and fall", shops=[])
+lk(id="barr-lake", wc="53796", name="Barr Lake", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Barr Lake State Park near Brighton: a bird refuge with wiper, walleye, catfish and bass. Part of the lake is closed as a wildlife refuge.",
+   tips=["Wiper and catfish; fish the open section only (the refuge side is closed)."],
+   access="State park (park pass required); boating is limited. Check refuge boundaries.", best="Spring and summer", shops=[])
+lk(id="aurora-res", wc="56420", name="Aurora Reservoir", region=SPFR, kind="reservoir", rating=3,
+   summary="Clear city reservoir in east Aurora with trout, walleye, smallmouth and wiper.",
+   tips=["Trout from shore and float tubes in spring and fall; smallmouth on the rocky points in summer."],
+   access="City of Aurora park (daily fee); check city boating rules.", best="Spring and fall", shops=[])
+lk(id="quincy-res", wc="57198", name="Quincy Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Small Aurora reservoir with trout and bass. Check the Regs tab for the special lure and boat rules.",
+   tips=["Float tubes and small boats; flies and lures for trout in spring and fall."],
+   access="City of Aurora (daily fee); seasonal.", best="Spring and fall", shops=[])
+lk(id="bear-creek-lake", wc="57617", name="Bear Creek Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Bear Creek Lake Park in Lakewood, stocked with trout and holding warmwater fish.",
+   tips=["Shore fishing for stocked trout in spring and fall; bass in summer."],
+   access="City of Lakewood park (daily fee).", best="Spring and fall", shops=[])
+lk(id="union-res", wc="53570", name="Union Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Longmont city reservoir with walleye, wiper, bass and trout.",
+   tips=["Walleye in spring; trout from shore in cool months."],
+   access="City of Longmont (daily fee); check boating rules.", best="Spring and fall", shops=["Laughing Grizzly Fly Shop"])
+lk(id="gross-res", wc="55043", name="Gross Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Denver Water reservoir in the foothills west of Boulder with trout and kokanee. A dam enlargement project has changed access in recent years.",
+   tips=["Shore fishing for trout; hand-launched craft only where allowed."],
+   access="Denver Water; check current access and construction closures before going.", best="Spring and fall", shops=[])
+lk(id="barker-res", wc="53772", name="Barker Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Boulder's Barker Reservoir in Nederland: shore fishing only for trout.",
+   tips=["Shore fishing; spinners and bait for trout, ice fishing when safe."],
+   access="City of Boulder; shore access only, no boats.", best="Spring, fall and safe ice", shops=[])
+lk(id="button-rock-res", wc="54166", name="Button Rock Reservoir (Ralph Price)", region=SPFR, kind="reservoir", rating=3,
+   summary="Longmont's Ralph Price Reservoir at Button Rock Preserve, reached by a walk up the road from the trailhead. Trout in clear, quiet water.",
+   tips=["Walk-in shore fishing; flies and lures. Check the Regs tab for the special rules."],
+   access="Button Rock Preserve (City of Longmont): walk in from the trailhead; no boats.", best="May-October", shops=["Laughing Grizzly Fly Shop"])
+lk(id="joe-wright-res", wc="55322", name="Joe Wright Reservoir", region=SPFR, kind="reservoir", rating=3,
+   summary="High reservoir near Cameron Pass on the Poudre Canyon road, with trout and grayling.",
+   tips=["Float tubes and shore; chironomids and small streamers.", "Check the Regs tab: special regulations apply."],
+   access="Roosevelt National Forest; wakeless craft only.", best="June-October", shops=["St. Peter's Fly Shop"])
+lk(id="chambers-lake", wc="54281", name="Chambers Lake", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Upper Poudre Canyon reservoir with trout and lake trout.",
+   tips=["Lake trout deep in spring; trout from shore and boats in summer."],
+   access="Roosevelt National Forest; campground and ramp.", best="June-October", shops=["St. Peter's Fly Shop"])
+lk(id="prospect-lake", wc="79675", name="Prospect Lake", region=SPFR, kind="reservoir", rating=2,
+   summary="Colorado Springs city lake in Memorial Park, stocked with trout and holding bass and catfish.",
+   tips=["Stocked trout in cool months; bass and catfish in summer."],
+   access="City park; check city rules.", best="Spring and fall", shops=["Angler's Covey"])
+lk(id="quail-lake", wc="82228", name="Quail Lake", region=SPFR, kind="reservoir", rating=2,
+   summary="Colorado Springs city lake stocked with trout and holding warmwater fish.",
+   tips=["Shore fishing for stocked trout in cool months."],
+   access="City park; check city rules.", best="Spring and fall", shops=["Angler's Covey"])
+lk(id="monument-lake-ep", wc="79601", name="Monument Lake (Monument)", region=SPFR, kind="reservoir", rating=2,
+   summary="Town lake in Monument stocked with trout, plus warmwater species.",
+   tips=["Shore fishing for stocked trout; bass in summer."],
+   access="Town of Monument; shore access.", best="Spring and fall", shops=["Angler's Covey"])
+lk(id="manitou-res", wc="79839", name="Manitou Lake", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Small Pike National Forest lake north of Woodland Park, stocked with trout.",
+   tips=["Shore fishing with bait or small spinners."],
+   access="Pike National Forest day-use area (fee); no gas motors.", best="May-October", shops=["Angler's Covey"])
+lk(id="rosemont-res", wc="82608", name="Rosemont Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Colorado Springs Utilities reservoir on Gold Camp Road with trout.",
+   tips=["Shore fishing; check the Regs tab for special rules."],
+   access="Colorado Springs Utilities; seasonal access.", best="June-October", shops=["Angler's Covey"])
+lk(id="skaguay-res", wc="79992", name="Skaguay Reservoir", region=SPFR, kind="reservoir", rating=2.5,
+   summary="Small State Wildlife Area reservoir near Victor with trout and pike.",
+   tips=["Trout from shore; pike on spoons after ice-off."],
+   access="State Wildlife Area; rough road.", best="May-October", shops=[])
+lk(id="catamount-north", wc="81707", name="North Catamount Reservoir", region=SPFR, kind="reservoir", rating=3,
+   summary="Pikes Peak North Slope reservoir with trout and lake trout in clear, cold water.",
+   tips=["Flies and lures only; check the Regs tab. Lake trout deep in spring."],
+   access="Colorado Springs Utilities North Slope Recreation Area (seasonal, fee).", best="June-September", shops=["Angler's Covey"])
+lk(id="catamount-south", wc="82002", name="South Catamount Reservoir", region=SPFR, kind="reservoir", rating=3,
+   summary="The other Pikes Peak North Slope reservoir, with trout.",
+   tips=["Flies and lures only; check the Regs tab."],
+   access="Colorado Springs Utilities North Slope Recreation Area (seasonal, fee).", best="June-September", shops=["Angler's Covey"])
+
+# ------------------------------------------------------------------ ARKANSAS VALLEY & SAN LUIS VALLEY
+lk(id="brush-hollow-res", wc="79409", name="Brush Hollow Reservoir", region=CEN, kind="reservoir", rating=2.5,
+   summary="State Wildlife Area reservoir near Penrose with trout in cool months and bass, walleye and catfish.",
+   tips=["Trout from shore in winter and spring; bass and catfish in summer."],
+   access="State Wildlife Area with ramp.", best="Winter and spring", shops=["Royal Gorge Anglers"])
+lk(id="deweese-res", wc="81769", name="DeWeese Reservoir", region=CEN, kind="reservoir", rating=3,
+   summary="State Wildlife Area reservoir near Westcliffe under the Sangre de Cristos, with trout and bass.",
+   tips=["Trout from shore and float tubes in spring and fall."],
+   access="State Wildlife Area; ramp and campground.", best="May-June and September-October", shops=["Royal Gorge Anglers"])
+lk(id="ohaver-lake", wc="79916", name="O'Haver Lake", region=CEN, kind="reservoir", rating=2.5,
+   summary="Small, stocked mountain lake near Poncha Pass with a National Forest campground.",
+   tips=["Shore fishing for stocked trout; no gas motors."],
+   access="San Isabel National Forest campground and day use.", best="June-September", shops=[])
+lk(id="north-fork-res-chaffee", wc="79891", name="North Fork Reservoir", region=CEN, kind="reservoir", rating=2.5,
+   summary="Small high reservoir up the North Fork of the South Arkansas near Monarch Pass, with trout.",
+   tips=["Shore and float-tube fishing for trout."],
+   access="San Isabel National Forest campground; rough road.", best="July-September", shops=[])
+lk(id="sanchez-res", wc="92128", name="Sanchez Reservoir", region=GSW, kind="reservoir", rating=3,
+   summary="San Luis Valley reservoir near San Luis known for big northern pike and walleye. Levels depend on irrigation.",
+   tips=["Pike on big spoons and streamers after ice-off; walleye on jigs in spring."],
+   access="State Wildlife Area with ramp.", best="May-June", shops=[])
+lk(id="smith-res", wc="92320", name="Smith Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="San Luis Valley State Wildlife Area reservoir near Blanca with trout and warmwater fish.",
+   tips=["Trout in spring and fall; ice fishing when safe."],
+   access="State Wildlife Area.", best="Spring, fall and safe ice", shops=[])
+lk(id="mountain-home-res", wc="91431", name="Mountain Home Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="State Wildlife Area reservoir near Fort Garland with trout and ice fishing in winter.",
+   tips=["Trout from shore and through the ice."],
+   access="State Wildlife Area.", best="Spring, fall and safe ice", shops=[])
+lk(id="san-luis-lake", wc="92166", name="San Luis Lake", region=GSW, kind="natural", rating=2,
+   summary="Lake at San Luis State Park near Great Sand Dunes. Fishing depends on water levels.",
+   tips=["Check current conditions; fishing varies a lot with water level."],
+   access="State park (park pass required).", best="Spring", shops=[])
+
+# ------------------------------------------------------------------ GUNNISON, CURECANTI, SAN JUANS, FOUR CORNERS
+lk(id="morrow-point-res", wc="91392", name="Morrow Point Reservoir", region=GSW, kind="reservoir", rating=3,
+   summary="Narrow, deep reservoir in the upper Black Canyon below Blue Mesa, in Curecanti National Recreation Area. Hand-carried boats only, reached down the Pine Creek trail stairs.",
+   tips=["Trout and kokanee; troll or cast from small boats near the inlet."],
+   access="Curecanti NRA: Pine Creek trail (steep stairs) for hand-carried craft; boat tours.", best="June-September", shops=["Gunnison Gorge Anglers"])
+lk(id="crystal-res", wc="94146", name="Crystal Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Smallest Curecanti reservoir, below Morrow Point, with trout. Very limited access.",
+   tips=["Hand-carried boats from the Mesa Creek area; trout near the inflow."],
+   access="Curecanti NRA; limited access.", best="June-September", shops=["Gunnison Gorge Anglers"])
+lk(id="san-cristobal", wc="92130", name="Lake San Cristobal", region=GSW, kind="natural", rating=3.5,
+   summary="Colorado's second-largest natural lake, just above Lake City, with rainbows, browns and lake trout.",
+   tips=["Lake trout deep in spring and fall; trout along the shoreline and inlet in summer."],
+   access="Public ramp and picnic areas (Hinsdale County / BLM).", best="June-October", shops=[])
+lk(id="spring-creek-res", wc="92370", name="Spring Creek Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Small reservoir up Spring Creek northeast of Almont with trout.",
+   tips=["Float tubes and shore; small flies and lures."],
+   access="Gunnison National Forest.", best="June-October", shops=[])
+lk(id="ward-lake", wc="92988", name="Ward Lake (Grand Mesa)", region=GV, kind="natural", rating=2.5,
+   summary="Grand Mesa lake near the visitor center, with trout and good shore access.",
+   tips=["Shore fishing and float tubes; ice fishing in winter."],
+   access="Grand Mesa National Forest campgrounds and trails.", best="June-September and safe ice", shops=["Western Anglers"])
+lk(id="eggleston-lake", wc="89777", name="Eggleston Lake (Grand Mesa)", region=GV, kind="reservoir", rating=2.5,
+   summary="One of the larger Grand Mesa reservoirs, with trout.",
+   tips=["Shore fishing near the dam; ice fishing in winter."],
+   access="Grand Mesa National Forest.", best="June-September and safe ice", shops=["Western Anglers"])
+lk(id="totten-res", wc="92659", name="Totten Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Warmwater State Wildlife Area reservoir near Cortez with bass, walleye and catfish.",
+   tips=["Bass along weed edges; walleye in spring."],
+   access="State Wildlife Area.", best="Spring and summer", shops=[])
+lk(id="narraguinnep-res", wc="91481", name="Narraguinnep Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Montezuma County reservoir known for walleye and pike.",
+   tips=["Walleye on jigs in spring; pike after ice-off."],
+   access="State Wildlife Area.", best="Spring", shops=[])
+lk(id="puett-res", wc="91885", name="Puett Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Reservoir near Dolores with bass, walleye and pike.",
+   tips=["Bass and walleye in spring and summer."],
+   access="State Wildlife Area / public access; check posted rules.", best="Spring and summer", shops=[])
+lk(id="summit-res-montezuma", wc="92445", name="Summit Reservoir", region=GSW, kind="reservoir", rating=2.5,
+   summary="Montezuma County reservoir near Dolores with walleye, bass and trout.",
+   tips=["Walleye in spring; trout in cool months."],
+   access="State Wildlife Area.", best="Spring", shops=[])
+
+# ------------------------------------------------------------------ GRAND VALLEY, WESTERN SLOPE & NORTHWEST
+lk(id="highline-lake", wc="67315", name="Highline Lake", region=GV, kind="reservoir", rating=2.5,
+   summary="Highline Lake State Park near Loma: bass, crappie, catfish and stocked trout in the cool months.",
+   tips=["Trout in winter and spring; bass and crappie in summer."],
+   access="State park (park pass required) with ramp and campground.", best="Spring and fall", shops=["Western Anglers"])
+lk(id="mack-mesa-lake", wc="68153", name="Mack Mesa Lake", region=GV, kind="reservoir", rating=2.5,
+   summary="Small lake next to Highline Lake, stocked with trout and kept quiet for anglers.",
+   tips=["Shore and small-craft fishing for stocked trout in cool months."],
+   access="Highline Lake State Park (park pass required).", best="Fall through spring", shops=["Western Anglers"])
+lk(id="juniata-res", wc="72049", name="Juniata Reservoir", region=GV, kind="reservoir", rating=2.5,
+   summary="Grand Junction city reservoir at the base of Grand Mesa with trout.",
+   tips=["Shore fishing; flies and lures for trout. Check the Regs tab."],
+   access="City of Grand Junction; seasonal, walk-in.", best="Spring and fall", shops=["Western Anglers"])
+lk(id="harvey-gap-res", wc="67226", name="Harvey Gap Reservoir", region=GV, kind="reservoir", rating=2.5,
+   summary="Harvey Gap State Park near Silt with trout, bass and pike.",
+   tips=["Trout in spring and fall; pike and bass in summer."],
+   access="State park (park pass required); small-boat limits.", best="Spring and fall", shops=["Roaring Fork Anglers"])
+lk(id="sweitzer-lake", wc="89501", name="Sweitzer Lake", region=GV, kind="reservoir", rating=2,
+   summary="Sweitzer Lake State Park in Delta: bass, catfish and carp.",
+   tips=["Bass and catfish from shore in summer."],
+   access="State park (park pass required).", best="Summer", shops=["Gunnison Gorge Anglers"])
+lk(id="kenney-res", wc="73003", name="Kenney Reservoir", region=NNW, kind="reservoir", rating=2.5,
+   summary="White River reservoir near Rangely with warmwater fish, including pike and catfish.",
+   tips=["Pike after ice-off; catfish in summer."],
+   access="Town of Rangely / public ramp and campground.", best="Spring and summer", shops=[])
+lk(id="rio-blanco-lake", wc="69458", name="Rio Blanco Lake", region=NNW, kind="reservoir", rating=2,
+   summary="State Wildlife Area reservoir on the White River west of Meeker with warmwater fish.",
+   tips=["Bass and pike in spring and summer."],
+   access="State Wildlife Area.", best="Spring and summer", shops=["Meeker Sporting Goods"])
+lk(id="yamcolo-res", wc="72241", name="Yamcolo Reservoir", region=NNW, kind="reservoir", rating=2.5,
+   summary="Flat Tops reservoir south of Yampa with trout.",
+   tips=["Shore fishing near the dam; float tubes."],
+   access="Routt National Forest; dirt road.", best="June-September", shops=["Steamboat Flyfisher"])
+lk(id="cowdrey-lake", wc="54508", name="Cowdrey Lake", region=NNW, kind="reservoir", rating=3,
+   summary="North Park State Wildlife Area lake near Cowdrey with big trout.",
+   tips=["Chironomids and leeches under an indicator; ice fishing when safe."],
+   access="State Wildlife Area.", best="May-June, September-October and safe ice", shops=["North Park Anglers"])
+lk(id="meadow-creek-res", wc="71326", name="Meadow Creek Reservoir", region=CEN, kind="reservoir", rating=2.5,
+   summary="High reservoir above Tabernash in the Indian Peaks foothills with trout.",
+   tips=["Shore and float tubes; small flies and lures."],
+   access="Arapaho National Forest; rough road, campground.", best="July-September", shops=[])
