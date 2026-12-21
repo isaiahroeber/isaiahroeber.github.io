@@ -268,7 +268,7 @@ function flowCondition(w, f, temp) {
   if (!tail && [3, 4, 5, 6].includes(mo) && (c.code === 'high' || c.code === 'blown')) c.label = c.code === 'high' ? 'Runoff: high, fish edges' : 'Runoff: blown out';
   // Dec-Feb: freestones run cold with shelf ice; fishable on warm afternoons but not "fishing well"
   if (['prime', 'lowok'].includes(c.code) && [11, 0, 1].includes(mo) && !tail) c = {code: 'cold', label: c.code === 'prime' ? 'Fishable (cold, check ice)' : 'Low & cold (check ice)'};
-  if (temp && !temp.est && temp.f >= 70) c = {code: 'hot', label: 'Too warm for trout'};
+  if (temp && !temp.est && temp.f >= 70 && !/^(warm_river|plains_river)$/.test(w.profile)) c = {code: 'hot', label: 'Too warm for trout'};
   c.color = COLORS[c.code];
   return c;
 }
@@ -846,7 +846,7 @@ async function tapCheck(ll) {
 }
 
 /* ------------------------------------------------------------------ filters, list */
-const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'North & Northwest'];
+const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'Grand Valley & Western Slope', 'North & Northwest', 'Eastern Plains & Southeast'];
 const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal'], ['tail', 'Tailwaters'], ...REGIONS.map(r => ['r:' + r, r])];
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
@@ -958,7 +958,8 @@ function tempEst(w) {
   if (means.length < 3) return null;
   const taF = means.reduce((a, b) => a + b, 0) / means.length, ta = (taF - 32) * 5 / 9;
   // logistic air-to-stream relation (Mohseni et al.) tuned for Colorado mountain streams
-  let tc = 0.5 + (21 - 0.5) / (1 + Math.exp(0.2 * (12 - ta)));
+  const top = /^(warm|plains)/.test(w.profile) ? 27 : 21;   // low, slow warmwater rivers heat up far more than mountain streams
+  let tc = 0.5 + (top - 0.5) / (1 + Math.exp(0.2 * (12 - ta)));
   if ([4, 5].includes(now().getMonth())) tc -= 2;   // snowmelt keeps runoff colder than the air suggests
   tc = Math.max(0.3, tc);
   return {f: tc * 9 / 5 + 32, est: true, how: `Estimated from the last five days of air temperature here (average ${Math.round(taF)}°F). No gauge measures water temperature on this stretch, so treat it as a rough guide.`};
@@ -1057,15 +1058,25 @@ function flowNote(w) {
 }
 function tips(w) {
   const t = [], c = w.c.code, m = now().getMonth(), tf = w.temp && w.temp.f;
+  if (/^(warm_river|plains_river)$/.test(w.profile)) {
+    if (c === 'blown' || c === 'high') t.push('High water: fish the soft edges and backwaters. Catfish often feed well as a rise starts; wading is unsafe when it is big and muddy.');
+    if ([10, 11, 0, 1].includes(m)) t.push('Winter: warmwater fish are sluggish. Fish slow, deep holes on the warmest afternoons; catfish and carp still feed now and then.');
+    if ([2, 3, 4].includes(m)) t.push('Spring: smallmouth, catfish and carp move shallow as the water warms past about 50°F. Sunny banks warm first.');
+    if ([5, 6, 7].includes(m)) t.push('Summer: smallmouth on crayfish patterns along rocks in the morning; catfish best at dusk and after dark.');
+    if ([8, 9].includes(m)) t.push('Fall: smallmouth feed heavily before winter. Slow down and fish deeper as the water cools.');
+    const tr = trend(S.series[w.gauge]); if (tr && tr.ch > .3) t.push('Flows jumped in the last 24 h: catfish often feed on the rise; expect muddy water.');
+    return t;
+  }
   if (c === 'blown') { t.push('Above the safe wading range. Stay off the water or fish only soft edges from the bank. Tailwaters are the best bet during runoff.'); }
   if (c === 'high') t.push('Higher than ideal: fish soft edges, inside bends and seams behind structure. Go heavier (stonefly + worm or streamer) on 3x-4x.');
   if (c === 'low' || c === 'lowok') t.push('Low, clear water: lengthen leaders (10-12 ft), drop to 6x-7x, downsize flies, approach from downstream and keep a low profile.');
-  if (c === 'hot' || (tf && tf >= 66)) t.push(`Water is ${tf ? (w.temp.est ? 'probably about ' : '') + tf.toFixed(0) + '°F' : 'warm'}: fish dawn to late morning, land fish fast, keep them wet. Stop fishing trout at 70°F.`);
+  if (c === 'hot' || (tf && tf >= 66 && w.profile !== 'plains_river')) t.push(`Water is ${tf ? (w.temp.est ? 'probably about ' : '') + tf.toFixed(0) + '°F' : 'warm'}: fish dawn to late morning, land fish fast, keep them wet. Stop fishing trout at 70°F.`);
   if ((tf && tf < 40) || [11, 0, 1].includes(m)) t.push('Cold water: fish 10 am–3 pm when it warms, slow and deep in walking-speed runs. Midges rule; watch for rising fish in slick water mid-day.');
   if ([2, 3].includes(m)) t.push('Pre-runoff: cloudy afternoons bring BWOs; rainbows spawn. Fish eggs and nymphs below gravel redds, never on them.');
   if ([4, 5].includes(m) && !/tailwater/i.test(w.type)) t.push('Runoff season on freestones: if it\'s high and brown, head to a tailwater. As it drops and clears it can fish great.');
   if ([6, 7].includes(m)) t.push('Summer: dry-dropper rigs and terrestrials. Fish early and late on hot days.');
   if ([8, 9].includes(m)) t.push('Fall: BWOs on gray days and aggressive pre-spawn browns. Swing streamers on overcast days; avoid spawning redds.');
+  if (w.profile === 'warm_mixed') t.push([5, 6, 7, 8].includes(m) ? 'Warmwater season here: trout move to the coolest water and the upper end, while smallmouth, carp and catfish take over downstream.' : 'Cool months: this is mostly trout water now; warmwater fish come on as it warms in late spring.');
   const tr = trend(S.series[w.gauge]); if (tr && tr.ch > .3) t.push('Flows jumped in the last 24 h: expect dirtier water. Worms and streamers along the edges can shine.');
   return t;
 }
@@ -1126,18 +1137,18 @@ function tabFlies(w) {
   const reps = (S.reports.items || {})[w.id] || [];
   const t = tips(w);
   const alt = ['blown', 'low', 'hot', 'ice', 'poor', 'avoid', 'closed'].includes(w.c.code) ? alternatives(w) : [];
-  const flyRow = fl => `<span class="fly">${esc(fl[0])} <em>#${esc(fl[1])}</em></span>`;
+  const flyRow = fl => `<span class="fly">${esc(fl[0])}${fl[1] ? ` <em>${/^\d/.test(fl[1]) && !/in$/.test(fl[1]) ? '#' : ''}${esc(fl[1])}</em>` : ''}</span>`;
   return `<div class="sec">
   ${reps.length ? `<h3>Latest shop report</h3>${reps.map(r => `<div class="card"><b>${esc(r.source)}</b> <span class="src">· ${esc(r.date)}</span><p style="margin:6px 0">${esc(r.summary)}</p>${r.flies && r.flies.length ? `<div class="flies">${r.flies.map(x => `<span class="fly">${esc(x)}</span>`).join('')}</div>` : ''}${/^https:/.test(r.url) ? `<div class="links"><a href="${esc(r.url)}" target="_blank" rel="noopener">Read full report</a></div>` : ''}</div>`).join('')}<p class="src">Reports summarized ${ago(Date.parse(S.reports.updated))}. Updated daily.</p>` : `<div class="card"><b>No recent shop report for this exact water.</b><p class="sub" style="margin:4px 0">Check: ${w.shops.map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s + ' ' + w.river[0] + ' fishing report')}" target="_blank" rel="noopener">${esc(s)}</a>`).join(', ')}</p></div>`}
   <h3>Tactics for today's conditions</h3><ul class="tight">${t.map(x => `<li>${esc(x)}</li>`).join('')}${w.tactics.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   ${alt.length ? `<div class="warn"><b>Fishing well nearby:</b> ${alt.map(a => `<a href="#w=${a.o.id}" data-go="${a.o.id}">${esc(a.o.name)}</a> (${Math.round(a.d * .621)} mi)`).join(' · ')}</div>` : ''}
-  <h3>What's hatching in ${MONTHS[m]}</h3>
+  <h3>${/^(warm|plains)/.test(w.profile) ? 'What\'s biting' : 'What\'s hatching'} in ${MONTHS[m]}</h3>
   ${nowB.map(b => `<div class="card"><div class="bug"><b>${esc(b.bug.name)}</b><span class="lvl" style="background:${LEVELC[b.m[m]]};color:${b.m[m] >= 3 ? '#fff' : '#1c3d63'}">${LEVEL[b.m[m]]}</span></div>
     <p class="sub" style="margin:4px 0">${esc(b.bug.tip)}</p><div class="flies">${b.bug.flies.map(flyRow).join('')}</div></div>`).join('')}
-  <h3>Hatch calendar</h3>
+  <h3>${/^(warm|plains)/.test(w.profile) ? 'Bite calendar' : 'Hatch calendar'}</h3>
   <div class="cal"><span></span>${MONTHS.map((x, i) => `<span class="h" style="${i === m ? 'font-weight:800;color:inherit' : ''}">${x[0]}</span>`).join('')}
   ${H.map(b => `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.bug.name.split(' (')[0])}</span>${b.m.map((v, i) => `<span class="c ${i === m ? 'now' : ''}" style="background:${LEVELC[v]}" title="${MONTHS[i]}: ${LEVEL[v] || 'none'}"></span>`).join('')}`).join('')}</div>
-  <p class="src">Hatch timing is typical for this type of water and shifts with elevation, weather and snowpack.</p></div>`;
+  <p class="src">${/^(warm|plains)/.test(w.profile) ? 'Timing is typical for this kind of water and shifts with water temperature and flows.' : 'Hatch timing is typical for this type of water and shifts with elevation, weather and snowpack.'}</p></div>`;
 }
 const roadKey = () => `<div class="card roadKey"><b>Checking a road yourself:</b> zoom in on the map. Roads are colored by who owns them: <span class="rk" style="background:${RCAT.pub.c}"></span>public, <span class="rk" style="background:${RCAT.lim.c}"></span>public but closed now or limited, <span class="rk dash" style="color:${RCAT.pvt.c}"></span>private, <span class="rk dot" style="color:${RCAT.unk.c}"></span>no public record (treat as private). Tap any road to see its record and who owns the land beside it. A public road doesn't make the land beside it public.</div>`;
 function tabAccess(w) {
