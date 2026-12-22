@@ -1,0 +1,50 @@
+tiles 168
+usfs Spillway Campground Campground Camping {'x': -105.46590512340855, 'y': 38.90536027090332}
+usfs Springer Gulch Campground Campground Camping {'x': -105.4258611165527, 'y': 38.92605627648018}
+usfs Blue Mountain Campground Campground Camping {'x': -105.36103310549667, 'y': 38.960050285581666}
+usfs Cove Campground Campground Camping {'x': -105.46079512272527, 'y': 38.90974027185749}
+usfs Eleven Mile Picnic Area Picnicking {'x': -105.40604611312627, 'y': 38.9360062792}
+usfs Idlewild Picnic Area Picnicking {'x': -105.46258412275266, 'y': 38.9062812712548}
+usfs Eleven Mile Canyon Recreation Area Intermediate Parent Group {'x': -105.3663331075279, 'y': 38.96748528626305}
+usfs Eleven Mile Canyon Auto Tour Scenic Driving {'x': -105.40604611312627, 'y': 38.9360062792}
+usfs Messenger Gulch Picnic Area Picnicking {'x': -105.41104711393434, 'y': 38.932979278441564}
+usfs O'Brien Gulch Picnic Area Picnicking {'x': -105.3886721116011, 'y': 38.9581552834587}
+usfs Riverside Campground Campground Camping {'x': -105.37497010874233, 'y': 38.96060928472259}
+https://overpass-api.de/api/interpreter failed HTTP Error 502: Bad Gateway
+https://overpass.kumi.systems/api/interpreter failed Expecting value: line 1 column 1 (char 0)
+osm toilets None (38.907005, -105.4697942)
+osm toilets None (38.906479, -105.4679676)
+osm dam Eleven Mile Canyon Dam (38.904773, -105.4756612)
+osm bridge None (38.9054955, -105.4761016)
+osm bridge Forest Road 96 (38.9082888, -105.4604776)
+osm bridge Forest Road 96 (38.9209692, -105.4301491)
+osm tunnel Forest Road 96 (38.9158904, -105.4495748)
+osm bridge None (38.9053172, -105.4736659)
+osm bridge Forest Road 96 (38.9410569, -105.4042012)
+osm bridge Forest Road 96 (38.9515172, -105.3913636)
+osm parking None (38.9453069, -105.3920222)
+osm parking None (38.9504786, -105.3924262)
+osm parking None (38.9273724, -105.4236298)
+osm parking None (38.9281931, -105.4217737)
+osm bridge Forest Road 96 (38.9261178, -105.4255103)
+osm toilets None (38.9362349, -105.4059048)
+osm parking None (38.9360109, -105.4059989)
+osm bridge None (38.9363192, -105.4062274)
+osm parking None (38.905097, -105.465468)
+osm camp_site Spillway Campground (38.9068233, -105.4691718)
+osm parking None (38.9065956, -105.4685021)
+osm parking None (38.9072571, -105.4704847)
+osm dam Wagon Tongue Number 2 Dam (38.9104497, -105.4071665)
+osm camp_site Cove Campground (38.9100277, -105.4607763)
+osm picnic_site Idlewilde Picnic Area (38.9063272, -105.4634175)
+osm camp_site Springer Gulch Campground (38.9286087, -105.4285781)
+osm camp_site Wagon Tongue Campground (38.9202317, -105.4222639)
+osm caravan_site Riverside Campground (38.9601638, -105.3752142)
+osm camp_site O'Brian Gulch Campground (38.9578286, -105.3888845)
+osm caravan_site Blue Mountain Campground (38.9577862, -105.3623179)
+osm dam None (38.9762027, -105.4697911)
+osm dam None (38.9765026, -105.4695174)
+osm dam None (38.9767996, -105.4689756)
+osm dam None (38.9715123, -105.4026264)
+osm bridge None (38.9491362, -105.3721675)
+elevenmile-canyon 177 pts [38.90459, -105.47586, 8540, 0.0] [38.96635, -105.37227, 8012, 8.75] pois 32 mean wall 17.555696798493408
