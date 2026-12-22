@@ -118,6 +118,14 @@ def land_from_tiles(lm,segs):
     n=max(2,int(lm.length//30)); pts=[lm.interpolate(i/n,normalized=True) for i in range(n+1)]; q=[px(*to_ll(p.x,p.y)) for p in pts]
     with ThreadPoolExecutor(6) as ex: list(ex.map(tile,{(int(a//256),int(b//256)) for a,b in q}))
     own=[owner(x) for x in q]
+    # the map leaves wide river beds blank: use the banks (either bank at 30 m, or both banks farther out)
+    for i,o in enumerate(own):
+        if o: continue
+        a,b=pts[max(0,i-1)],pts[min(n,i+1)]; dx,dy=b.x-a.x,b.y-a.y; L_=math.hypot(dx,dy) or 1
+        for d,both in((30,False),(60,True),(100,True)):
+            s1,s2=[owner(px(*to_ll(pts[i].x+k*d*-dy/L_,pts[i].y+k*d*dx/L_))) for k in(1,-1)]
+            g=[x for x in(s1,s2) if x in AG]
+            if len(g)==2 or (g and not both): own[i]=g[0]; break
     for i in range(1,len(own)): own[i]=own[i-1] if own[i] is None else own[i]
     cov=unary_union([LineString([to_m(x,y) for y,x in s_['c']]) for s_ in segs if len(s_['c'])>1]).buffer(45) if segs else None
     out=[]; i=0
@@ -139,7 +147,7 @@ def public(bb):
     ps=[(g,m) for g,m in WG if g.intersects(Polygon([(bb[0],bb[1]),(bb[2],bb[1]),(bb[2],bb[3]),(bb[0],bb[3])]))]
     for f in B.q(B.PADUS,where="Pub_Access IN ('OA','RA') AND (Category='Fee' OR Category='Easement')",bbox=bb,fields='Unit_Nm,Pub_Access,MngNm_Desc,MngTp_Desc,Category'):
         if f.get('geometry'):
-            p=f['properties']; ps.append((make_valid(shape(f['geometry'])),{'name':(p.get('Unit_Nm') or '').strip(),'mgr':p.get('MngNm_Desc') or p.get('MngTp_Desc') or '','acc':p.get('Pub_Access'),'src':'PAD-US'}))
+            p=f['properties']; ps.append((make_valid(shape(f['geometry'])),{'name':re.sub(r'^State Lands? \d+$','State of Wyoming land',(p.get('Unit_Nm') or '').strip()),'mgr':p.get('MngNm_Desc') or p.get('MngTp_Desc') or '','acc':p.get('Pub_Access'),'src':'PAD-US'}))
     return ps
 fac=[]
 for f in FC:
@@ -207,8 +215,8 @@ for l in L:
     else:
         n,la,lo=l['nhd']; fs=B.q(B.WB,where="gnis_name LIKE '%s%%'"%n.replace(' Lake','').replace("'","''") if n=='Dinwoody Lake' else "gnis_name='%s'"%n,bbox=[lo-.12,la-.1,lo+.12,la+.1],fields='gnis_name,ftype,areasqkm')
         if not fs:
-            fs=[f for f in B.q(B.WB,where="gnis_name LIKE '%%%s%%'"%n.split()[0],bbox=[lo-.3,la-.25,lo+.3,la+.25],fields='gnis_name,ftype,areasqkm')]
-            print('  near',l['id'],[(f['properties'],[round(v,3) for v in shape(f['geometry']).centroid.coords[0]]) for f in fs]); fs=[f for f in fs if f['properties']['gnis_name']==n]
+            fs=[f for f in B.q(B.WB,where="gnis_name LIKE '%%%s%%'"%n.split()[0],bbox=[lo-.3,la-.25,lo+.3,la+.25],fields='gnis_name,ftype,areasqkm')]; pn=lambda f:next((v for k_,v in f['properties'].items() if k_.lower()=='gnis_name'),'')
+            print('  near',l['id'],[(f['properties'],[round(v,3) for v in shape(f['geometry']).centroid.coords[0]]) for f in fs]); fs=[f for f in fs if pn(f)==n]
         if not fs: print('!! no outline',l['id']); g=Point(lo,la).buffer(.002)
         else: g=unary_union([make_valid(shape(f['geometry'])) for f in fs])
         sp=l['sp']; el=l['el']; dep=None; priv=False; area='ynp' if l.get('ynp') else 'res'
