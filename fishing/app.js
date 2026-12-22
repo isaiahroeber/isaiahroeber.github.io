@@ -1247,7 +1247,8 @@ function nearHtml(w) {
   if (w.spring) return '<p class="sub">Springs feed this creek, so it runs at about the same level all year.</p>';
   if (!n) return `<p class="sub">No public gauge measures this stretch. Check the shop report on the Flies tab for the current release.</p>${rng}`;
   const u = (S.gauges[n.id] || {}).url || '#', a = `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(gName(n.id))}</a>`;
-  return `<p class="sub">No gauge measures this stretch. The closest comparable gauge is ${a}${n.q != null ? `, running ${fmtQ(n.q)} cfs${n.p ? `, <b style="display:inline">${Math.round(n.p * 100)}% of normal</b> for today` : ''}` : ', which isn\'t reporting right now'}. That is a different ${/tailwater/i.test(w.type) ? 'spot, so use it only as a hint' : 'river, so use it only as a hint'}.</p>${rng}`;
+  const same = w.id === 'wind-river-canyon' || gName(n.id).startsWith(w.name.split(/[:(]/)[0].trim());
+  return `<p class="sub">No gauge measures this stretch. The closest comparable gauge is ${a}${n.q != null ? `, running ${fmtQ(n.q)} cfs${n.p ? `, <b style="display:inline">${Math.round(n.p * 100)}% of normal</b> for today` : ''}` : ', which isn\'t reporting right now'}. That gauge is on ${same ? 'another part of this river' : 'a different river'}, so use it only as a hint.</p>${rng}`;
 }
 function renderDetail() {
   const w = S.byId[S.sel]; if (!w) return renderList();
