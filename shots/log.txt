@@ -1,0 +1,15 @@
+con warning [.WebGL-0x12400322200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+con warning [.WebGL-0x12400322200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+con warning [.WebGL-0x12400322200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+con warning [.WebGL-0x12400322200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+ready 4.466496467590332
+1start [[-105.47480248137515, 38.90496726528821], 15.7, 66, 'Eleven Mile Canyon Dam', 'No direct sun here on this date', '80% of the river in sun', '12:00 pm']
+2tunnel [[-105.4457441341543, 38.91694619994689], 15.7, 66, '8,338 ft elevation', 'Sun here 11:40 am to 2:55 pm', '80% of the river in sun', '12:00 pm']
+3tunnel1530 [[-105.4457441341543, 38.91694619994689], 15.7, 66, '8,338 ft elevation', 'Sun here 11:40 am to 2:55 pm', '33% of the river in sun', '3:30 pm']
+4mid [[-105.40805163168794, 38.93478855080985], 15.7, 66, '8,157 ft elevation', 'No direct sun here on this date', '80% of the river in sun', '12:00 pm']
+5topo [[-105.40805163168794, 38.93478855080985], 15.7, 66, '8,157 ft elevation', 'No direct sun here on this date', '80% of the river in sun', '12:00 pm']
+6june8am [[-105.40805163168794, 38.93478855080985], 15.7, 66, '8,157 ft elevation', 'Sun here 7:20 am to 6:20 pm', '85% of the river in sun', '8:00 am']
+fly Mile 5.0 of 8.8 Mile 5.2 of 8.8
+[[[520, 1075]], [[460, 1140]], [[375, 1140]], [[420, 1170]], [[440, 1100]], [[530, 1085]], [[390, 1195]]]
+8desk [[-105.4615143245097, 38.906932439333126], 15.7, 66, 'Idlewilde Picnic Area', 'Sun here 7:40 am to 7:00 pm', '85% of the river in sun', '8:00 am']
+back http://localhost:8000/fishing/#w=elevenmile-canyon welcome hidden True
