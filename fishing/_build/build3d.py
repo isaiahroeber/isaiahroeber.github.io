@@ -3,6 +3,7 @@ For each reach writes data/3d/<id>.json:
   pts   river points about every 80 m, in map order: [lat, lng, elevation ft, miles from start]
   hz    for each point, the skyline height (degrees x10) every 5 degrees of compass bearing, from the elevation model;
         the app compares it with the sun's position to tell sun from canyon shade (trees are not included)
+  fix   elevation tiles (z/x/y) that contain corrupted pixels, repaired in the browser
   pois  named places near the river (USFS recreation sites, OpenStreetMap): campgrounds, picnic areas, tunnels, dam...
 Elevation: AWS Terrain Tiles (USGS 3DEP in the US)."""
 import io, json, math, os, sys, time, urllib.parse, urllib.request
@@ -19,6 +20,20 @@ def get(url, data=None, timeout=90, tries=3):
 def px(lat, lng):
     s = math.sin(math.radians(lat))
     return (lng + 180) / 360 * N * 256, (.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * N * 256
+def despike(G):
+    """The public tiles have a few corrupted pixels (false towers). A pixel far above or below the ground 5 pixels away
+    on all four sides is not real terrain: replace it with the average of those four. 3d.html does the same."""
+    H, W = G.shape; y, x = np.mgrid[0:H, 0:W]; q = np.stack([G[y, np.maximum(x - 5, 0)], G[y, np.minimum(x + 5, W - 1)], G[np.maximum(y - 5, 0), x], G[np.minimum(y + 5, H - 1), x]])
+    d = G - q; bad = (d > 45).all(0) | (d < -45).all(0); out = G.copy(); out[bad] = q.mean(0)[bad]
+    return out, bad
+def bad_tiles(pts):
+    global Z, N
+    z0, res = Z, []
+    for z in (13, 14):
+        Z, N = z, 2 ** z; tiles.clear(); G, ox, oy = dem(pts, 4); ys, xs = np.where(despike(G)[1])
+        res += sorted({f'{z}/{(x + ox) // 256}/{(y + oy) // 256}' for x, y in zip(xs.tolist(), ys.tolist())})
+    Z, N = z0, 2 ** z0; tiles.clear()
+    return res
 def km(a, b): return math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * math.cos(math.radians(a[0])))
 tiles = {}
 def tile(x, y):
@@ -72,7 +87,7 @@ def pois(pts):
         if n: add(n, k, ll, 'OSM')
     return sorted(out, key=lambda o: o['i'])
 def build(w):
-    P = resample(w['geo']); G, ox, oy = dem(P, 7); H, W = G.shape
+    P = resample(w['geo']); fix = bad_tiles(P); print('tiles with bad pixels', fix); G, ox, oy = dem(P, 7); G = despike(G)[0]; H, W = G.shape
     def elev(X, Y):
         X = np.clip(X - .5, 0, W - 2); Y = np.clip(Y - .5, 0, H - 2); xi = X.astype(int); yi = Y.astype(int); fx = X - xi; fy = Y - yi
         return (G[yi, xi] * (1 - fx) + G[yi, xi + 1] * fx) * (1 - fy) + (G[yi + 1, xi] * (1 - fx) + G[yi + 1, xi + 1] * fx) * fy
@@ -89,7 +104,7 @@ def build(w):
             r = math.radians(az); h = elev(x + math.sin(r) * dist / mpp, y - math.cos(r) * dist / mpp)
             row.append(max(0, round(float(np.degrees(np.arctan2(h - z0 - 1.5 - dist ** 2 / 12742000 * .87, dist)).max()) * 10)))
         hz.append(row)
-    out = {'id': w['id'], 'name': w['name'], 'pts': [[round(p[0], 5), round(p[1], 5), round(float(z) * 3.28084), round(p[2] * .621371, 2)] for p, z in zip(P, e)], 'hz': hz, 'pois': pois(P)}
+    out = {'id': w['id'], 'name': w['name'], 'pts': [[round(p[0], 5), round(p[1], 5), round(float(z) * 3.28084), round(p[2] * .621371, 2)] for p, z in zip(P, e)], 'hz': hz, 'fix': fix, 'pois': pois(P)}
     os.makedirs(os.path.join(DATA, '3d'), exist_ok=True)
     json.dump(out, open(os.path.join(DATA, '3d', w['id'] + '.json'), 'w'), separators=(',', ':'))
     print(w['id'], len(P), 'pts', out['pts'][0], out['pts'][-1], 'pois', len(out['pois']), 'mean wall', np.mean(hz) / 10)
