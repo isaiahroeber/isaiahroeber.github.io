@@ -1,7 +1,7 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v40';
+const V = 'v41';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
-const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
+const SHELL_URLS = ['./', 'index.html', 'app.js', 'states.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json', 'data/wx.json', 'data/snow.json', 'data/stocking.json',
   'data/wy/waters.json', 'data/wy/lakes.json', 'data/wy/gauges.json', 'data/wy/usgs_sites.json', 'data/wy/medians.json', 'data/wy/gaugeinfo.json', 'data/wy/seasonal.json', 'data/wy/fish.json', 'data/wy/rules.json', 'data/wy/spots.json', 'data/wy/ramps.json', 'data/wy/streams.json', 'data/wy/paa.json',
