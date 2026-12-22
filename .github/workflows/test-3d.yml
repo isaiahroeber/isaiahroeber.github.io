@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - run: pip install -q numpy pillow scipy playwright && playwright install --with-deps chromium >/dev/null
       - run: |
           (python3 -m http.server 8000 >/dev/null 2>&1 &) ; sleep 2
           mkdir -p shots; python3 shot.py 2>&1 | tee shots/log.txt

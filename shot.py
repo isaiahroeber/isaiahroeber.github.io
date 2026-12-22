@@ -1,27 +1,17 @@
-import asyncio,time
-from playwright.async_api import async_playwright
-async def m():
-  async with async_playwright() as p:
-    b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    pg=await (await b.new_context(viewport=dict(width=390,height=844),timezone_id='America/Denver')).new_page()
-    pg.on('pageerror',lambda e:print('ERR',e)); pg.on('console',lambda c:print('con',c.type,c.text[:200]) if c.type in('error','warning') else None)
-    t=time.time(); await pg.goto('http://localhost:8000/fishing/3d.html?w=elevenmile-canyon')
-    await pg.wait_for_selector('#panel:not([hidden])',timeout=120000); print('ready',time.time()-t)
-    async def idle():
-      try: await pg.wait_for_function("__3d.map.areTilesLoaded()&&!__3d.map.isMoving()",timeout=60000)
-      except Exception as e: print('idle timeout')
-      await pg.wait_for_timeout(2500)
-    async def shot(n): await idle(); await pg.screenshot(path=f'shots/{n}.jpg',type='jpeg',quality=82); print(n,await pg.evaluate("[__3d.map.getCenter().toArray(),__3d.map.getZoom(),__3d.map.getPitch(),document.querySelector('#where').textContent,document.querySelector('#sunhere').textContent,document.querySelector('#pct').textContent,document.querySelector('#timev').textContent]"))
-    setv="(a)=>{const e=document.querySelector(a[0]);e.value=a[1];e.dispatchEvent(new Event(a[2]||'input'))}"
-    await shot('1start')
-    await pg.evaluate(setv,['#pos',45]); await shot('2tunnel')
-    await pg.evaluate(setv,['#time',930]); await shot('3tunnel1530')
-    await pg.evaluate(setv,['#pos',100]); await pg.evaluate(setv,['#time',720]); await shot('4mid')
-    await pg.click('#base'); await shot('5topo'); await pg.click('#base')
-    await pg.evaluate(setv,['#date','2027-06-21','change']); await pg.evaluate(setv,['#time',480]); await shot('6june8am')
-    a=await pg.evaluate("document.querySelector('#posv').textContent"); await pg.click('#fly'); await pg.wait_for_timeout(9000); await pg.screenshot(path='shots/7flying.jpg',type='jpeg',quality=82)
-    print('fly',a,await pg.evaluate("document.querySelector('#posv').textContent")); await pg.click('#fly')
-    print(await pg.evaluate("[0,20,45,75,100,130,160].map(i=>__3d.sunTimes(i))"))
-    await pg.set_viewport_size(dict(width=1280,height=800)); await pg.evaluate(setv,['#pos',20]); await shot('8desk')
-    await b.close()
-asyncio.run(m())
+import sys; sys.path.insert(0,'fishing/_build')
+import json, numpy as np, math
+from scipy.ndimage import median_filter
+import build3d as b
+W=[w for w in json.load(open('fishing/data/waters.json')) if w['id']=='elevenmile-canyon'][0]
+P=b.resample(W['geo'])
+for z in (14,13,12,11):
+    b.Z=z; b.N=2**z; b.tiles.clear(); G,ox,oy=b.dem(P,3 if z>12 else 1)
+    m=median_filter(G,31 if z==14 else 15 if z==13 else 9); D=G-m; print('z',z,G.shape,G.min(),G.max(),'n>70',int((abs(D)>70).sum()))
+    ys,xs=np.where(abs(D)>70)
+    seen=[]
+    for y,x in sorted(zip(ys,xs),key=lambda t:-abs(D[t])):
+        if any(abs(y-a)<25 and abs(x-c)<25 for a,c in seen): continue
+        seen.append((y,x)); X=(x+ox+.5)/256/b.N; Y=(y+oy+.5)/256/b.N
+        print(' ',round(math.degrees(math.atan(math.sinh(math.pi*(1-2*Y)))),5),round(X*360-180,5),'val',float(G[y,x]),'med',float(m[y,x]),'tilepx',(x+ox)//256,(y+oy)//256,(x+ox)%256,(y+oy)%256)
+        if len(seen)==1: print(np.round(G[y-6:y+7,x-6:x+7]).astype(int))
+        if len(seen)>7: break
