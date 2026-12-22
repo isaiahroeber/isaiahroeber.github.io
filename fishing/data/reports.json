@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:58:42-07:00",
+  "updated": "2026-12-22T06:14:09-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -78,6 +78,21 @@
     ],
     "fryingpan": [
       {
+        "date": "2026-12-21",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
+        "summary": "Ruedi's outlet is back to normal, so the upper river near 39 cfs runs clear again. Bank ice below mile marker 6, heavier on the lower river. Midges with some BWOs; dries best early and late. All sections rated 6/10.",
+        "flies": [
+          "Epoxy Mysis Shrimp #16-18",
+          "RS2 #20-22",
+          "Sparkle Dun #20-22",
+          "HOH Spent Midge #22-24",
+          "Griffith's Gnat #20-22"
+        ],
+        "verdict": "fair",
+        "rating": "6/10"
+      },
+      {
         "date": "2026-12-14",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
@@ -90,37 +105,28 @@
         ],
         "verdict": "fair",
         "rating": "6/10"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
-        "summary": "Upper river at about 39 cfs and cloudy in the top two miles below the dam; they rated it 6/10. BWOs are among the food sources, and the lower river suits euro-nymphing and streamers.",
-        "flies": [],
-        "verdict": "fair",
-        "rating": "6/10"
       }
     ],
     "roaring-fork-upper": [
       {
-        "date": "2026-12-14",
+        "date": "2026-12-21",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "Upper river near 115 cfs and clear, rated 7/10. Trout hold in the fastest, best-oxygenated water; small BWO and midge hatches morning and evening, plus tiny flashy nymphs in deeper runs.",
+        "summary": "About 115 cfs below Maroon Creek and clear. Light BWO and midge activity morning and evening; otherwise fish tiny, flashy nymphs in deeper, faster runs. River is low and slow. Rated 7/10.",
         "flies": [
-          "Fly Formerly Known As Prince #14-16",
-          "Sparkle Dun #22-24",
-          "Birchell's Hatching Midge #20",
-          "BLM #18-20"
+          "Sparklewing RS2 #20-22",
+          "Tungsten Rainbow Warrior #20-22",
+          "Prince Nymph #14-18",
+          "TC Sparkledun BWO #18-22"
         ],
         "verdict": "fair",
         "rating": "7/10"
       },
       {
-        "date": "2026-12-07",
+        "date": "2026-12-14",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 115 cfs below Maroon Creek, clear, rated 7/10. BWOs (18-22) and midges are hatching; trout are sitting in the quickest, best-oxygenated water.",
+        "summary": "Upper river near 115 cfs and clear, rated 7/10. Trout hold in the fastest, best-oxygenated water; small BWO and midge hatches morning and evening, plus tiny flashy nymphs in deeper runs.",
         "flies": [
           "Fly Formerly Known As Prince #14-16",
           "Sparkle Dun #22-24",
@@ -220,6 +226,20 @@
     ],
     "colorado-gm-upper": [
       {
+        "date": "2026-12-21",
+        "source": "Breckenridge Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river",
+        "summary": "Water remains low at Parshall and from Pumphouse down. Nymphing is the main approach with streamers as a backup; the shop names the Williams Fork stretch, Pumphouse and the Breeze, Paul Gilbert and Lone Buck areas as productive.",
+        "flies": [
+          "English Pheasant Tail #14-18",
+          "RS2 #20-24",
+          "TH Zebra Midge #20-24",
+          "Pat's Rubber Legs #10-12",
+          "Slump Buster #6-8"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-14",
         "source": "Breckenridge Outfitters (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/colorado-river",
@@ -231,24 +251,22 @@
           "Slump Buster #6-8"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Golden Fly Shop",
-        "url": "https://www.goldenflyshop.com/pages/colorado-river-below-williams-fork",
-        "summary": "Water is low but the shop says it is fishing well; tailwater releases should hold off freezing for a few weeks. Fish later in the day once it warms, with midges as the main hatch.",
-        "flies": [
-          "Tungsten Zebra Midge",
-          "Juan's Red Ale Midge",
-          "Black Beauty",
-          "Griffith's Gnat",
-          "Dolly Llama"
-        ],
-        "verdict": "good",
-        "rating": "4/5"
       }
     ],
     "williams-fork": [
+      {
+        "date": "2026-12-21",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-williams-fork",
+        "summary": "Release below the reservoir near 40 cfs, about half the median. The shop still advises resting this tailwater and picking another, as habitat has not recovered and a coming cold snap may shrink open water; if you go, keep to slow, deep pools.",
+        "flies": [
+          "Jujubaetis #20-22",
+          "Mercury Pheasant Tail #18-20",
+          "Mercury Midge #20-22",
+          "Sparkle Wing RS2 #20-22"
+        ],
+        "verdict": "avoid"
+      },
       {
         "date": "2026-12-18",
         "source": "Blue Quill Angler",
@@ -261,14 +279,6 @@
           "Sparkle Wing RS2 #20-22"
         ],
         "verdict": "avoid"
-      },
-      {
-        "date": "2026-12-01",
-        "source": "Cutthroat Anglers: December outlook",
-        "url": "https://fishcolorado.com/blogs/cutthroat-anglers-blog/fishing-outlook-december",
-        "summary": "Cutthroat Anglers notes the Williams Fork's reservoir release runs warmer than uncontrolled water, which keeps the Colorado below the confluence ice-free in December.",
-        "flies": [],
-        "verdict": "good"
       }
     ],
     "taylor-hogtrough": [
@@ -506,6 +516,18 @@
     ],
     "poudre": [
       {
+        "date": "2026-12-21",
+        "source": "Sunrise Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/cache-la-poudre",
+        "summary": "Winter conditions in the canyon with cold mornings and cool days ahead; later in the day fishes best. Suggests dry-dropper rigs with small nymphs.",
+        "flies": [
+          "Flashback Hare's Ear #16-20",
+          "Tungsten Pheasant Tail #16-20",
+          "Adams #18-20",
+          "PMX #12-16"
+        ]
+      },
+      {
         "date": "2026-12-20",
         "source": "St. Peter's Fly Shop",
         "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
@@ -518,17 +540,6 @@
           "Tung Rainbow Warrior #20"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Sunrise Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/cache-la-poudre",
-        "summary": "Wintry in the canyon, with chilly mornings and cool afternoons in the outlook.",
-        "flies": [
-          "Flashback Hare's Ear #16-20",
-          "Tungsten Pheasant Tail #16-20",
-          "Adams #18-20"
-        ]
       }
     ],
     "ark-browns": [
@@ -709,6 +720,20 @@
     ],
     "colorado-pumphouse": [
       {
+        "date": "2026-12-21",
+        "source": "Breckenridge Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/colorado-river",
+        "summary": "Water remains low at Parshall and from Pumphouse down. Nymphing is the main approach with streamers as a backup; the shop names the Williams Fork stretch, Pumphouse and the Breeze, Paul Gilbert and Lone Buck areas as productive.",
+        "flies": [
+          "English Pheasant Tail #14-18",
+          "RS2 #20-24",
+          "TH Zebra Midge #20-24",
+          "Pat's Rubber Legs #10-12",
+          "Slump Buster #6-8"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-14",
         "source": "Breckenridge Outfitters (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/colorado-river",
@@ -724,6 +749,20 @@
     ],
     "roaring-fork-basalt": [
       {
+        "date": "2026-12-21",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+        "summary": "Basalt to Carbondale near 245 cfs and clear. A few olives and midges at low light, but most fish come subsurface on small worm or egg patterns trailed by a tiny nymph; shorter, suspended rigs suggested. Rated 7/10.",
+        "flies": [
+          "Jigged Hare's Ear #16-18",
+          "Barr's Emerger #18-22",
+          "Stott's Juggernaut #20",
+          "Bling Midge #20-24"
+        ],
+        "verdict": "fair",
+        "rating": "7/10"
+      },
+      {
         "date": "2026-12-14",
         "source": "Taylor Creek Fly Shops (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
@@ -736,23 +775,23 @@
         ],
         "verdict": "fair",
         "rating": "7/10"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 245 cfs at Basalt and clear, rated 7/10. Nearly all the action is subsurface: a small worm or egg leading a tiny flashy nymph on a shortened rig.",
-        "flies": [
-          "TH 20 Incher #20-22",
-          "Buckskin #16-18",
-          "BLM #18-20",
-          "Tungsten Cone Head Woolly Bugger #4-8"
-        ],
-        "verdict": "fair",
-        "rating": "7/10"
       }
     ],
     "roaring-fork-glenwood": [
+      {
+        "date": "2026-12-21",
+        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
+        "summary": "About 561 cfs in Glenwood and clear. Mostly indicator nymphing with a stonefly lead and baetis or midge trailer deep in the center; cloudy days bring the best hatches. Spawning closures marked at 3 and 4 Mile Creek mouths. Rated 6/10.",
+        "flies": [
+          "Cat Poop Stonefly #8-12",
+          "BMW Foam Top RS2 #20-22",
+          "Pandemic BWO Emerger #20-22",
+          "Parachute Adams #18-24"
+        ],
+        "verdict": "fair",
+        "rating": "6/10"
+      },
       {
         "date": "2026-12-14",
         "source": "Taylor Creek Fly Shops (via Orvis)",
@@ -763,20 +802,6 @@
           "BLM #18-20",
           "Tungsten Cone Head Woolly Bugger #4-8",
           "Buckskin #16-18"
-        ],
-        "verdict": "fair",
-        "rating": "6/10"
-      },
-      {
-        "date": "2026-12-07",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 561 cfs at Glenwood, clear unless overnight rain, rated 6/10. Stonefly nymphs with a baetis or midge trailer work. Fall spawning closures apply at the mouths of Three Mile and Four Mile creeks.",
-        "flies": [
-          "TH 20 Incher #20-22",
-          "Birchell's Hatching Midge #20",
-          "Autumn Splendor #4-8",
-          "Ziwi #4"
         ],
         "verdict": "fair",
         "rating": "6/10"
@@ -1063,6 +1088,15 @@
       }
     ],
     "blue-mesa-res": [
+      {
+        "date": "2026-12-21",
+        "source": "Colorado Parks and Wildlife (via Denver Gazette)",
+        "url": "https://www.denvergazette.com/outtherecolorado/2026/12/21/colorado-fishing-tournament-with-10000-prize-purse-set-to-start-soon/",
+        "summary": "A CPW biologist says ice is just starting to form after the cold spell; no thickness given. Reservoir about 24% full. CPW's lake trout harvest tournament runs Dec. 26 to April 30, counting fish 24 inches or smaller.",
+        "flies": [],
+        "ice": "Ice starting to form per CPW, 12/21; no thickness reported",
+        "verdict": "poor"
+      },
       {
         "date": "2026-12-16",
         "source": "Ed's Fly Shop",
