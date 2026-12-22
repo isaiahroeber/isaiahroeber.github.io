@@ -86,10 +86,10 @@ r("gros-ventre","Gros Ventre River: lower",JAX,"Freestone",3.5,"Medium","1301450
  "Wadeable cutthroat river from Slide Lake past Kelly. Irrigation pulls it low near the highway in late summer.",
  ["Attractor dries and hoppers through the riffles.","Check the flow in August. The lowest part can nearly dry up."],
  "Grand Teton National Park, National Forest and refuge land from Kelly downstream.",JH,"freestone_mid",wid=["JN8S4320TN"])
-r("gros-ventre-upper","Gros Ventre River: upper",JAX,"Freestone meadow",4,"Low","13014300",[60,110,400,1000],"Mid July-September",
+r("gros-ventre-upper","Gros Ventre River: upper",JAX,"Freestone meadow",4,"Low",None,[60,110,400,1000],"Mid July-September",
  "Red-hill country above the slide lakes, with a good road and light pressure.",
  ["Hoppers and drakes in the meadow bends.","Storms turn it red for a day."],
- "Bridger-Teton National Forest and some private ranches along Gros Ventre Road. The road closes to cars in winter.",JH,"freestone_mid",wid=["JN8S4321TN"])
+ "Bridger-Teton National Forest and some private ranches along Gros Ventre Road. The road closes to cars in winter.",JH,"freestone_mid",wid=["JN8S4321TN"],near="13014500")
 r("buffalo-fork","Buffalo Fork",JAX,"Freestone",3.5,"Medium","13011900",[100,150,750,2000],"Late July-September",
  "Glacier-tinted river from the Teton Wilderness. It clears later than its neighbors.",
  ["Wait until late July for clear water.","Dark attractors and stonefly nymphs."],
@@ -254,10 +254,10 @@ r("north-fork-shoshone","North Fork Shoshone River",COD,"Freestone",4.5,"High","
  "Roadside river between Cody and Yellowstone. Big rainbows and cutthroat run up from Buffalo Bill Reservoir in spring.",
  ["Stonefly nymphs before and after runoff.","Hoppers and dry-dropper in August.","By winter many fish have dropped back to the reservoir."],
  "Shoshone National Forest along US 14/16/20, plus WGFD areas near Wapiti. Grizzly country.",CY,"freestone_big",wid=["CY8H1490PK"])
-r("south-fork-shoshone","South Fork Shoshone River",COD,"Freestone",4.5,"Low","06280300",[70,120,650,1800],"March-April and July-November",
+r("south-fork-shoshone","South Fork Shoshone River",COD,"Freestone",4.5,"Low",None,[70,120,650,1800],"March-April and July-November",
  "Quieter than the North Fork and often the better winter bet around Cody.",
  ["Stoneflies, perdigons and small buggers in cold water.","Green drakes and yellow sallies in summer.","Irrigation nearly dries the lower end by August. Fish above Twin Creek."],
- "WGFD Houlihan/Bobcat, Andy Martin and Twin Creek areas; National Forest above. Private stretches between.",CY,"freestone_mid",wid=["CY8H1257PK","CY8H1250PK"])
+ "WGFD Houlihan/Bobcat, Andy Martin and Twin Creek areas; National Forest above. Private stretches between.",CY,"freestone_mid",wid=["CY8H1257PK","CY8H1250PK"],near="06279940")
 r("shoshone-cody","Shoshone River: Cody",COD,"Tailwater",4.5,"Medium",None,[200,350,1300,2500],"Year-round; best March-May and fall",
  "Tailwater below Buffalo Bill Dam that runs right through Cody, with heavy browns, rainbows and cutthroat.",
  ["Midges, pheasant tails, worms and leeches under an indicator.","BWOs on mild winter and spring afternoons.","Flows drop to about 200 cfs in winter. Don't walk on redds."],
@@ -288,10 +288,10 @@ r("crandall-creek","Crandall Creek",COD,"Mountain freestone",3.5,"Low",None,[40,
 r("greybull-upper","Greybull River: upper",COD,"Freestone",4,"Low",None,[70,120,450,1500],"Late July-September",
  "A stronghold for native Yellowstone cutthroat above Meeteetse.",
  ["Hoppers and attractors in the braided flats."],
- "Shoshone National Forest above; large private ranches below.",CY,"freestone_highcountry",wid=["CY8H2425PK"],near="06280300")
+ "Shoshone National Forest above; large private ranches below.",CY,"freestone_highcountry",wid=["CY8H2425PK"],near="06279940")
 r("wood-river","Wood River",COD,"Freestone",3.5,"Low",None,[40,70,250,800],"Late July-September",
  "Cutthroat stream past the old Kirwin road southwest of Meeteetse.",["Dry-dropper through the pockets."],
- "Shoshone National Forest near Brown Mountain and Wood River campgrounds.",CY,"freestone_highcountry",wid=["CY8H2420PK"],near="06280300")
+ "Shoshone National Forest near Brown Mountain and Wood River campgrounds.",CY,"freestone_highcountry",wid=["CY8H2420PK"],near="06279940")
 r("bighorn-thermopolis","Bighorn River: Thermopolis",COD,"Tailwater",5,"High",None,[600,900,2800,5500],"Year-round; best March-May and October-November",
  "Wide tailwater from the Wedding of the Waters down past Thermopolis. Lots of thick-bodied browns and rainbows, and it rarely freezes.",
  ["Sowbugs, midges and small baetis all winter.","Tricos and PMDs in summer.","Weeds get thick by August."],
@@ -307,19 +307,19 @@ r("bighorn-lower","Bighorn River: Worland to Bighorn Lake",COD,"Warmwater river"
 r("tensleep-creek","Tensleep Creek",COD,"Canyon freestone",4,"Medium",None,[30,60,220,700],"July-October",
  "Tumbles down Tensleep Canyon off the west side of the Bighorns, with rainbows above and browns below.",
  ["Pocket-hop with a dry-dropper.","Fish the evening caddis near the hatchery."],
- "Bighorn National Forest off US 16. Private below the canyon.",SH,"freestone_mid",wid=["CY8H3380WE","CY8H3370WE"],near="06278300")
+ "Bighorn National Forest off US 16. Private below the canyon.",SH,"freestone_mid",wid=["CY8H3380WE","CY8H3370WE"],near="06318500")
 r("paintrock-creek","Paintrock Creek",COD,"Canyon freestone",4,"Low",None,[30,60,250,800],"July-October",
  "Hike-in canyon near Hyattville with colorful walls and strong trout numbers.",
  ["Stonefly nymphs and hoppers.","Hot by midday in July. Start early."],
- "BLM and state land by trail in the canyon, open part of the year across private ground. Check signs. Private below.",SH,"freestone_mid",wid=["CY8H3090BN","CY8H3080BN"],near="06278300")
+ "BLM and state land by trail in the canyon, open part of the year across private ground. Check signs. Private below.",SH,"freestone_mid",wid=["CY8H3090BN","CY8H3080BN"],near="06318500")
 r("medicine-lodge","Medicine Lodge Creek",COD,"Small freestone",3.5,"Medium",None,[12,25,90,300],"June-October",
  "Shaded brown trout creek beside an archaeological site, with an easy campground.",
  ["Short casts under the box elders with ants and beetles."],
- "Medicine Lodge Archaeological Site and state habitat area.",SH,"freestone_mid",wid=["CY8H3120BN"],near="06278300")
-r("shell-creek","Shell Creek",COD,"Freestone",4,"Medium","06278300",[4,8,60,200],"July-October",
+ "Medicine Lodge Archaeological Site and state habitat area.",SH,"freestone_mid",wid=["CY8H3120BN"],near="06318500")
+r("shell-creek","Shell Creek",COD,"Freestone",4,"Medium",None,[20,40,150,500],"July-October",
  "Drops off the Bighorns past Shell Falls. Pocket water in the canyon and browns in the farm country.",
- ["Attractor dries in the canyon.","The gauge sits high in the drainage, so the lower creek runs larger in summer and lower when irrigation starts."],
- "Bighorn National Forest along US 14. Below the canyon is mostly private.",SH,"freestone_mid",wid=["CY8H2045BN"])
+ ["Attractor dries in the canyon.","Irrigation pulls the lower creek down in late summer."],
+ "Bighorn National Forest along US 14. Below the canyon is mostly private.",SH,"freestone_mid",wid=["CY8H2045BN"],near="06318500")
 r("nowood","Nowood River",COD,"Slow prairie river",2.5,"Low",None,[40,70,300,1200],"May-June and September",
  "Muddy ranch river with browns in the upper end and catfish below.",["Bait for catfish; streamers above Ten Sleep when it clears."],
  "Nearly all private. Use the Mills and walk-in fishing areas, or ask.",SH,"warm_mixed",wid=["CY8H3040WE","CY8H3040BN"],near="06274300")
@@ -413,7 +413,7 @@ r("np-douglas","North Platte: Douglas to Glendo",NPC,"Warmwater river",2.5,"Low"
 r("np-guernsey","North Platte: Glendo to Guernsey",NPC,"Tailwater canyon",3.5,"Low",None,[25,200,3500,7000],"October-March and early summer",
  "Canyon water below Glendo Dam with trout, walleye and catfish. Flows swing from a trickle in winter to thousands of cfs in summer.",
  ["Winter pools hold stacked-up trout.","Summer: drift or anchor bait for walleye and catfish."],
- "Glendo State Park, WGFD Wendover and Guernsey areas."+FLOAT,CA,"warm_mixed",wid=["CR8N1008PE"],near="06652000")
+ "Glendo State Park, WGFD Wendover and Guernsey areas."+FLOAT,CA,"warm_mixed",wid=["CR8N1008PE"])
 r("np-torrington","North Platte: Torrington",SE,"Warmwater river",2,"Low","06657000",[20,60,1500,4000],"Spring and fall",
  "Shallow, sandy river to Nebraska with channel catfish and a few stocked trout.",["Bait in the deeper bends."],
  "Rawhide Wildlife Habitat Area and Torrington. Otherwise private.",["Four Seasons Anglers"],"plains_river",wid=["CR8N1005GN"])
