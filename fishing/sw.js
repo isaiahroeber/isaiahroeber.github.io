@@ -1,11 +1,11 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v36';
+const V = 'v37';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json', 'data/wx.json', 'data/snow.json', 'data/stocking.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
-const TILE_HOSTS = ['basemap.nationalmap.gov', 'server.arcgisonline.com', 'tile.opentopomap.org', 'a.tile.opentopomap.org', 'b.tile.opentopomap.org', 'c.tile.opentopomap.org'];
+const TILE_HOSTS = ['s3.amazonaws.com', 'basemap.nationalmap.gov', 'server.arcgisonline.com', 'tile.opentopomap.org', 'a.tile.opentopomap.org', 'b.tile.opentopomap.org', 'c.tile.opentopomap.org'];
 const API_HOSTS = ['api.waterdata.usgs.gov', 'dwr.state.co.us', 'api.weather.gov', 'ndismaps.nrel.colostate.edu', 'services.arcgis.com', 'services5.arcgis.com',
   // road ownership records (kept so roads you've looked at still show offline)
   'dtdapps.codot.gov', 'apps.fs.usda.gov', 'gis.blm.gov', 'carto.nationalmap.gov', 'overpass-api.de', 'maps.mail.ru'];

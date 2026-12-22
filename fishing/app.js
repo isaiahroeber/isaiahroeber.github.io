@@ -847,6 +847,8 @@ async function tapCheck(ll) {
 }
 
 /* ------------------------------------------------------------------ filters, list */
+// waters with a 3D view (data/3d/<id>.json, built by _build/build3d.py)
+const HAS3D = new Set(['elevenmile-canyon']);
 const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'Grand Valley & Western Slope', 'North & Northwest', 'Eastern Plains & Southeast'];
 const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal'], ['tail', 'Tailwaters'], ...REGIONS.map(r => ['r:' + r, r])];
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
@@ -1129,6 +1131,7 @@ function renderDetail() {
     ${runoffHtml(w)}
     ${wxHtml(w)}
   </div>
+  ${HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : ''}
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
   <div id="tabBody">${tabFor(S.tab, w)}</div>`;
 }

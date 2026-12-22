@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kype 3D</title>
+<meta name="theme-color" content="#122a47">
+<meta property="og:site_name" content="Kype"><meta property="og:title" content="Kype 3D"><meta property="og:description" content="Fly the river in 3D, with sun and shade through the day.">
+<meta property="og:image" content="https://isaiahroeber.github.io/fishing/kype-preview.png">
+<link rel="icon" href="icons/kype-192.png"><link rel="apple-touch-icon" href="icons/kype-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{--navy:#122a47;--ink:#f4ecd8;--soft:#bcd0e6;--line:rgba(188,214,240,.22);--sun:#ffcf4a;--shade:#5aa2f2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);color:var(--ink);font:16px/1.4 Overpass,system-ui,sans-serif}
+#map{position:fixed;inset:0;background:#8fb3d6}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;gap:10px;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.btn{height:44px;min-width:44px;border:0;border-radius:22px;background:rgba(18,42,71,.92);color:var(--ink);font:700 15px Overpass,system-ui,sans-serif;padding:0 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.title{flex:1;min-width:0;background:rgba(18,42,71,.92);border-radius:14px;padding:7px 14px}
+.title h1{font-size:18px;line-height:1.2;margin:0;font-weight:800}
+.title p{margin:0;font-size:14px;color:var(--soft)}
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(18,42,71,.95);border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+@media(min-width:720px){.panel{left:16px;right:auto;bottom:16px;width:400px;border-radius:18px}}
+.row{display:flex;align-items:center;gap:12px}
+.fly{background:var(--ink);color:#1c3d63;font-weight:800;min-width:104px;height:48px;border-radius:12px}
+.here{flex:1;min-width:0}
+.here b{display:block;font-size:16px;line-height:1.25}
+.here span{font-size:14px;color:var(--soft)}
+label{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin-top:10px}
+label b{color:var(--ink);font-size:15px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);display:block}
+input[type=date]{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 14px Overpass,sans-serif;padding:5px 8px;color-scheme:dark}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:4px}
+.key i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.poi{display:flex;flex-direction:column;align-items:center;cursor:pointer;border:0;background:none;padding:0;font:700 13px Overpass,sans-serif;color:#fff}
+.poi span{background:rgba(18,42,71,.9);border-radius:7px;padding:3px 8px;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.poi i{width:2px;height:16px;background:#fff}
+.dot{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #1c3d63;box-shadow:0 0 0 2px #fff}
+#msg{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--navy);font-weight:600}
+#msg[hidden]{display:none}#msg a{color:var(--sun)}
+.maplibregl-ctrl-bottom-right{bottom:auto!important;top:calc(70px + env(safe-area-inset-top))}
+.maplibregl-ctrl-attrib{font-size:11px}
+</style></head><body>
+<div id="map"></div>
+<div class="top"><a class="btn" id="back" href="./" aria-label="Back to the map">&#8249; Back</a>
+ <div class="title"><h1 id="name">Kype 3D</h1><p id="flow"></p></div>
+ <button class="btn" id="base" type="button">Topo</button></div>
+<div class="panel" id="panel" hidden>
+ <div class="row"><button class="btn fly" id="fly" type="button">Fly river</button>
+  <div class="here" aria-live="off"><b id="where"></b><span id="sunhere"></span></div></div>
+ <label for="pos"><span>Along the river</span><b id="posv"></b></label>
+ <input type="range" id="pos" min="0" max="1" step="1" value="0">
+ <label for="time"><span>Time of day</span><b id="timev"></b><input type="date" id="date" aria-label="Date"></label>
+ <input type="range" id="time" min="300" max="1260" step="10" aria-label="Time of day">
+ <div class="key"><span><i style="background:var(--sun)"></i>In sun</span><span><i style="background:var(--shade)"></i>In canyon shade</span><span id="pct"></span></div>
+</div>
+<div id="msg">Loading the canyon…</div>
+<script src="lib/maplibre-gl.js"></script>
+<script>
+(async function(){
+'use strict';
+const $=s=>document.querySelector(s), msg=t=>{$('#msg').innerHTML=t;$('#msg').hidden=!t};
+const id=(new URLSearchParams(location.search).get('w')||'elevenmile-canyon').replace(/[^a-z0-9-]/g,'');
+$('#back').href='./?from3d#w='+id;
+let D,W;
+try{[D,W]=await Promise.all([fetch('data/3d/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('data/waters.json').then(r=>r.json()).then(a=>a.find(w=>w.id===id))]);}
+catch(e){return msg('This water is not in 3D yet, or there is no signal.<br><br><a href="./?from3d#w='+id+'">Back to the map</a>');}
+$('#name').textContent=D.name; document.title=D.name+' in 3D | Kype';
+const P=D.pts,n=P.length,RAD=Math.PI/180;
+/* ---- live flow (Colorado DWR gauges) */
+if(W&&/^DWR:/.test(W.gauge||''))fetch('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev='+W.gauge.slice(4)).then(r=>r.json()).then(j=>{
+  const s=j.ResultList.find(x=>x.parameter==='DISCHRG')||j.ResultList[0];if(s&&s.measValue!=null)$('#flow').textContent=Math.round(s.measValue).toLocaleString()+' cfs, live'}).catch(()=>{});
+/* ---- sun position (standard low-precision solar formulas, good to a fraction of a degree) */
+function sun(ms,lat,lng){const d=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=23.439*RAD;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),H=((280.46062+360.98564737*d+lng)*RAD)-ra,f=lat*RAD;
+  return{alt:Math.asin(Math.sin(f)*Math.sin(dec)+Math.cos(f)*Math.cos(dec)*Math.cos(H))/RAD,az:(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(f)-Math.tan(dec)*Math.cos(f))/RAD+540)%360}}
+const den=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const parts=ms=>Object.fromEntries(den.formatToParts(new Date(ms)).map(p=>[p.type,p.value]));
+function toMs(day,min){const u=Date.parse(day+'T00:00:00Z')+min*6e4,p=parts(u+7*36e5);const loc=Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`);return u+7*36e5-(loc-u)}
+const sky=(i,az)=>{const a=az/5,k=Math.floor(a)%72,f=a-Math.floor(a);return(D.hz[i][k]*(1-f)+D.hz[i][(k+1)%72]*f)/10};
+const lit=(i,s)=>s.alt>0&&s.alt>sky(i,s.az);
+const fmt=m=>{const h=Math.floor(m/60),x=h%12||12;return x+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
+/* ---- state */
+const np=parts(Date.now());let day=`${np.year}-${np.month}-${np.day}`,min=Math.round((+np.hour*60+ +np.minute)/10)*10;if(min<480||min>1080)min=720;
+let at=0,flying=false,base='sat',cache={};
+$('#pos').max=n-1;$('#date').value=day;$('#time').value=min;
+function sunTimes(i){const k=day+i;if(cache[k])return cache[k];const mid=P[i],runs=[];let on=null;
+  for(let m=240;m<=1320;m+=5){const l=lit(i,sun(toMs(day,m),mid[0],mid[1]));if(l&&on==null)on=m;if(!l&&on!=null){runs.push([on,m]);on=null}}
+  return cache[k]=runs.filter(r=>r[1]-r[0]>=10)}
+/* ---- map */
+let map;
+try{map=new maplibregl.Map({container:'map',maxPitch:80,pixelRatio:Math.min(devicePixelRatio||1,2),attributionControl:{compact:true},
+  center:[P[0][1],P[0][0]],zoom:13,pitch:60,
+  style:{version:8,sources:{
+   sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?v=3d'],tileSize:256,maxzoom:18,attribution:'Imagery: Esri, Maxar, Earthstar Geographics'},
+   topo:{type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}?v=3d'],tileSize:256,maxzoom:16,attribution:'USGS The National Map'},
+   dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Elevation: USGS 3DEP, AWS Terrain Tiles'},
+   dem2:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14},
+   river:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
+  layers:[{id:'bg',type:'background',paint:{'background-color':'#4c5a45'}},{id:'sat',type:'raster',source:'sat'},{id:'topo',type:'raster',source:'topo',layout:{visibility:'none'}},
+   {id:'hs',type:'hillshade',source:'dem2',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'rgba(8,18,40,.75)','hillshade-highlight-color':'rgba(255,240,205,.35)','hillshade-accent-color':'rgba(8,18,40,.2)','hillshade-illumination-anchor':'map'}},
+   {id:'case',type:'line',source:'river',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0d2038','line-width':['interpolate',['linear'],['zoom'],11,5,16,11],'line-opacity':.75}},
+   {id:'river',type:'line',source:'river',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['case',['==',['get','s'],1],'#ffcf4a','#5aa2f2'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,7]}}],
+  terrain:{source:'dem',exaggeration:1},
+  sky:{'sky-color':'#5b93cf','horizon-color':'#dbe8f4','fog-color':'#c9d9e8','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.75}}});
+}catch(e){return msg('This phone or browser can\'t draw 3D maps.<br><br><a href="./?from3d#w='+id+'">Back to the map</a>');}
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+map.on('error',e=>console.warn(e.error&&e.error.message));
+/* ---- smooth camera path */
+const G=(arr,r)=>arr.map((_,i)=>{let s=0,t=0;for(let k=-r;k<=r;k++){const j=Math.min(n-1,Math.max(0,i+k)),g=Math.exp(-(k*k)/(r*r/2));s+=arr[j]*g;t+=g}return s/t});
+const sLa=G(P.map(p=>p[0]),7),sLo=G(P.map(p=>p[1]),7),sEl=G(P.map(p=>p[2]/3.28084),7);
+const L=(a,x)=>{x=Math.min(n-1,Math.max(0,x));const i=Math.min(n-2,Math.floor(x));return a[i]+(a[i+1]-a[i])*(x-i)};
+const cosl=Math.cos(P[0][0]*RAD);
+let raw=P.map((_,i)=>{const a=Math.min(i,n-14),b=a+13;return Math.atan2((sLo[b]-sLo[a])*cosl,sLa[b]-sLa[a])/RAD});
+for(let i=1;i<n;i++){while(raw[i]-raw[i-1]>180)raw[i]-=360;while(raw[i]-raw[i-1]<-180)raw[i]+=360}
+const sBe=G(raw,9);
+const cam=x=>({center:[L(sLo,x),L(sLa,x)],elevation:L(sEl,x),zoom:15.7,pitch:66,bearing:L(sBe,x),padding:{top:0,left:0,right:0,bottom:innerWidth<720?150:0}});
+const clamp=v=>{map.setCenterClampedToGround(v)};
+/* ---- places */
+const NAME={tunnel:'Tunnel',bridge:'Bridge'};
+for(const o of D.pois){if(/toilets|parking|bridge/.test(o.k))continue;const el=document.createElement('button');el.type='button';el.className='poi';el.innerHTML='<span></span><i></i>';el.firstChild.textContent=NAME[o.k]||o.n;
+  el.onclick=e=>{e.stopPropagation();stop();go(o.i,true)};new maplibregl.Marker({element:el,anchor:'bottom',opacityWhenCovered:'0'}).setLngLat([o.ll[1],o.ll[0]]).addTo(map)}
+const dot=document.createElement('div');dot.className='dot';const me=new maplibregl.Marker({element:dot}).setLngLat([P[0][1],P[0][0]]).addTo(map);
+/* ---- drawing */
+function drawSun(){const mid=P[n>>1],s=sun(toMs(day,min),mid[0],mid[1]);let c=0;const f=[];let run=null,rs=-1;
+  for(let i=0;i<n;i++){const l=lit(i,s)?1:0;c+=l;const pt=[P[i][1],P[i][0]];if(l!==rs){if(run)run.push(pt);run=[pt];rs=l;f.push({type:'Feature',properties:{s:l},geometry:{type:'LineString',coordinates:run}})}else run.push(pt)}
+  map.getSource('river').setData({type:'FeatureCollection',features:f.filter(x=>x.geometry.coordinates.length>1)});
+  const up=s.alt>0,low=Math.max(0,Math.min(1,s.alt/22));
+  map.setPaintProperty('hs','hillshade-illumination-direction',up?s.az:315);map.setPaintProperty('hs','hillshade-illumination-altitude',Math.max(8,s.alt));
+  for(const l of['sat','topo'])map.setPaintProperty(l,'raster-brightness-max',up?.72+.28*low:.45);
+  map.setSky({'sky-color':up?(low<.35?'#6f8fbd':'#5b93cf'):'#16253d','horizon-color':up?(low<.35?'#f3c9a0':'#dbe8f4'):'#33476a','fog-color':up?(low<.35?'#dcc3b0':'#c9d9e8'):'#263752','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.75});
+  $('#timev').textContent=fmt(min);$('#pct').textContent=up?Math.round(c/n*100)+'% of the river in sun':'Sun is down'}
+function read(){const i=Math.round(at),p=P[i],r=sunTimes(i),nr=D.pois.filter(o=>!/toilets|parking|bridge/.test(o.k)).map(o=>[Math.abs(o.i-i),o]).sort((a,b)=>a[0]-b[0])[0];
+  $('#where').textContent=nr&&nr[0]<=3?(NAME[nr[1].k]||nr[1].n):p[2].toLocaleString()+' ft elevation';
+  $('#sunhere').textContent=r.length?'Sun here '+fmt(r[0][0])+' to '+fmt(r[r.length-1][1])+(r.length>1?', with breaks':''):'No direct sun here on this date';
+  $('#posv').textContent='Mile '+p[3].toFixed(1)+' of '+P[n-1][3].toFixed(1);$('#pos').value=i;me.setLngLat([p[1],p[0]])}
+function go(i,ease){at=i;read();clamp(false);ease?map.easeTo({...cam(i),duration:900}):map.jumpTo(cam(i))}
+/* ---- fly */
+let last=0,ui=0;
+function step(t){if(!flying)return;const dt=Math.min(60,t-last);last=t;at=Math.min(n-1,at+dt/1000*(n/85));map.jumpTo(cam(at));if(t-ui>150){ui=t;read()}if(at>=n-1)return stop();requestAnimationFrame(step)}
+function stop(){if(!flying)return;flying=false;$('#fly').textContent=at>=n-1?'Fly again':'Keep flying';read()}
+$('#fly').onclick=()=>{if(flying)return stop();if(at>=n-1)at=0;flying=true;$('#fly').textContent='Pause';clamp(false);map.easeTo({...cam(at),duration:900});setTimeout(()=>{if(flying){last=performance.now();requestAnimationFrame(step)}},920)};
+for(const ev of['dragstart','rotatestart','pitchstart','zoomstart'])map.on(ev,e=>{if(e.originalEvent){stop();clamp(true)}});
+$('#pos').oninput=e=>{stop();go(+e.target.value)};
+$('#time').oninput=e=>{min=+e.target.value;drawSun()};
+$('#date').onchange=e=>{if(e.target.value){day=e.target.value;drawSun();read()}};
+$('#base').onclick=()=>{base=base==='sat'?'topo':'sat';map.setLayoutProperty('sat','visibility',base==='sat'?'visible':'none');map.setLayoutProperty('topo','visibility',base==='topo'?'visible':'none');$('#base').textContent=base==='sat'?'Topo':'Satellite'};
+map.on('click',e=>{let b=1e9,j=0;P.forEach((p,i)=>{const q=map.project([p[1],p[0]]),d=Math.hypot(q.x-e.point.x,q.y-e.point.y);if(d<b){b=d;j=i}});if(b<30){stop();at=j;read()}});
+map.once('load',()=>{$('#panel').hidden=false;drawSun();go(0);msg('')});
+setTimeout(()=>{if(!$('#msg').hidden)msg('Still loading. 3D needs a good signal the first time.<br><br><a href="./?from3d#w='+id+'">Back to the map</a>')},20000);
+window.__3d={map,go,sunTimes,D};
+})();
+</script></body></html>
