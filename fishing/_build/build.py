@@ -33,7 +33,7 @@ COMAP = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas20
 RAMPS = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/FishingInfo2025/MapServer/8/query'
 
 
-def get(url, params=None, cache=True, tries=4, raw=False):
+def get(url, params=None, cache=True, tries=6, raw=False):
     if params:
         url = url + '?' + urllib.parse.urlencode(params)
     key = os.path.join(CACHE, str(abs(hash(url)) % (10 ** 12)) + '_' + re.sub(r'[^a-z0-9]', '', url.lower())[-40:])

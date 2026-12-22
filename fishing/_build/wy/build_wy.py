@@ -22,7 +22,11 @@ def names(s):
         m=F['MAP'].get(x.strip())
         if m and m[0] not in out: out.append(m[0])
     return out
-def merge(a,b): return a+[x for x in b if x not in a]
+def merge(a,b):
+    o=[]
+    for x in a+b:
+        if x not in o: o.append(x)
+    return o
 def usgs(u,tries=5):
     import urllib.request
     for i in range(tries):
@@ -60,8 +64,12 @@ def path(r):
                 for m in cs[0]:
                     d=math.dist(P[n],P[m])
                     if best is None or d<best[0]: best=(d,n,m)
+        if best[0]>5000 and not r.get('start'):      # a stray piece (other side of a reservoir or of the state line)
+            c=next(c for c in cs[1:] if best[1] in c)
+            for n in c: P.pop(n)
+            G.remove_nodes_from(list(c)); continue
         gaps=max(gaps,best[0]); G.add_edge(best[1],best[2],w=best[0]*3+1)
-    near=lambda pt:min(P,key=lambda n:math.dist(P[n],to_m(pt[1],pt[0])))
+    P={n:P[n] for n in G}; near=lambda pt:min(P,key=lambda n:math.dist(P[n],to_m(pt[1],pt[0])))
     if r.get('start'):
         a,b=near(r['start']),near(r['end']); snap=[round(math.dist(P[a],to_m(r['start'][1],r['start'][0]))),round(math.dist(P[b],to_m(r['end'][1],r['end'][0])))]
     else:
@@ -70,6 +78,8 @@ def path(r):
     p=nx.shortest_path(G,a,b,weight='w'); ln=LineString(p); return ln,transform(to_m,ln),snap,round(gaps)
 def poly_of(f):
     g=f['geometry']['rings']; ps=[make_valid(Polygon(x)) for x in g if len(x)>3]; return unary_union(ps)
+SMA='https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query'
+AG={'BLM':'Bureau of Land Management','USFS':'US Forest Service','NPS':'National Park Service','FWS':'US Fish and Wildlife Service','BOR':'Bureau of Reclamation','ST':'State of Wyoming land'}
 WG=[]
 for n,nm in(('PublicAccessAreaBoundaries','PAA_Name'),('WalkInFishingBoundaries','WaterName')):
     for f in raw(n):
@@ -80,6 +90,12 @@ def public(bb):
     for f in B.q(B.PADUS,where="Pub_Access IN ('OA','RA') AND (Category='Fee' OR Category='Easement')",bbox=bb,fields='Unit_Nm,Pub_Access,MngNm_Desc,MngTp_Desc,Category'):
         if f.get('geometry'):
             p=f['properties']; ps.append((make_valid(shape(f['geometry'])),{'name':(p.get('Unit_Nm') or '').strip(),'mgr':p.get('MngNm_Desc') or p.get('MngTp_Desc') or '','acc':p.get('Pub_Access'),'src':'PAD-US'}))
+    env=Polygon([(bb[0],bb[1]),(bb[2],bb[1]),(bb[2],bb[3]),(bb[0],bb[3])])
+    # federal and state surface ownership (BLM), which fills in the big national forests PAD-US leaves out
+    for f in B.q(SMA,where="ADMIN_AGENCY_CODE IN ('BLM','USFS','NPS','FWS','BOR','ST')",bbox=bb,fields='ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME',extra={'maxAllowableOffset':0.0001,'geometryPrecision':5}):
+        if f.get('geometry'):
+            p=f['properties']; ag=p['ADMIN_AGENCY_CODE']; g=make_valid(shape(f['geometry'])).intersection(env)
+            if not g.is_empty: ps.append((g,{'name':AG[ag] if ag in('BLM','ST','BOR') else (p.get('ADMIN_UNIT_NAME') or '').title().strip() or AG[ag],'mgr':AG[ag],'acc':'OA','src':'BLM'}))
     return ps
 fac=[]
 for f in FC:
@@ -99,9 +115,15 @@ for r in R:
     a=[sw[w][0]['attributes'] for w in r.get('wid',[])]
     sp=r.get('species') or merge([x for q in a for x in names(q['CommonGameFish'])],[])
     more=[x for q in a for x in names(q['GameFishPresent'])]
+    for p_ in segs:
+        q_=LineString(p_['c']).simplify(.0001) if len(p_['c'])>2 else None
+        if q_: p_['c']=[[round(x,5),round(y,5)] for x,y in q_.coords]
     ln={w:sum(LineString(l).length for l in slines(w)) for w in r.get('wid',[])}
     rib=CLS(sw[max(ln,key=ln.get)][0]['attributes']['StreamClass']) if ln else ''
-    if any(CLS(q['StreamClass'])=='blue' for q in a) : rib='blue' if rib!='blue' and len(a)==1 else rib
+    tot=collections.Counter()
+    for w_,q in zip(r.get('wid',[]),a): tot[CLS(q['StreamClass'])]+=ln[w_]
+    if tot and tot['blue']>=.25*sum(tot.values()): rib='blue'
+    ribs=[c for c in('blue','red','yellow','green','orange') if tot[c]]
     area='ynp' if r.get('ynp') else 'res' if r.get('res')==1 else next((q['DrainageRegulationsNumber'] for q in a if q['DrainageRegulationsNumber']),None)
     buf=lm.buffer(500); near=[]
     for x,p in fpt:
@@ -113,8 +135,8 @@ for r in R:
         if o:
             if x['a'] not in o['a']: o['a']+=', '+x['a'].lower()
         else: keep.append(x)
-    cs=list(ll.simplify(0.00006).coords); w={k:v for k,v in r.items() if k not in('start','end','nhd','species','wid')}
-    w.update(river=[r['name']],species=sp,sp2=[x for x in more if x not in sp],rib=rib,gm=False,area=area,geo=B.rnd([(y,x) for x,y in cs]),mi=mi,pubmi=min(pub,mi),pub=segs,regs=RU['REGS'].get(r['id'],[]),spots=keep[:40],snap=snap)
+    cs=list(ll.simplify(0.0001).coords); w={k:v for k,v in r.items() if k not in('start','end','nhd','species','wid')}
+    w.update(river=[r['name']],species=sp,sp2=[x for x in more if x not in sp],rib=rib,ribs=ribs,gm=False,area=area,geo=B.rnd([(y,x) for x,y in cs]),mi=mi,pubmi=min(pub,mi),pub=segs,regs=RU['REGS'].get(r['id'],[]),spots=keep[:40],snap=snap)
     waters.append(w); print(f"{r['id']:26s} {mi:6.1f} mi pub {pub:6.1f} rib {rib:7s} area {area} spots {len(keep):3d} gap {gap} snap {snap} pts {len(cs)} {','.join(sp)}",flush=True)
 save('waters',waters)
 # ---- lakes
@@ -189,6 +211,7 @@ for w,fs in sw.items():
         if len(o)>3: gs.append(o)
     out.append({'n':a['WaterName'],'c':c,'s':sp,'a':a['DrainageRegulationsNumber'],'p':1 if a['PrivateLand'] else 0,'r':1 if a['Reservation'] else 0,'g':gs})
 save('streams',out); print('streams',len(out))
+save('paa',[{'n':m['name'],'g':[[[round(y,4),round(x,4)] for x,y in p.exterior.coords] for p in ((g.simplify(.0002).geoms) if hasattr(g.simplify(.0002),'geoms') else [g.simplify(.0002)]) if p.geom_type=='Polygon']} for g,m in WG])
 # ---- gauges, daily percentiles, medians
 rows={}
 for k in('iv','dv'):
@@ -205,7 +228,17 @@ def title(s):
     for a,b in((' Nr ',' near '),(' Near ',' near '),(' Ab ',' above '),(' Above ',' above '),(' Bl ',' below '),(' Below ',' below '),(' At ',' at '),(' Blw ',' below '),(' Riv ',' River '),(' R ',' River '),(' Res,',' Reservoir,'),(' Cr ',' Creek '),('Sf ','South Fork '),(' C ',' Creek '),('N Platte','North Platte'),('L Wind','Little Wind'),(' To ',' to '),(' Of ',' of ')): s=s.replace(a,b)
     return s
 gauges={}; medians={}; ginfo={}
+PV=os.path.join(RAW,'wy'); old=lambda n:json.load(open(f'{PV}/{n}.json')) if os.path.exists(f'{PV}/{n}.json') else {}
+og,om,oi,os_=old('gauges'),old('medians'),old('gaugeinfo'),old('usgs_sites')
 for g in allg:
+    if g in os_ and (g not in gset or g in og) and (g in om or g not in gset or not os.path.exists(f'{PV}/stats/{g}.json')):
+        sites[g]=os_[g]
+        if g in om: medians[g]=om[g]
+        if g in oi: ginfo[g]=oi[g]
+        if g in gset:
+            gauges[g]=og[g]
+            if os.path.exists(f'{PV}/stats/{g}.json'): __import__('shutil').copy(f'{PV}/stats/{g}.json',f'{OUT}/stats/{g}.json')
+        continue
     if g in rows: c=rows[g]; nm,la,lo=c[2],float(c[4]),float(c[5]); da=None
     else:
         j=meta(g)

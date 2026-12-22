@@ -90,7 +90,7 @@ r("gros-ventre-upper","Gros Ventre River: upper",JAX,"Freestone meadow",4,"Low",
  "Red-hill country above the slide lakes, with a good road and light pressure.",
  ["Hoppers and drakes in the meadow bends.","Storms turn it red for a day."],
  "Bridger-Teton National Forest and some private ranches along Gros Ventre Road. The road closes to cars in winter.",JH,"freestone_mid",wid=["JN8S4321TN"])
-r("buffalo-fork","Buffalo Fork",JAX,"Freestone",3.5,"Medium","13011900",[120,180,700,1800],"Late July-September",
+r("buffalo-fork","Buffalo Fork",JAX,"Freestone",3.5,"Medium","13011900",[100,150,750,2000],"Late July-September",
  "Glacier-tinted river from the Teton Wilderness. It clears later than its neighbors.",
  ["Wait until late July for clear water.","Dark attractors and stonefly nymphs."],
  "National Forest at Turpin Meadow and along US 26/287, then Grand Teton National Park. Ranches in between are private.",JH,"freestone_mid",wid=["JN8S5450TN"])
@@ -128,7 +128,7 @@ r("green-labarge","Green River: New Fork to Fontenelle",PIN,"Large river",3.5,"L
  "Big, open desert river with large browns and long floats between ramps.",
  ["Streamers on sinking lines, spring and fall.","Often off-color in early summer."],
  "BLM land and WGFD access around Big Piney and La Barge."+FLOAT,TR,"freestone_big",wid=["PE8G1020SE"])
-r("new-fork-upper","New Fork River: upper",PIN,"Meadow river",4,"Medium","09196000",[60,100,400,1200],"July-October",
+r("new-fork-upper","New Fork River: upper",PIN,"Meadow river",4,"Medium","09196000",[15,30,180,600],"July-October",
  "Willow-lined meadow water above Pinedale with browns, rainbows and brook trout.",
  ["Drakes in late June and July.","Tricos on calm August mornings."],
  "National Forest near New Fork Lakes, scattered BLM and state land below. Much is private."+FLOAT,TR,"roaringfork",wid=["PE8G3452SE"])
@@ -140,7 +140,7 @@ r("pine-creek","Pine Creek (Pinedale)",PIN,"Small lake-outlet stream",3.5,"Mediu
  "Creek from Fremont Lake through the town of Pinedale, with town park access and a fair number of trout per mile.",
  ["Fish the evening caddis in town.","Small nymphs under an indicator before noon."],
  "Pinedale town parks and National Forest near Fremont Lake. Private in between.",TR,"freestone_mid",wid=["PE8G3870SE"],near="09196500")
-r("wy-boulder-creek","Boulder Creek",PIN,"Lake-outlet stream",3.5,"Low","09202000",[25,50,250,700],"July-October",
+r("wy-boulder-creek","Boulder Creek",PIN,"Lake-outlet stream",3.5,"Low","09202000",[8,25,250,700],"July-October",
  "Outlet of Boulder Lake with brook trout and rainbows below the dam.",
  ["Pocket-water nymphing below the dam.","Dam releases change quickly. Watch the gauge."],
  "BLM land below Boulder Lake, then private ranches.",TR,"freestone_mid",wid=["PE8G3630SE"])
@@ -162,15 +162,15 @@ r("green-green-river","Green River: Big Sandy to Flaming Gorge",SW,"Large river"
  "Desert river past the town of Green River. Big browns and rainbows move up from Flaming Gorge.",
  ["Streamers and swung flies in fall.","Kokanee pass through in fall. Check the rules first."],
  "Scott's Bottom and Expedition Island in Green River, plus BLM land.",TR,"freestone_big",wid=["GR8G1010SR"])
-r("hams-fork-upper","Hams Fork: above Kemmerer",SW,"Small freestone",3,"Medium","09223000",[25,45,200,700],"July-September",
+r("hams-fork-upper","Hams Fork: above Kemmerer",SW,"Small freestone",3,"Medium","09223000",[12,22,180,600],"July-September",
  "Forest and ranch stream feeding Viva Naughton Reservoir. Fly and lure only between the two reservoirs.",
  ["Streamers between the reservoirs for larger trout.","Dry-dropper on the forest."],
  "Bridger-Teton National Forest at Hams Fork Campground; WGFD access near the reservoirs.",["Two Rivers Fishing Co."],"freestone_mid",wid=["GR8G1296LN"])
-r("hams-fork-lower","Hams Fork: below Kemmerer",SW,"Small tailwater",3,"Low","09224000",[15,30,150,400],"May-June and September-October",
+r("hams-fork-lower","Hams Fork: below Kemmerer",SW,"Small tailwater",3,"Low","09224000",[12,28,180,600],"May-June and September-October",
  "Brown trout water through Kemmerer and Diamondville toward Opal.",
  ["Small streamers and nymphs under the willows."],
  "Limited to town parks and scattered BLM land. Ask before crossing anything else.",["Two Rivers Fishing Co."],"freestone_meadow",wid=["GR8G1293LN"])
-r("smiths-fork","Smiths Fork (Bear River)",SW,"Freestone",4,"Low","10032000",[60,100,350,1000],"July-September",
+r("smiths-fork","Smiths Fork (Bear River)",SW,"Freestone",4,"Low","10032000",[50,90,350,1000],"July-September",
  "The best place in Wyoming to catch native Bear River cutthroat, with camping and few people.",
  ["Attractor dries anywhere on the forest.","Above Hobble Creek it is flies and lures only."],
  "Bridger-Teton National Forest and BLM land north of Cokeville. Private along the lower river.",["Two Rivers Fishing Co."],"freestone_mid",wid=["PE8B1400LN","PE8B1410LN"])
@@ -182,7 +182,7 @@ r("bear-river-evanston","Bear River (Evanston)",SW,"Meadow river",3,"Medium","10
  "Winding ranch-country river with cutthroat, browns and rainbows near Evanston.",
  ["Hoppers along cut banks in August.","Often low and warm late in summer."],
  "Bear River State Park and WGFD's Bear River access areas. Otherwise private.",["Two Rivers Fishing Co."],"freestone_meadow",wid=["GR8B1050UA","GR8B1040UA"])
-r("blacks-fork","Blacks Fork",SW,"Freestone",3,"Low","09218500",[40,70,280,900],"July-September",
+r("blacks-fork","Blacks Fork",SW,"Freestone",3,"Low","09218500",[20,40,280,900],"July-September",
  "Comes off the Uinta Mountains into Bridger Valley. Trout water above Fort Bridger, slow and silty below.",
  ["Dry-dropper near the mountains; streamers lower down."],
  "WGFD Blacks Fork and Meeks Cabin areas. Much of the valley is private.",["Two Rivers Fishing Co."],"freestone_mid",wid=["GR8G1220UA"])
@@ -194,7 +194,7 @@ r("labarge-creek","La Barge Creek",SW,"Small freestone",3.5,"Low",None,[15,30,12
  "Restored for native Colorado River cutthroat on the national forest.",
  ["Small dries in the headwater meadows.","Handle these fish quickly and put them back."],
  "Bridger-Teton National Forest above; private and BLM below.",TR,"freestone_highcountry",wid=["PE8G3030LN"],near="09210500")
-r("little-snake","Little Snake River",SW,"Freestone",3,"Low","09255200",[40,80,500,2500],"July and September",
+r("little-snake","Little Snake River",SW,"Freestone",3,"Low","09255200",[15,50,500,2000],"July and September",
  "Crosses the Colorado line again and again near Baggs and Savery. Trout above, catfish below.",
  ["Nymph the riffles above Savery.","Runoff lasts into June and lows come fast in August."],
  "Mostly private. Use the scattered public pieces, and carry the right state's license.",["Hack's Tackle & Outfitters"],"freestone_mid",wid=["GR8I1015CN"])
@@ -208,7 +208,7 @@ r("wind-dubois","Wind River: Dubois",WR,"Freestone",4,"Medium","06218500",[60,10
  "Red badlands and clear water, with browns, rainbows and cutthroat close to town.",
  ["Pre-runoff streamers and stonefly nymphs in April.","Hoppers and PMDs in summer.","Good on overcast fall days."],
  "WGFD areas around Dubois, including Jakey's Fork, Painted Hills, North and South Parker, Sawmill and Dunoir.",LA,"freestone_mid",wid=["LR8W5010FT"])
-r("wind-upper","Wind River: Togwotee to Dubois",WR,"Freestone",3.5,"Low","06218500",[40,70,280,1000],"July-September",
+r("wind-upper","Wind River: Togwotee to Dubois",WR,"Freestone",3.5,"Low","06218500",[45,75,350,1200],"July-September",
  "Forest water below Togwotee Pass with cutthroat, rainbows and brook trout.",
  ["Dry-dropper through the pockets."],
  "Shoshone National Forest pullouts along US 26/287 and WGFD easements.",LA,"freestone_mid",wid=["LR8W5012FT"])
@@ -250,11 +250,11 @@ r("torrey-creek","Torrey Creek",WR,"Lake-linked stream",3.5,"Medium",None,[30,60
  "Whiskey Basin Wildlife Habitat Area and National Forest.",LA,"freestone_mid",wid=["LR8W6680FT"],near="06218500")
 
 # ---- Cody & Bighorn Basin
-r("north-fork-shoshone","North Fork Shoshone River",COD,"Freestone",4.5,"High","06279940",[180,280,900,2200],"July-October, and late March to April 14",
+r("north-fork-shoshone","North Fork Shoshone River",COD,"Freestone",4.5,"High","06279940",[120,250,1000,2500],"July-October, and late March to April 14",
  "Roadside river between Cody and Yellowstone. Big rainbows and cutthroat run up from Buffalo Bill Reservoir in spring.",
  ["Stonefly nymphs before and after runoff.","Hoppers and dry-dropper in August.","By winter many fish have dropped back to the reservoir."],
  "Shoshone National Forest along US 14/16/20, plus WGFD areas near Wapiti. Grizzly country.",CY,"freestone_big",wid=["CY8H1490PK"])
-r("south-fork-shoshone","South Fork Shoshone River",COD,"Freestone",4.5,"Low","06280300",[90,150,600,1800],"March-April and July-November",
+r("south-fork-shoshone","South Fork Shoshone River",COD,"Freestone",4.5,"Low","06280300",[70,120,650,1800],"March-April and July-November",
  "Quieter than the North Fork and often the better winter bet around Cody.",
  ["Stoneflies, perdigons and small buggers in cold water.","Green drakes and yellow sallies in summer.","Irrigation nearly dries the lower end by August. Fish above Twin Creek."],
  "WGFD Houlihan/Bobcat, Andy Martin and Twin Creek areas; National Forest above. Private stretches between.",CY,"freestone_mid",wid=["CY8H1257PK","CY8H1250PK"])
@@ -316,7 +316,7 @@ r("medicine-lodge","Medicine Lodge Creek",COD,"Small freestone",3.5,"Medium",Non
  "Shaded brown trout creek beside an archaeological site, with an easy campground.",
  ["Short casts under the box elders with ants and beetles."],
  "Medicine Lodge Archaeological Site and state habitat area.",SH,"freestone_mid",wid=["CY8H3120BN"],near="06278300")
-r("shell-creek","Shell Creek",COD,"Freestone",4,"Medium","06278300",[20,40,150,500],"July-October",
+r("shell-creek","Shell Creek",COD,"Freestone",4,"Medium","06278300",[4,8,60,200],"July-October",
  "Drops off the Bighorns past Shell Falls. Pocket water in the canyon and browns in the farm country.",
  ["Attractor dries in the canyon.","The gauge sits high in the drainage, so the lower creek runs larger in summer and lower when irrigation starts."],
  "Bighorn National Forest along US 14. Below the canyon is mostly private.",SH,"freestone_mid",wid=["CY8H2045BN"])
@@ -349,18 +349,18 @@ r("big-goose","Big Goose Creek",BH,"Freestone",3,"Low",None,[20,40,160,600],"Jul
  "National Forest above the canyon; city pathways in Sheridan. Private between.",SH,"freestone_mid",wid=["SN8T1155SN","SN8T1150SN"],near="06318500")
 r("wy-clear-creek","Clear Creek (Buffalo)",BH,"Freestone",3.5,"Medium","06318500",[20,40,150,600],"May and July-October",
  "Runs through downtown Buffalo with a walking path the whole way.",["Caddis in the evening from the town path.","Small nymphs in winter."],
- "Clear Creek Trail in Buffalo and National Forest up US 16.",SH,"freestone_mid",wid=["SN8P4266JN","SN8P4260JN"])
+ "Clear Creek Trail in Buffalo and National Forest up US 16.",SH,"freestone_mid",wid=["SN8P4266JN","SN8P4263JN","SN8P4260JN"])
 r("piney-creek","Piney Creek",BH,"Freestone",3,"Low",None,[20,40,150,600],"July-October",
  "Brown trout stream near Story and Kearny.",["Hoppers in the ranch meadows with permission."],
  "Mostly private; a walk-in fishing area and the Story hatchery area are the ways in.",SH,"freestone_mid",wid=["SN8P4350JN","SN8P4345SN"],near="06318500")
-r("middle-fork-powder","Middle Fork Powder River",BH,"Canyon freestone",5,"Low","06309200",[12,22,80,300],"June-October",
+r("middle-fork-powder","Middle Fork Powder River",BH,"Canyon freestone",5,"Low","06309200",[4,7,60,200],"June-October",
  "Hole-in-the-Wall country. Blue Ribbon canyon water with wild browns and rainbows, and a hard climb out.",
  ["Dry-dropper with small stonefly nymphs.","Bring water and go with a partner. The canyon is steep."],
  "BLM's Middle Fork area and Ed O. Taylor habitat area west of Kaycee. High clearance roads, impassable when wet.",SH,"freestone_mid",wid=["SN8P6490JN","SN8P6485JN"])
 r("north-fork-powder","North Fork Powder River",BH,"Canyon freestone",4,"Low",None,[8,15,60,250],"June-October",
  "Small, productive canyon stream below Dullknife Reservoir.",["Short-line nymphs through the pools."],
  "Steep hike from BLM and state land off Hazelton Road. Private in places.",SH,"freestone_mid",wid=["SN8P6400JN","SN8P6395JN"],near="06309200")
-r("powder-river","Powder River",BH,"Prairie river",1.5,"Low","06317000",[60,120,600,3000],"May-June",
+r("powder-river","Powder River",BH,"Prairie river",1.5,"Low","06317000",[25,90,500,3000],"May-June",
  "Shallow, silty prairie river with channel catfish and native sturgeon. More of a curiosity than a destination.",["Cut bait in the few deep holes after a rise."],
  "Bridges and scattered BLM land. Nearly all private.",SH,"plains_river",wid=["SN8P4208JN"])
 r("sand-creek","Sand Creek (Black Hills)",BH,"Spring creek",5,"Medium",None,[10,15,40,80],"Year-round",
@@ -370,12 +370,12 @@ r("sand-creek","Sand Creek (Black Hills)",BH,"Spring creek",5,"Medium",None,[10,
 r("sand-creek-lower","Sand Creek: below Ranch A",BH,"Spring creek",3.5,"Low",None,[10,15,45,90],"Year-round",
  "Lower Sand Creek toward Beulah and the South Dakota line. Good browns, little public water.",["Scuds and small nymphs."],
  "WGFD Sand Creek access near Beulah. Private otherwise.",SH,"tailwater_front",wid=["SN8F2485CK"],spring=1)
-r("belle-fourche","Belle Fourche River: below Keyhole",BH,"Warmwater river",2.5,"Low","06426500",[10,25,250,1500],"May-September",
+r("belle-fourche","Belle Fourche River: below Keyhole",BH,"Warmwater river",2.5,"Low",None,[10,25,250,1500],"May-September",
  "Catfish and smallmouth below Keyhole Dam, past Devils Tower.",["Bait on the bottom at dusk.","Jigs and crankbaits below the dam."],
- "Keyhole State Park, Devils Tower National Monument and road crossings. Mostly private. The gauge is above the reservoir.",SH,"warm_river",wid=["SN8F2005CK"])
+ "Keyhole State Park, Devils Tower National Monument and road crossings. Mostly private.",SH,"warm_river",wid=["SN8F2005CK"],near="06426500")
 
 # ---- North Platte
-r("np-northgate","North Platte: state line to Bennett Peak",SE,"Freestone canyon",4.5,"Medium","06620000",[130,220,900,2500],"July-September",
+r("np-northgate","North Platte: state line to Bennett Peak",SE,"Freestone canyon",4.5,"Medium","06620000",[90,160,900,2500],"July-September",
  "Leaves Colorado through Northgate Canyon and Sixmile Gap. Wilderness water with wild browns and rainbows.",
  ["Golden stones and salmonflies as runoff drops.","Hoppers and tricos in August.","Northgate rapids are Class III-IV at high water."],
  "Medicine Bow National Forest at Sixmile Gap, Pickaroon and Pike Pole; BLM at Bennett Peak.",SA,"north_platte",wid=["LE8N1024CN"],start=(41.0000,-106.3500),end=(41.2650,-106.5700))
@@ -414,10 +414,10 @@ r("np-guernsey","North Platte: Glendo to Guernsey",NPC,"Tailwater canyon",3.5,"L
  "Canyon water below Glendo Dam with trout, walleye and catfish. Flows swing from a trickle in winter to thousands of cfs in summer.",
  ["Winter pools hold stacked-up trout.","Summer: drift or anchor bait for walleye and catfish."],
  "Glendo State Park, WGFD Wendover and Guernsey areas."+FLOAT,CA,"warm_mixed",wid=["CR8N1008PE"],near="06652000")
-r("np-torrington","North Platte: Torrington",SE,"Warmwater river",2,"Low","06657000",[50,150,1500,5000],"Spring and fall",
+r("np-torrington","North Platte: Torrington",SE,"Warmwater river",2,"Low","06657000",[20,60,1500,4000],"Spring and fall",
  "Shallow, sandy river to Nebraska with channel catfish and a few stocked trout.",["Bait in the deeper bends."],
  "Rawhide Wildlife Habitat Area and Torrington. Otherwise private.",["Four Seasons Anglers"],"plains_river",wid=["CR8N1005GN"])
-r("deer-creek","Deer Creek (Glenrock)",NPC,"Canyon freestone",4,"Low","06646000",[8,15,70,300],"May-June and September-October",
+r("deer-creek","Deer Creek (Glenrock)",NPC,"Canyon freestone",4,"Low","06646000",[5,9,60,250],"May-June and September-October",
  "Blue and Red Ribbon stream from the Laramie Range with wild browns and rainbows.",["Small nymphs and hoppers in the canyon pools."],
  "WGFD Deer Creek Canyon area and scattered BLM land. Private elsewhere; bring a map.",CA,"freestone_mid",wid=["CR8N4660CE","CR8N4665CE"])
 r("laprele-creek","La Prele Creek",NPC,"Small freestone",3,"Low",None,[8,15,60,250],"May-October",
@@ -425,11 +425,11 @@ r("laprele-creek","La Prele Creek",NPC,"Small freestone",3,"Low",None,[8,15,60,2
  "Ayres Natural Bridge Park (seasonal) and National Forest above. Mostly private.",CA,"freestone_mid",wid=["CR8N3060CE"],near="06646000")
 
 # ---- Snowy Range & SE
-r("encampment-lower","Encampment River: Riverside to the Platte",SE,"Freestone",4.5,"Medium","06625000",[60,120,500,2000],"July and September-October",
+r("encampment-lower","Encampment River: Riverside to the Platte",SE,"Freestone",4.5,"Medium","06625000",[35,70,450,1800],"July and September-October",
  "Blue Ribbon browns and rainbows in clear, fast water. Flies and lures only.",
  ["Caddis, PMDs and golden stones in July.","Quit by noon in hot spells; Game and Fish asks for it most summers."],
  "WGFD Baggot Rocks area and a few BLM pieces."+FLOAT,SA,"north_platte",wid=["LE8N6620CN"])
-r("encampment-canyon","Encampment River: canyon",SE,"Wilderness freestone",4,"Low","06623800",[40,80,350,1500],"July-September",
+r("encampment-canyon","Encampment River: canyon",SE,"Wilderness freestone",4,"Low","06623800",[18,35,300,1200],"July-September",
  "Trail-access canyon through the Encampment River Wilderness.",
  ["High-stick pocket water with stoneflies.","Rattlesnakes and ticks low down in early summer."],
  "Medicine Bow National Forest and BLM trail from the campground south of Encampment.",SA,"freestone_mid",wid=["LE8N6630CN"])
@@ -437,7 +437,7 @@ r("laramie-upper","Laramie River: upper",SE,"Meadow freestone",4,"Medium",None,[
  "Blue Ribbon browns from the Colorado line past Jelm and Woods Landing.",
  ["Hoppers along the willow bends.","Streamers in October."],
  "WGFD easements and state land near Jelm and Woods Landing.",LR,"freestone_meadow",wid=["LE8N1215AY"],near="06660000")
-r("laramie-plains","Laramie River: plains",SE,"Meadow river",3,"Low","06660000",[20,40,250,1000],"Spring and fall",
+r("laramie-plains","Laramie River: plains",SE,"Meadow river",3,"Low","06660000",[15,35,250,700],"Spring and fall",
  "Slow bends across the Laramie Plains with solid browns in low numbers.",["Streamers on windy, cloudy days."],
  "WGFD Monolith Ranch access and the Laramie greenbelt. Private elsewhere.",LR,"freestone_meadow",wid=["LE8N1211AY"])
 r("little-laramie","Little Laramie River",SE,"Meadow freestone",4,"Low",None,[20,45,200,900],"July-October",
@@ -447,10 +447,10 @@ r("douglas-creek","Douglas Creek",SE,"Forest stream",4,"Medium",None,[8,15,70,30
  "Below Rob Roy Reservoir, through the Platte River Wilderness, with browns, brook trout and rainbows.",
  ["Caddis and attractor dries.","Dam releases keep it cool in summer."],
  "Medicine Bow National Forest roads and trail.",LR,"freestone_highcountry",wid=["LE8N7680AY"],near="06632400")
-r("medicine-bow-river","Medicine Bow River",SE,"Freestone",3,"Low","06630465",[15,30,150,600],"July-September",
+r("medicine-bow-river","Medicine Bow River",SE,"Freestone",3,"Low","06630465",[6,12,100,450],"July-September",
  "Off the north end of the Snowies toward Elk Mountain. Brook trout high, browns low.",["Attractors on the forest."],
  "Medicine Bow National Forest near Bow River Campground. Private below.",LR,"freestone_mid",wid=["LE8N5380CN","LE8N5390CN"])
-r("rock-creek","Rock Creek (Arlington)",SE,"Mountain freestone",3.5,"Low","06632400",[12,25,120,700],"July-September",
+r("rock-creek","Rock Creek (Arlington)",SE,"Mountain freestone",3.5,"Low","06632400",[8,15,100,500],"July-September",
  "Canyon trail stream with brook trout and rainbows.",["Hike past the first mile and fish dries."],
  "Medicine Bow National Forest trail from Arlington, off I-80.",LR,"freestone_highcountry",wid=["LE8N5785CN"])
 r("middle-crow","Middle Crow Creek",SE,"Small forest stream",3,"Medium",None,[3,6,25,100],"May-October",
