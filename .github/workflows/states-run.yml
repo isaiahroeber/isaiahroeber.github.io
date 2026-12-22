@@ -1,0 +1,32 @@
+name: Kype Utah, Idaho and Montana data (branch only)
+# Downloads public map, flow, snow and rules data for Kype. Runs only on the "states" branch
+# and saves its results to the "states-out" branch. It never touches main or the live site.
+on:
+  push:
+    branches: [states]
+    paths: ['fishing/_build/st/REQUEST']
+permissions:
+  contents: write
+concurrency: { group: kype-states, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q shapely pyproj networkx pillow; sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
+      - name: Run
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          OUT="$RUNNER_TEMP/out" bash fishing/_build/st/job.sh 2>&1 | tee "$RUNNER_TEMP/log.txt" || true
+          cp "$RUNNER_TEMP/log.txt" "$RUNNER_TEMP/out/log.txt"
+      - name: Save results to states-out
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b states-out
+          git config user.name "kype-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "States data results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" states-out
