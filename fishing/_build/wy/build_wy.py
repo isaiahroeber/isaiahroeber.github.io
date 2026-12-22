@@ -44,7 +44,8 @@ def slines(w): return [[tuple(p) for p in path] for f in sw[w] for path in f['ge
 def path(r):
     if r.get('nhd') and not r.get('wid'):
         s,e=r['start'],r['end']; bb=B.bbox_of(s,e,0.06)
-        fs=B.q(B.NHD,where='('+' OR '.join("gnis_name='%s'"%n for n in r['nhd'])+')',bbox=bb,fields='gnis_name,ftype')
+        if r['id']=='wind-reservation': fs=B.q(B.RIVERS,where="Name='Wind River' AND State='WY'",bbox=bb,fields='Name')
+        else: fs=B.q(B.NHD,where='('+' OR '.join("gnis_name='%s'"%n for n in r['nhd'])+')',bbox=bb,fields='gnis_name,ftype')
         ls=[[tuple(p[:2]) for p in l.coords] for f in fs for l in ([shape(f['geometry'])] if f['geometry']['type']=='LineString' else shape(f['geometry']).geoms)]
     else: ls=[l for w in r['wid'] for l in slines(w)]
     G=nx.Graph(); K=lambda c:(round(c[0],5),round(c[1],5)); P={}
@@ -78,8 +79,57 @@ def path(r):
     p=nx.shortest_path(G,a,b,weight='w'); ln=LineString(p); return ln,transform(to_m,ln),snap,round(gaps)
 def poly_of(f):
     g=f['geometry']['rings']; ps=[make_valid(Polygon(x)) for x in g if len(x)>3]; return unary_union(ps)
-SMA='https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query'
-AG={'BLM':'Bureau of Land Management','USFS':'US Forest Service','NPS':'National Park Service','FWS':'US Fish and Wildlife Service','BOR':'Bureau of Reclamation','ST':'State of Wyoming land'}
+# Land ownership read from BLM's surface-management map tiles. PAD-US leaves out big blocks of national forest here.
+import io,base64,urllib.request
+from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+SMA='https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_Cached_without_PriUnk/MapServer'
+AG={'BLM':('BLM land','Bureau of Land Management'),'USFS':('National forest','US Forest Service'),'NPS':('National park land','National Park Service'),'USFW':('National wildlife refuge','US Fish and Wildlife Service'),'USBR':('Bureau of Reclamation land','Bureau of Reclamation'),'State':('State of Wyoming land','State of Wyoming')}
+def fetch(u):
+    for i in range(5):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Kype fishing map (https://isaiahroeber.github.io/fishing/)'}),timeout=60).read()
+        except Exception as e:
+            if getattr(e,'code',0)==404: return None
+            if i==4: raise
+            time.sleep(3+4*i)
+PAL={}
+for l in json.loads(fetch(SMA+'/legend?f=json'))['layers']:
+    m=re.search(r'\((\w+)\)',l['layerName']); k=m.group(1) if m else l['layerName']
+    for g in l['legend']:
+        im=Image.open(io.BytesIO(base64.b64decode(g['imageData']))).convert('RGBA'); c=im.getpixel((im.width//2,im.height//2))
+        if c[3]>200: PAL.setdefault(c[:3],k)
+print('ownership colors',PAL,flush=True)
+Z=13; TC={}; MISS=collections.Counter()
+def tile(t):
+    if t not in TC:
+        b=fetch(f'{SMA}/tile/{Z}/{t[1]}/{t[0]}'); TC[t]=Image.open(io.BytesIO(b)).convert('RGBA') if b else None
+    return TC[t]
+def px(lon,lat):
+    n=2**Z*256; return (lon+180)/360*n,(1-math.log(math.tan(math.radians(lat))+1/math.cos(math.radians(lat)))/math.pi)/2*n
+def owner(q):
+    t=tile((int(q[0]//256),int(q[1]//256)))
+    if t is None: return ''
+    c=t.getpixel((int(q[0]%256),int(q[1]%256)))
+    if c[3]<60: return ''
+    d,k=min((max(abs(c[i]-p[i]) for i in range(3)),k) for p,k in PAL.items())
+    if d>14: MISS[c]+=1; return None      # a label or edge pixel: use its neighbor
+    return k
+def land_from_tiles(lm,segs):
+    n=max(2,int(lm.length//30)); pts=[lm.interpolate(i/n,normalized=True) for i in range(n+1)]; q=[px(*to_ll(p.x,p.y)) for p in pts]
+    with ThreadPoolExecutor(6) as ex: list(ex.map(tile,{(int(a//256),int(b//256)) for a,b in q}))
+    own=[owner(x) for x in q]
+    for i in range(1,len(own)): own[i]=own[i-1] if own[i] is None else own[i]
+    cov=unary_union([LineString([to_m(x,y) for y,x in s_['c']]) for s_ in segs if len(s_['c'])>1]).buffer(45) if segs else None
+    out=[]; i=0
+    ok=[o if o in AG and not (cov is not None and cov.contains(p)) else '' for o,p in zip(own,pts)]
+    while i<=n:
+        k=ok[i]; j=i
+        while j<n and ok[j+1]==k: j+=1
+        if k and (j-i)*30>=120:
+            c=[to_ll(p.x,p.y) for p in pts[i:j+1]]
+            out.append({'name':AG[k][0],'mgr':AG[k][1],'acc':'OA','src':'BLM','url':'','mi':round((j-i)*lm.length/n/1609.34,2),'c':B.rnd([(y,x) for x,y in c])})
+        i=j+1
+    return out
 WG=[]
 for n,nm in(('PublicAccessAreaBoundaries','PAA_Name'),('WalkInFishingBoundaries','WaterName')):
     for f in raw(n):
@@ -90,12 +140,6 @@ def public(bb):
     for f in B.q(B.PADUS,where="Pub_Access IN ('OA','RA') AND (Category='Fee' OR Category='Easement')",bbox=bb,fields='Unit_Nm,Pub_Access,MngNm_Desc,MngTp_Desc,Category'):
         if f.get('geometry'):
             p=f['properties']; ps.append((make_valid(shape(f['geometry'])),{'name':(p.get('Unit_Nm') or '').strip(),'mgr':p.get('MngNm_Desc') or p.get('MngTp_Desc') or '','acc':p.get('Pub_Access'),'src':'PAD-US'}))
-    env=Polygon([(bb[0],bb[1]),(bb[2],bb[1]),(bb[2],bb[3]),(bb[0],bb[3])])
-    # federal and state surface ownership (BLM), which fills in the big national forests PAD-US leaves out
-    for f in B.q(SMA,where="ADMIN_AGENCY_CODE IN ('BLM','USFS','NPS','FWS','BOR','ST')",bbox=bb,fields='ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME',extra={'maxAllowableOffset':0.0001,'geometryPrecision':5}):
-        if f.get('geometry'):
-            p=f['properties']; ag=p['ADMIN_AGENCY_CODE']; g=make_valid(shape(f['geometry'])).intersection(env)
-            if not g.is_empty: ps.append((g,{'name':AG[ag] if ag in('BLM','ST','BOR') else (p.get('ADMIN_UNIT_NAME') or '').title().strip() or AG[ag],'mgr':AG[ag],'acc':'OA','src':'BLM'}))
     return ps
 fac=[]
 for f in FC:
@@ -110,7 +154,7 @@ for r in R:
     try: ll,lm,snap,gap=path(r)
     except Exception as e: print('!!',r['id'],repr(e)); bad.append(r['id']); continue
     b=ll.bounds; bb=[b[0]-.01,b[1]-.01,b[2]+.01,b[3]+.01]
-    try: segs,mi,pub=B.public_segments(ll,lm,public(bb))
+    try: segs,mi,pub=B.public_segments(ll,lm,public(bb)); segs+=land_from_tiles(lm,segs); pub=round(sum(x['mi'] for x in segs),2)
     except Exception as e: print('!! public',r['id'],repr(e)); bad.append(r['id']); continue
     a=[sw[w][0]['attributes'] for w in r.get('wid',[])]
     sp=r.get('species') or merge([x for q in a for x in names(q['CommonGameFish'])],[])
@@ -138,7 +182,7 @@ for r in R:
     cs=list(ll.simplify(0.0001).coords); w={k:v for k,v in r.items() if k not in('start','end','nhd','species','wid')}
     w.update(river=[r['name']],species=sp,sp2=[x for x in more if x not in sp],rib=rib,ribs=ribs,gm=False,area=area,geo=B.rnd([(y,x) for x,y in cs]),mi=mi,pubmi=min(pub,mi),pub=segs,regs=RU['REGS'].get(r['id'],[]),spots=keep[:40],snap=snap)
     waters.append(w); print(f"{r['id']:26s} {mi:6.1f} mi pub {pub:6.1f} rib {rib:7s} area {area} spots {len(keep):3d} gap {gap} snap {snap} pts {len(cs)} {','.join(sp)}",flush=True)
-save('waters',waters)
+print('unmatched pixels',sum(MISS.values()),MISS.most_common(5)); save('waters',waters)
 # ---- lakes
 lw=collections.defaultdict(list)
 for f in LK: lw[f['attributes']['WaterID']].append(f)
@@ -162,6 +206,9 @@ for l in L:
         sp=merge(names(a['CommonGameFish']),names(a['GameFishPresent'])); el=l.get('el') or el_ft(a['Elevation']); dep=num(a['MaxDepth']); area=a['DrainageRegulationsNumber']; priv=bool(a['PrivateLand'])
     else:
         n,la,lo=l['nhd']; fs=B.q(B.WB,where="gnis_name LIKE '%s%%'"%n.replace(' Lake','').replace("'","''") if n=='Dinwoody Lake' else "gnis_name='%s'"%n,bbox=[lo-.12,la-.1,lo+.12,la+.1],fields='gnis_name,ftype,areasqkm')
+        if not fs:
+            fs=[f for f in B.q(B.WB,where="gnis_name LIKE '%%%s%%'"%n.split()[0],bbox=[lo-.3,la-.25,lo+.3,la+.25],fields='gnis_name,ftype,areasqkm')]
+            print('  near',l['id'],[(f['properties'],[round(v,3) for v in shape(f['geometry']).centroid.coords[0]]) for f in fs]); fs=[f for f in fs if f['properties']['gnis_name']==n]
         if not fs: print('!! no outline',l['id']); g=Point(lo,la).buffer(.002)
         else: g=unary_union([make_valid(shape(f['geometry'])) for f in fs])
         sp=l['sp']; el=l['el']; dep=None; priv=False; area='ynp' if l.get('ynp') else 'res'

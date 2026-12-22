@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q shapely pyproj networkx
+      - run: pip install -q shapely pyproj networkx pillow
       - name: Run
         run: |
           mkdir -p "$RUNNER_TEMP/out"

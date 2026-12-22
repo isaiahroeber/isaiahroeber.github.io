@@ -43,11 +43,13 @@ def km(a, b):
 
 def points():
     pts = {}
-    for w in json.load(open(os.path.join(DATA, 'waters.json'))):
-        g = w['geo']; pts[w['id']] = g[len(g) // 2]
-    for l in json.load(open(os.path.join(DATA, 'lakes.json'))):
-        p = l.get('c') or l.get('ll')
-        if p: pts[l['id']] = p
+    for d in (DATA, os.path.join(DATA, 'wy')):          # Colorado, then Wyoming
+        if not os.path.exists(os.path.join(d, 'waters.json')): continue
+        for w in json.load(open(os.path.join(d, 'waters.json'))):
+            g = w['geo']; pts[w['id']] = g[len(g) // 2]
+        for l in json.load(open(os.path.join(d, 'lakes.json'))):
+            p = l.get('c') or l.get('ll')
+            if p: pts[l['id']] = p
     return pts
 
 
@@ -74,7 +76,7 @@ def weather(pts):
 
 def snow(pts):
     base = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/'
-    st = json.loads(get(base + 'stations?' + urllib.parse.urlencode({'stationTriplets': '*:CO:SNTL', 'activeOnly': 'true', 'returnForecastPointMetadata': 'false', 'returnReservoirMetadata': 'false', 'returnStationElements': 'false'})))
+    st = json.loads(get(base + 'stations?' + urllib.parse.urlencode({'stationTriplets': '*:CO:SNTL,*:WY:SNTL,*:MT:SNTL,*:ID:SNTL', 'activeOnly': 'true', 'returnForecastPointMetadata': 'false', 'returnReservoirMetadata': 'false', 'returnStationElements': 'false'})))
     meta = {s['stationTriplet']: s for s in st if s.get('latitude') and s.get('longitude')}
     trip = list(meta)
     vals = {}
