@@ -1,0 +1,31 @@
+name: Kype Wyoming data (branch only)
+# Downloads public Wyoming map, flow and snow data for Kype. Runs only on the "wyoming" branch
+# and saves its results to the "wyoming-out" branch. It never touches main or the live site.
+on:
+  push:
+    branches: [wyoming]
+    paths: ['fishing/_build/WY_REQUEST']
+permissions:
+  contents: write
+concurrency: { group: kype-wyoming, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q shapely pyproj networkx
+      - name: Run
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          OUT="$RUNNER_TEMP/out" bash fishing/_build/wy_job.sh 2>&1 | tee "$RUNNER_TEMP/out/log.txt" || true
+      - name: Save results to wyoming-out
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b wyoming-out
+          git config user.name "kype-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Wyoming data results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wyoming-out
