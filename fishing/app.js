@@ -637,6 +637,7 @@ function tnmRoad(a, lyr, wy) {
   if (wy && (a.county_route || CTYRD.test(a.name || ''))) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name: a.name ? tcase(a.name) : 'County Road ' + a.county_route, sub: 'county road', note: 'USGS lists this as a county road. Wyoming has no statewide county road record to confirm it, so posted signs win.', how: 'USGS National Map roads'};
   const fs = /forest service/i.test(a.source_originator || '');
   const name = a.name ? tcase(a.name) : a.county_route ? 'County Road ' + a.county_route : a.federal_lands_route ? 'Forest Road ' + a.federal_lands_route : fs ? 'Forest Service road' : 'Unnamed road';
+  if (wy && /\b(st|street|ave|avenue|blvd|boulevard)( [nsew]{1,2})?$/i.test(a.name || '')) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name, sub: 'town street', note: 'Named as a town street, which is normally public. Follow posted parking rules.', how: 'USGS National Map roads'};
   let cat = 'unk', note = wy ? 'Not a highway, Forest Service or BLM public road on record. It could still be a county road, because Wyoming has no statewide list. Look for a sign, and treat it as private if there isn\'t one.' : 'Not in any county, state, Forest Service or BLM public road record. Treat it as private unless it\'s signed as a public road.';
   if (a.mtfcc_code === 'S1740') { cat = 'pvt'; note = 'The Census Bureau classifies this as a private service road (ranch, logging or utility access).'; }
   else if (fs) { cat = 'fsx'; note = 'Forest Service road that is not on the Motor Vehicle Use Map, so it is closed to public vehicles. On National Forest land you can usually still walk it; where it crosses private land, you can\'t.'; }
@@ -822,7 +823,7 @@ async function landAtWy(p) {
   for (const a of sma || []) {
     const c = a.ADMIN_AGENCY_CODE, n = AGENCY[c]; if (!n || c === 'DOD') continue;
     if (c === 'BIA') { tribal = true; items.push({name: 'Reservation land', sub: n, note: 'Tribal rules apply. You need a tribal fishing permit and recreation stamp, and some areas are closed to non-members.', url: 'https://www.windriverfishandgame.com/', pub: false}); continue; }
-    items.push({name: ['BLM', 'ST', 'BOR', 'LG'].includes(c) ? n + ' land' : tcase(a.ADMIN_UNIT_NAME || n), sub: n, note: c === 'ST' ? 'State trust land is generally open to fishing where you can legally reach it. No camping or fires, and cropland is closed.' : c === 'NPS' ? 'Park rules, seasons and permits apply.' : '', pub: true});
+    items.push({name: {USFS: 'National forest', NPS: 'National park land', FWS: 'National wildlife refuge'}[c] || n + ' land', sub: n, note: c === 'ST' ? 'State trust land is generally open to fishing where you can legally reach it. No camping or fires, and cropland is closed.' : c === 'NPS' ? 'Park rules, seasons and permits apply.' : '', pub: true});
   }
   for (const a of pad || []) if (!items.some(x => x.pub) && !tribal && a.Pub_Access !== 'UK') items.push({name: a.Unit_Nm, sub: [a.MngNm_Desc, {OA: 'open access', RA: 'restricted access', XA: 'closed to the public'}[a.Pub_Access]].filter(Boolean).join(' · '), pub: a.Pub_Access === 'OA'});
   return {items, offline: [paa, wif, sma, pad].every(x => x === null), partial: sma === null};
@@ -874,7 +875,7 @@ function tapHtml(p, road, land) {
 }
 
 // ---- "Ways in": where an open public road reaches public land along a water's public stretches
-const WIV = 3, WI = {};
+const WIV = 4, WI = {};
 const identLandWy = p => rqLand(async () => { const l = await landAtWy(p); if (l.offline || (l.partial && !l.items.length)) throw new Error('offline'); return l.items.filter(x => x.pub).map(x => x.name); });
 const identLand = p => inWY(p) ? identLandWy(p) : rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
   .then(d => (d.results || []).filter(x => x.layerId !== 0 || (x.attributes.PropType || x.attributes['Property Type']) !== 'STL' || inRange('09-01', '02-29')).map(x => x.attributes.PropName || x.attributes.NAME || x.value).filter(Boolean)));
@@ -884,11 +885,13 @@ async function waysIn(w) {
   const geom = JSON.stringify({paths: st.map(x => simplifyLine(x.line, 0.0002).map(([y, x2]) => [x2, y])), spatialReference: {wkid: 4326}});
   const post = (url, fields, where = '1=1') => fetch(url + '/query', {method: 'POST', body: new URLSearchParams({where, geometry: geom, geometryType: 'esriGeometryPolyline', inSR: '4326', distance: '700', units: 'esriSRUnit_Meter', spatialRel: 'esriSpatialRelIntersects', outFields: fields, returnGeometry: 'true', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.00002', f: 'json'})})
     .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error.message); return d.features || []; });
+  const once = post, retry = (...a) => once(...a).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => once(...a)));
   const wyTnm = l => [RSRC.tnm + l, TNMF, a => { const r = tnmRoad(a, l, true); return r.cat === 'pub' ? r : null; }, "county_route IS NOT NULL OR UPPER(name) LIKE '%COUNTY%' OR UPPER(name) LIKE 'CO %' OR UPPER(name) LIKE 'CR %'"];
   const Q = isWY(w) ? [[RSRC.wydot, 'OBJECTID,ROUTE,LABEL', wyHwy], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)], wyTnm(32), wyTnm(31)] : [[RSRC.cdot + '7', 'OBJECTID,ROUTE,ROUTESIGN', cdotHwy], [RSRC.cdot + '17', CDOTF, a => cdotRoad(a, 17)], [RSRC.cdot + '14', CDOTF, a => cdotRoad(a, 14)], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)]];
-  const rs = await Promise.allSettled(Q.map(([u, f, cls, wh]) => post(u, f, wh).then(fs => fs.map(x => { const r = cls(x.attributes); if (r) r.lines = pathsOf(x.geometry); return r; }).filter(r => r && r.lines.length && (r.cat === 'pub' || r.cat === 'lim')))));
-  if (rs.every(r => r.status === 'rejected')) throw new Error('offline');
+  const rs = await Promise.allSettled(Q.map(([u, f, cls, wh]) => retry(u, f, wh).then(fs => fs.map(x => { const r = cls(x.attributes); if (r) r.lines = pathsOf(x.geometry); return r; }).filter(r => r && r.lines.length && (r.cat === 'pub' || r.cat === 'lim')))));
   const roads = rs.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  // a road source that failed can't be read as "no road here"
+  if (rs.every(r => r.status === 'rejected') || (!roads.length && rs.some(r => r.status === 'rejected'))) throw new Error('offline');
   const pad = 0.0085, cands = [];
   for (const r of roads) for (const l of r.lines) {
     const pts = densify(l, 30);
@@ -990,7 +993,7 @@ const chipsNow = () => CHIPS.filter(([k]) => !k.startsWith('r:') || (S.st === 'C
   .filter(([k]) => !(k === 'stock' && S.st === 'WY')).map(([k, l]) => [k, k === 'gm' ? {CO: 'Gold Medal', WY: 'Blue Ribbon'}[S.st] || l : l]);
 function setState(st, fit = true) {
   S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; S.showN = 80;
-  S.sel = null; history.replaceState(null, '', location.pathname); buildChips(); drawWaters(); renderPanel(); if (fit) fitState();
+  S.sel = null; history.replaceState(null, '', location.pathname); buildChips(); drawWaters(); renderPanel(); setPanel('mid'); if (fit) fitState();
 }
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
@@ -1416,8 +1419,8 @@ const BANDS = {
   b2: ['ice', 'ice', 'ice', 'thaw', 'spring', 'spring', 'summer', 'summer', 'fall', 'fall', 'freeze', 'ice'],
   b3: ['ice', 'ice', 'ice', 'ice', 'thaw', 'spring', 'summer', 'summer', 'fall', 'fall', 'freeze', 'ice'],
   b4: ['ice', 'ice', 'ice', 'ice', 'ice', 'thaw', 'summer', 'summer', 'fall', 'freeze', 'ice', 'ice']};
-// Wyoming sits farther north, so its lakes freeze like Colorado lakes about 2,000 ft higher
-const WYICE = 2000, bandOf = w => band(w.el ? w.el + (isWY(w) ? WYICE : 0) : 0);
+// Wyoming sits farther north, so its lakes freeze like Colorado lakes about 2,500 ft higher
+const WYICE = 2500, bandOf = w => band(w.el ? w.el + (isWY(w) ? WYICE : 0) : 0);
 const band = el => !el ? 'b2' : el < 6000 ? 'b0' : el < 7500 ? 'b1' : el < 9000 ? 'b2' : el < 10500 ? 'b3' : 'b4';
 const ICEWIN = {b0: 'rarely safe (low elevation)', b1: 'about late Dec–Feb', b2: 'about Dec–Mar', b3: 'about Dec–Apr', b4: 'about Nov–May, often into June'};
 const SEASONNAME = {ice: 'Ice season', freeze: 'Freeze-up', thaw: 'Ice-off', spring: 'Spring', summer: 'Summer', fall: 'Fall', winter: 'Winter (open)'};

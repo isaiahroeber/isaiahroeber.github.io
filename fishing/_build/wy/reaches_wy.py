@@ -395,15 +395,15 @@ r("fremont-canyon","Fremont Canyon and Cardwell",NPC,"Tailwater",4.5,"Medium",No
  "Short tailwater below Pathfinder Dam with some of the biggest trout on the Platte.",
  ["Small BWO and midge patterns on long leaders.","Bring many sizes. These fish get picky.","Winter flow is usually about 75-80 cfs."],
  "Cardwell and the canyon access off County Road 408 (Bureau of Reclamation).",CA,"tailwater_platte",wid=["CR8N1016NA"])
-r("grey-reef","Grey Reef",NPC,"Tailwater",5,"Very high","06642000",[400,450,2500,4500],"March-May and September-November; good all winter",
+r("grey-reef","Grey Reef",NPC,"Tailwater",5,"Very high",None,[400,450,2500,4500],"March-May and September-November; good all winter",
  "Wyoming's best-known tailwater, with thousands of trout per mile from Gray Reef Dam down toward Casper.",
  ["Leeches, worms and eggs in spring, tricos and PMDs in summer.","Midges and baetis in the slow tailouts all winter.","Flushing flows run for several days in late March. Check dates before you go."],
  "WGFD, BLM and Reclamation sites at Gray Reef, Lusby, Government Bridge and Pete's Draw. Many private banks."+FLOAT,CA,"tailwater_platte",wid=["CR8N1015NA","CR8N1014NA"])
-r("np-casper","North Platte: Casper",NPC,"Tailwater",4,"Medium","06642000",[400,450,2500,4500],"Year-round",
+r("np-casper","North Platte: Casper",NPC,"Tailwater",4,"Medium",None,[400,450,2500,4500],"Year-round",
  "The river through town, rebuilt over the last decade, with good trout and a paved trail beside it.",
  ["Same bugs as Grey Reef with far fewer boats.","Streamers around the rebuilt riffles."],
  "Robertson Road, Paradise Valley, Morad Park, Wyoming Boulevard and the Platte River Trails.",CA,"tailwater_platte",wid=["CR8N1013NA","CR8N1012NA"])
-r("np-glenrock","North Platte: Glenrock",NPC,"Lower tailwater",3.5,"Low","06642000",[400,500,2500,5000],"Fall through spring",
+r("np-glenrock","North Platte: Glenrock",NPC,"Lower tailwater",3.5,"Low",None,[400,500,2500,5000],"Fall through spring",
  "The downstream end of the trout water, with fewer but larger browns and rainbows.",["Streamers and big nymphs along the cut banks."],
  "WGFD Rochelle, Big Muddy and Rabbit Hill areas.",CA,"tailwater_platte",wid=["CR8N1012CE"])
 r("np-douglas","North Platte: Douglas to Glendo",NPC,"Warmwater river",2.5,"Low","06652000",[400,600,2800,6000],"April-June and fall",

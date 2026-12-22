@@ -254,10 +254,10 @@ for x in fac:
 save('spots',spots+groups); print('lake spots',len(spots),'access',len(groups))
 save('ramps',[{'n':x['n'],'p':x['w'],'m':x['o'] or 'WGFD','w':x['r'],'ll':x['ll']} for x in fac if x['t']=='Boat Ramp'])
 # ---- all fish-bearing streams with ribbon class (flat ints: start then deltas, 1e-4 degrees)
-used={w for r in R for w in r.get('wid',[])}; out=[]
+used={w for r in R for w in r.get('wid',[])}-{'JN8S4050TN'}; out=[]   # featured rivers are drawn on their own (Flat Creek is only partly featured)
 for w,fs in sw.items():
     a=fs[0]['attributes']; sp=merge(names(a['CommonGameFish']),names(a['GameFishPresent'])); c=CLS(a['StreamClass'])
-    if not sp or a['YellowstoneNP'] or (a['WaterName'] or '').startswith(('Wind River Reservation','Yellowstone National')): continue
+    if w in used or not sp or a['YellowstoneNP'] or (a['WaterName'] or '').startswith(('Wind River Reservation','Yellowstone National')): continue
     gs=[]
     for l in slines(w):
         q=[(round(y*1e4),round(x*1e4)) for x,y in LineString(l).simplify(.0006).coords]; o=[*q[0]]
