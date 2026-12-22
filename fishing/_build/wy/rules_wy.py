@@ -117,7 +117,6 @@ SEAS['north-piney']=[c('06-01','07-15','Closed for spawning','North Piney Lake i
 TR_=lambda f,t,txt:c(f,t,'Closed to non-members now',txt+' Dates are set each year by the tribes.',SRC['res'])
 SEAS['wind-reservation']=[TR_('10-01','03-31','Open to permit holders April 1 through September 30.')]
 SEAS['washakie-res']=[TR_('10-01','03-31','Open to permit holders April 1 through September 30.')]
-SEAS['moccasin-lake']=[TR_('10-01','05-31','Open to permit holders June 1 through September 30.')]
 for i in ['bull-lake','dinwoody-lakes']: SEAS[i]=[TR_('10-01','12-31','Open to permit holders January 1 through September 30.')]
 WH='https://wgfd.wyo.gov/public-access'
 for i in ['east-fork-wind']: SEAS[i]=[c('12-01','05-15','State habitat areas closed for winter','The Spence/Moriarty and Inberg/Roy habitat areas close in winter and spring to protect elk. Check WGFD for this year\u2019s dates.',WH,'limited')]

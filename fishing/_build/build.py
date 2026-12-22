@@ -70,7 +70,7 @@ def q(url, where='1=1', bbox=None, fields='*', geom=True, extra=None):
         for i in range(6):            # servers sometimes answer 200 with an error inside: retry, never treat it as "nothing here"
             if 'error' not in d: break
             if i == 5: raise RuntimeError(f"{url[:80]}: {d['error']}")
-            time.sleep(4 + 6 * i); d = get(url, p, cache=False)
+            time.sleep(65 if d['error'].get('code') == 429 else 4 + 6 * i); d = get(url, p, cache=False)   # 429 = 60 requests a minute
         fs = d.get('features', [])
         feats += fs
         if not d.get('exceededTransferLimit') and not (d.get('properties') or {}).get('exceededTransferLimit'):
