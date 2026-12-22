@@ -55,12 +55,12 @@ input[type=date]{background:none;border:1px solid var(--line);border-radius:8px;
  <input type="range" id="time" min="300" max="1260" step="10" aria-label="Time of day">
  <div class="key"><span><i style="background:var(--sun)"></i>In sun</span><span><i style="background:var(--shade)"></i>In canyon shade</span><span id="pct"></span></div>
 </div>
-<div id="msg">Loading the canyon…</div>
+<div id="msg"><p>Loading the canyon…</p></div>
 <script src="lib/maplibre-gl.js"></script>
 <script>
 (async function(){
 'use strict';
-const $=s=>document.querySelector(s), msg=t=>{$('#msg').innerHTML=t;$('#msg').hidden=!t};
+const $=s=>document.querySelector(s), msg=t=>{$('#msg').innerHTML='<p>'+t+'</p>';$('#msg').hidden=!t};
 const id=(new URLSearchParams(location.search).get('w')||'elevenmile-canyon').replace(/[^a-z0-9-]/g,'');
 $('#back').href='./?from3d#w='+id;
 let D,W;

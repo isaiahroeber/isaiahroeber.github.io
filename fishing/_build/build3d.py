@@ -46,7 +46,10 @@ def pois(pts):
     out = []; near = lambda ll: min(range(len(pts)), key=lambda i: km(ll, pts[i]))
     def add(n, k, ll, src):
         i = near(ll); d = km(ll, pts[i])
-        if d > 1.0 or any(o['n'] == n and km(o['ll'], ll) < .3 for o in out): return
+        key = lambda x: ''.join(c for c in x.lower() if c.isalpha())[:5]
+        if d > .45 or k in ('intermediate parent group', 'scenic driving'): return
+        # the same place often appears in both sources (and spelled differently): keep the first, USFS
+        if k not in ('toilets', 'parking', 'tunnel', 'bridge') and any(key(o['n']) == key(n) and abs(o['i'] - i) < 12 for o in out): return
         out.append({'n': n, 'k': k, 'll': [round(ll[0], 5), round(ll[1], 5)], 'i': i, 'd': round(d * 1000), 'src': src})
     try:
         q = urllib.parse.urlencode({'where': '1=1', 'geometry': f'{b[1]},{b[0]},{b[3]},{b[2]}', 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'outSR': 4326, 'outFields': '*', 'returnGeometry': 'true', 'f': 'json'})
