@@ -1344,6 +1344,121 @@
         "flies": [],
         "ice": "About 6 in. depending on spot, reported 12/15; shop does not recommend vehicles or snowmobiles"
       }
+    ],
+    "grey-reef": [
+      {
+        "date": "2026-12-20",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/grey-reef-fishing-report",
+        "summary": "Fishing well despite the cold at 446 cfs. Lead with a leech, worm or annelid and trail a small midge. Slow-stripped leech and crayfish streamers also move fish in the deeper pools.",
+        "flies": [
+          "Sparkle Worm red #10",
+          "Pine Squirrel Leech rust #10",
+          "Small midges"
+        ],
+        "verdict": "good"
+      },
+      {
+        "date": "2026-12-18",
+        "source": "Crazy Rainbow Fly Fishing",
+        "url": "https://crazyrainbow.net/2026/12/18/fishing-report-12-18-2026/",
+        "summary": "A solid winter bet at 456 cfs and easy to wade. Leeches and worms lead the nymph rig, with BWOs and midges behind them. Streamers are producing too.",
+        "flies": [
+          "Leeches",
+          "Worms",
+          "BWO nymphs",
+          "Midges"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "miracle-mile": [
+      {
+        "date": "2026-12-18",
+        "source": "Crazy Rainbow Fly Fishing",
+        "url": "https://crazyrainbow.net/2026/12/18/fishing-report-12-18-2026/",
+        "summary": "Picked up lately, with some very large fish landed. Strip or swing streamers, or nymph worms, leeches, baetis and midges. About 525 cfs. Snow can make the road bad, and there's little cell service.",
+        "flies": [
+          "Streamers",
+          "Worms",
+          "Leeches",
+          "Baetis nymphs",
+          "Midges"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "fremont-canyon": [
+      {
+        "date": "2026-12-18",
+        "source": "Crazy Rainbow Fly Fishing",
+        "url": "https://crazyrainbow.net/2026/12/18/fishing-report-12-18-2026/",
+        "summary": "Fishing well at 80 cfs. Bring more BWO and midge patterns than you'd carry on the Reef, plus small streamers, worms and leeches.",
+        "flies": [
+          "BWO nymphs",
+          "Midges",
+          "Small streamers",
+          "Leeches"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "snake-dam": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/snake-river-fishing-report-worldcast-anglers/",
+        "summary": "Winter flows are set at about 280 cfs below the dam, low and clear. Fish midday, not at dawn. Nymph the slow banks, drop-offs and tailouts, swing a streamer, and watch for midge risers.",
+        "flies": [
+          "Midges",
+          "Small nymphs",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "snake-wilson": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/snake-river-fishing-report-worldcast-anglers/",
+        "summary": "Winter flows are set at about 280 cfs below the dam, low and clear. Fish midday, not at dawn. Nymph the slow banks, drop-offs and tailouts, swing a streamer, and watch for midge risers.",
+        "flies": [
+          "Midges",
+          "Small nymphs",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "shoshone-cody": [
+      {
+        "date": "2026-12-14",
+        "source": "Orvis",
+        "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
+        "summary": "Flows have dropped and fishing has been excellent. Nymphs under an indicator are the steadiest bet, streamers work too, and BWOs and midges come off from 11 to 3 on cloudy days.",
+        "flies": [
+          "Bead Head Caddis Pupa #12-16",
+          "Prince Nymph #12-16",
+          "Black Woolly Bugger #6-12",
+          "Griffith's Gnat #16-20"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "wind-dubois": [
+      {
+        "date": "2026-12-08",
+        "source": "Orvis",
+        "url": "https://fishingreports.orvis.com/west/wyoming/wind-river",
+        "summary": "Dry-fly fishing is slowing down for the season. Euro nymphs and streamers are the way to go, with the best window from 10 to 3.",
+        "flies": [
+          "Prince #10",
+          "Hot Head Euro Pheasant Tail #18",
+          "Zebra Midge #16-18"
+        ],
+        "verdict": "fair"
+      }
     ]
   }
 }
