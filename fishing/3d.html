@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);color:var(
 .top>*{pointer-events:auto}
 .btn{height:44px;min-width:44px;border:0;border-radius:22px;background:rgba(18,42,71,.92);color:var(--ink);font:700 15px Overpass,system-ui,sans-serif;padding:0 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.title{flex:1;min-width:0;background:rgba(18,42,71,.92);border-radius:14px;padding:7px 14px}
+.title{flex:1;min-width:0;max-width:420px;background:rgba(18,42,71,.92);border-radius:14px;padding:7px 14px}
 .title h1{font-size:18px;line-height:1.2;margin:0;font-weight:800}
 .title p{margin:0;font-size:14px;color:var(--soft)}
 .panel{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(18,42,71,.95);border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
@@ -45,7 +45,7 @@ input[type=date]{background:none;border:1px solid var(--line);border-radius:8px;
 <div id="map"></div>
 <div class="top"><a class="btn" id="back" href="./" aria-label="Back to the map">&#8249; Back</a>
  <div class="title"><h1 id="name">Kype 3D</h1><p id="flow"></p></div>
- <button class="btn" id="base" type="button">Topo</button></div>
+ <span style="flex:0 1 0"></span><button class="btn" id="base" style="margin-left:auto" type="button">Topo</button></div>
 <div class="panel" id="panel" hidden>
  <div class="row"><button class="btn fly" id="fly" type="button">Fly river</button>
   <div class="here" aria-live="off"><b id="where"></b><span id="sunhere"></span></div></div>
@@ -55,12 +55,12 @@ input[type=date]{background:none;border:1px solid var(--line);border-radius:8px;
  <input type="range" id="time" min="300" max="1260" step="10" aria-label="Time of day">
  <div class="key"><span><i style="background:var(--sun)"></i>In sun</span><span><i style="background:var(--shade)"></i>In canyon shade</span><span id="pct"></span></div>
 </div>
-<div id="msg">Loading the canyon…</div>
+<div id="msg"><p>Loading the canyon…</p></div>
 <script src="lib/maplibre-gl.js"></script>
 <script>
 (async function(){
 'use strict';
-const $=s=>document.querySelector(s), msg=t=>{$('#msg').innerHTML=t;$('#msg').hidden=!t};
+const $=s=>document.querySelector(s), msg=t=>{$('#msg').innerHTML='<p>'+t+'</p>';$('#msg').hidden=!t};
 const id=(new URLSearchParams(location.search).get('w')||'elevenmile-canyon').replace(/[^a-z0-9-]/g,'');
 $('#back').href='./?from3d#w='+id;
 let D,W;
@@ -88,6 +88,16 @@ $('#pos').max=n-1;$('#date').value=day;$('#time').value=min;
 function sunTimes(i){const k=day+i;if(cache[k])return cache[k];const mid=P[i],runs=[];let on=null;
   for(let m=240;m<=1320;m+=5){const l=lit(i,sun(toMs(day,m),mid[0],mid[1]));if(l&&on==null)on=m;if(!l&&on!=null){runs.push([on,m]);on=null}}
   return cache[k]=runs.filter(r=>r[1]-r[0]>=10)}
+/* ---- elevation tiles: a few public tiles contain corrupted pixels (false towers); repair those on the way in */
+const FIX=new Set(D.fix||[]);
+async function repair(buf){const im=await createImageBitmap(new Blob([buf]),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),S=im.width,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const I=x.getImageData(0,0,S,S),d=I.data,h=new Float32Array(S*S);for(let i=0;i<h.length;i++)h[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256;
+  for(let r=0;r<S;r++)for(let k=0;k<S;k++){const i=r*S+k,q=[h[r*S+Math.max(0,k-5)],h[r*S+Math.min(S-1,k+5)],h[Math.max(0,r-5)*S+k],h[Math.min(S-1,r+5)*S+k]];
+    if(q.every(v=>h[i]-v>45)||q.every(v=>h[i]-v<-45)){const v=(q[0]+q[1]+q[2]+q[3])/4;d[i*4]=v>>8;d[i*4+1]=v&255;d[i*4+2]=(v%1)*256}}
+  x.putImageData(I,0,0);return (await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer()}
+maplibregl.addProtocol('dem',async(p,ab)=>{const k=p.url.slice(6),u='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+k+'.png';let r;
+  for(let t=0;;t++){try{r=await fetch(u,{signal:ab.signal});if(!r.ok)throw Error(r.status);break}catch(e){if(ab.signal.aborted||t>1)throw e;await new Promise(s=>setTimeout(s,600))}}
+  const b=await r.arrayBuffer();return{data:FIX.has(k)?await repair(b):b}});
 /* ---- map */
 let map;
 try{map=new maplibregl.Map({container:'map',maxPitch:80,pixelRatio:Math.min(devicePixelRatio||1,2),attributionControl:{compact:true},
@@ -95,8 +105,8 @@ try{map=new maplibregl.Map({container:'map',maxPitch:80,pixelRatio:Math.min(devi
   style:{version:8,sources:{
    sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?v=3d'],tileSize:256,maxzoom:18,attribution:'Imagery: Esri, Maxar, Earthstar Geographics'},
    topo:{type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}?v=3d'],tileSize:256,maxzoom:16,attribution:'USGS The National Map'},
-   dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Elevation: USGS 3DEP, AWS Terrain Tiles'},
-   dem2:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14},
+   dem:{type:'raster-dem',tiles:['dem://{z}/{x}/{y}'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Elevation: USGS 3DEP, AWS Terrain Tiles'},
+   dem2:{type:'raster-dem',tiles:['dem://{z}/{x}/{y}'],encoding:'terrarium',tileSize:256,maxzoom:14},
    river:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
   layers:[{id:'bg',type:'background',paint:{'background-color':'#4c5a45'}},{id:'sat',type:'raster',source:'sat'},{id:'topo',type:'raster',source:'topo',layout:{visibility:'none'}},
    {id:'hs',type:'hillshade',source:'dem2',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'rgba(8,18,40,.75)','hillshade-highlight-color':'rgba(255,240,205,.35)','hillshade-accent-color':'rgba(8,18,40,.2)','hillshade-illumination-anchor':'map'}},
@@ -122,9 +132,12 @@ const NAME={tunnel:'Tunnel',bridge:'Bridge'};
 for(const o of D.pois){if(/toilets|parking|bridge/.test(o.k))continue;const el=document.createElement('button');el.type='button';el.className='poi';el.innerHTML='<span></span><i></i>';el.firstChild.textContent=NAME[o.k]||o.n;
   el.onclick=e=>{e.stopPropagation();stop();go(o.i,true)};new maplibregl.Marker({element:el,anchor:'bottom',opacityWhenCovered:'0'}).setLngLat([o.ll[1],o.ll[0]]).addTo(map)}
 const dot=document.createElement('div');dot.className='dot';const me=new maplibregl.Marker({element:dot}).setLngLat([P[0][1],P[0][0]]).addTo(map);
+/* full-detail river line; each vertex takes the sun state of the nearest sampled point */
+const FINE=(()=>{const g=W&&W.geo?W.geo:P;let d=0;return g.map((p,i)=>{if(i)d+=Math.hypot((p[0]-g[i-1][0])*111.2,(p[1]-g[i-1][1])*111.2*cosl);return[p[1],p[0],Math.min(n-1,Math.round(d/.08))]})})();
 /* ---- drawing */
 function drawSun(){const mid=P[n>>1],s=sun(toMs(day,min),mid[0],mid[1]);let c=0;const f=[];let run=null,rs=-1;
-  for(let i=0;i<n;i++){const l=lit(i,s)?1:0;c+=l;const pt=[P[i][1],P[i][0]];if(l!==rs){if(run)run.push(pt);run=[pt];rs=l;f.push({type:'Feature',properties:{s:l},geometry:{type:'LineString',coordinates:run}})}else run.push(pt)}
+  const on=P.map((_,i)=>lit(i,s)?1:0);c=on.reduce((a,b)=>a+b,0);
+  for(const v of FINE){const l=on[v[2]],pt=[v[0],v[1]];if(l!==rs){if(run)run.push(pt);run=[pt];rs=l;f.push({type:'Feature',properties:{s:l},geometry:{type:'LineString',coordinates:run}})}else run.push(pt)}
   map.getSource('river').setData({type:'FeatureCollection',features:f.filter(x=>x.geometry.coordinates.length>1)});
   const up=s.alt>0,low=Math.max(0,Math.min(1,s.alt/22));
   map.setPaintProperty('hs','hillshade-illumination-direction',up?s.az:315);map.setPaintProperty('hs','hillshade-illumination-altitude',Math.max(8,s.alt));
@@ -147,7 +160,7 @@ $('#time').oninput=e=>{min=+e.target.value;drawSun()};
 $('#date').onchange=e=>{if(e.target.value){day=e.target.value;drawSun();read()}};
 $('#base').onclick=()=>{base=base==='sat'?'topo':'sat';map.setLayoutProperty('sat','visibility',base==='sat'?'visible':'none');map.setLayoutProperty('topo','visibility',base==='topo'?'visible':'none');$('#base').textContent=base==='sat'?'Topo':'Satellite'};
 map.on('click',e=>{let b=1e9,j=0;P.forEach((p,i)=>{const q=map.project([p[1],p[0]]),d=Math.hypot(q.x-e.point.x,q.y-e.point.y);if(d<b){b=d;j=i}});if(b<30){stop();at=j;read()}});
-map.once('load',()=>{$('#panel').hidden=false;drawSun();go(0);msg('')});
+map.once('load',()=>{$('#panel').hidden=false;const at0=document.querySelector('.maplibregl-ctrl-attrib');if(at0){at0.classList.remove('maplibregl-compact-show');at0.removeAttribute('open')}drawSun();go(0);msg('')});
 setTimeout(()=>{if(!$('#msg').hidden)msg('Still loading. 3D needs a good signal the first time.<br><br><a href="./?from3d#w='+id+'">Back to the map</a>')},20000);
 window.__3d={map,go,sunTimes,D};
 })();

@@ -1114,6 +1114,7 @@ function renderDetail() {
   <div class="meta">${esc(w.region)} · ${esc(w.type)}${w.gm ? ' · <span class="gm">GOLD MEDAL</span>' : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())} · ${w.mi} mi mapped</div>
   ${closure ? `<div class="alert">${closureHtml(closure)}</div>` : ''}
   ${alertsHtml(al)}
+  ${HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : ''}
   <div class="hero">
     <div class="big"><span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>
       <span class="pill" style="background:${c.color}">${esc(c.label)}</span>${tr && f && !f.typical ? `<span class="sub">${tr.arrow} ${tr.label} (24 h)</span>` : ''}</div>
@@ -1131,7 +1132,6 @@ function renderDetail() {
     ${runoffHtml(w)}
     ${wxHtml(w)}
   </div>
-  ${HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : ''}
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
   <div id="tabBody">${tabFor(S.tab, w)}</div>`;
 }

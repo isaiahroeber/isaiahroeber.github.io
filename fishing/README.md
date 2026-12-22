@@ -40,3 +40,5 @@ Ratings, ideal flow ranges and hatch timing are a guide's judgment, not official
 
 - **Statewide coverage** (Dec 2026): 91 rivers and 146 lakes across six regions, including warmwater rivers (lower Colorado, lower Gunnison, Yampa, White, plains South Platte and Arkansas) and plains reservoirs. Warmwater rivers use the `warm_river`, `warm_mixed` and `plains_river` profiles in `data/hatches.json` (a bite calendar instead of hatches).
 - **Rebuilding map data**: edit `fishing/_build/BUILD_REQUEST` (first line `only=<reach ids>` or `only=all`) and push. `.github/workflows/kype-build.yml` runs the build scripts on GitHub (river lines, public land, CPW regulations, gauge statistics, lakes, fish) and commits the results; `data/build_log.txt` has the log.
+
+- **3D view** (`3d.html?w=<reach id>`): MapLibre GL (vendored in `lib/`) with real terrain, a flyover, and sun/shade along the river for any date and time. Data per reach is `data/3d/<id>.json`, built on GitHub by `.github/workflows/kype-3d.yml`. To add a reach, put its id in `_build/BUILD3D_REQUEST`, push, then add the id to `HAS3D` in `app.js`.
