@@ -65,7 +65,7 @@ def lake_sp(l):
         s=merge(s,[x for x,n in near_stock(o['g'])[0].most_common() if n>=1])
     a=merge(l['add'],s)
     if {'Westslope cutthroat','Yellowstone cutthroat'}&set(a): a=[x for x in a if x!='Cutthroat trout']
-    return a[:14]
+    return [x for x in a if not(l['id']=='duck-lake-mt' and x=='Bull trout')][:14]
 def lake_more(l): return {'sn':LK[M[l['id']]]['id']} if has(l) and LK[M[l['id']]]['id'] else {}
 FAC=[]; PAA=[]
 for f in J('fas')['features']:
