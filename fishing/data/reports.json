@@ -1732,6 +1732,265 @@
         "flies": [],
         "verdict": "fair"
       }
+    ],
+    "madison-upper": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/upper-madison-river-fishing-report/",
+        "summary": "Cold and clear. Midges are the only hatch. Nymph the deeper buckets. Rated 3 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "madison-middle": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/upper-madison-river-fishing-report/",
+        "summary": "Cold and clear. Midges are the only hatch. Nymph the deeper buckets. Rated 3 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "madison-lower": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/lower-madison-river-fishing-report/",
+        "summary": "Cold and clear. Nymph the buckets in the afternoon, the most reliable window. Rated 3 of 5.",
+        "flies": [],
+        "verdict": "good"
+      }
+    ],
+    "madison-beartrap": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/lower-madison-river-fishing-report/",
+        "summary": "Cold and clear. Nymph the buckets in the afternoon, the most reliable window. Rated 3 of 5.",
+        "flies": [],
+        "verdict": "fair"
+      }
+    ],
+    "gallatin-canyon": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/gallatin-river-fishing-report/",
+        "summary": "Cold and clear with a few midges. Nymph deep buckets in the afternoon. Rated 2 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "gallatin-upper": [
+      {
+        "date": "2026-12-21",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/gallatin-river-fishing-report/",
+        "summary": "Cold and clear with a few midges. Nymph deep buckets in the afternoon. Rated 2 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "missouri-holter": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/missouri-river-fishing-report/",
+        "summary": "Cold and clear, with midges and a few blue-winged olives. Best in the afternoon. Nymph the buckets, or use a short leash on shallow flats. Rated 3 of 5.",
+        "flies": [
+          "Midges",
+          "BWO nymphs"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "missouri-canyon": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/missouri-river-fishing-report/",
+        "summary": "Cold and clear, with midges and a few blue-winged olives. Best in the afternoon. Nymph the buckets, or use a short leash on shallow flats. Rated 3 of 5.",
+        "flies": [
+          "Midges",
+          "BWO nymphs"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "yellowstone-paradise": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/yellowstone-river-fishing-report/",
+        "summary": "Cold and clear. Fish warm afternoons with nymphs in the deep buckets. Rated 2 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "yellowstone-livingston": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/yellowstone-river-fishing-report/",
+        "summary": "Cold and clear. Fish warm afternoons with nymphs in the deep buckets. Rated 2 of 5.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "jefferson": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/jefferson-river-fishing-report/",
+        "summary": "Cold, clear and slow, with very few midges. Afternoon nymphing only. Rated 1 of 5.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "armstrong-depuy": [
+      {
+        "date": "2026-12-18",
+        "source": "Fly Fishing Bozeman",
+        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/depuys-spring-creek-fishing-report/",
+        "summary": "Slow on DePuy’s, with midges and a few blue-winged olives in the afternoon. Rated 1 of 5.",
+        "flies": [
+          "Midges",
+          "BWO dries"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "bighorn-upper": [
+      {
+        "date": "2026-12-19",
+        "source": "Bighorn Troutpost (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/deck-the-flies-not-the-redds-on-the-bighorn-river/",
+        "summary": "Clearing up, but drifting grass is a nuisance, more so downstream. Weighted nymphs near the bottom in slow bends and deep runs, with afternoon midge risers in quiet water. Stay off spawning gravel.",
+        "flies": [
+          "Soft Hackle Ray Charles #18",
+          "Black Zebra Midge #20",
+          "UV Scud #14",
+          "Parachute Adams #20"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "bighorn-lower-mt": [
+      {
+        "date": "2026-12-19",
+        "source": "Bighorn Troutpost (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/deck-the-flies-not-the-redds-on-the-bighorn-river/",
+        "summary": "Clearing up, but drifting grass is a nuisance, more so downstream. Weighted nymphs near the bottom in slow bends and deep runs, with afternoon midge risers in quiet water. Stay off spawning gravel.",
+        "flies": [
+          "Soft Hackle Ray Charles #18",
+          "Black Zebra Midge #20",
+          "UV Scud #14",
+          "Parachute Adams #20"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "bitterroot-middle": [
+      {
+        "date": "2026-12-21",
+        "source": "Kingfisher Fly Shop (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/the-weather-outside-is-frightful-but-the-fishing-on-the-bitterroot-river-could-be-delightful/",
+        "summary": "A little high for winter, about 916 cfs near Missoula and 566 near Victor. Slow, deep nymphing in the middle and lower river. Watch for shelf ice during the cold snap.",
+        "flies": [
+          "San Juan Worm",
+          "Rubber legs",
+          "Zebra Midge",
+          "Frenchie"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "bitterroot-lower": [
+      {
+        "date": "2026-12-21",
+        "source": "Kingfisher Fly Shop (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/the-weather-outside-is-frightful-but-the-fishing-on-the-bitterroot-river-could-be-delightful/",
+        "summary": "A little high for winter, about 916 cfs near Missoula and 566 near Victor. Slow, deep nymphing in the middle and lower river. Watch for shelf ice during the cold snap.",
+        "flies": [
+          "San Juan Worm",
+          "Rubber legs",
+          "Zebra Midge",
+          "Frenchie"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "blackfoot-lower-mt": [
+      {
+        "date": "2026-12-18",
+        "source": "Blackfoot River Outfitters",
+        "url": "https://blackfootriver.com/blogs/fishing-reports",
+        "summary": "About 613 cfs and 32 degrees, low and clear. Fish the warmest hours and slow everything down.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "clark-fork-missoula": [
+      {
+        "date": "2026-12-18",
+        "source": "Blackfoot River Outfitters",
+        "url": "https://blackfootriver.com/blogs/fishing-reports",
+        "summary": "About 1,530 cfs and 38 degrees, low and clear. Slow drifts through deep, soft water at midday.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "clark-fork-turah": [
+      {
+        "date": "2026-12-18",
+        "source": "Blackfoot River Outfitters",
+        "url": "https://blackfootriver.com/blogs/fishing-reports",
+        "summary": "About 1,530 cfs and 38 degrees, low and clear. Slow drifts through deep, soft water at midday.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "rock-creek-mt": [
+      {
+        "date": "2026-12-18",
+        "source": "Blackfoot River Outfitters",
+        "url": "https://blackfootriver.com/blogs/fishing-reports",
+        "summary": "About 240 cfs and 36 degrees, low and clear. Fish slow pools and the deep edges of riffles in the warmest hours.",
+        "flies": [
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "georgetown-lake-mt": [
+      {
+        "date": "2026-12-18",
+        "source": "Blackfoot River Outfitters",
+        "url": "https://blackfootriver.com/blogs/fishing-reports",
+        "summary": "Thin ice, only 2 to 3 inches in most places. The shop says it is not fishable yet.",
+        "flies": [],
+        "verdict": "poor"
+      }
     ]
   }
 }
