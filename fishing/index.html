@@ -112,6 +112,12 @@ a{color:var(--river)}
 #searchWrap svg{position:absolute;left:14px;top:13px;opacity:.6}
 #results{position:absolute;top:52px;left:0;right:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);max-height:55vh;overflow:auto;display:none}
 #results button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-bottom:1px solid var(--line)}
+#fishSheet{position:fixed;z-index:40;left:10px;right:10px;max-width:420px;top:calc(112px + var(--safe-top));max-height:calc(100vh - 150px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:none}
+#fishSheet.open{display:block}
+#fishSheet h3{margin:12px 0 6px;font-size:15px}#fishSheet h3:first-child{margin-top:0}
+#fishSheet select{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;font-size:16px;background:var(--paper);color:inherit}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px}.fbtns button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;font:inherit;font-weight:600;font-size:14px}.fbtns button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ffbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px;margin:6px 0;font-weight:700}.ffbar button{min-height:34px;padding:0 12px;border:0;border-radius:6px;background:var(--ink);color:var(--paper);font:inherit;font-weight:600;font-size:14px}
 #results button small{display:block;color:var(--mute)}
 .fab{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
 .fab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -125,7 +131,7 @@ a{color:var(--river)}
 <header id="top">
   <div id="searchWrap">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <input id="search" type="search" placeholder="Search rivers, lakes, gauges, access points" autocomplete="off" aria-label="Search">
+    <input id="search" type="search" placeholder="Search waters, fish or sizes" autocomplete="off" aria-label="Search">
     <div id="results" role="listbox"></div>
   </div>
   <button class="fab" id="btnLocate" aria-label="Show my location" title="My location"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -175,6 +181,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
 @media (min-width:900px){#roadLegend{left:436px;top:calc(108px + var(--safe-top));max-width:calc(100vw - 640px)}}
 
 </style>
+<div id="fishSheet" role="dialog" aria-label="Species and size"></div>
 <div id="layers" role="dialog" aria-label="Map layers">
   <h3>Base map</h3>
   <div id="baseList"></div>
@@ -194,6 +201,9 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
     <li><b>Colors:</b> green = prime or a shop says it's fishing well, amber = low or high, blue = cold or ice season, teal = open-water lake, red/orange = poor, closed or unsafe, gray = no data or snowbound.</li>
     <li><b>Shop reports beat flow numbers:</b> when a recent shop report says a water is poor, iced or should be skipped, the map shows that instead of the flow rating.</li>
     <li><b>Lakes:</b> ice status is the typical season for the lake's elevation, not a measurement. Only a dated report tells you about actual ice; always drill test holes.</li>
+    <li><b>Every other lake</b> (zoom in) gets a dot. Blue = fish on record or seen there. Blue ring = no record, but it connects to water with fish. Gray ring = no record. Solid gray = the state lists it as unsuitable for fish. Tap a dot to see why.</li>
+    <li><b>Any stream</b>: zoom in and tap it to see if it has fish on record and what it runs into.</li>
+    <li><b>Species and size</b>: use the filters up top, or search something like “20 inch brown trout”. Sizes are a guide for that type of water, not a survey.</li>
     <li><b>Public land</b> is from state and federal maps and can be wrong at the edges. Posted signs win. Stream access law is different in each state. Every river’s Access tab says what applies there.</li>
     <li><b>Roads</b> (zoom in): <b style="color:#15803d">green</b> = public road (state, county, city, or a Forest Service/BLM road open to vehicles); <b style="color:#d97706">amber</b> = public but closed now or limited (dashed amber = closed to vehicles, usually walkable on public land); <b style="color:#dc2626">red dashed</b> = private on record; <b style="color:#44403c">dark dotted</b> = no public road record, so treat it as private unless it's signed. Tap a road to see its record and who owns the land beside it. A public road doesn't make the land next to it public, and at bridges only the road right-of-way is public.</li>
     <li><b>Ways in</b> (a river's Access tab) lists spots where an open public road reaches public land along that river, with the walk to the water.</li>
@@ -216,7 +226,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
   #grab{display:none}
   #body{padding-top:calc(118px + var(--safe-top))}
   #top{left:436px}
-  #chips{left:426px}
+  #chips{left:426px}#fishSheet{left:436px;right:auto;width:400px}
   .leaflet-left{left:420px}
 }
 </style>
