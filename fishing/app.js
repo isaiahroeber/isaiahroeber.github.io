@@ -1662,7 +1662,7 @@ function searchIdx(q) {
   return out.slice(0, 25);
 }
 $('#search').addEventListener('input', async e => {
-  loadSpots(); loadSpotsWy();
+  loadSpots(); LIVE_ST.forEach(loadSpotsX);
   const r = searchIdx(e.target.value), box = $('#results');
   box.innerHTML = r.map((x, i) => `<button data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
   box.style.display = r.length ? 'block' : 'none';
