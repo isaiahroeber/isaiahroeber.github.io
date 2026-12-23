@@ -2,7 +2,9 @@
 import json,gzip,sys,re
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
-F=json.load(gzip.open(sys.argv[1]))['features']; s=open('states_src.js').read()
+F=json.load(gzip.open(sys.argv[1]))['features']; s=open('states_src.js').read(); LIVE=['WY']+sys.argv[2:]
+for k in('UT','ID','MT'):
+    if k not in LIVE: s=re.sub(r'\n'+k+r': \{\n.*?\n\},(?=\n)','',s,flags=re.S)
 for f in F:
     k=f['attributes']['STUSAB']
     if f"'@{k}'" not in s: continue

@@ -1,4 +1,5 @@
 # Montana source adapters. Runs inside build_st.py's namespace.
+import time
 ALP=6800; WARM=3300; STOL=.0009
 J=raw; DI=[(poly(f['geometry']).buffer(0),{'W':'w','C':'c','E':'e'}[f['attributes']['DISTRICT'][0]]) for f in J('districts')['features']]
 def district(lon,lat):
@@ -19,9 +20,13 @@ for f in J('lakefish')['features']:
     a=f['attributes']; g=f.get('geometry')
     if not g: continue
     n=a.get('WATERNAME') or a.get('NAME') or a.get('WATERBODY') or ''; q=poly(g); p=q.representative_point(); k=(norm(n),round(p.x,2),round(p.y,2))
-    o=LF.setdefault(k,{'n':n,'g':q,'s':{}}); s=spm(a.get('SPECIES')); 
+    o=LF.setdefault(a.get('LLID') or k,{'n':n,'g':q,'s':{},'id':a.get('LLID')}); s=spm(a.get('SPECIES')); 
     if s: o['s'][s]=min(o['s'].get(s,9),RK.get(a.get('ATTRIBUTE'),1))
-LK=list(LF.values()); LT=STRtree([o['g'] for o in LK]); print('FWP lakes with fish',len(LK))
+NF=len(LF)
+for f in J('reflakes')['features']:          # outlines for lakes without a survey record
+    a=f['attributes']; n=(a.get('NAME') or '').strip()
+    if n and a.get('LLID') and a['LLID'] not in LF and f.get('geometry') and (a.get('ACRES') or 0)>1: LF[a['LLID']]={'n':n,'g':poly(f['geometry']),'s':{},'id':a['LLID']}
+LK=list(LF.values()); LT=STRtree([o['g'] for o in LK]); print('FWP lakes with fish',NF,'all named',len(LK))
 # stocking records are points
 PTS=[]
 for f in J('stock')['features']:
@@ -33,15 +38,15 @@ SP_=collections.defaultdict(lambda:[collections.Counter(),0,'',None])
 for x,y,n,s,yr in PTS:
     o=SP_[(norm(n),round(x,2),round(y,2))]; o[0][s]+=1 if yr>=2000 else .2; o[1]=max(o[1],yr); o[2]=n; o[3]=(x,y)
 SL=list(SP_.values()); ST_=STRtree([Point(o[3]) for o in SL]); print('stocked places',len(SL))
-PN=[(int(x['fwbLlid'][:6])/-1e3*1 if False else -(int(x['fwbLlid'][:7])/1e4),int(x['fwbLlid'][7:])/1e4,x['fwbLlid'],x['waterName']) for x in J('plants_now') if re.fullmatch(r'\d{13}',x.get('fwbLlid') or '')]
 M={}
 for l in L:
     n,la,lo_=l['nhd']; p=Point(lo_,la); best=None
     for i in LT.query(p.buffer(.12)):
         o=LK[i]; d=o['g'].distance(p); same=norm(n)==norm(o['n']) and norm(n)!=''
         if same or d<.0012:
-            if best is None or (not same,d)<best[0]: best=((not same,d),i)
-    if best: M[l['id']]=best[1]; o=LK[best[1]]; print(f"  lake {l['id']:24s} -> {o['n']} {round(best[0][1]*100,1)} km {'NAME' if not best[0][0] else 'AT POINT'} {sorted(o['s'],key=o['s'].get)[:6]}")
+            sc=(not same,round(d,2),-len(o['s']),d)
+            if best is None or sc<best[0]: best=(sc,i)
+    if best: M[l['id']]=best[1]; o=LK[best[1]]; print(f"  lake {l['id']:24s} -> {o['n']} {round(best[0][3]*100,1)} km {'NAME' if not best[0][0] else 'AT POINT'} {sorted(o['s'],key=o['s'].get)[:6]}")
     else: print('  ? no match in state data',l['id'],n)
 def has(l): return l['id'] in M
 for l in L: l['wid']='mt'+str(M[l['id']]) if l['id'] in M else ''
@@ -61,10 +66,7 @@ def lake_sp(l):
     a=merge(l['add'],s)
     if {'Westslope cutthroat','Yellowstone cutthroat'}&set(a): a=[x for x in a if x!='Cutthroat trout']
     return a[:14]
-def lake_more(l):
-    if not has(l): return {}
-    g=LK[M[l['id']]]['g']; b=min(PN,key=lambda q:g.distance(Point(q[0],q[1]))); 
-    return {'sn':b[2]} if g.distance(Point(b[0],b[1]))<.012 and norm(b[3])==norm(LK[M[l['id']]]['n']) else {}
+def lake_more(l): return {'sn':LK[M[l['id']]]['id']} if has(l) and LK[M[l['id']]]['id'] else {}
 FAC=[]; PAA=[]
 for f in J('fas')['features']:
     a=f['attributes']; b=a.get('BOAT_FAC') or ''; e=[x for x in ('Camping' if a.get('CAMPING') not in(None,'No') else '','Dock' if 'Dock' in b else '') if x]
@@ -83,7 +85,7 @@ def spots():
     out=[]; used=set(M.values()); done=[]
     for i,o in enumerate(LK):
         if i in used: continue
-        s=[x for x in sorted(o['s'],key=o['s'].get)]; c,yr=near_stock(o['g'],.002); s=merge(s,[x for x,n in c.most_common() if n>=1])
+        s=[x for x in sorted(o['s'],key=o['s'].get)]; c,yr=near_stock(o['g'],.002); s=merge(s,[x for x,n in c.most_common() if n>=1 and (o['s'] or yr>=2010)])
         if not s or not o['n']: continue
         p=o['g'].representative_point(); r={'n':o['n'].strip(),'wc':'mt%.3f,%.3f'%(p.x,p.y),'t':'Water Body','ac':round(transform(to_m,o['g']).area/4046.86,1),'sp':s[:9],'ar':district(p.x,p.y),'ll':[round(p.y,5),round(p.x,5)]}
         if yr: r['sy']=str(yr)

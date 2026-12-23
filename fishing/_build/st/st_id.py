@@ -6,7 +6,7 @@ RX={'little-salmon':'sw','sf-salmon':'sw','big-creek-mf':'sw','salmon-riggins':'
 for w in R+L: w.setdefault('area','res' if w.get('res')==1 else RX.get(w['id'],RA[w['region']]))
 def spm(s):
     s=(s or '').lower()
-    for k,v in (('westslope','Westslope cutthroat'),('yellowstone','Yellowstone cutthroat'),('henrys lake','Yellowstone cutthroat'),('bonneville cut','Bonneville cutthroat'),('bear lake cut','Bonneville cutthroat'),('lahontan','Cutthroat trout'),('rainbow x','Cutbow'),('hybrid','Cutbow'),('cutbow','Cutbow'),('cutthroat','Cutthroat trout'),('tiger trout','Tiger trout'),('tiger musk','Tiger muskie'),('splake','Splake'),('steelhead','Steelhead'),('rainbow','Rainbow trout'),('brown trout','Brown trout'),('brook','Brook trout'),('lake trout','Lake trout'),('golden','Golden trout'),('grayling','Arctic grayling'),('kokanee','Kokanee salmon'),('sockeye',''),('chinook','Chinook salmon'),('coho','Coho salmon'),('walleye','Walleye'),('perch','Yellow perch'),('smallmouth','Smallmouth bass'),('largemouth','Largemouth bass'),('bluegill','Bluegill'),('crappie','Black crappie'),('channel cat','Channel catfish'),('sturgeon','White sturgeon'),('burbot','Burbot (ling)')):
+    for k,v in (('westslope','Westslope cutthroat'),('yellowstone','Yellowstone cutthroat'),('henrys lake','Yellowstone cutthroat'),('bonneville cut','Bonneville cutthroat'),('bear lake cut','Bonneville cutthroat'),('lahontan','Cutthroat trout'),('rainbow x','Cutbow'),('hybrid','Cutbow'),('cutbow','Cutbow'),('cutthroat','Cutthroat trout'),('tiger trout','Tiger trout'),('tiger musk','Tiger muskie'),('splake','Splake'),('steelhead','Rainbow trout'),('rainbow','Rainbow trout'),('brown trout','Brown trout'),('brook','Brook trout'),('lake trout','Lake trout'),('golden','Golden trout'),('grayling','Arctic grayling'),('kokanee','Kokanee salmon'),('sockeye',''),('chinook','Chinook salmon'),('coho','Coho salmon'),('walleye','Walleye'),('perch','Yellow perch'),('smallmouth','Smallmouth bass'),('largemouth','Largemouth bass'),('bluegill','Bluegill'),('crappie','Black crappie'),('channel cat','Channel catfish'),('sturgeon','White sturgeon'),('burbot','Burbot (ling)')):
         if k in s: return v
     return ''
 STK=collections.defaultdict(collections.Counter); LAST={}; NM={}; miss=collections.Counter()
@@ -30,6 +30,8 @@ def region(lon,lat):
 norm=lambda s:re.sub(r'\b(lake|lakes|reservoir|res|pond|ponds|the|of|number|no|creek)\b|[^a-z0-9]','',(s or '').lower())
 MATCH={}
 for l in L:
+    q=l.pop('llid',None)
+    if q in HL: MATCH[l['id']]=q; continue
     n,la,lo_=l['nhd']; p=Point(lo_,la); best=None
     for i,(g,a) in HL.items():
         c=g.representative_point()

@@ -188,6 +188,8 @@ for r in R:
             segs,mi,pub=B.public_segments(ll,lm,public(bb)); more,trib=land_from_tiles(lm,segs); segs+=more; pub=round(sum(x['mi'] for x in segs),2)
         except Exception as e: print('!!',r['id'],repr(e)[:200],flush=True); bad.append(r['id']); continue
         for s in segs:
+            if re.search(r'Institutional Trust|SITLA|Trust Lands? Admin|Endowment|School Trust|State Trust|Department Of Lands',s['name'],re.I): s['name']='State trust land'
+            s['name']=re.sub(r'\s+\d{2,5}$','',re.sub(r'^Utah State Department of Wildlife.*','Utah DWR land',s['name']))
             if len(s['c'])>2: s['c']=[[round(x,5),round(y,5)] for x,y in LineString(s['c']).simplify(.0001).coords]
         buf=lm.buffer(400); near=[]
         for x,p in fpt:

@@ -1,2 +1,2 @@
-py get_mt2.py
-build MT
+py linkcheck.py
+build ID

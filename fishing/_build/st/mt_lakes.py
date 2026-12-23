@@ -1,6 +1,8 @@
 # Curated Montana lakes. Outlines and extra species come from Montana FWP; sp codes are the headline fish.
 KF,MB,BU,SW,GM,YB,MC,FR,EM='Kootenai & Flathead','Missoula & Bitterroot','Blackfoot & Upper Clark Fork','Big Hole, Beaverhead & Ruby','Madison & Gallatin','Yellowstone & Beartooths','Missouri & Central Montana','Rocky Mountain Front','Eastern Montana'
-L=[]; SUM='July-September'; ICE='May-June and ice season'
+L=[]
+FIXN={'crazy-mountain-lakes':('Twin Lake, Lower',46.045,-110.3083),'afterbay':('Yellowtail Afterbay Reservoir',45.3139,-107.9417),'lake-sutherlin':('Lake Sutherlin',46.6265,-110.728),'tiber-reservoir':('Tiber Reservoir',48.3504,-111.2555),'two-medicine-lower':('Upper Two Medicine Lake',48.5007,-113.2931),'st-mary-lake':('St. Mary Lake',48.6926,-113.5306),'mission-lake-bf':('Mission Lake',48.5552,-112.6349)}
+SUM='July-September'; ICE='May-June and ice season'
 LC=dict(N='Brown trout',R='Rainbow trout',C='Cutthroat trout',z='Westslope cutthroat',y='Yellowstone cutthroat',B='Brook trout',T='Tiger trout',X='Cutbow',K='Kokanee salmon',L='Lake trout',G='Arctic grayling',O='Golden trout',M='Tiger muskie',W='Mountain whitefish',J='Chinook salmon',U='Bull trout',F='Lake whitefish',w='Walleye',a='Sauger',s='Smallmouth bass',l='Largemouth bass',h='Channel catfish',P='Northern pike',Y='Yellow perch',g='Bluegill',p='Black crappie',q='Burbot (ling)',d='Black bullhead',D='Paddlefish')
 def k(id,name,region,kind,rating,summary,tips,access,best,sp,la,lo,nhd=None,**kw):
     L.append(dict(id=id,wid='',name=name,region=region,kind='alpine' if kind=='a' else 'natural' if kind=='n' else 'reservoir',rating=rating,summary=summary,tips=[tips] if isinstance(tips,str) else tips,access=access,best=best,add=[LC[c] for c in sp],shops=kw.pop('shops',[]),nhd=(nhd or name,la,lo),**kw))
@@ -123,6 +125,7 @@ k('castle-rock','Castle Rock Lake',EM,'r',3.5,"Colstrip's warm lake with bluegil
 k('petrolia','Petrolia Reservoir',EM,'r',3,"Quiet lake near Winnett with walleye, pike, perch and catfish.",["Troll the old channel."],"State fishing access site.",'May-June','wPYhs',46.92,-108.21,'Petrolia Lake')
 k('medicine-rocks-pond','Spotted Eagle Lake',EM,'n',2.5,"Miles City pond with bass, catfish, crappie and stocked trout.",["Easy shore fishing."],"City and state access at Miles City.",'April-June','lhpRY',46.392,-105.857,'Spotted Eagle Lake')
 for l in L:
+    if l['id'] in FIXN: l['nhd']=FIXN[l['id']]
     if l['id'] in('flathead-lake','koocanusa','st-mary-lake','lake-mcdonald','bighorn-lake-mt','afterbay'): l['iceAdd']=0
 _n={'twin-lakes-lolo':'bass-lake-bitterroot','front-alpine':'our-lake','medicine-rocks-pond':'spotted-eagle','island-lakes-boulder':'lake-plateau'}
 for l in L: l['id']=_n.get(l['id'],l['id'])

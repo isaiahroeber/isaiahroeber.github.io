@@ -79,7 +79,7 @@ k('sublett','Sublett Reservoir',WM,'r',3.5,"Pretty forest-edge lake with rainbow
 k('walcott','Lake Walcott',WM,'r',4,"Snake River reservoir behind Minidoka Dam with big smallmouth and rainbows.",["Cast crankbaits along lava rock.","Big rainbows below the dam in fall."],"Lake Walcott State Park and the Minidoka refuge.",'May-June and September-October','sRNYSk',42.66,-113.40)
 k('milner','Milner Reservoir',WM,'r',3.5,"Snake River pool near Burley with smallmouth and catfish.",["Fish rock banks and islands from a small boat."],"BLM Milner Historic Area and Burley ramps.",'May-September','shYRk',42.53,-113.95,'Milner Lake')
 k('wilson-lake-res','Wilson Lake Reservoir',WM,'r',2.5,"Canal reservoir near Hazelton with perch, bass and catfish.",["Shore fish from the dam road."],"County and canal company access.",'April-June','Yshl',42.63,-114.17,'Wilson Lake Reservoir')
-k('hagerman-wma','Hagerman Wildlife Area Ponds',WM,'n',3.5,"Spring-fed ponds that stay fishable in early spring, with stocked trout, bass and bluegill. This spot marks Oster Lake.",["Open again March 1, with fresh stocking.","Small leeches or midges."],"Fish and Game wildlife area south of Hagerman.",'March-May','Rlgh',42.7665,-114.8750,'Oster Lakes')
+k('hagerman-wma','Hagerman Wildlife Area Ponds',WM,'n',3.5,"Spring-fed ponds that stay fishable in early spring, with stocked trout, bass and bluegill. This spot marks one of the Oster Lakes.",["Open again March 1, with fresh stocking.","Small leeches or midges."],"Fish and Game wildlife area south of Hagerman.",'March-May','Rlgh',42.7665,-114.8750,'Oster Lakes')
 k('lake-cleveland','Lake Cleveland',WM,'a',3.5,"Drive-up cirque lake at 8,300 feet on Mount Harrison.",["Fresh rainbows all summer."],"Sawtooth National Forest road above Pomerelle.",SUM,'RyG',42.3225,-113.6480)
 k('independence-lakes','Independence Lakes',WM,'a',3.5,"Four lakes under Cache Peak in the Albion Mountains.",["The upper lakes hold cutthroat. The lowest is often empty."],"About 2.5 miles by trail from the Dry Creek trailhead.",SUM,'yRG',42.2045,-113.6735)
 k('baker-lake','Baker Lake',WM,'a',4,"Short, steep hike north of Ketchum to a lake with golden trout history and cutthroat.",["Tiny dries early and late.","The limit is 2."],"Baker Creek Road, then about a mile.",SUM,'zO',43.6970,-114.6750)
@@ -141,3 +141,6 @@ k('jensen-grove','Jensen Grove Lake',SE,'n',2.5,"Blackfoot city lake stocked wit
 for l in L: l.pop('rec',0)
 next(l for l in L if l['id']=='hebgen-note-sheridan')['id']='sheridan-res'
 next(l for l in L if l['id']=='grouse-creek-lakes').update(id='boulder-lake-mccall',name='Boulder Lake (McCall)',summary='Short hike east of McCall to a cold, deep trout lake. Louie Lake is close by.')
+_ll={'roman-nose':'1165725486328','milner':'1136319425662','fish-lake-nf':'1149120468178','norton-lakes':'1146562437519','sawtooth-lake':'1150647441741','fourth-of-july-lake':'1146211440319','independence-lakes':'1136679421991','hagerman-wma':'1148699427612','bruneau-dunes':'','jensen-grove':'1123547432059','montpelier-res':'1111744423561','born-lakes':'1146129440596'}
+for l in L:
+    if _ll.get(l['id']): l['llid']=_ll[l['id']]
