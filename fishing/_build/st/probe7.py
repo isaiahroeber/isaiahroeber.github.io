@@ -1,11 +1,6 @@
-import urllib.request,re,json
+import urllib.request,re
 UA={'User-Agent':'Mozilla/5.0 (Kype fishing map; https://isaiahroeber.github.io/fishing/)'}
-def g(u):
-    try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read().decode('utf8','ignore')
-    except Exception as e: print('X',u,repr(e)[:120]); return ''
-t=g('https://myfwp.mt.gov/fishMT/reports/scripts/surveyInfoReport.js')+g('https://myfwp.mt.gov/fishMT/waterbody/41346')
-for k in('function populateDatatableRequestParams','fchIdList','fssIdList'):
-    for m in list(re.finditer(re.escape(k),t))[:5]: print('==',k,re.sub(r'\s+',' ',t[max(0,m.start()-250):m.start()+900])[:1100])
-for u in('https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services?f=json',):
-    try: print([x['name'] for x in json.loads(g(u))['services'] if re.search('fish|stream|water|lake|strm|hydro',x['name'],re.I)])
-    except Exception as e: print(repr(e)[:100])
+for n in(0,600,706,707,708,900,1407):
+    for q in(f'page=0%2C{n}',f'page=0,{n}'):
+        try: b=urllib.request.urlopen(urllib.request.Request('https://wgfd.wyo.gov/fishing-boating/fishing-challenges/master-angler?'+q,headers=UA),timeout=60).read().decode('utf8','ignore'); t=[re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',r)).strip() for r in re.findall(r'<tr[\s\S]*?</tr>',b)]; print(q,len(b),len(t),[x[-40:] for x in t[-3:]])
+        except Exception as e: print(q,repr(e)[:100])
