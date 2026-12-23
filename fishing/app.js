@@ -140,10 +140,10 @@ map.on('click', () => $('#layers').classList.remove('open'));
 
 /* ------------------------------------------------------------------ data loading */
 async function loadStatic() {
-  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo, fish, wxd, snow, stock] = await Promise.all(
-    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo', 'fish', 'wx', 'snow', 'stocking'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
+  const [waters, gauges, usgsSites, medians, hatches, reports, gold, lakes, seasonal, lakeRegs, lt, ginfo, fish, wxd, snow, stock, big] = await Promise.all(
+    ['waters', 'gauges', 'usgs_sites', 'medians', 'hatches', 'reports', 'goldmedal', 'lakes', 'seasonal', 'lakeregs', 'laketactics', 'gaugeinfo', 'fish', 'wx', 'snow', 'stocking', 'big'].map(n => fetchJSON(`data/${n}.json`, {timeout: 30000}).catch(() => null)));
   S.waters = waters || []; S.gauges = gauges || {}; S.usgsSites = usgsSites || {}; S.medians = medians || {}; S.hatches = hatches; S.reports = reports || {items: {}}; S.gold = gold || [];
-  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {}; S.fish = fish; S.wxd = wxd; S.snow = snow; S.stock = stock;
+  S.seasonal = seasonal || {}; S.lakeRegs = lakeRegs || []; S.lt = lt; S.ginfo = ginfo || {}; S.fish = fish; S.wxd = wxd; S.snow = snow; S.stock = stock; S.big = big;
   S.waters.forEach(w => { S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; });
   S.lakes = (lakes || []).map(prepLake);
   S.all = S.waters.concat(S.lakes);
@@ -275,7 +275,7 @@ const tribeNote = (st, r) => `<small class="rnote"><b style="display:inline">Res
 function streamPopup(x, ll) {
   const r = RIBBON[x.c], a = areaRules(x.a, x.st), C = SC[x.st];
   L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
-    <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(x.s.join(', '))}</small></div>
+    <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(x.s.join(', '))}</small></div>${bigSlot(x.st, x.n, ll)}
     ${x.r ? tribeNote(x.st, x.r) : x.p ? '<small class="rnote"><b style="display:inline">Part of this stream crosses private land.</b> Check the land before you fish.</small>' : ''}
     <p class="advice">${esc(C.shortAccess)}</p>
     ${a ? `<div class="links"><a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(x.a, a))}</a></div>` : ''}<div class="links">${navLinks([+ll.lat.toFixed(5), +ll.lng.toFixed(5)])}</div><small>Source: ${esc(C.streamSrc)}</small></div>`).openOn(map);
@@ -285,7 +285,7 @@ function xSpotPopup(s) {
   if (s.t === 'Access') return `<div class="lp"><b>${esc(s.n)}</b><small>${esc(s.w && s.w !== s.n ? s.w : '')}${s.o ? ' · ' + esc(s.o) : ''}</small><div style="margin-top:6px">${esc(s.f.map((x, i) => i ? x : x[0].toUpperCase() + x.slice(1)).join(', '))}</div>${s.nt ? `<small class="rnote">${esc(s.nt)}</small>` : ''}<div class="links">${navLinks(s.ll)}${s.u && /^https?:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Site info</a>` : ''}</div><small>Source: ${esc(C.spotSrc)}</small></div>`;
   const a = areaRules(s.ar, s.st);
   return `<div class="lp"><b>${esc(s.n)}</b><small>${[s.e ? s.e.toLocaleString() + ' ft' : '', s.ac ? (s.ac >= 10 ? Math.round(s.ac).toLocaleString() : s.ac) + ' acres' : '', s.d ? 'up to ' + s.d + ' ft deep' : ''].filter(Boolean).join(' · ')}</small>
-  <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>
+  <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>${bigSlot(s.st, s.n, s.ll, 1)}
   ${s.sy ? `<small>Last stocked: ${esc(s.sy)}</small>` : ''}${s.r ? tribeNote(s.st, s.r) : ''}
   ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + iceUp(C, s.ll))])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
   <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div><small>Source: ${esc(C.lakeSrc)}</small></div>`;
@@ -300,7 +300,7 @@ function spotPopup(s) {
   return `<div class="lp"><b>${esc(s.p || s.n)}</b><small>${esc(s.w || '')} · ${esc(s.co || '')} County · ${s.e ? s.e.toLocaleString() + ' ft' : ''}</small>
   <div style="margin-top:6px">Access: <b style="display:inline">${esc(s.a || '—')}</b> · Pressure: <b style="display:inline">${esc(s.pr || '—')}</b></div>
   ${s.s && s.s !== 'No' ? `<div>Stocked: ${esc(s.s)}</div>` : ''}${s.gm === 'Yes' ? '<div><span class="gm">GOLD MEDAL</span></div>' : ''}
-  ${s.sp && s.sp.length ? `<div><small>Fish (CPW): ${esc(s.sp.join(', '))}</small></div>` : ''}
+  ${s.sp && s.sp.length ? `<div><small>Fish (CPW): ${esc(s.sp.join(', '))}</small></div>` : ''}${bigSlot('CO', s.n, s.ll, 1)}
   ${s.t === 'Water Body' ? `<div><small>Ice fishing (CPW): ${esc(s.ice || 'not listed')}${s.e ? ' · typical ice ' + esc(ICEWIN[band(s.e)]) : ''}</small></div>` : ''}
   ${s.rg && s.rg.length ? `<details><summary>Special regulations (CPW)</summary><ul class="tight">${s.rg.flatMap(i => (S.lakeRegs[i] || {}).regs || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
   ${S.lakeByWc[s.wc] ? `<div class="links"><a href="#w=${S.lakeByWc[s.wc]}">Open lake guide</a></div>` : ''}
@@ -1709,6 +1709,31 @@ function lakeAbout(w) {
 const FISHKIND = {small: 'a small stream', river: 'a river this size', tail: 'a tailwater', lake: 'a mountain lake or reservoir', alpine: 'a high alpine lake', warm: 'a low-elevation reservoir'};
 const fmtNum = v => String(Math.round(v * 100) / 100);
 // other states share the species cards but have their own native status, notes and records
+// the biggest one on record from a water: [inches, pounds, year, kind of record, 1 if it only says which river, fish measured]
+const BIGKIND = {r: 'state record', m: 'Wyoming Master Angler award', h: 'Colorado Master Angler list, before 2020', s: 'state survey', c: 'read off a state survey chart'};
+const bigSize = x => (x[3] === 'c' ? 'about ' : '') + [x[0] ? fmtNum(x[0]) + ' in' : '', x[1] ? fmtNum(x[1]) + ' lb' : ''].filter(Boolean).join(', ');
+const bigOne = x => `<b>${bigSize(x)}</b> <span class="sub">(${[x[2] || '', x[3] === 's' && x[5] ? `state surveys of ${x[5].toLocaleString()} fish` : BIGKIND[x[3]]].filter(Boolean).join(', ')})</span>`;
+function bigLine(rows, river) {
+  if (!rows || !rows.length) return '<div class="fbig sub">No record of the biggest one here yet.</div>';
+  const own = rows.filter(x => !x[4]), wide = rows.filter(x => x[4]), svy = own.length && own.every(x => x[3] === 's' || x[3] === 'c');
+  return `<div class="fbig">${own.length ? `<div>${svy ? 'Biggest in state surveys here' : 'Biggest on record here'}: ${own.map(bigOne).join(' and ')}</div>` : ''}${wide.length ? `<div>Biggest from anywhere on the ${esc(river || 'river')}: ${wide.map(bigOne).join(' and ')}</div>` : ''}</div>`;
+}
+// small lakes and streams: one file per state, only loaded when a dot or stream is tapped
+const bigP = {};
+const bigSmall = st => bigP[st] || (bigP[st] = fetchJSON(`data/big/${st.toLowerCase()}.json`).catch(() => { delete bigP[st]; return {}; }));
+let bigN = 0;
+function bigSlot(st, name, ll, lake) {
+  const id = 'bs' + ++bigN, la = ll.lat || ll[0], lo = ll.lng || ll[1], cap = lake ? .03 : .15;
+  bigSmall(st).then(B => {
+    const at = (B[name] || []).map(x => [Math.hypot(x[0] - la, (x[1] - lo) * .7), x]).filter(x => x[0] < cap).sort((a, b) => a[0] - b[0]).slice(0, lake ? 1 : 99), el = document.getElementById(id);
+    if (!at.length || !el) return;
+    const nm = Object.assign({sunfish: 'Sunfish'}, allSp()), top = {};
+    for (const [, x] of at) for (const [k, v] of x[2]) if (!top[k] || v[0] > top[k][0]) top[k] = v;
+    el.innerHTML = `<div class="bigs"><b>${lake ? 'Biggest on record here' : 'Biggest on record on this stream, within about 10 miles'}</b>${Object.entries(top).sort((a, b) => b[1][0] - a[1][0]).map(([k, x]) => `<div>${esc(nm[k] || k)}: ${bigOne(x)}</div>`).join('')}</div>`;
+    const p = map._popup; if (p && p.isOpen()) { p._updateLayout(); p._updatePosition(); p._adjustPan(); }
+  });
+  return `<div id="${id}"></div>`;
+}
 const fishBooks = {};
 function fishBook(w) {
   if (!isX(w)) return S.fish;
@@ -1720,15 +1745,18 @@ function fishBook(w) {
 function tabFish(w) {
   const F = fishBook(w), d = F && F.w && F.w[w.id], wy = isX(w);
   if (!d || !d.f.length) return `<div class="sec"><p class="sub">${F ? 'No fish list for this water yet.' : 'The fish list didn\'t load. Check your connection and open this tab again.'}</p></div>`;
+  const B = S.big && (S.big.w[w.id] || {}), extra = B ? Object.keys(B).filter(k => !d.f.some(f => f[0] === k)) : [];
   const cite = k => F.src[k] ? ` <a class="cite" href="${esc(F.src[k][1])}" target="_blank" rel="noopener">${esc(F.src[k][0])}</a>` : '';
   const scale = Math.max(20, ...d.f.map(([k]) => (F.sp[k].sz[d.k] || [0, 0, 0])[2])) * 1.1;
   const pct = v => (v / scale * 100).toFixed(1) + '%';
   const card = ([k, main, sub]) => {
     const s = F.sp[k], z = s.sz[d.k], r = s.rec || {};
-    const rec = [r.lb ? `${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : '', r.inch ? `${fmtNum(r.inch[0])} in, caught and released (${r.inch[1]}, ${esc(r.inch[2])})` : ''].filter(Boolean).join(' · ');
+    const same = r.lb && r.inch && r.lb[1] === r.inch[1] && r.lb[2] === r.inch[2];
+    const rec = same ? `${fmtNum(r.inch[0])} in, ${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : [r.lb ? `${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : '', r.inch ? `${fmtNum(r.inch[0])} in, caught and released (${r.inch[1]}, ${esc(r.inch[2])})` : ''].filter(Boolean).join(' · ');
     return `<div class="card fish"><div><b>${esc(sub || s.n)}</b>${main ? '' : (wy ? ' <span class="sub">· also found here</span>' : ' <span class="sub">· also listed by CPW</span>')}</div>
       ${z ? `<div class="fbar" aria-hidden="true"><i style="left:${pct(z[0])};width:${pct(z[1] - z[0])}"></i><u style="left:${pct(z[2])}"></u></div>
       <div class="fsz"><b>${z[0]}–${z[1]} in</b> is typical · <b>${z[2]} in+</b> is a big one here</div>` : ''}
+      ${B ? bigLine(B[k], S.big.river && S.big.river[w.id]) : ''}
       <div class="sub">${esc(s.id)}</div>
       <div class="fmeta"><span>${esc(s.nat)}</span><span>Spawns: ${esc(s.sp)}</span></div>
       ${s.note ? `<div class="fmeta">${esc(s.note)}</div>` : ''}
@@ -1743,8 +1771,10 @@ function tabFish(w) {
   return `<div class="sec">
   ${items ? `<h3>On this water</h3><ul class="tight">${items}</ul>` : ''}
   <h3>What lives here</h3>
-  <p class="sub">Each bar shows what's typical for ${FISHKIND[d.k]}, and the tick mark shows what counts as a big one. They're a general guide, not survey numbers for this water${d.n.length || d.r.length || w.gm ? '; the notes above are specific to it' : ''}.</p>
+  <p class="sub">Each bar shows what's typical for ${FISHKIND[d.k]}, and the tick mark shows what counts as a big one. They're a general guide${d.n.length || d.r.length || w.gm ? ', and the notes above are about this water' : ''}.</p>
   ${d.f.map(card).join('')}
+  ${extra.length ? `<h3>Also on record here</h3><p class="sub">Not on the usual fish list for this water, but they've been caught or netted here.</p><div class="card fish">${extra.map(k => `<div class="xbig"><b>${esc((F.sp[k] && F.sp[k].n) || allSp()[k] || (k === 'sunfish' ? 'Sunfish (type not given)' : k))}</b>${bigLine(B[k], S.big.river && S.big.river[w.id])}</div>`).join('')}</div>` : ''}
+  ${B ? `<p class="src">Biggest fish: ${S.big.src[stOf(w) || 'CO'].map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Plenty of bigger fish get caught and never reported.</p>` : ''}
   ${d.sv ? `<div class="card">CPW has a fish survey for this water with measured lengths. Look for <b>${esc(d.sv)}</b> in <a href="https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries" target="_blank" rel="noopener">CPW Fishery Survey Summaries</a>.</div>` : ''}
   ${wy ? `<p class="src">Species: ${esc(w.area === 'ynp' ? 'National Park Service' : w.area === 'res' ? 'tribal and state sources' : cfg(w).fishSrc)}. Records: <a href="${esc(cfg(w).recUrl)}" target="_blank" rel="noopener">${esc(cfg(w).ag)} state records</a> (${esc(F.asof)}).</p>` : ''}
   <p class="src"${wy ? ' hidden' : ''}>Species: ${w.isLake ? 'CPW Colorado Fishing Atlas' : 'our river guide plus every species the CPW Colorado Fishing Atlas lists along this reach'}. Records: <a href="https://cpw.state.co.us/fishing/awards-and-records" target="_blank" rel="noopener">CPW state record tables</a> (${esc(F.asof)}); length records are fish measured and released.</p></div>`;
