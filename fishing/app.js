@@ -1769,10 +1769,10 @@ function tabFish(w) {
   return `<div class="sec">
   ${items ? `<h3>On this water</h3><ul class="tight">${items}</ul>` : ''}
   <h3>What lives here</h3>
-  <p class="sub">Each bar shows what's typical for ${FISHKIND[d.k]}, and the tick mark shows what counts as a big one. They're a general guide${d.n.length || d.r.length || w.gm ? '; the notes above are specific to it' : ''}.</p>
+  <p class="sub">Each bar shows what's typical for ${FISHKIND[d.k]}, and the tick mark shows what counts as a big one. They're a general guide${d.n.length || d.r.length || w.gm ? ', and the notes above are about this water' : ''}.</p>
   ${d.f.map(card).join('')}
   ${extra.length ? `<h3>Also on record here</h3><p class="sub">Not on the usual fish list for this water, but they've been caught or netted here.</p><div class="card fish">${extra.map(k => `<div class="xbig"><b>${esc((F.sp[k] && F.sp[k].n) || allSp()[k] || (k === 'sunfish' ? 'Sunfish (type not given)' : k))}</b>${bigLine(B[k], S.big.river && S.big.river[w.id])}</div>`).join('')}</div>` : ''}
-  ${B ? `<p class="src">The biggest fish come from state record books, Wyoming's Master Angler awards since 2019 and state fish surveys (${S.big.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}). Plenty of bigger fish get caught and never reported.</p>` : ''}
+  ${B ? `<p class="src">Biggest fish: ${S.big.src[stOf(w) || 'CO'].map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. Plenty of bigger fish get caught and never reported.</p>` : ''}
   ${d.sv ? `<div class="card">CPW has a fish survey for this water with measured lengths. Look for <b>${esc(d.sv)}</b> in <a href="https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries" target="_blank" rel="noopener">CPW Fishery Survey Summaries</a>.</div>` : ''}
   ${wy ? `<p class="src">Species: ${esc(w.area === 'ynp' ? 'National Park Service' : w.area === 'res' ? 'tribal and state sources' : cfg(w).fishSrc)}. Records: <a href="${esc(cfg(w).recUrl)}" target="_blank" rel="noopener">${esc(cfg(w).ag)} state records</a> (${esc(F.asof)}).</p>` : ''}
   <p class="src"${wy ? ' hidden' : ''}>Species: ${w.isLake ? 'CPW Colorado Fishing Atlas' : 'our river guide plus every species the CPW Colorado Fishing Atlas lists along this reach'}. Records: <a href="https://cpw.state.co.us/fishing/awards-and-records" target="_blank" rel="noopener">CPW state record tables</a> (${esc(F.asof)}); length records are fish measured and released.</p></div>`;

@@ -141,7 +141,7 @@ def pick(k,top):                                          # best believable fish
     top=[t for t in top if t[0]>0]
     for j,(L,y,w) in enumerate(top):
         o=okfish(k,L,w)
-        if o in('ok','noweight') and not(j+1<len(top) and L>1.45*top[j+1][0] and not w): return L,(w if o=='ok' else 0),y
+        if o in('ok','noweight') and not(j+1<len(top) and L>(1.2 if L>15 else 1.45)*top[j+1][0] and not w): return L,(w if o=='ok' else 0),y
     return None
 LAKE={(w['st'],w.get('sn')):w['id'] for w in W.values() if w.get('lake') and w.get('sn')}
 def spotat(st,wc,name,ll):
@@ -165,7 +165,7 @@ if os.path.exists(SRC+'mt_max.json.gz'):
     for r in json.load(gzip.open(SRC+'mt_max.json.gz')):
         llid,wb,sc,sp,n,top=r[:6]; k=fkey(sp or '')
         if not k: continue
-        t=pick(k,[(a/25.4,int(y),0) for a,y in top])
+        t=pick(k,[(a/25.4,int(y) if str(y).isdigit() else 0,0) for a,y in top])
         if not t: stat['MT rejected']+=1; continue
         ll=sec.get((wb,sc)); lakeish=bool(re.search(r'lake|reservoir|pond|afterbay|dredge',wb.lower())) and not re.search(r'(creek|river)$',wb.lower())
         stat['MT '+place('MT',lakeish,llid,wb,ll,k,t[0],0,t[2],n)]+=1
@@ -176,6 +176,9 @@ if os.path.exists(SRC+'id_max.json.gz'):
         t=pick(k,[(L/25.4,y,w/453.592) for L,y,w,_ in top])
         if not t: stat['ID rejected']+=1; continue
         if k=='steelhead' and t[0]<18: continue
+        if k=='rainbow' and kind=='stream' and la>44 and lo<-113 and t[0]>20:   # sea-run fish logged as rainbows
+            t=pick(k,[(L/25.4,y,w/453.592) for L,y,w,_ in top if L/25.4<=20])
+            if not t: continue
         stat['ID '+place('ID',kind=='lake',llid,wb,(la,lo),k,t[0],t[1],t[2],n)]+=1
 for r in BR.UTSV if hasattr(BR,'UTSV') else []: add(*r[:5],'s')
 print(stat)
@@ -192,7 +195,7 @@ def choose(rows,typ):
         if not v: continue
         a=max(v,key=lambda r:(r[0],r[1],r[2])); h=max(v,key=lambda r:(r[1],r[0]))
         pickd=[a] if a[0] else []
-        if h is not a and h[1]>(a[1] or 0)*1.03 and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
+        if h is not a and h[1]>(a[1] or 0)*(1.3 if h[3]=='s' else 1.03) and not(h[3]=='s' and a[3]=='s' and not a[1]) and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
         for r in pickd:
             r=list(r); r[5]=n if r[3]=='s' else 0; out.append(r)
     for r in out:
@@ -208,7 +211,11 @@ for i,sp in raw.items():
         c=choose(rows,z and z[0])
         if c: o[k]=c
     if o: out[i]=dict(sorted(o.items(),key=lambda x:-max(r[0] for r in x[1])))
-srcs=[["Colorado","https://cpw.state.co.us/fishing/awards-and-records"],["Colorado surveys","https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries"],["Wyoming","https://wgfd.wyo.gov/fishing-boating/fishing-challenges/master-angler"],["Utah","https://wildlife.utah.gov/record-fish-in-utah.html"],["Idaho","https://idfg.idaho.gov/fish/record"],["Montana","https://fwp.mt.gov/fish"]]
+srcs={'CO':[["CPW state records and Master Angler lists","https://cpw.state.co.us/fishing/awards-and-records"],["CPW fishery survey summaries","https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries"]],
+ 'WY':[["Wyoming state records","https://wgfd.wyo.gov/fishing-boating/wyomings-record-fish"],["Master Angler awards since 2019","https://wgfd.wyo.gov/fishing-boating/fishing-challenges/master-angler"]],
+ 'UT':[["Utah state records","https://wildlife.utah.gov/fishing/records"],["Utah fishery survey reports","https://wildlife.utah.gov/fisheries-technical-reports.html"]],
+ 'ID':[["Idaho state records","https://idfg.idaho.gov/fish/record"],["Idaho Fish and Game lake and stream surveys","https://idfg.idaho.gov/ifwis/LakeSurvey/"]],
+ 'MT':[["Montana state records","https://fwp.mt.gov/fish/anglingData/records"],["Montana FWP fish surveys (FishMT)","https://myfwp.mt.gov/fishMT/explore"]]}
 json.dump({'src':srcs,'river':{i:n for i,n in RIVER.items() if any(r[4:] and r[4] for v in out.get(i,{}).values() for r in v)},'w':out},open(D+'big.json','w'),separators=(',',':'),ensure_ascii=False)
 os.makedirs(D+'big',exist_ok=True)
 for s in ST:
