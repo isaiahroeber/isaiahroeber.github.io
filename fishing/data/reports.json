@@ -1,8 +1,22 @@
 {
-  "updated": "2026-12-22T06:14:09-07:00",
+  "updated": "2026-12-23T06:02:05-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
+      {
+        "date": "2026-12-21",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-deckers",
+        "summary": "About 119 cfs near Trumbull on Dec 20, up from roughly 90 cfs. Midges are the main bite morning and afternoon. Fish deep runs and sheltered seams, stay off spawning gravel and shelf ice, and expect wind and cold this week.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Mercury RS2 #20-24",
+          "Juju Baetis #20-22",
+          "Top Secret Midge #20-22",
+          "Pat's Rubber Legs #10"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-18",
         "source": "Blue Quill Angler",
@@ -15,17 +29,23 @@
           "Top Secret Midge #20-22"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-08",
-        "source": "Blue Quill Angler",
-        "url": "https://bluequillangler.com/pages/river-page-deckers",
-        "summary": "Flows came up to roughly 127 cfs by Dec 10, an improvement over November's shallow water, giving fish more winter habitat. Expect sporadic midge hatches.",
-        "flies": [],
-        "verdict": "fair"
       }
     ],
     "cheesman-canyon": [
+      {
+        "date": "2026-12-21",
+        "source": "Blue Quill Angler (Deckers report, just downstream)",
+        "url": "https://bluequillangler.com/pages/river-page-deckers",
+        "summary": "From the Deckers report just downstream: about 119 cfs on Dec 20, up from roughly 90. Midges are the main bite morning and afternoon. Target deep runs and protected seams, avoid redds and shelf ice; wind and cold forecast this week.",
+        "flies": [
+          "Mercury Black Beauty #20-22",
+          "Mercury RS2 #20-24",
+          "Juju Baetis #20-22",
+          "Top Secret Midge #20-22",
+          "Pat's Rubber Legs #10"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-18",
         "source": "Blue Quill Angler (Deckers report, just downstream)",
@@ -37,14 +57,6 @@
           "Juju Baetis #20-22",
           "Griffith Gnat #20-24"
         ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-08",
-        "source": "Blue Quill Angler (Deckers report, just downstream)",
-        "url": "https://bluequillangler.com/pages/river-page-deckers",
-        "summary": "Blue Quill's Deckers report had flows near 127 cfs on Dec 10, up from November's skinny water, with sporadic midge hatches. Cheesman runs on the same dam releases.",
-        "flies": [],
         "verdict": "fair"
       }
     ],
@@ -488,6 +500,19 @@
     ],
     "big-thompson": [
       {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/big-thompson-fishing-report",
+        "summary": "Iced above Lake Estes; about 18 cfs below the dam, where open water remains and the lower canyon is expected to freeze. Best bet is near the dam: leech, scud or worm attractors with small midges, fishing slow, deep pools.",
+        "flies": [
+          "Leech",
+          "Scud",
+          "Worm",
+          "Blue Poison Tung #18"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-16",
         "source": "Front Range Anglers",
         "url": "https://frontrangeanglers.com/pages/big-thompson-river",
@@ -500,21 +525,23 @@
         ],
         "verdict": "fair",
         "rating": "4/5"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Sunrise Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
-        "summary": "Browns are done spawning. Below Lake Estes, midges, egg patterns, small scuds and soft hackles are working, with an occasional BWO hatch. The tailrace right below the dam holds the most fish but draws a crowd.",
-        "flies": [
-          "RS2 #18-20",
-          "Black I Can See It Midge #18-20",
-          "Reverse Pupa #18"
-        ],
-        "verdict": "fair"
       }
     ],
     "poudre": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
+        "summary": "About 105 cfs at the canyon mouth and 21 cfs in Fort Collins. Upper canyon frozen; fish hold in slow, deep lower runs. Gateway and the in-town reach stay more open in cold snaps. Small midge nymphs, with midge or BWO dries if fish rise.",
+        "flies": [
+          "Juju Baetis purple",
+          "Pat's Midge",
+          "Iwane Para Midge",
+          "Griffith's Gnat",
+          "Poison Tung black/olive"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-21",
         "source": "Sunrise Anglers (via Orvis)",
@@ -526,20 +553,6 @@
           "Adams #18-20",
           "PMX #12-16"
         ]
-      },
-      {
-        "date": "2026-12-20",
-        "source": "St. Peter's Fly Shop",
-        "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
-        "summary": "Upper canyon has frozen over, so trout are in the lower stretches; canyon mouth about 71 cfs. Target slower, deeper runs with small midge nymphs, adding BWOs on milder days. Gateway Natural Area has more open water in cold spells.",
-        "flies": [
-          "Ext. Body BWO #18",
-          "Q's Split Flag Adams #18",
-          "Frenchie #18",
-          "Two Bit Hooker (purple) #16",
-          "Tung Rainbow Warrior #20"
-        ],
-        "verdict": "fair"
       }
     ],
     "ark-browns": [
@@ -666,6 +679,19 @@
     ],
     "rmnp-moraine": [
       {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/rocky-mountain-national-park-fishing-report",
+        "summary": "Winter mode: about 3 cfs at Moraine Park, streams icing over and high lakes frozen. Only worth a try on a warmer day when water opens; small midges under an indicator, or a midge dry with emerger if fish rise.",
+        "flies": [
+          "Small midge larva",
+          "Midge dry",
+          "Midge emerger",
+          "Hotwire Prince"
+        ],
+        "verdict": "poor"
+      },
+      {
         "date": "2026-12-16",
         "source": "Sunrise Anglers (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/rocky-mountain-national-park",
@@ -676,14 +702,6 @@
           "Elk Hair Caddis #14-16",
           "Dark streamer #6"
         ],
-        "verdict": "poor"
-      },
-      {
-        "date": "2026-11-24",
-        "source": "Sunrise Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/rocky-mountain-national-park",
-        "summary": "Water near freezing with ice forming and low flows. The park is quiet, and the shop's tip points anglers to other water for winter.",
-        "flies": [],
         "verdict": "poor"
       }
     ],
@@ -962,6 +980,14 @@
     ],
     "north-platte": [
       {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/upper-north-platte-river-fishing-report",
+        "summary": "Northgate gauge is off for winter. The upper river has started to ice up; some open water may still fish, but the shop points anglers to Grey Reef and the Miracle Mile instead.",
+        "flies": [],
+        "verdict": "poor"
+      },
+      {
         "date": "2026-12-15",
         "source": "North Park Anglers",
         "url": "https://northparkanglers.com/fishing-report/",
@@ -1021,6 +1047,15 @@
       }
     ],
     "dillon-res": [
+      {
+        "date": "2026-12-21",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Still largely open water as of this update. Ice is building fast near the Snake River inlet, but the shop has not yet confirmed walkable ice and will post again once it does.",
+        "flies": [],
+        "verdict": "poor",
+        "ice": "Mostly open; ice forming around Snake River inlet, no thickness given (12/21)"
+      },
       {
         "date": "2026-12-15",
         "source": "Cutthroat Anglers",
@@ -1110,6 +1145,18 @@
     ],
     "green-mountain-res": [
       {
+        "date": "2026-12-21",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Shop says the reservoir has frozen over and early-ice anglers are out at the inlet and dam end. Tube jigs are the key bait, with paddle tails and spoons as backups. Shop suggests at least 4 inches of ice before going out.",
+        "flies": [
+          "Tube jig 2.75-4 in",
+          "Paddle tail",
+          "Spoon"
+        ],
+        "ice": "Frozen over, anglers seen at inlet and dam side; no thickness given (12/21)"
+      },
+      {
         "date": "2026-12-11",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
@@ -1125,6 +1172,15 @@
     ],
     "twin-lakes": [
       {
+        "date": "2026-12-21",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Not ready for ice fishing yet. The upper lake has begun to skim over while the lower lake remains open water.",
+        "flies": [],
+        "verdict": "poor",
+        "ice": "Upper lake forming some ice; lower lake still open (12/21)"
+      },
+      {
         "date": "2026-12-11",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
@@ -1134,6 +1190,20 @@
       }
     ],
     "poudre-fort-collins": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/poudre-river-fishing-report-fort-collins-fly-fishing",
+        "summary": "About 105 cfs at the canyon mouth and 21 cfs in Fort Collins. Upper canyon frozen; fish hold in slow, deep lower runs. Gateway and the in-town reach stay more open in cold snaps. Small midge nymphs, with midge or BWO dries if fish rise.",
+        "flies": [
+          "Juju Baetis purple",
+          "Pat's Midge",
+          "Iwane Para Midge",
+          "Griffith's Gnat",
+          "Poison Tung black/olive"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-20",
         "source": "St. Peter's Fly Shop",
@@ -1374,6 +1444,19 @@
     ],
     "miracle-mile": [
       {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/miracle-mile-fishing-report",
+        "summary": "About 531 cfs. Shop says fishing has been excellent, with trout spey rods working lately. Lead with worms, scuds or annelids and trail a midge, or use a leech on point; strip baitfish or crayfish streamers near structure. Dirt access roads get bad when wet.",
+        "flies": [
+          "San Juan Worm purple #12",
+          "Pine Squirrel Leech black #10",
+          "Scud tan #14",
+          "Copper Ribbed RS2 #18"
+        ],
+        "verdict": "good"
+      },
+      {
         "date": "2026-12-18",
         "source": "Crazy Rainbow Fly Fishing",
         "url": "https://crazyrainbow.net/2026/12/18/fishing-report-12-18-2026/",
@@ -1433,6 +1516,20 @@
     ],
     "shoshone-cody": [
       {
+        "date": "2026-12-21",
+        "source": "North Fork Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
+        "summary": "Shop rates fishing excellent after flows dropped (no cfs given). Indicator nymphing and streamers are most consistent; BWO and midges hatch roughly 11am-3pm on cloudy days. Best water runs from Buffalo Bill Dam to Willwood.",
+        "flies": [
+          "Prince Nymph 12-16",
+          "Bead Head Caddis Pupa 12-16",
+          "Griffith's Gnat 16-20",
+          "Sculpzilla 4-6",
+          "Hot Cone Woolly Bugger 6-12"
+        ],
+        "verdict": "good"
+      },
+      {
         "date": "2026-12-14",
         "source": "Orvis",
         "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
@@ -1447,6 +1544,20 @@
       }
     ],
     "wind-dubois": [
+      {
+        "date": "2026-12-16",
+        "source": "Dunoir Fishing Adventures (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/wind-river",
+        "summary": "Wind River beginning to ice up, so open water is getting scarce; water about 45°F. Euro nymphing is the best approach, fishing the warmest midday hours on sunny days. No cfs stated.",
+        "flies": [
+          "Fly Formerly Known As Prince 10",
+          "Hot Head Euro Pheasant Tail 18",
+          "TH Zebra Midge 16-18",
+          "Birchell's Hatching Midge 16",
+          "Elk Wing Caddis 14"
+        ],
+        "verdict": "poor"
+      },
       {
         "date": "2026-12-08",
         "source": "Orvis",
@@ -1531,6 +1642,14 @@
       }
     ],
     "scofield": [
+      {
+        "date": "2026-12-17",
+        "source": "Utah State Parks",
+        "url": "https://stateparks.utah.gov/parks/scofield/current-conditions/",
+        "summary": "Park update says the reservoir has iced over with 3-5 inches over most of it, but open water remains near the island. No fishing details given; park points anglers to DWR hotspots.",
+        "flies": [],
+        "ice": "3-5 in. in most areas; open water near the island"
+      },
       {
         "date": "2026-12-09",
         "source": "Utah State Parks",
@@ -1990,6 +2109,404 @@
         "summary": "Thin ice, only 2 to 3 inches in most places. The shop says it is not fishable yet.",
         "flies": [],
         "verdict": "poor"
+      }
+    ],
+    "fremont-lake": [
+      {
+        "date": "2026-12-01",
+        "source": "Cowboy State Daily",
+        "url": "https://cowboystatedaily.com/2026/12/01/ice-anglers-worried-about-repeat-of-last-winter-with-almost-no-ice/",
+        "summary": "No adequate ice at Fremont Lake; the winter derby was canceled and moved to March 5-8, 2027. A local reports ice forming on small nearby lakes but not yet on the big lakes.",
+        "flies": [],
+        "ice": "Not yet iced over on the big lakes as of Dec 1 (small nearby lakes forming ice)"
+      }
+    ],
+    "bitterroot-upper": [
+      {
+        "date": "2026-12-21",
+        "source": "Kingfisher Fly Shop (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/the-weather-outside-is-frightful-but-the-fishing-on-the-bitterroot-river-could-be-delightful/",
+        "summary": "Darby gauge near 273 cfs (Victor ~566). A cold snap brings highs in the 20s and possible shelf ice. The shop favors the middle and lower river, but deep-nymphing slow pools is the plan anywhere. Expect the weekend warm-up to beat midweek.",
+        "flies": [
+          "San Juan Worm",
+          "Pat's Rubber Legs",
+          "Zebra Midge",
+          "Frenchie",
+          "Perdigon"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "willard-bay": [
+      {
+        "date": "2026-12-15",
+        "source": "Utah State Parks",
+        "url": "https://stateparks.utah.gov/parks/willard-bay/current-conditions/",
+        "summary": "Ice beginning to form along edges at the North and South marinas while the main bay and South Inlet remain open water. No fishing report posted, only bag limits.",
+        "flies": [],
+        "ice": "Forming on edges at North and South marinas; bay and South Inlet open"
+      }
+    ],
+    "blackfoot-middle-mt": [
+      {
+        "date": "2026-12-02",
+        "source": "Lightweight Fly Shop (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/baby-its-cold-outside-but-the-trout-are-still-biting-in-western-montana/",
+        "summary": "Early-December roundup calls the Blackfoot worth a trip for streamer fishing. Flows had ticked up slightly, and trout are holding in slow, deep winter water. Fish the warmest midday window.",
+        "flies": []
+      }
+    ],
+    "upper-north-crow": [
+      {
+        "date": "2026-12-14",
+        "source": "Wyoming Game and Fish Department",
+        "url": "https://wgfd.wyo.gov/news-events/hundreds-trophy-sized-brown-trout-released-wyoming-waters",
+        "summary": "Upper North Crow Reservoir received a stocking of trophy-sized brown trout. WGFD cautions that recent warm weather has left many stocked waters without adequate ice; anglers should check local conditions before going out.",
+        "flies": []
+      }
+    ],
+    "piute-res": [
+      {
+        "date": "2026-12-02",
+        "source": "Utah DWR Southern Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/4350bb0",
+        "summary": "DWR notes trout numbers should be adequate, and summer sampling found good numbers of crappie, smallmouth and white bass. No current catch rating or ice details given.",
+        "flies": []
+      }
+    ],
+    "fontenelle-res": [
+      {
+        "date": "2026-12-01",
+        "source": "Cowboy State Daily",
+        "url": "https://cowboystatedaily.com/2026/12/01/ice-anglers-worried-about-repeat-of-last-winter-with-almost-no-ice/",
+        "summary": "A local guide who runs night ice-fishing trips for burbot here says the reservoir is still full; the article notes slow ice formation across the Green River Basin this season.",
+        "flies": []
+      }
+    ],
+    "utah-lake": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: open water slow to fair, though white bass can be good near Lincoln Beach. Marinas and bays start icing late December. Dock anglers target white bass, perch, crappie and bluegill.",
+        "flies": [
+          "small jigs tipped with nightcrawler",
+          "small jigs with mealworm/waxworm"
+        ]
+      }
+    ],
+    "west-fork-bitterroot": [
+      {
+        "date": "2026-12-02",
+        "source": "Lightweight Fly Shop (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/baby-its-cold-outside-but-the-trout-are-still-biting-in-western-montana/",
+        "summary": "Stevensville shop says the West Fork is running very low and fishing tough. They point anglers to the main-stem Bitterroot instead, where midday hours are most productive.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "east-gallatin": [
+      {
+        "date": "2026-12-01",
+        "source": "Flyshot Outfitters (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/baby-its-cold-outside-but-the-trout-are-still-biting-in-bozeman/",
+        "summary": "Bozeman guide says worm patterns are the go-to on the East Gallatin in early winter. No flow or rating details were given.",
+        "flies": [
+          "Worm pattern"
+        ]
+      }
+    ],
+    "rockport": [
+      {
+        "date": "2026-12-15",
+        "source": "Utah State Parks",
+        "url": "https://stateparks.utah.gov/parks/rockport/current-conditions/",
+        "summary": "No ice forming yet at Rockport. Rangers report hearing from many anglers catching perch and bass; the fish cleaning station is closed for the season.",
+        "flies": [],
+        "verdict": "good",
+        "ice": "No ice forming yet"
+      }
+    ],
+    "np-northgate": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/upper-north-platte-river-fishing-report",
+        "summary": "Northgate gauge is off for winter. The upper river has started to ice up; some open water may still fish, but the shop points anglers to Grey Reef and the Miracle Mile instead.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "fish-lake-ut": [
+      {
+        "date": "2026-12-02",
+        "source": "Utah DWR Southern Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/4350bb0",
+        "summary": "DWR outlook: safe ice usually forms between Christmas and New Year's, first at the shallow north and south ends. Perch fast in shallows (no limit); lake trout on big jigs/spoons with cut bait at 50-100 ft.",
+        "flies": [
+          "ice flies with mealworm/waxworm",
+          "small jigs with nightcrawler",
+          "large jigs or spoons with cut bait (lake trout)"
+        ]
+      }
+    ],
+    "deer-creek-ut": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: open water into January; trolling from boats or float tubes good at 10-20 ft in December. Shore fishing fair to good. Ice usually thin early January; walleye and perch deep through the ice later.",
+        "flies": [
+          "squid rigs",
+          "white tube jigs",
+          "leech flies",
+          "tungsten ice jigs with nightcrawler"
+        ]
+      }
+    ],
+    "sulphur-creek-res": [
+      {
+        "date": "2026-12-14",
+        "source": "Wyoming Game and Fish Department",
+        "url": "https://wgfd.wyo.gov/news-events/hundreds-trophy-sized-brown-trout-released-wyoming-waters",
+        "summary": "Sulphur Creek Reservoir received a stocking of trophy-sized brown trout. WGFD cautions that recent warm weather has left many stocked waters without adequate ice; anglers should check local conditions before going out.",
+        "flies": []
+      }
+    ],
+    "wolford-res": [
+      {
+        "date": "2026-12-21",
+        "source": "Cutthroat Anglers",
+        "url": "https://fishcolorado.com/pages/ice-fishing-report",
+        "summary": "Shop reports the reservoir iced over apart from a small open area near the dam. They had not measured the ice themselves, so conditions are unverified; their general advice is a 4-inch minimum.",
+        "flies": [],
+        "ice": "Frozen except small open pocket by dam; thickness not tested by shop (12/21)"
+      }
+    ],
+    "yuba": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: open water through December with fair shore and boat fishing into January. Low water may restrict launching to the Oasis ramp. Ice typically forms in January; check with the state park.",
+        "flies": []
+      }
+    ],
+    "gillette-lake": [
+      {
+        "date": "2026-12-14",
+        "source": "Wyoming Game and Fish Department",
+        "url": "https://wgfd.wyo.gov/news-events/hundreds-trophy-sized-brown-trout-released-wyoming-waters",
+        "summary": "Gillette Fishing Lake received a stocking of trophy-sized brown trout. WGFD cautions that recent warm weather has left many stocked waters without adequate ice; anglers should check local conditions before going out.",
+        "flies": []
+      }
+    ],
+    "bighorn-thermopolis": [
+      {
+        "date": "2026-12-16",
+        "source": "Dunoir Fishing Adventures (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/bighorn-river-wy",
+        "summary": "Winter pattern on the Wyoming Bighorn: work midges and nymphs deep through the deeper runs. Weather outlook favorable; no flow figure given (refers to USBR release data).",
+        "flies": [
+          "Bead Head Flashback Hare's Ear 16",
+          "Shaky Worm 16",
+          "Rouse's J-Dub Sow Bug 16"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "diamond-fork": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR winter outlook: upper gate closed, so expect about a two-mile walk to Fifth Water. Shelf ice on logjams and rocks. Midday tight-line or indicator nymphing works best.",
+        "flies": [
+          "bead-head nymphs #18-20"
+        ]
+      }
+    ],
+    "saratoga-lake": [
+      {
+        "date": "2026-12-14",
+        "source": "Wyoming Game and Fish Department",
+        "url": "https://wgfd.wyo.gov/news-events/hundreds-trophy-sized-brown-trout-released-wyoming-waters",
+        "summary": "Saratoga Lake received a stocking of trophy-sized brown trout. WGFD cautions that recent warm weather has left many stocked waters without adequate ice; anglers should check local conditions before going out.",
+        "flies": []
+      }
+    ],
+    "tibble-fork": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: usually freezes early December, reaching about 6-10 inches by late December. Fair to good ice fishing for rainbows, browns and cutthroat near bottom; avoid thin ice at the inlets. Road plowed, weekends busy.",
+        "flies": [
+          "ice flies with waxworm",
+          "small jigs with nightcrawler",
+          "jigging spoons"
+        ]
+      }
+    ],
+    "american-fork": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR winter outlook: cold water and snow/brush limit access, but waders find fair fishing for browns, rainbows and cutthroat by drifting small nymphs or worm patterns slow and deep.",
+        "flies": [
+          "small nymphs",
+          "worm patterns",
+          "dark flies"
+        ]
+      }
+    ],
+    "encampment-lower": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/encampment-river-fishing-report",
+        "summary": "Encampment gauge off; recent cold fronts have frozen the river and the season is nearly done. The shop advises fishing tailwaters this time of year.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "encampment-canyon": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/encampment-river-fishing-report",
+        "summary": "Encampment gauge off; recent cold fronts have frozen the river and the season is nearly done. The shop advises fishing tailwaters this time of year.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "laramie-upper": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/laramie-river-fishing-report",
+        "summary": "Glendevey gauge off; the shop says the Laramie has gone into winter hibernation, iced up at low flows, and suggests the Poudre or Big Thompson instead.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "otter-creek-res": [
+      {
+        "date": "2026-12-02",
+        "source": "Utah DWR Southern Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/4350bb0",
+        "summary": "DWR outlook: ice usually forms mid-to-late December; warns of uneven early ice, especially in mild winters. Big rainbows often bite fast the first month of ice, then slow but stay steady.",
+        "flies": []
+      }
+    ],
+    "horsetooth-res": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/horsetooth-fishing-report",
+        "summary": "Shop calls fishing great, with many fish taking balanced leeches under an indicator set at the right depth. Strip baitfish or crayfish patterns near drop-offs, coves and structure; on warmer days try a sinking line over deeper transitions. No ice mentioned.",
+        "flies": [
+          "Balanced Leech",
+          "SPFS Mini Goldie #8",
+          "Baitfish streamer",
+          "Crayfish streamer"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "gallatin-lower": [
+      {
+        "date": "2026-12-01",
+        "source": "Flyshot Outfitters (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/baby-its-cold-outside-but-the-trout-are-still-biting-in-bozeman/",
+        "summary": "Bozeman guide reports the main Gallatin calm and fishing well. Egg patterns in deeper, slower runs produced best during the warmest afternoon hours. No flows were given.",
+        "flies": [
+          "Egg pattern"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "strawberry-ut": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: open water typical into early-mid December with boaters doing well in the top 15 ft; shore anglers fish mornings/evenings. Fishable ice usually arrives around Christmas. Kokanee at 40-60 ft under ice.",
+        "flies": [
+          "tube jigs tipped with nightcrawler",
+          "grubs",
+          "white tube jigs",
+          "streamers",
+          "glow tube jigs/spoons (kokanee)"
+        ]
+      }
+    ],
+    "nf-clearwater-ahsahka": [
+      {
+        "date": "2026-12-10",
+        "source": "Coeur d'Alene Press (IDFG announcement)",
+        "url": "https://cdapress.com/news/2026/dec/10/idfg-continues-reduced-steelhead-bag-limits-statewide-due-to-low-returns/",
+        "summary": "Fish and Game is keeping the Clearwater basin catch-and-release only for steelhead, with zero bag and possession limits, into the spring season starting Jan 1, 2027. Returns are historically low, and Bonneville counts are the worst on record. No catch rates were given.",
+        "flies": []
+      }
+    ],
+    "clearwater-lower": [
+      {
+        "date": "2026-12-10",
+        "source": "Coeur d'Alene Press (IDFG announcement)",
+        "url": "https://cdapress.com/news/2026/dec/10/idfg-continues-reduced-steelhead-bag-limits-statewide-due-to-low-returns/",
+        "summary": "Fish and Game is keeping the Clearwater basin catch-and-release only for steelhead, with zero bag and possession limits, into the spring season starting Jan 1, 2027. Returns are historically low, and Bonneville counts are the worst on record. No catch rates were given.",
+        "flies": []
+      }
+    ],
+    "clearwater-upper": [
+      {
+        "date": "2026-12-10",
+        "source": "Coeur d'Alene Press (IDFG announcement)",
+        "url": "https://cdapress.com/news/2026/dec/10/idfg-continues-reduced-steelhead-bag-limits-statewide-due-to-low-returns/",
+        "summary": "Fish and Game is keeping the Clearwater basin catch-and-release only for steelhead, with zero bag and possession limits, into the spring season starting Jan 1, 2027. Returns are historically low, and Bonneville counts are the worst on record. No catch rates were given.",
+        "flies": []
+      }
+    ],
+    "jordanelle": [
+      {
+        "date": "2026-12-04",
+        "source": "Utah DWR Central Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435a318",
+        "summary": "DWR seasonal outlook: open water into January with fair to good December trolling for trout at 15-25 ft, slowing in January. Fishable ice typically not until early February, starting in the Rock Cliff arm.",
+        "flies": [
+          "crappie/panfish jigs",
+          "tube jigs",
+          "marabou jigs",
+          "streamers"
+        ]
+      }
+    ],
+    "shoshone-willwood": [
+      {
+        "date": "2026-12-21",
+        "source": "North Fork Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
+        "summary": "Shop rates fishing excellent after flows dropped (no cfs given). Indicator nymphing and streamers are most consistent; BWO and midges hatch roughly 11am-3pm on cloudy days. Best water runs from Buffalo Bill Dam to Willwood.",
+        "flies": [
+          "Prince Nymph 12-16",
+          "Bead Head Caddis Pupa 12-16",
+          "Griffith's Gnat 16-20",
+          "Sculpzilla 4-6",
+          "Hot Cone Woolly Bugger 6-12"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "johnson-valley": [
+      {
+        "date": "2026-12-02",
+        "source": "Utah DWR Southern Region report",
+        "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/4350bb0",
+        "summary": "DWR says winter access to Johnson Reservoir is unmaintained, requiring a snowmobile. Light pressure; fishing for small perch reported good.",
+        "flies": [],
+        "verdict": "good"
       }
     ]
   }
