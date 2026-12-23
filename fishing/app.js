@@ -1712,7 +1712,7 @@ const fmtNum = v => String(Math.round(v * 100) / 100);
 // the biggest one on record from a water: [inches, pounds, year, kind of record, 1 if it only says which river, fish measured]
 const BIGKIND = {r: 'state record', m: 'Wyoming Master Angler award', h: 'Colorado Master Angler list, before 2020', s: 'state survey'};
 const bigSize = x => [x[0] ? fmtNum(x[0]) + ' in' : '', x[1] ? fmtNum(x[1]) + ' lb' : ''].filter(Boolean).join(', ');
-const bigOne = x => `<b>${bigSize(x)}</b> <span class="sub">(${[x[2] || '', BIGKIND[x[3]] + (x[3] === 's' && x[5] ? `, ${x[5].toLocaleString()} measured` : '')].filter(Boolean).join(', ')})</span>`;
+const bigOne = x => `<b>${bigSize(x)}</b> <span class="sub">(${[x[2] || '', BIGKIND[x[3]] + (x[3] === 's' && x[5] ? ` of ${x[5].toLocaleString()} fish` : '')].filter(Boolean).join(', ')})</span>`;
 function bigLine(rows, river) {
   if (!rows || !rows.length) return '<div class="fbig sub">No record of the biggest one here yet.</div>';
   const own = rows.filter(x => !x[4]), wide = rows.filter(x => x[4]), svy = own.length && own.every(x => x[3] === 's');
@@ -1725,10 +1725,11 @@ let bigN = 0;
 function bigSlot(st, name, ll, lake) {
   const id = 'bs' + ++bigN, la = ll.lat || ll[0], lo = ll.lng || ll[1], cap = lake ? .03 : .15;
   bigSmall(st).then(B => {
-    const at = (B[name] || []).map(x => [Math.hypot(x[0] - la, (x[1] - lo) * .7), x]).filter(x => x[0] < cap).sort((a, b) => a[0] - b[0])[0], el = document.getElementById(id);
-    if (!at || !el) return;
-    const nm = Object.assign({sunfish: 'Sunfish'}, allSp());
-    el.innerHTML = `<div class="bigs"><b>Biggest on record here</b>${at[1][2].map(([k, x]) => `<div>${esc(nm[k] || k)}: ${bigOne(x)}</div>`).join('')}</div>`;
+    const at = (B[name] || []).map(x => [Math.hypot(x[0] - la, (x[1] - lo) * .7), x]).filter(x => x[0] < cap).sort((a, b) => a[0] - b[0]).slice(0, lake ? 1 : 99), el = document.getElementById(id);
+    if (!at.length || !el) return;
+    const nm = Object.assign({sunfish: 'Sunfish'}, allSp()), top = {};
+    for (const [, x] of at) for (const [k, v] of x[2]) if (!top[k] || v[0] > top[k][0]) top[k] = v;
+    el.innerHTML = `<div class="bigs"><b>${lake ? 'Biggest on record here' : 'Biggest on record on this stream, within about 10 miles'}</b>${Object.entries(top).sort((a, b) => b[1][0] - a[1][0]).map(([k, x]) => `<div>${esc(nm[k] || k)}: ${bigOne(x)}</div>`).join('')}</div>`;
     const p = map._popup; if (p && p.isOpen()) p._adjustPan && p._adjustPan();
   });
   return `<div id="${id}"></div>`;

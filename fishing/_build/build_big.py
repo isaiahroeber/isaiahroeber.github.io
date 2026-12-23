@@ -145,7 +145,7 @@ def pick(k,top):                                          # best believable fish
     return None
 LAKE={(w['st'],w.get('sn')):w['id'] for w in W.values() if w.get('lake') and w.get('sn')}
 def spotat(st,wc,name,ll):
-    m=[x for x in SP[st] if wc and str(x.get('wc'))==str(wc)] or ([x for x in SP[st] if nz(x['n'])==nz(name) and km(ll,x['ll'])<2.5] if ll and ll[0] else [])
+    m=[x for x in SP[st] if wc and str(x.get('wc'))==str(wc)] or ([x for x in SP[st] if nz(x['n'])==nz(name) and km(ll,x['ll'])<3.5] if ll and ll[0] else [])
     return m[0] if m else None
 def place(st,lakeish,llid,name,ll,k,L,w,y,n,tot=None):
     i=LAKE.get((st,str(llid)))
@@ -161,13 +161,15 @@ def place(st,lakeish,llid,name,ll,k,L,w,y,n,tot=None):
     if i: add(i,k,L,w,y,'s',0,n); return 'guide river'
     adds(st,name,ll,k,L,w,y,'s',n); return 'stream'
 if os.path.exists(SRC+'mt_max.json.gz'):
-    sec={(a,b):(c,d) for a,b,c,d in json.load(open(SRC+'mt_sec.json'))}
+    sec={(a,b):(c,d) for f in('mt_sec.json','mt_loc.json') if os.path.exists(SRC+f) for a,b,c,d in json.load(open(SRC+f))}
+    GR={rnz(x) for w in W.values() if w['st']=='MT' and not w.get('lake') for x in json.loads(w['key'])[0]}
     for r in json.load(gzip.open(SRC+'mt_max.json.gz')):
         llid,wb,sc,sp,n,top=r[:6]; k=fkey(sp or '')
         if not k: continue
         t=pick(k,[(a/25.4,int(y) if str(y).isdigit() else 0,0) for a,y in top])
         if not t: stat['MT rejected']+=1; continue
         ll=sec.get((wb,sc)); lakeish=bool(re.search(r'lake|reservoir|pond|afterbay|dredge',wb.lower())) and not re.search(r'(creek|river)$',wb.lower())
+        if not ll and re.fullmatch(r'\d{13}',str(llid)) and (lakeish or rnz(wb) not in GR): ll=(int(llid[7:])/1e4 if int(llid[7:])>99999 else 0,-int(llid[:7])/1e4)   # the state's water number is its longitude and latitude
         stat['MT '+place('MT',lakeish,llid,wb,ll,k,t[0],0,t[2],n)]+=1
 if os.path.exists(SRC+'id_max.json.gz'):
     for kind,llid,wb,sp,_,n,la,lo,top in json.load(gzip.open(SRC+'id_max.json.gz')):
