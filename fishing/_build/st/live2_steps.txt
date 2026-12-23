@@ -1,0 +1,7 @@
+await p.goto('http://localhost:8099/');await p.click('#wGo');await S(9000);
+await p.evaluate(()=>{document.querySelector('#panel').className='min';window.__map.setView([43.08,-109.65],12,{animate:false})});await S(9000);await shot('w1_winds');
+const tapw=async(n,ll,z)=>{await p.evaluate(([ll,z])=>{document.querySelector('#panel').className='min';window.__map.setView(ll,z,{animate:false})},[ll,z]);await S(5000);await p.evaluate(ll=>window.__map.fire('click',{latlng:L.latLng(ll),containerPoint:L.point(195,420)}),ll);await S(16000);console.log('\ntap',n,(await p.innerText('.leaflet-popup-content').catch(()=>'none')).replace(/\n+/g,' | ').slice(0,900));await shot('w_'+n)};
+await tapw('co_lost_creek',[39.3570,-105.5160],14);await tapw('wy_creek',[43.0650,-109.7000],14);await tapw('ut_creek',[40.63,-111.63],14);await tapw('mt_creek',[45.40,-110.95],14);await tapw('id_creek',[44.10,-114.95],14);
+await p.evaluate(()=>{document.querySelector('[name=base][value=sat]').click();window.__map.setView([45.45,-110.65],13,{animate:false})});await S(8000);await shot('w_sat');
+await p.evaluate(()=>{window.__map.setView([38.93,-105.42],12,{animate:false})});await S(8000);await shot('w_sat2');
+for(const q of ['dale lake','20 inch brown trout','smallies']){await p.fill('#search',q);await S(3000);console.log(q,await p.$$eval('#results button',a=>a.slice(0,3).map(x=>x.innerText.replace('\n',' | '))))}

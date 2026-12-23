@@ -198,7 +198,7 @@ async function loadRest() {
   for (let i = Math.floor(b.getSouth()); i <= Math.floor(b.getNorth()); i++) for (let j = Math.floor(b.getWest()); j <= Math.floor(b.getEast()); j++) {
     const k = i + '_' + j; if (restT[k]) continue;
     const t = await restTile(k); if (!t || t.drawn) continue; t.drawn = 1;
-    for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 130]});
+    for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 178]});
       small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : []); }
   }
 }
@@ -208,9 +208,9 @@ const miTxt = m => m < .15 ? 'a few hundred feet' : m + ' mi';
 const seenHtml = x => `<div style="margin-top:6px">${x[0].map(([i, y]) => `<b style="display:inline">${esc(spN(i))}</b> (${y})`).join(', ')}</div><small>Someone recorded ${x[0].length > 1 ? 'these' : 'it'} here in the year${x[0].length > 1 ? 's' : ''} shown${x[0].every(([, y]) => y < 2000) ? '. That\'s old, so they may be gone' : ''}. <a href="https://www.gbif.org/occurrence/${x[2]}" target="_blank" rel="noopener">See the record</a> (${esc(S.rix.src[x[1]])}, through GBIF)</small>`;
 function hintHtml(h, what) {
   const nm = h[1].startsWith('a ') ? h[1] : esc(h[1]), has = h[2].length ? `, which has ${esc(spList(h[2]))}` : ', which has fish on record';
-  if (h[0] === 0) return `<li>Water flows in from <b style="display:inline">${nm}</b>${h[3] ? `, ${miTxt(h[3])} upstream` : ''}${has}. Fish often wash down.</li>`;
+  if (h[0] === 0) return `<li>Water flows in from <b style="display:inline">${nm}</b>${h[3] ? ` (${miTxt(h[3])} upstream)` : ''}${has}. Fish often wash down.</li>`;
   const g = grade(h), up = h[5] > 0 ? `The stream climbs ${h[5].toLocaleString()} ft to get here, ` : '';
-  return `<li>${what === 'stream' ? 'It runs into' : 'Its outlet reaches'} <b style="display:inline">${nm}</b>${h[3] ? ` in ${miTxt(h[3])}` : ''}${has}. ${h[4] ? 'A waterfall is mapped between them, so fish probably can\'t swim up.' : what === 'stream' ? 'Fish may move up from there unless something blocks them.' : g == null ? 'We can\'t tell if fish can swim up.' : g < .08 ? 'The climb is gentle enough that fish may swim up.' : up + 'which is probably too steep for fish.'}</li>`;
+  return `<li>${what === 'stream' ? 'It runs into' : 'Its outlet reaches'} <b style="display:inline">${nm}</b>${h[3] ? ` (${miTxt(h[3])} away)` : ''}${has}. ${h[4] ? 'A waterfall is mapped between them, so fish probably can\'t swim up.' : what === 'stream' ? 'Fish may move up from there unless something blocks them.' : g == null ? 'We can\'t tell if fish can swim up.' : g < .08 ? 'The climb is gentle enough that fish may swim up.' : up + 'which is probably too steep for fish.'}</li>`;
 }
 function nearestFish(p, max = 8) {
   let b = null, bd = max; const L1 = 0.09;
@@ -272,7 +272,7 @@ const areaRules = (a, st) => { const r = S.rulesBy[st]; return r && r.areas[a] |
 const tribeNote = (st, r) => `<small class="rnote"><b style="display:inline">Reservation water:</b> ${esc(r === 1 || r === true ? 'tribal permit required.' : r)}</small>`;
 function streamPopup(x, ll) {
   const r = RIBBON[x.c], a = areaRules(x.a, x.st), C = SC[x.st];
-  L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
+  L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 178]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
     <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(x.s.join(', '))}</small></div>
     ${x.r ? tribeNote(x.st, x.r) : x.p ? '<small class="rnote"><b style="display:inline">Part of this stream crosses private land.</b> Check the land before you fish.</small>' : ''}
     <p class="advice">${esc(C.shortAccess)}</p>
@@ -1083,7 +1083,7 @@ map.on('click', e => tapCheck(e.latlng));
 async function tapCheck(ll) {
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
   const p = [ll.lat, ll.lng];
-  const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
+  const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 178]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
   let wh = '', rl = null; const put = () => { if (map.hasLayer(pop) && (wh || rl)) pop.setContent(`${wh}${rl || '<small>Checking the road and the land here…</small>'}`); };
   await Promise.all([waterAt(ll).then(waterHtml).then(h => { wh = h ? `<div class="lp">${h}</div>` : ''; put(); }).catch(() => {}), Promise.all([roadAt(p).catch(() => null), landAt(p)]).then(([road, land]) => { rl = tapHtml(p, road, land); put(); })]);
 }
@@ -1167,7 +1167,7 @@ function renderList() {
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
-  <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span></div>
+  <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div>
   ${shown.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
     <span><b>${esc(w.name)}${topBadge(w, 1)}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${S.st === 'all' ? stOf(w) + ' · ' : ''}${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
     <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
@@ -1811,7 +1811,7 @@ function searchIdx(q) {
   return out.slice(0, 25);
 }
 $('#search').addEventListener('input', async e => {
-  loadSpots(); LIVE_ST.forEach(loadSpotsX); if (!S.restNames && !loadRest.nm) { loadRest.nm = 1; fetchJSON('data/all/names.json').then(x => { S.restNames = x; }).catch(() => { loadRest.nm = 0; }); }
+  loadSpots(); LIVE_ST.forEach(loadSpotsX); if (!S.restNames && !loadRest.nm) { loadRest.nm = 1; fetchJSON('data/all/names.json').then(x => { S.restNames = x; const q = $('#search'); if (q.value) q.dispatchEvent(new Event('input')); }).catch(() => { loadRest.nm = 0; }); }
   const r = searchIdx(e.target.value), box = $('#results');
   box.innerHTML = r.map((x, i) => `<button data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
   box.style.display = r.length ? 'block' : 'none';
