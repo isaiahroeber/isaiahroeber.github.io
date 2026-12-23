@@ -133,3 +133,6 @@ k('kens-lake','I429B',"Ken's Lake",CC,'r',2.5,"Moab's local lake with winter tro
 k('lloyds-lake','I429C','Lloyds Lake',CC,'r',2.5,"City lake at Monticello stocked with rainbows.",["Bait from the dam."],"Off the Abajo loop road.",'April-June and October','l')
 k('recapture','I432','Recapture Reservoir',CC,'r',2.5,"Bass, pike and trout north of Blanding.",["Pike in the shallows in April."],"Beside US-191.",'April-June','PlgR')
 k('oowah-lake','I4-','Oowah Lake',CC,'n',3,"Aspen-ringed little lake in the La Sals stocked with rainbows and brookies.",["Small dries on calm evenings."],"Manti-La Sal National Forest.",'June-September','RB',nhd=('Oowah Lake',38.5020,-109.2730))
+
+for l in L: # deep lakes freeze late or not at all
+    if l['id'] in (_i:={'bear-lake': 0, 'flaming-gorge-ut': 500}): l['iceAdd']=_i[l['id']]

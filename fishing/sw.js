@@ -1,11 +1,12 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v42';
+const V = 'v43';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'states.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
   'data/goldmedal.json', 'data/spots.json', 'data/ramps.json', 'data/lakes.json', 'data/seasonal.json', 'data/lakeregs.json', 'data/laketactics.json', 'data/gaugeinfo.json', 'data/fish.json', 'data/wx.json', 'data/snow.json', 'data/stocking.json',
   'data/wy/waters.json', 'data/wy/lakes.json', 'data/wy/gauges.json', 'data/wy/usgs_sites.json', 'data/wy/medians.json', 'data/wy/gaugeinfo.json', 'data/wy/seasonal.json', 'data/wy/fish.json', 'data/wy/rules.json', 'data/wy/spots.json', 'data/wy/ramps.json', 'data/wy/streams.json', 'data/wy/paa.json',
   'data/ut/waters.json', 'data/ut/lakes.json', 'data/ut/gauges.json', 'data/ut/usgs_sites.json', 'data/ut/medians.json', 'data/ut/gaugeinfo.json', 'data/ut/seasonal.json', 'data/ut/fish.json', 'data/ut/rules.json', 'data/ut/spots.json', 'data/ut/ramps.json', 'data/ut/streams.json', 'data/ut/paa.json',
+  'data/id/waters.json', 'data/id/lakes.json', 'data/id/gauges.json', 'data/id/usgs_sites.json', 'data/id/medians.json', 'data/id/gaugeinfo.json', 'data/id/seasonal.json', 'data/id/fish.json', 'data/id/rules.json', 'data/id/spots.json', 'data/id/ramps.json', 'data/id/streams.json', 'data/id/paa.json',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
 const TILE_HOSTS = ['s3.amazonaws.com', 'basemap.nationalmap.gov', 'server.arcgisonline.com', 'tile.opentopomap.org', 'a.tile.opentopomap.org', 'b.tile.opentopomap.org', 'c.tile.opentopomap.org'];
 const API_HOSTS = ['services6.arcgis.com', 'services3.arcgis.com', 'api.waterdata.usgs.gov', 'dwr.state.co.us', 'api.weather.gov', 'ndismaps.nrel.colostate.edu', 'services.arcgis.com', 'services5.arcgis.com',

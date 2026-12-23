@@ -1539,6 +1539,199 @@
         "flies": [],
         "verdict": "poor"
       }
+    ],
+    "hf-ashton-stanthony": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/henrys-fork-fishing-report-2/",
+        "summary": "Lower river is low and very clear and should stay that way for months. Midges on warm, cloudy days, with indicator rigs and streamers also working. Lots of wading room.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "hf-lower": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/henrys-fork-fishing-report-2/",
+        "summary": "Lower river is low and very clear and should stay that way for months. Midges on warm, cloudy days, with indicator rigs and streamers also working. Lots of wading room.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "hf-warm-river-ashton": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/henrys-fork-fishing-report-2/",
+        "summary": "Lower river is low and very clear and should stay that way for months. Midges on warm, cloudy days, with indicator rigs and streamers also working. Lots of wading room.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "box-canyon-hf": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/henrys-fork-fishing-report-2/",
+        "summary": "Low winter flow of about 94 cfs. Wade and nymph the clean runs, changing depth and weight often. Midges are the main hatch until spring.",
+        "flies": [
+          "Small rubber legs",
+          "Small tailwater nymphs",
+          "Midges"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "south-fork-upper": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/south-fork-fishing-report-worldcast-anglers/",
+        "summary": "Winter flow near 1,000 cfs and fishing has been good. Midges rise in soft water on cloudy days, and nymphs and streamers keep producing.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "south-fork-canyon": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/south-fork-fishing-report-worldcast-anglers/",
+        "summary": "Winter flow near 1,000 cfs and fishing has been good. Midges rise in soft water on cloudy days, and nymphs and streamers keep producing.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "south-fork-lower": [
+      {
+        "date": "2026-12-21",
+        "source": "WorldCast Anglers",
+        "url": "https://worldcastanglers.com/south-fork-fishing-report-worldcast-anglers/",
+        "summary": "Winter flow near 1,000 cfs and fishing has been good. Midges rise in soft water on cloudy days, and nymphs and streamers keep producing.",
+        "flies": [
+          "Midges",
+          "Streamers"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "silver-creek-lower": [
+      {
+        "date": "2026-12-09",
+        "source": "Silver Creek Outfitters",
+        "url": "https://silver-creek.com/sun-valley-area-fly-fishing-forecastdecember-9-december-23-2026/",
+        "summary": "The Preserve is closed, but the creek below the Highway 20 bridge is open. About 105 cfs. Dead drift or swing streamers and nymphs, with a few fish on midges during mild days or snowfall.",
+        "flies": [
+          "Midge #20-24",
+          "Zebra Midge",
+          "Small Pheasant Tail"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "big-wood-upper": [
+      {
+        "date": "2026-12-09",
+        "source": "Silver Creek Outfitters",
+        "url": "https://silver-creek.com/sun-valley-area-fly-fishing-forecastdecember-9-december-23-2026/",
+        "summary": "Winter level near 118 cfs, with water in the mid to high 30s. Trout are bunched in slow, deep runs. Nymphs work best. Icy parking.",
+        "flies": [
+          "Midges",
+          "Stonefly nymphs",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "big-wood-lower": [
+      {
+        "date": "2026-12-09",
+        "source": "Silver Creek Outfitters",
+        "url": "https://silver-creek.com/sun-valley-area-fly-fishing-forecastdecember-9-december-23-2026/",
+        "summary": "Winter level near 118 cfs, with water in the mid to high 30s. Trout are bunched in slow, deep runs. Nymphs work best. Icy parking.",
+        "flies": [
+          "Midges",
+          "Stonefly nymphs",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "big-lost": [
+      {
+        "date": "2026-12-09",
+        "source": "Silver Creek Outfitters",
+        "url": "https://silver-creek.com/sun-valley-area-fly-fishing-forecastdecember-9-december-23-2026/",
+        "summary": "Very low at about 47 cfs, so fish are packed into the deeper runs. Trail Creek Pass is closed, so go through Arco.",
+        "flies": [
+          "Baetis #18-20",
+          "Midge #20-24",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "sf-boise-tailwater": [
+      {
+        "date": "2026-12-09",
+        "source": "Silver Creek Outfitters",
+        "url": "https://silver-creek.com/sun-valley-area-fly-fishing-forecastdecember-9-december-23-2026/",
+        "summary": "About 300 cfs and easy to wade, but the canyon road can be icy. Bring chains. Nymphing is best for trout and whitefish.",
+        "flies": [
+          "Midges",
+          "Rubber legs",
+          "King Prince",
+          "Streamers"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "henrys-lake": [
+      {
+        "date": "2026-12-15",
+        "source": "Idaho Fish and Game",
+        "url": "https://idfg.idaho.gov/article/henrys-lake-newsletter-winter-2026",
+        "summary": "Ice averaged about 5 inches at the south end but only 1 to 4 at the north end, with springs that keep spots unsafe. Test as you go. Fishing ran from slow to excellent in 3 to 15 feet, best at dawn and dusk.",
+        "flies": [],
+        "verdict": "fair"
+      }
+    ],
+    "salmon-canyon": [
+      {
+        "date": "2026-12-08",
+        "source": "Idaho Fish and Game",
+        "url": "https://idfg.idaho.gov/article/upper-salmon-river-steelhead-fishing-report-dec-8-2026",
+        "summary": "Clear water and few anglers. Steelhead took about 21 hours each below North Fork and 16 above it, with none reported above the Lemhi. Water fell to about 34 degrees.",
+        "flies": [],
+        "verdict": "fair"
+      }
+    ],
+    "salmon-challis": [
+      {
+        "date": "2026-12-08",
+        "source": "Idaho Fish and Game",
+        "url": "https://idfg.idaho.gov/article/upper-salmon-river-steelhead-fishing-report-dec-8-2026",
+        "summary": "Clear water and few anglers. Steelhead took about 21 hours each below North Fork and 16 above it, with none reported above the Lemhi. Water fell to about 34 degrees.",
+        "flies": [],
+        "verdict": "fair"
+      }
     ]
   }
 }
