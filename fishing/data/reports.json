@@ -1459,6 +1459,86 @@
         ],
         "verdict": "fair"
       }
+    ],
+    "middle-provo": [
+      {
+        "date": "2026-12-21",
+        "source": "Trout Bum 2",
+        "url": "https://troutbum2.com/blogs/fishing-reports/middle-provo-river-fishing-report-2026-12-21",
+        "summary": "Fishing well at about 154 cfs and 42 degrees. Midges hatch from about 11 to 1. Go light, 6.5X or 7X, and throw streamers on dim days.",
+        "flies": [
+          "Bling Midge #24",
+          "Mighty Midge #24",
+          "1 O'Clock Midge #22",
+          "Para Midge #24"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "lower-provo": [
+      {
+        "date": "2026-12-21",
+        "source": "Trout Bum 2",
+        "url": "https://troutbum2.com/blogs/fishing-reports/lower-provo-river-fishing-report-2026-12-21",
+        "summary": "Fair at about 130 cfs. Nymph with sowbugs and midges, and run streamers through the lanes without moss.",
+        "flies": [
+          "Tailwater Sowbug #20",
+          "Charcoal Bling Midge #20",
+          "Slim Pheasant Tail #24",
+          "Parachute Adams #22"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "green-a": [
+      {
+        "date": "2026-12-21",
+        "source": "Trout Bum 2",
+        "url": "https://troutbum2.com/blogs/fishing-reports/green-river-fishing-report-2026-12-21",
+        "summary": "Fishing well at about 1,650 cfs and 44 degrees. Midges from 9 to 3, with streamers best when the flow bumps up. Water can be cloudy below Red Creek.",
+        "flies": [
+          "Black Zebra Midge #20",
+          "BTS Nymph #20",
+          "KF Flasher #20",
+          "Cluster Midge #18"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "green-b": [
+      {
+        "date": "2026-12-21",
+        "source": "Trout Bum 2",
+        "url": "https://troutbum2.com/blogs/fishing-reports/green-river-fishing-report-2026-12-21",
+        "summary": "Fishing well at about 1,650 cfs and 44 degrees. Midges from 9 to 3, with streamers best when the flow bumps up. Water can be cloudy below Red Creek.",
+        "flies": [
+          "Black Zebra Midge #20",
+          "BTS Nymph #20",
+          "KF Flasher #20",
+          "Cluster Midge #18"
+        ],
+        "verdict": "good"
+      }
+    ],
+    "weber-rockport-echo": [
+      {
+        "date": "2026-12-21",
+        "source": "Trout Bum 2",
+        "url": "https://troutbum2.com/blogs/fishing-reports/weber-river-fishing-report-2026-12-21",
+        "summary": "Very low near Wanship at about 27 cfs. The shop suggests giving these fish a rest.",
+        "flies": [],
+        "verdict": "poor"
+      }
+    ],
+    "scofield": [
+      {
+        "date": "2026-12-09",
+        "source": "Utah State Parks",
+        "url": "https://stateparks.utah.gov/parks/scofield/current-conditions/",
+        "summary": "Only 2 to 3 inches of ice in some areas on December 9, with open water west of the island. Not safe then. Check again and drill your own holes.",
+        "flies": [],
+        "verdict": "poor"
+      }
     ]
   }
 }

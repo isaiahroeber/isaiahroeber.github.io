@@ -1,4 +1,4 @@
-/* Kype. Colorado and Wyoming: live flows, access, regs & flies.
+/* Kype. Colorado, Wyoming and neighbors: live flows, access, regs & flies.
    Data: USGS Water Data API, Colorado DWR HydroBase REST, CPW Colorado Fishing Atlas (COMaP, SWAs, regs),
    PAD-US, NWS forecasts. Static data in /data is rebuilt by build/build.py. */
 (() => {
@@ -7,23 +7,30 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem('cofish.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
             set(k, v) { try { localStorage.setItem('cofish.' + k, JSON.stringify(v)); } catch {} }};
-const LIVE_BBOX = [-111.25, 36.95, -102.0, 45.15];
+const LIVE_BBOX = [-117.3, 36.95, -102.0, 49.05];
 const COLORS = {prime: '#1f9d55', good: '#1f9d55', open: '#178f8f', poor: '#d9622b', avoid: '#cf3e4f', unsafe: '#d9622b', snow: '#8b939c', noice: '#8b939c', cold: '#4b7bb8', lowok: '#d99a00', high: '#d99a00', low: '#cf3e4f', blown: '#cf3e4f', hot: '#cf3e4f', ice: '#4b7bb8', unk: '#8b939c', closed: '#cf3e4f'};
 const LEVEL = ['', 'Light', 'Good', 'Peak'];
 const LEVELC = ['#eee', '#cfe6d6', '#7cc596', '#1f9d55'];
-// ---- two states: wording, sources and rules that differ
-const WYLINE = 41.0007;                       // Colorado-Wyoming border
-const inWY = p => p[0] > WYLINE && p[0] < 45.02 && p[1] < -104.04 && p[1] > -111.07;
-const isWY = w => !!w && w.state === 'WY';
-const stName = w => isWY(w) ? 'Wyoming' : 'Colorado';
-const STATES = {all: {n: 'Both', b: [[36.99, -111.06], [45.01, -102.05]]}, CO: {n: 'Colorado', b: [[36.99, -109.06], [41.0, -102.05]]}, WY: {n: 'Wyoming', b: [[40.99, -111.06], [45.01, -104.05]]}};
+// ---- states: wording, sources and rules that differ. Everything about a state other than Colorado lives in states.js
+const SC = window.KYPE_STATES;
+const LIVE_ST = Object.keys(SC);                                    // states with data files: data/<code>/*.json
+const inPoly = (p, rs) => { let k = false; for (const r of rs) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][0] > p[0]) !== (r[j][0] > p[0]) && p[1] < (r[j][1] - r[i][1]) * (p[0] - r[i][0]) / (r[j][0] - r[i][0]) + r[i][1]) k = !k; return k; };
+const inBox = (p, b) => p[0] >= b[0][0] && p[0] <= b[1][0] && p[1] >= b[0][1] && p[1] <= b[1][1];
+const COBOX = [[36.9925, -109.0603], [41.0007, -102.0409]];
+const stAt = p => LIVE_ST.find(k => inBox(p, SC[k].b) && inPoly(p, SC[k].poly)) || 'CO';
+const boxHit = (a, b) => a[0][0] < b[1][0] && a[1][0] > b[0][0] && a[0][1] < b[1][1] && a[1][1] > b[0][1];
+const stSeen = () => { const b = map.getBounds(), v = [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]]; return ['CO', ...LIVE_ST].filter(k => boxHit(v, k === 'CO' ? COBOX : SC[k].b)); };
+const stOf = w => w && w.state || 'CO';
+const isX = w => stOf(w) !== 'CO';                                  // a water outside Colorado
+const cfg = w => SC[stOf(w)];
+const stName = w => isX(w) ? cfg(w).n : 'Colorado';
+const STATES = {all: {n: 'All', b: [[36.99, Math.min(-109.06, ...LIVE_ST.map(k => SC[k].b[0][1]))], [Math.max(41, ...LIVE_ST.map(k => SC[k].b[1][0])), -102.05]]}, CO: {n: 'Colorado', b: [[36.99, -109.06], [41.0, -102.05]]}, ...Object.fromEntries(LIVE_ST.map(k => [k, {n: SC[k].n, b: SC[k].b}]))};
 const RIBBON = {blue: ['Blue Ribbon', '600 lb or more of trout per mile'], red: ['Red Ribbon', '300 to 599 lb of trout per mile'], yellow: ['Yellow Ribbon', '50 to 299 lb of trout per mile'], green: ['Green Ribbon', 'under 50 lb of trout per mile'], orange: ['Orange Ribbon', 'cool or warmwater game fish']};
-const WYACCESS = 'In Wyoming the landowner owns the streambed. You may float through private land, but you can\'t wade, anchor, get out or fish from the bank there without permission. A short portage around an obstacle is allowed.';
-const topBadge = (w, short) => w.gm ? `<span class="gm">${short ? 'GOLD' : 'GOLD MEDAL'}</span>` : w.rib === 'blue' ? `<span class="gm bl">${short ? 'BLUE' : 'BLUE RIBBON'}</span>` : '';
+const topBadge = (w, short) => w.gm ? `<span class="gm">${short ? 'GOLD' : 'GOLD MEDAL'}</span>` : w.rib === 'blue' ? `<span class="gm bl">${short ? 'BLUE' : (isX(w) && cfg(w).ribName || 'Blue Ribbon').toUpperCase()}</span>` : '';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const S = {waters: [], byId: {}, gauges: {}, usgsSites: {}, medians: {}, hatches: null, reports: {items: {}}, gold: [], spots: null, ramps: null,
   live: {}, temps: {}, liveAt: 0, offline: false, me: null, filter: 'all', sort: 'best', sel: null, tab: 'flies', fav: new Set(LS.get('fav', [])),
-  closures: [], stats: {}, series: {}, wx: {}, st: LS.get('state', 'all'), fishWy: null, rules: null, lakes: [], all: [], seasonal: {}, lakeRegs: [], lt: null, storage: {}, lakeByWc: {}};
+  closures: [], stats: {}, series: {}, wx: {}, st: LS.get('state', 'all'), fishBy: {}, rulesBy: {}, lakes: [], all: [], seasonal: {}, lakeRegs: [], lt: null, storage: {}, lakeByWc: {}};
 const now = () => new Date();
 const doy = (d = now()) => { const m = d.getMonth(), D = d.getDate(); return [0,31,60,91,121,152,182,213,244,274,305,335][m] + D - 1; };
 const ago = t => { if (!t) return ''; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 48) return h + ' h ago'; return Math.round(h / 24) + ' days ago'; };
@@ -71,17 +78,17 @@ function dynLayer(url, layers, opacity) {
 const NDIS = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/';
 const publicLand = dynLayer(NDIS + 'LandAccess2025/MapServer', '0,5', 0.42);
 const cpwRegs = dynLayer(NDIS + 'FishingInfo2025/MapServer', '9,33', 0.9);
-// Wyoming: BLM's surface-ownership tiles, clipped at the state line so they don't cover Colorado's own layer
+// outside Colorado: BLM's surface-ownership tiles, cut out over Colorado, which has its own layer
 const SMA = 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_Cached_without_PriUnk/MapServer/tile/';
-const WyLand = L.GridLayer.extend({createTile(c, done) {
+const SmaLand = L.GridLayer.extend({createTile(c, done) {
   const t = L.DomUtil.create('canvas', 'leaflet-tile'), z = this.getTileSize(); t.width = z.x; t.height = z.y;
-  const cut = map.project([WYLINE, -107], c.z).y - c.y * z.y;
+  const o = c.scaleBy(z), a = map.project([COBOX[1][0], COBOX[0][1]], c.z).subtract(o), b = map.project([COBOX[0][0], COBOX[1][1]], c.z).subtract(o);
   const img = new Image(); img.onerror = () => done(null, t);
-  img.onload = () => { if (cut > 0) { const h = Math.min(z.y, cut); t.getContext('2d').drawImage(img, 0, 0, z.x, h, 0, 0, z.x, h); } done(null, t); };
+  img.onload = () => { const g = t.getContext('2d'); g.drawImage(img, 0, 0, z.x, z.y); if (b.x > 0 && a.x < z.x && b.y > 0 && a.y < z.y) g.clearRect(a.x, a.y, b.x - a.x, b.y - a.y); done(null, t); };
   img.src = `${SMA}${c.z}/${c.y}/${c.x}`; return t; }});
-const wyLand = new WyLand({bounds: [[41.0, -111.06], [45.01, -104.05]], opacity: .38, pane: 'land', maxNativeZoom: 16, maxZoom: 18, attribution: 'BLM surface ownership'});
-const layerPaa = L.layerGroup(); let paaP = null;
-function loadPaa() { return paaP || (paaP = fetchJSON('data/wy/paa.json').then(a => a.forEach(x => layerPaa.addLayer(L.polygon(x.g, {pane: 'land', color: '#15803d', weight: 1.5, fillColor: '#22a558', fillOpacity: .3, interactive: false}))), () => { paaP = null; })); }
+const smaLand = new SmaLand({bounds: STATES.all.b, opacity: .38, pane: 'land', maxNativeZoom: 16, maxZoom: 18, attribution: 'BLM surface ownership'});
+const layerPaa = L.layerGroup(), paaP = {};
+function loadPaa(k) { return paaP[k] || (paaP[k] = fetchJSON(`data/${k.toLowerCase()}/paa.json`).then(a => a.forEach(x => layerPaa.addLayer(L.polygon(x.g, {pane: 'land', color: '#15803d', weight: 1.5, fillColor: '#22a558', fillOpacity: .3, interactive: false}))), () => { paaP[k] = null; })); }
 const hydro = L.tileLayer(USGS + 'USGSHydroCached/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, opacity: .85, zIndex: 4});
 
 const layerWaters = L.layerGroup().addTo(map);
@@ -93,11 +100,11 @@ const layerStreams = L.layerGroup();
 const layerClosures = L.layerGroup().addTo(map);
 const OVER = {
   waters: {name: 'Featured rivers & lakes (colored by conditions)', on: true, add: () => layerWaters.addTo(map), rem: () => map.removeLayer(layerWaters)},
-  public: {name: 'Public land and state access areas', on: true, add: () => { publicLand.add(); wyLand.addTo(map); layerPaa.addTo(map); zoomLayers(); }, rem: () => { publicLand.remove(); map.removeLayer(wyLand); map.removeLayer(layerPaa); }},
+  public: {name: 'Public land and state access areas', on: true, add: () => { publicLand.add(); smaLand.addTo(map); layerPaa.addTo(map); zoomLayers(); }, rem: () => { publicLand.remove(); map.removeLayer(smaLand); map.removeLayer(layerPaa); }},
   roads: {name: 'Road access: public vs private roads (zoom in)', on: true, add: () => refreshRoads(), rem: () => { map.removeLayer(layerRoads); map.removeLayer(layerGates); legendRoads(); }},
   gauges: {name: 'All live stream gauges (cfs)', on: true, add: () => { drawGauges(); zoomLayers(); }, rem: () => map.removeLayer(layerGauges)},
   spots: {name: 'More lakes and access points (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerSpots)},
-  streams: {name: 'All Wyoming fishing streams, by ribbon class (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerStreams)},
+  streams: {name: 'More fishing streams outside Colorado (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerStreams)},
   gold: {name: 'Gold Medal water (Colorado)', on: false, add: () => layerGold.addTo(map), rem: () => map.removeLayer(layerGold)},
   regs: {name: 'Special regulation stretches (Colorado)', on: false, add: () => cpwRegs.add(), rem: () => cpwRegs.remove()},
   hydro: {name: 'All streams & lakes (USGS hydrography)', on: false, add: () => hydro.addTo(map), rem: () => map.removeLayer(hydro)},
@@ -105,10 +112,10 @@ const OVER = {
 };
 function zoomLayers() {
   const z = map.getZoom();
-  const b = map.getBounds(), wy = b.getNorth() > 40.95, co = b.getSouth() < 41.05;
-  if (overState.spots && z >= 9) { layerSpots.addTo(map); if (co) loadSpots(); if (wy) loadSpotsWy(); } else map.removeLayer(layerSpots);
-  if (overState.streams && z >= 9) { layerStreams.addTo(map); if (wy) loadStreams(); } else map.removeLayer(layerStreams);
-  if (overState.public && z >= 8 && wy) loadPaa();
+  const seen = stSeen(), out = seen.filter(k => k !== 'CO');
+  if (overState.spots && z >= 9) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
+  if (overState.streams && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
+  if (overState.public && z >= 8) out.forEach(loadPaa);
   if (overState.gauges && z >= 8) layerGauges.addTo(map); else map.removeLayer(layerGauges);
 }
 map.on('moveend', () => zoomLayers());
@@ -138,63 +145,66 @@ async function loadStatic() {
   S.lakes = (lakes || []).map(prepLake);
   S.all = S.waters.concat(S.lakes);
 }
-// Wyoming's files load beside Colorado's and are merged into the same lists
-async function fetchWy() {
+// each other state's files load beside Colorado's and are merged into the same lists
+async function fetchSt(st) {
   const k = ['waters', 'lakes', 'gauges', 'usgs_sites', 'medians', 'gaugeinfo', 'seasonal', 'fish', 'rules'];
-  const v = await Promise.all(k.map(n => fetchJSON(`data/wy/${n}.json`, {timeout: 30000}).catch(() => null)));
+  const v = await Promise.all(k.map(n => fetchJSON(`data/${st.toLowerCase()}/${n}.json`, {timeout: 40000}).catch(() => null)));
   return Object.fromEntries(k.map((n, i) => [n, v[i]]));
 }
-function mergeWy(d) {
-  if (!d || !d.waters) return;
+function mergeSt(st, d) {
+  if (!d || !d.waters || S.fishBy[st]) return;
   Object.assign(S.gauges, d.gauges); Object.assign(S.usgsSites, d.usgs_sites); Object.assign(S.medians, d.medians); Object.assign(S.ginfo, d.gaugeinfo); Object.assign(S.seasonal, d.seasonal);
-  S.fishWy = d.fish; S.rules = d.rules;
-  for (const w of d.waters) { S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; S.waters.push(w); }
-  for (const l of d.lakes || []) S.lakes.push(prepLake(l));
+  S.fishBy[st] = d.fish || {sp: {}, w: {}}; S.rulesBy[st] = d.rules;
+  for (const w of d.waters) { w.state = st; S.byId[w.id] = w; w.mid = w.geo[Math.floor(w.geo.length / 2)]; S.waters.push(w); }
+  for (const l of d.lakes || []) { l.state = st; S.lakes.push(prepLake(l)); }
   S.all = S.waters.concat(S.lakes);
 }
 function prepLake(l) {
   l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
-  l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[l.wc] = l.id; return l;
+  l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[(isX(l) ? l.state : '') + l.wc] = l.id; return l;
 }
 const addSpot = (s, r, fill, pop) => layerSpots.addLayer(L.circleMarker(s.ll, {radius: r, color: '#0f4c81', weight: 2, fillColor: fill, fillOpacity: 1, bubblingMouseEvents: false}).bindPopup(() => pop(s)));
-let spotsCo = null, spotsWy = null, streamsP = null;
+let spotsCo = null; const spotsX = {}, streamsP = {};
 function loadSpots() {
   return spotsCo || (spotsCo = fetchJSON('data/spots.json').then(a => { S.spots = (S.spots || []).concat(a); a.forEach(s => addSpot(s, 5, s.t === 'Water Body' ? '#a9d8f2' : '#fff', spotPopup)); }, () => { spotsCo = null; }));
 }
-function loadSpotsWy() {
-  return spotsWy || (spotsWy = fetchJSON('data/wy/spots.json').then(a => { a.forEach(s => { s.st = 'WY'; s.w = s.w || s.n; }); S.spots = (S.spots || []).concat(a);
-    a.forEach(s => { if (s.t !== 'Access' && S.lakeByWc[s.wc]) return; addSpot(s, s.t === 'Access' ? 5 : 4.5, s.t === 'Access' ? '#fff' : '#a9d8f2', wySpotPopup); }); }, () => { spotsWy = null; }));
+function loadSpotsX(st) {
+  return spotsX[st] || (spotsX[st] = fetchJSON(`data/${st.toLowerCase()}/spots.json`).then(a => { a.forEach(s => { s.st = st; s.w = s.w || s.n; }); S.spots = (S.spots || []).concat(a);
+    a.forEach(s => { if (s.t !== 'Access' && S.lakeByWc[st + s.wc]) return; addSpot(s, s.t === 'Access' ? 5 : 4.5, s.t === 'Access' ? '#fff' : '#a9d8f2', xSpotPopup); }); }, () => { spotsX[st] = null; }));
 }
 const RIBW = {blue: ['#16407a', 4], red: ['#1f5f9e', 3.2], yellow: ['#3b82b8', 2.6], green: ['#6fa9d2', 1.9], orange: ['#7a8f4a', 2.2]};
-function loadStreams() {
-  return streamsP || (streamsP = fetchJSON('data/wy/streams.json').then(a => { for (const x of a) {
+function loadStreams(st) {
+  return streamsP[st] || (streamsP[st] = fetchJSON(`data/${st.toLowerCase()}/streams.json`).then(a => { for (const x of a) {
     const ls = x.g.map(f => { let y = f[0], z = f[1]; const o = [[y / 1e4, z / 1e4]]; for (let i = 2; i < f.length; i += 2) { y += f[i]; z += f[i + 1]; o.push([y / 1e4, z / 1e4]); } return o; });
     const [c, w] = RIBW[x.c] || ['#8aa4b8', 1.6];
-    layerStreams.addLayer(L.polyline(ls, {color: c, weight: w, opacity: .8, smoothFactor: 1.5, bubblingMouseEvents: false}).on('click', e => { L.DomEvent.stopPropagation(e); streamPopup(x, e.latlng); }));
-  } for (const w of S.waters) redrawTop(w); }, () => { streamsP = null; }));
+    x.st = st; layerStreams.addLayer(L.polyline(ls, {color: c, weight: w, opacity: .8, smoothFactor: 1.5, bubblingMouseEvents: false}).on('click', e => { L.DomEvent.stopPropagation(e); streamPopup(x, e.latlng); }));
+  } for (const w of S.waters) redrawTop(w); }, () => { streamsP[st] = null; }));
 }
 // keep the featured rivers above the all-streams layer
-function redrawTop(w) { const g = isWY(w) && waterGroups[w.id]; if (g) g.eachLayer(l => l.bringToFront && l.bringToFront()); }
-const areaRules = a => (S.rules && S.rules.areas[a]) || null;
+function redrawTop(w) { const g = isX(w) && waterGroups[w.id]; if (g) g.eachLayer(l => l.bringToFront && l.bringToFront()); }
+const areaRules = (a, st) => { const r = S.rulesBy[st]; return r && r.areas[a] || null; };
+const tribeNote = (st, r) => `<small class="rnote"><b style="display:inline">Reservation water:</b> ${esc(r === 1 || r === true ? 'tribal permit required.' : r)}</small>`;
 function streamPopup(x, ll) {
-  const r = RIBBON[x.c], a = areaRules(x.a);
+  const r = RIBBON[x.c], a = areaRules(x.a, x.st), C = SC[x.st];
   L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
-    <div style="margin-top:6px"><small>Fish (WGFD): ${esc(x.s.join(', '))}</small></div>
-    ${x.r ? '<small class="rnote"><b style="display:inline">Reservation water:</b> tribal permit required.</small>' : x.p ? '<small class="rnote"><b style="display:inline">Part of this stream crosses private land.</b> Check the land before you fish.</small>' : ''}
-    <p class="advice">You need permission to wade or stand on a private streambed.</p>
-    ${a ? `<div class="links"><a href="${esc(a.src)}" target="_blank" rel="noopener">Area ${esc(x.a)} rules</a></div>` : ''}<div class="links">${navLinks([+ll.lat.toFixed(5), +ll.lng.toFixed(5)])}</div><small>Source: Wyoming Game and Fish fishing guide data</small></div>`).openOn(map);
+    <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(x.s.join(', '))}</small></div>
+    ${x.r ? tribeNote(x.st, x.r) : x.p ? '<small class="rnote"><b style="display:inline">Part of this stream crosses private land.</b> Check the land before you fish.</small>' : ''}
+    <p class="advice">${esc(C.shortAccess)}</p>
+    ${a ? `<div class="links"><a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(x.a, a))}</a></div>` : ''}<div class="links">${navLinks([+ll.lat.toFixed(5), +ll.lng.toFixed(5)])}</div><small>Source: ${esc(C.streamSrc)}</small></div>`).openOn(map);
 }
-function wySpotPopup(s) {
-  if (s.t === 'Access') return `<div class="lp"><b>${esc(s.n)}</b><small>${esc(s.w || '')}${s.o ? ' · ' + esc(s.o) : ''}</small><div style="margin-top:6px">${esc(s.f.map((x, i) => i ? x : x[0].toUpperCase() + x.slice(1)).join(', '))}</div><div class="links">${navLinks(s.ll)}</div><small>Source: Wyoming Game and Fish</small></div>`;
-  const a = areaRules(s.ar);
+function xSpotPopup(s) {
+  const C = SC[s.st];
+  if (s.t === 'Access') return `<div class="lp"><b>${esc(s.n)}</b><small>${esc(s.w && s.w !== s.n ? s.w : '')}${s.o ? ' · ' + esc(s.o) : ''}</small><div style="margin-top:6px">${esc(s.f.map((x, i) => i ? x : x[0].toUpperCase() + x.slice(1)).join(', '))}</div>${s.nt ? `<small class="rnote">${esc(s.nt)}</small>` : ''}<div class="links">${navLinks(s.ll)}${s.u && /^https?:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Site info</a>` : ''}</div><small>Source: ${esc(C.spotSrc)}</small></div>`;
+  const a = areaRules(s.ar, s.st);
   return `<div class="lp"><b>${esc(s.n)}</b><small>${[s.e ? s.e.toLocaleString() + ' ft' : '', s.ac ? (s.ac >= 10 ? Math.round(s.ac).toLocaleString() : s.ac) + ' acres' : '', s.d ? 'up to ' + s.d + ' ft deep' : ''].filter(Boolean).join(' · ')}</small>
-  <div style="margin-top:6px"><small>Fish (WGFD): ${esc(s.sp.join(', '))}</small></div>
-  ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + WYICE)])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
-  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">Area ${esc(s.ar)} rules</a>` : ''}${navLinks(s.ll)}</div><small>Source: Wyoming Game and Fish fishing guide data</small></div>`;
+  <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>
+  ${s.sy ? `<small>Last stocked: ${esc(s.sy)}</small>` : ''}${s.r ? tribeNote(s.st, s.r) : ''}
+  ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + iceUp(C, s.ll))])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
+  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div><small>Source: ${esc(C.lakeSrc)}</small></div>`;
 }
 async function loadRamps() {
   if (S.ramps) return;
-  S.ramps = (await Promise.all(['data/ramps.json', 'data/wy/ramps.json'].map(u => fetchJSON(u).catch(() => [])))).flat();
+  S.ramps = (await Promise.all(['data/ramps.json', ...LIVE_ST.map(k => `data/${k.toLowerCase()}/ramps.json`)].map(u => fetchJSON(u).catch(() => [])))).flat();
   for (const r of S.ramps) layerRamps.addLayer(L.circleMarker(r.ll, {radius: 6, color: '#5b3a8c', weight: 2, fillColor: '#d9c8f0', fillOpacity: 1, bubblingMouseEvents: false})
     .bindPopup(`<div class="lp"><b>Boat ramp: ${esc(r.n || r.p)}</b><small>${esc([r.p, r.m, r.w].filter(Boolean).join(' · '))}</small><div class="links">${navLinks(r.ll)}</div></div>`));
 }
@@ -275,7 +285,7 @@ function gaugeWhy(gid) {
   return {kind: 'offline', short: 'Gauge offline', long: `${name} hasn't reported recently.${lastTxt}`};
 }
 
-// Wyoming waters with no gauge of their own: how the closest comparable gauge is running (never shown as this water's flow)
+// waters with no gauge of their own: how the closest comparable gauge is running (never shown as this water's flow)
 function nearInfo(w) {
   if (!w.near) return null;
   const g = S.live[w.near], m = medianFor(w.near);
@@ -504,7 +514,7 @@ function closureHtml(c) {
   return `<b>${esc(c.kind.trim())}: ${esc(p.Water)}</b>${p.Location ? `<div>${esc(p.Location)}</div>` : ''}${p.Reason ? `<div>${esc(p.Reason)}</div>` : ''}${p.Dates ? `<div><small>${esc(p.Dates)}</small></div>` : ''}${link ? `<div class="links"><a href="${esc(link)}" target="_blank" rel="noopener">CPW notice</a></div>` : ''}`;
 }
 function closureFor(w) {
-  if (!S.closures.length || isWY(w)) return null;
+  if (!S.closures.length || isX(w)) return null;
   for (const c of S.closures) {
     const pts = []; const walk = a => typeof a[0] === 'number' ? pts.push([a[1], a[0]]) : a.forEach(walk); walk(c.geo.coordinates);
     const nm = String(c.props.Water || '').toLowerCase().replace(/river|creek/g, '').trim();
@@ -541,7 +551,7 @@ const CDOTF = 'OBJECTID,ROUTENAME,ADMINCLASS,GOVLEVEL,SURFNAME,FIPSCOUNTY,FOREST
 const MVUMF = 'objectid,id,name,symbol,passengervehicle_datesopen,highclearancevehicle_datesopen,operationalmaintlevel';
 const MVUMW = "symbol IN ('1','2','3','4','11','12')";
 const BLMF = 'OBJECTID,ROUTE_PRMRY_NM,PLAN_SEASON_RSTRCT_CODE,OBSRVE_SRFCE_TYPE';
-const TNMF = 'objectid,name,mtfcc_code,county_route,federal_lands_route,source_originator';
+const TNMF = 'objectid,name,mtfcc_code,interstate,us_route,state_route,county_route,federal_lands_route,source_originator';
 
 // small geometry helpers (meters, good enough at Colorado latitudes)
 const M_LAT = 110540, mLon = lat => 111320 * Math.cos(lat * Math.PI / 180);
@@ -629,16 +639,18 @@ function blmRoad(a, lyr) {
     note: lyr === 1 ? 'Limited public use: it may need a permit or be closed part of the year. Check with the BLM field office.' : seas ? 'Has a seasonal closure on record (the dates aren\'t in the data; many BLM roads close in winter for wildlife). Check posted signs.' : 'Open to public vehicles.', how: 'BLM transportation data'};
 }
 function wyHwy(a) {
-  return {src: 'wydot', id: 'wydot:' + a.OBJECTID, cat: 'pub', name: a.LABEL || a.ROUTE || 'State highway', sub: 'state highway', note: 'Park only where it\'s legal to pull off. The right-of-way is narrow and the land past it is often private.', how: 'WYDOT highway data'};
+  return {src: 'wydot', st: 'WY', id: 'wydot:' + a.OBJECTID, cat: 'pub', name: a.LABEL || a.ROUTE || 'State highway', sub: 'state highway', note: 'Park only where it\'s legal to pull off. The right-of-way is narrow and the land past it is often private.', how: 'WYDOT highway data'};
 }
-// Wyoming has no statewide list of public county roads, so go by roads that USGS names or numbers as county roads
+// states without a statewide list of public county roads: go by roads that USGS names or numbers as county roads
 const CTYRD = /\b(county (road|rd|hwy)|co(unty)? r(oa)?d|cr[ -]?\d)/i;
-function tnmRoad(a, lyr, wy) {
-  if (wy && (a.county_route || CTYRD.test(a.name || ''))) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name: a.name ? tcase(a.name) : 'County Road ' + a.county_route, sub: 'county road', note: 'USGS lists this as a county road. Wyoming has no statewide county road record to confirm it, so posted signs win.', how: 'USGS National Map roads'};
+function tnmRoad(a, lyr, st) {
+  const wy = st !== 'CO', sn = wy ? SC[st].n : 'Colorado';
+  if (wy && st !== 'WY') { const h = a.interstate ? 'I-' + a.interstate : a.us_route ? 'US ' + a.us_route : a.state_route ? (SC[st].hwy || st) + ' ' + a.state_route : ''; if (h) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name: h, sub: 'highway', note: 'Park only where it\'s legal to pull off. The right-of-way is narrow and the land past it is often private.', how: 'USGS National Map roads'}; }
+  if (wy && (a.county_route || CTYRD.test(a.name || ''))) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name: a.name ? tcase(a.name) : 'County Road ' + a.county_route, sub: 'county road', note: `USGS lists this as a county road. There\'s no statewide ${sn} county road record here to confirm it, so posted signs win.`, how: 'USGS National Map roads'};
   const fs = /forest service/i.test(a.source_originator || '');
   const name = a.name ? tcase(a.name) : a.county_route ? 'County Road ' + a.county_route : a.federal_lands_route ? 'Forest Road ' + a.federal_lands_route : fs ? 'Forest Service road' : 'Unnamed road';
   if (wy && /\b(st|street|ave|avenue|blvd|boulevard)( [nsew]{1,2})?$/i.test(a.name || '')) return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat: 'pub', name, sub: 'town street', note: 'Named as a town street, which is normally public. Follow posted parking rules.', how: 'USGS National Map roads'};
-  let cat = 'unk', note = wy ? 'Not a highway, Forest Service or BLM public road on record. It could still be a county road, because Wyoming has no statewide list. Look for a sign, and treat it as private if there isn\'t one.' : 'Not in any county, state, Forest Service or BLM public road record. Treat it as private unless it\'s signed as a public road.';
+  let cat = 'unk', note = wy ? 'Not a highway, Forest Service or BLM public road on record. It could still be a county road, because this map has no statewide county list here. Look for a sign, and treat it as private if there isn\'t one.' : 'Not in any county, state, Forest Service or BLM public road record. Treat it as private unless it\'s signed as a public road.';
   if (a.mtfcc_code === 'S1740') { cat = 'pvt'; note = 'The Census Bureau classifies this as a private service road (ranch, logging or utility access).'; }
   else if (fs) { cat = 'fsx'; note = 'Forest Service road that is not on the Motor Vehicle Use Map, so it is closed to public vehicles. On National Forest land you can usually still walk it; where it crosses private land, you can\'t.'; }
   return {src: 'tnm', id: `tnm:${lyr}:${a.objectid}`, cat, name, sub: lyr === 35 ? '4WD road' : 'road', note, how: 'USGS National Map roads (Census and Forest Service)'};
@@ -666,12 +678,12 @@ const ROADQ = [
   ['mvum', bb => esriQ(RSRC.mvum, bb, MVUMF, MVUMW), mvumRoad],
   ['blm', bb => esriQ(RSRC.blm + '0', bb, BLMF), a => blmRoad(a, 0)],
   ['wydot', bb => esriQ(RSRC.wydot, bb, 'OBJECTID,ROUTE,LABEL'), wyHwy],
-  ['tnm', bb => esriQ(RSRC.tnm + '32', bb, TNMF), (a, wy) => tnmRoad(a, 32, wy)],
-  ['tnm', bb => esriQ(RSRC.tnm + '35', bb, TNMF), (a, wy) => tnmRoad(a, 35, wy)],
-  ['tnm', bb => bb[2] > WYLINE ? esriQ(RSRC.tnm + '31', bb, TNMF) : Promise.resolve([]), (a, wy) => tnmRoad(a, 31, wy)],
+  ['tnm', bb => esriQ(RSRC.tnm + '32', bb, TNMF), (a, st) => tnmRoad(a, 32, st)],
+  ['tnm', bb => esriQ(RSRC.tnm + '35', bb, TNMF), (a, st) => tnmRoad(a, 35, st)],
+  ...[29, 30, 31].map(l => ['tnm', (bb, st) => st === 'CO' || (st === 'WY' && l < 31) ? Promise.resolve([]) : esriQ(RSRC.tnm + l, bb, TNMF), (a, st) => tnmRoad(a, l, st)]),
 ];
-// Colorado's records stop at the border and Wyoming's start there
-const roadSrcOk = (src, bb) => src === 'cdot' ? bb[0] < WYLINE : src === 'wydot' ? bb[2] > WYLINE : true;
+// state road records stop at the border
+const roadSrcOk = (src, bb) => src === 'cdot' || src === 'wydot' ? boxHit([[bb[0], bb[1]], [bb[2], bb[3]]], src === 'cdot' ? COBOX : SC.WY.b) : true;
 function addRoad(r, geom) {
   if (!r || RD.feats.has(r.id)) return;
   const lines = r.lines || pathsOf(geom); if (!lines.length) return;
@@ -681,8 +693,8 @@ const cellsIn = (s, w, n, e) => { const out = []; for (let i = Math.floor(s / RC
 function loadRoadCell([i, j]) {
   const k = i + ':' + j; if (RD.cells.has(k)) return RD.cells.get(k);
   const bb = [i * RCELL, j * RCELL, (i + 1) * RCELL, (j + 1) * RCELL];
-  const wy = bb[0] + RCELL / 2 > WYLINE;
-  const p = Promise.allSettled(ROADQ.filter(r => roadSrcOk(r[0], bb)).map(([src, q, cls]) => rq(() => q(bb)).then(fs => { RD.fail[src] = false; for (const f of fs) addRoad(cls(f.attributes, wy), f.geometry); }, e => { RD.fail[src] = true; throw e; })))
+  const st = stAt([bb[0] + RCELL / 2, bb[1] + RCELL / 2]);
+  const p = Promise.allSettled(ROADQ.filter(r => roadSrcOk(r[0], bb)).map(([src, q, cls]) => rq(() => q(bb, st)).then(fs => { RD.fail[src] = false; for (const f of fs) addRoad(cls(f.attributes, st), f.geometry); }, e => { RD.fail[src] = true; throw e; })))
     .then(rs => { RD.ver++; if (rs.every(r => r.status === 'rejected')) RD.cells.delete(k); });
   RD.cells.set(k, p); return p;
 }
@@ -812,24 +824,28 @@ async function roadAt(p) {
 const PADQ = 'https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/PADUS_Public_Access/FeatureServer/0';
 const SMAQ = 'https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1';
 const WGQ = 'https://services6.arcgis.com/cWzdqIyxbijuhPLw/ArcGIS/rest/services/';
-const AGENCY = {BLM: 'Bureau of Land Management', USFS: 'US Forest Service', NPS: 'National Park Service', FWS: 'US Fish and Wildlife Service', BOR: 'Bureau of Reclamation', ST: 'State of Wyoming', LG: 'Local government', BIA: 'Tribal or Bureau of Indian Affairs land', DOD: 'Department of Defense'};
+const AGENCY = {BLM: 'Bureau of Land Management', USFS: 'US Forest Service', NPS: 'National Park Service', FWS: 'US Fish and Wildlife Service', BOR: 'Bureau of Reclamation', LG: 'Local government', BIA: 'Tribal or Bureau of Indian Affairs land', DOD: 'Department of Defense'};
 const ptQ = (url, p, fields) => fetchJSON(`${url}/query?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${fields}&returnGeometry=false&f=json`, {timeout: 12000}).then(d => { if (d.error) throw new Error('query'); return (d.features || []).map(f => f.attributes); }).catch(() => null);
-async function landAtWy(p) {
-  const [paa, wif, sma, pad] = await Promise.all([ptQ(WGQ + 'PublicAccessAreaBoundaries/FeatureServer/0', p, 'PAA_Name'), ptQ(WGQ + 'WalkInFishingBoundaries/FeatureServer/0', p, 'WaterName,Type'), ptQ(SMAQ, p, 'ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME'), ptQ(PADQ, p, 'Unit_Nm,MngNm_Desc,Pub_Access,Category')]);
+const NADA = Promise.resolve([]);
+async function landAtX(p, st) {
+  const C = SC[st], wyo = st === 'WY';
+  const [paa, wif, sma, pad] = await Promise.all([wyo ? ptQ(WGQ + 'PublicAccessAreaBoundaries/FeatureServer/0', p, 'PAA_Name') : loadPaaPts(st).then(a => a.filter(x => inPoly(p, x.g)).map(x => ({x}))), wyo ? ptQ(WGQ + 'WalkInFishingBoundaries/FeatureServer/0', p, 'WaterName,Type') : NADA, ptQ(SMAQ, p, 'ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME'), ptQ(PADQ, p, 'Unit_Nm,MngNm_Desc,Pub_Access,Category')]);
   const items = [];
-  for (const a of paa || []) items.push({name: a.PAA_Name, sub: 'WGFD public access area', note: 'Open to anglers under the posted rules.', url: 'https://wgfd.wyo.gov/public-access', pub: true});
+  for (const a of paa || []) items.push(wyo ? {name: a.PAA_Name, sub: 'WGFD public access area', note: 'Open to anglers under the posted rules.', url: 'https://wgfd.wyo.gov/public-access', pub: true} : {name: a.x.n, sub: a.x.m || C.ag + ' access', note: a.x.nt || 'Open to anglers under the posted rules.', url: a.x.u || '', pub: true});
   for (const a of wif || []) items.push({name: (a.WaterName || 'Walk-in fishing') + ' walk-in fishing area', sub: 'Private land leased by WGFD for fishing', note: 'Foot access for fishing in season. Read the signs for dates and limits.', url: 'https://wgfd.wyo.gov/public-access', pub: true});
   let tribal = false;
   for (const a of sma || []) {
-    const c = a.ADMIN_AGENCY_CODE, n = AGENCY[c]; if (!n || c === 'DOD') continue;
-    if (c === 'BIA') { tribal = true; items.push({name: 'Reservation land', sub: n, note: 'Tribal rules apply. You need a tribal fishing permit and recreation stamp, and some areas are closed to non-members.', url: 'https://www.windriverfishandgame.com/', pub: false}); continue; }
-    items.push({name: {USFS: 'National forest', NPS: 'National park land', FWS: 'National wildlife refuge'}[c] || n + ' land', sub: n, note: c === 'ST' ? 'State trust land is generally open to fishing where you can legally reach it. No camping or fires, and cropland is closed.' : c === 'NPS' ? 'Park rules, seasons and permits apply.' : '', pub: true});
+    const c = a.ADMIN_AGENCY_CODE, n = c === 'ST' ? 'State of ' + C.n : AGENCY[c]; if (!n || c === 'DOD') continue;
+    if (c === 'BIA') { const t = C.tribe(p); tribal = true; items.push({name: 'Reservation land', sub: t.n || n, note: t.note, url: t.url || '', pub: false}); continue; }
+    items.push({name: {USFS: 'National forest', NPS: 'National park land', FWS: 'National wildlife refuge'}[c] || n + ' land', sub: n, note: c === 'ST' ? C.trust : c === 'NPS' ? 'Park rules, seasons and permits apply.' : '', pub: true});
   }
   for (const a of pad || []) if (!items.some(x => x.pub) && !tribal && a.Pub_Access !== 'UK') items.push({name: a.Unit_Nm, sub: [a.MngNm_Desc, {OA: 'open access', RA: 'restricted access', XA: 'closed to the public'}[a.Pub_Access]].filter(Boolean).join(' · '), pub: a.Pub_Access === 'OA'});
-  return {items, offline: [paa, wif, sma, pad].every(x => x === null), partial: sma === null};
+  return {items, offline: [wyo ? paa : null, wyo ? wif : null, sma, pad].every(x => x === null), partial: sma === null};
 }
+const paaPts = {};
+const loadPaaPts = st => paaPts[st] || (paaPts[st] = fetchJSON(`data/${st.toLowerCase()}/paa.json`).catch(() => { paaPts[st] = null; return []; }));
 async function landAt(p) {
-  if (inWY(p)) return landAtWy(p);
+  const st = stAt(p); if (st !== 'CO') return landAtX(p, st);
   const pt = `${p[1]},${p[0]}`;
   const q = (url, fields) => fetchJSON(`${url}/query?geometry=${pt}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${fields}&returnGeometry=false&f=json`, {timeout: 12000}).then(d => d.features || []).catch(() => null);
   const [comap, cpw] = await Promise.all([q(NDIS + 'LandAccess2025/MapServer/5', 'NAME,MANAGER_DETAIL,MGMT_DESCRIPTION,PUBLIC_ACCESS'), q(NDIS + 'LandAccess2025/MapServer/0', 'PropName,PropType,CPW_URL')]);
@@ -847,14 +863,15 @@ async function landAt(p) {
   }
   return {items, offline};
 }
-function tapAdvice(road, land, wy) {
+function tapAdvice(road, land, st) {
   const pubLand = land.items.some(x => x.pub), cat = road && road.f ? road.f.cat : null;
   if (cat === 'pvt') return pubLand ? 'Marked as a private road, but the land here is public. Don\'t drive it without permission; you can still walk the public land beside it. Watch for where the public land ends.' : 'Private road: don\'t drive or walk it without the owner\'s permission, even if the gate is open.';
   if (cat === 'perm') return 'The owner allows use for now. Stay on the road, respect closures and leave gates as you find them.';
   if (cat === 'unk') return pubLand ? 'This track isn\'t a public road on record, but it\'s on public land, so you can usually walk it. Don\'t drive past closure signs or gates.' : 'This road isn\'t on any public road record and the land around it is private. Treat it as private unless it\'s signed as a public road.';
   if (cat === 'fsx' || cat === 'lim') return pubLand ? 'Don\'t drive past the closure, but you can walk in from here on public land.' : 'Closed or limited road on private land: don\'t use it without permission.';
+  if (cat === 'pub' && !pubLand && st !== 'CO' && SC[st].bridge) return SC[st].bridge;
   if (cat === 'pub') return pubLand ? 'Public road through public land: park where it\'s legal and walk to the water.' : 'The road is public but the land beside it is private. Stay on the road; don\'t cross fences or walk the bank. At a bridge only the road right-of-way is public, and its edges aren\'t marked, so don\'t wade up or downstream from it.';
-  return pubLand ? 'Public land: you can walk and fish here, as long as this public land reaches the water.' : wy ? 'Treat as private. ' + WYACCESS : 'Treat as private. In Colorado the landowner owns the streambed: don\'t wade, anchor or stand on it without permission.';
+  return pubLand ? 'Public land: you can walk and fish here, as long as this public land reaches the water.' : st !== 'CO' ? 'Treat as private. ' + SC[st].access : 'Treat as private. In Colorado the landowner owns the streambed: don\'t wade, anchor or stand on it without permission.';
 }
 function tapHtml(p, road, land) {
   let h = '<div class="lp">';
@@ -870,14 +887,14 @@ function tapHtml(p, road, land) {
     const open = land.items.some(x => x.pub);
     h += `<div class="rhead"><i style="background:${open ? '#2e8b57' : '#d97706'}"></i>${open ? 'Public land here' : land.items.some(x => x.name === 'Reservation land') ? 'Reservation land: permit needed' : 'Public land, but closed to the public right now'}</div>` + land.items.map(x => `<div><b style="display:inline">${esc(x.name)}</b><small>${esc(x.sub)}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">rules</a>` : ''}</small>${x.note ? `<small class="rnote">${esc(x.note)}</small>` : ''}</div>`).join('');
   } else h += '<div class="rhead"><i style="background:#dc2626"></i>No public land on record here</div>' + (land.partial ? '<small>The federal land record didn\'t load, so this may be incomplete.</small>' : '');
-  if (!land.offline) h += `<p class="advice">${esc(tapAdvice(road, land, inWY(p)))}</p>`;
-  return h + `<div class="links">${navLinks(p)}</div><small>Road records: ${inWY(p) ? 'WYDOT' : 'CDOT'}, USFS, BLM, USGS, OpenStreetMap. Land: ${inWY(p) ? 'WGFD, BLM' : 'COMaP, CPW'}, PAD-US. Both can lag or be off at the edges; posted signs win.</small></div>`;
+  if (!land.offline) h += `<p class="advice">${esc(tapAdvice(road, land, stAt(p)))}</p>`;
+  return h + `<div class="links">${navLinks(p)}</div><small>Road records: ${stAt(p) === 'CO' ? 'CDOT, ' : SC[stAt(p)].dot}USFS, BLM, USGS, OpenStreetMap. Land: ${stAt(p) === 'CO' ? 'COMaP, CPW' : SC[stAt(p)].ag + ', BLM'}, PAD-US. Both can lag or be off at the edges; posted signs win.</small></div>`;
 }
 
 // ---- "Ways in": where an open public road reaches public land along a water's public stretches
 const WIV = 4, WI = {};
-const identLandWy = p => rqLand(async () => { const l = await landAtWy(p); if (l.offline || (l.partial && !l.items.length)) throw new Error('offline'); return l.items.filter(x => x.pub).map(x => x.name); });
-const identLand = p => inWY(p) ? identLandWy(p) : rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
+const identLandX = (p, st) => rqLand(async () => { const l = await landAtX(p, st); if (l.offline || (l.partial && !l.items.length)) throw new Error('offline'); return l.items.filter(x => x.pub).map(x => x.name); });
+const identLand = p => stAt(p) !== 'CO' ? identLandX(p, stAt(p)) : rqLand(() => fetchJSON(`${NDIS}LandAccess2025/MapServer/identify?geometry=${p[1]},${p[0]}&geometryType=esriGeometryPoint&sr=4326&layers=all:0,5&tolerance=3&mapExtent=${p[1] - .01},${p[0] - .01},${p[1] + .01},${p[0] + .01}&imageDisplay=400,400,96&returnGeometry=false&f=json`, {timeout: 15000})
   .then(d => (d.results || []).filter(x => x.layerId !== 0 || (x.attributes.PropType || x.attributes['Property Type']) !== 'STL' || inRange('09-01', '02-29')).map(x => x.attributes.PropName || x.attributes.NAME || x.value).filter(Boolean)));
 async function waysIn(w) {
   const st = w.pub.filter(s => s.c && s.c.length > 1).map(s => ({s, line: s.c, bb: bbOf([s.c])}));
@@ -886,8 +903,8 @@ async function waysIn(w) {
   const post = (url, fields, where = '1=1') => fetch(url + '/query', {method: 'POST', body: new URLSearchParams({where, geometry: geom, geometryType: 'esriGeometryPolyline', inSR: '4326', distance: '700', units: 'esriSRUnit_Meter', spatialRel: 'esriSpatialRelIntersects', outFields: fields, returnGeometry: 'true', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.00002', f: 'json'})})
     .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error.message); return d.features || []; });
   const once = post, retry = (...a) => once(...a).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => once(...a)));
-  const wyTnm = l => [RSRC.tnm + l, TNMF, a => { const r = tnmRoad(a, l, true); return r.cat === 'pub' ? r : null; }, "county_route IS NOT NULL OR UPPER(name) LIKE '%COUNTY%' OR UPPER(name) LIKE 'CO %' OR UPPER(name) LIKE 'CR %'"];
-  const Q = isWY(w) ? [[RSRC.wydot, 'OBJECTID,ROUTE,LABEL', wyHwy], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)], wyTnm(32), wyTnm(31)] : [[RSRC.cdot + '7', 'OBJECTID,ROUTE,ROUTESIGN', cdotHwy], [RSRC.cdot + '17', CDOTF, a => cdotRoad(a, 17)], [RSRC.cdot + '14', CDOTF, a => cdotRoad(a, 14)], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)]];
+  const wyTnm = l => [RSRC.tnm + l, TNMF, a => { const r = tnmRoad(a, l, stOf(w)); return r.cat === 'pub' ? r : null; }, "interstate IS NOT NULL OR us_route IS NOT NULL OR state_route IS NOT NULL OR county_route IS NOT NULL OR UPPER(name) LIKE '%COUNTY%' OR UPPER(name) LIKE 'CO %' OR UPPER(name) LIKE 'CR %'"];
+  const Q = isX(w) ? [...(stOf(w) === 'WY' ? [[RSRC.wydot, 'OBJECTID,ROUTE,LABEL', wyHwy]] : [wyTnm(29), wyTnm(30)]), [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)], wyTnm(32), wyTnm(31)] : [[RSRC.cdot + '7', 'OBJECTID,ROUTE,ROUTESIGN', cdotHwy], [RSRC.cdot + '17', CDOTF, a => cdotRoad(a, 17)], [RSRC.cdot + '14', CDOTF, a => cdotRoad(a, 14)], [RSRC.mvum, MVUMF, mvumRoad, MVUMW], [RSRC.blm + '0', BLMF, a => blmRoad(a, 0)]];
   const rs = await Promise.allSettled(Q.map(([u, f, cls, wh]) => retry(u, f, wh).then(fs => fs.map(x => { const r = cls(x.attributes); if (r) r.lines = pathsOf(x.geometry); return r; }).filter(r => r && r.lines.length && (r.cat === 'pub' || r.cat === 'lim')))));
   const roads = rs.flatMap(r => r.status === 'fulfilled' ? r.value : []);
   // a road source that failed can't be read as "no road here"
@@ -947,7 +964,7 @@ function waysHtml(w, items) {
   items.forEach((x, i) => { let g = groups.find(g => g.name === x.name && g.cat === x.cat); if (!g) groups.push(g = {name: x.name, cat: x.cat, note: x.note, spots: []}); g.spots.push([x, i]); });
   return `<div class="card">${groups.map(g => `<div class="wayRoad"><b>${esc(g.name)}</b> <span class="rtag" style="background:${RCAT[g.cat].c}">${g.cat === 'pub' ? 'Open' : 'Closed or limited now'}</span>${g.cat !== 'pub' ? `<br><small class="sub">${esc(g.note)}</small>` : ''}
     ${g.spots.map(([x, i], k) => `<div class="seg"><span><small class="sub">${g.spots.length > 1 ? `<b>Spot ${k + 1}:</b> ` : ''}${esc(walkTxt(x))}${x.unverified ? ' Land in between not verified.' : ''}</small></span><button class="btn" data-way="${i}">Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(x.at)}</div>`).join('')}</div>`).join('')}</div>
-  <p class="src">Open public roads: ${isWY(w) ? 'WYDOT highways, county roads named by USGS' : 'CDOT state &amp; county road inventory'}, USFS Motor Vehicle Use Map and BLM. The walk is a straight line from the road to the nearest public water, checked for public land at the road and halfway; look at the green shading in between and expect steep banks in canyons.</p>`;
+  <p class="src">Open public roads: ${isX(w) ? (stOf(w) === 'WY' ? 'WYDOT highways' : 'highways') + ', county roads named by USGS' : 'CDOT state &amp; county road inventory'}, USFS Motor Vehicle Use Map and BLM. The walk is a straight line from the road to the nearest public water, checked for public land at the road and halfway; look at the green shading in between and expect steep banks in canyons.</p>`;
 }
 const layerWay = L.layerGroup().addTo(map);
 function showWay(x) {
@@ -985,12 +1002,11 @@ async function tapCheck(ll) {
 /* ------------------------------------------------------------------ filters, list */
 // waters with a 3D view (data/3d/<id>.json, built by _build/build3d.py)
 const HAS3D = new Set(['elevenmile-canyon']);
-const REGIONS_WY = ['Yellowstone', 'Jackson & Star Valley', 'Pinedale & Upper Green', 'Southwest Wyoming', 'Wind River & Lander', 'Cody & Bighorn Basin', 'Bighorns & Northeast', 'North Platte & Casper', 'Snowy Range & Southeast'];
 const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'Grand Valley & Western Slope', 'North & Northwest', 'Eastern Plains & Southeast'];
-const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal & Blue Ribbon'], ['tail', 'Tailwaters'], ...REGIONS.concat(REGIONS_WY).map(r => ['r:' + r, r])];
+const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal & Blue Ribbon'], ['tail', 'Tailwaters'], ...REGIONS.concat(...LIVE_ST.map(k => SC[k].regions)).map(r => ['r:' + r, r])];
 // what to show for the state picked: region chips only appear once a state is chosen
-const chipsNow = () => CHIPS.filter(([k]) => !k.startsWith('r:') || (S.st === 'CO' && REGIONS.includes(k.slice(2))) || (S.st === 'WY' && REGIONS_WY.includes(k.slice(2))))
-  .filter(([k]) => !(k === 'stock' && S.st === 'WY')).map(([k, l]) => [k, k === 'gm' ? {CO: 'Gold Medal', WY: 'Blue Ribbon'}[S.st] || l : l]);
+const chipsNow = () => CHIPS.filter(([k]) => !k.startsWith('r:') || (S.st === 'CO' ? REGIONS : S.st === 'all' ? [] : SC[S.st].regions).includes(k.slice(2)))
+  .filter(([k]) => !(k === 'stock' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].stocked) && !(k === 'gm' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].gmChip)).map(([k, l]) => [k, k === 'gm' ? (S.st === 'CO' ? 'Gold Medal' : S.st === 'all' ? l : SC[S.st].gmChip) : l]);
 function setState(st, fit = true) {
   S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; S.showN = 80;
   S.sel = null; history.replaceState(null, '', location.pathname); buildChips(); drawWaters(); renderPanel(); setPanel('mid'); if (fit) fitState();
@@ -999,11 +1015,11 @@ const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
 function filtered() {
   const f = S.filter;
-  return S.all.filter(w => S.st === 'all' || (S.st === 'WY') === isWY(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
+  return S.all.filter(w => S.st === 'all' || S.st === stOf(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
     || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'stock' && stockRecent(w)) || (f === 'alpine' && w.isLake && w.kind === 'alpine') || (f.startsWith('r:') && w.region === f.slice(2)));
 }
 function buildChips() {
-  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-pressed="${S.st === k}">${v.n}</button>`).join('')}</div>` + chipsNow().map(([k, l]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
+  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : S.st === k ? v.n : k}</button>`).join('')}</div>` + chipsNow().map(([k, l]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
   $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) return setState(g.dataset.st); const b = e.target.closest('.chip'); if (!b) return; S.showN = 80; S.filter = b.dataset.k; buildChips(); drawWaters(); S.sel = null; renderPanel(); setPanel('mid'); };
 }
 function sorted(list) {
@@ -1014,16 +1030,16 @@ function stars(r) { const f = Math.floor(r), h = r - f >= .5; return '★'.repea
 function renderList() {
   const list = sorted(filtered()), shown = list.slice(0, S.showN || 80);
   const label = (chipsNow().find(c => c[0] === S.filter) || [])[1];
-  return `<div class="listHead"><h2>${esc(label === 'All waters' ? {CO: 'Colorado rivers & lakes', WY: 'Wyoming rivers & lakes'}[S.st] || 'Colorado & Wyoming waters' : label)}</h2>
+  return `<div class="listHead"><h2>${esc(label === 'All waters' ? S.st === 'all' ? 'All rivers & lakes' : STATES[S.st].n + ' rivers & lakes' : label)}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
   <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span></div>
   ${shown.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
-    <span><b>${esc(w.name)}${topBadge(w, 1)}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${S.st === 'all' ? (isWY(w) ? 'WY · ' : 'CO · ') : ''}${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
+    <span><b>${esc(w.name)}${topBadge(w, 1)}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${S.st === 'all' ? stOf(w) + ' · ' : ''}${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
     <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
   ${list.length > shown.length ? `<button class="btn" id="moreBtn" style="width:100%;margin-top:12px">Show ${Math.min(80, list.length - shown.length)} more of ${list.length - shown.length}</button>` : ''}
   ${S.filter === 'stock' ? stockOthers() : ''}
-  <p class="src" style="margin-top:14px">Rivers: * estimated flow · ~ typical for today (gauge offline or iced). Lakes: ice status is the typical season for the lake's elevation unless a dated report says otherwise. Flows: USGS Water Data${S.st === 'WY' ? '' : ' &amp; Colorado DWR'} (live). ${S.st === 'WY' ? '' : 'Colorado access and regulations: CPW, COMaP, PAD-US. '}${S.st === 'CO' ? '' : 'Wyoming access and regulations: WGFD, BLM, PAD-US, the National Park Service and the Wind River tribes. '} Fly reports: local shops, summarized daily. Always confirm regulations and posted boundaries on the water.</p>`;
+  <p class="src" style="margin-top:14px">Rivers: * estimated flow · ~ typical for today (gauge offline or iced). Lakes: ice status is the typical season for the lake's elevation unless a dated report says otherwise. Flows: USGS Water Data${['CO', 'all'].includes(S.st) ? ' &amp; Colorado DWR' : ''} (live). Access and regulations: ${esc(S.st === 'CO' ? 'CPW, COMaP, PAD-US' : S.st === 'all' ? 'each state\'s fish and wildlife agency, BLM, PAD-US, the National Park Service and the tribes' : SC[S.st].listSrc)}. Fly reports: local shops, summarized daily. Always confirm regulations and posted boundaries on the water.</p>`;
 }
 
 /* ------------------------------------------------------------------ detail */
@@ -1031,7 +1047,7 @@ async function openWater(id, fly = true) {
   const w = S.byId[id]; if (!w) return;
   if (S.sel !== id) layerWay.clearLayers();
   const prev = S.sel; S.sel = id; if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
-  if (w.isLake && !isWY(w) && !spotsCo) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
+  if (w.isLake && !isX(w) && !spotsCo) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
   if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .46]});
   history.replaceState(null, '', '#w=' + id);
   loadDetailData(w);
@@ -1132,10 +1148,11 @@ function runoffHtml(w) {
 }
 // CPW stocking report
 const stockKey = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(reservoir|reservoirs|lakes?|state park|ponds?|res)\b/g, '').replace(/[^a-z]/g, '');
-const stockFor = w => { if (!S.stock || !w.isLake || isWY(w)) return []; const k = stockKey(w.name); return k.length > 2 ? S.stock.items.filter(i => stockKey(i.name) === k) : []; };
+const stockFor = w => { if (!S.stock || !w.isLake) return []; if (isX(w)) return ((S.stock.by || {})[stOf(w)] || {})[w.id] || []; const k = stockKey(w.name); return k.length > 2 ? S.stock.items.filter(i => stockKey(i.name) === k) : []; };
 const stockRecent = w => stockFor(w).some(i => Date.now() - Date.parse(i.date + 'T12:00:00') < 45 * 864e5);
 function stockHtml(w) {
-  if (isWY(w)) return w.area === 'ynp' || w.area === 'res' ? '' : '<p class="src">See what was stocked: <a href="https://wgfapps.wyo.gov/FishStock/FishStock" target="_blank" rel="noopener">WGFD stocking report</a></p>';
+  if (isX(w)) { const it = stockFor(w), l = cfg(w).stock(w); if (!l) return '';
+    return it.length ? `<div class="stock"><b>Stocked by ${esc(cfg(w).ag)}: ${esc(it.slice(0, 3).map(i => `${fmtDate(Date.parse(i.date + 'T12:00:00'))} (${i.sp}${i.len ? ', about ' + Math.round(parseFloat(i.len)) + (String(i.len).endsWith('+') ? '+' : '') + ' in.' : ''})`).join('; '))}</b><p class="src">${l}</p></div>` : `<p class="src">${l}</p>`; }
   const it = stockFor(w); if (!it.length) return '';
   const dates = [...new Set(it.map(i => i.date))].sort().reverse().map(d => fmtDate(Date.parse(d + 'T12:00:00')));
   const link = it.find(i => i.link);
@@ -1230,7 +1247,7 @@ function tips(w) {
   return t;
 }
 function alternatives(w) {
-  return S.waters.filter(o => o.id !== w.id && isWY(o) === isWY(w) && ['prime', 'good'].includes(o.c.code)).map(o => ({o, d: km(w.mid, o.mid)})).sort((a, b) => a.d - b.d).slice(0, 3);
+  return S.waters.filter(o => o.id !== w.id && stOf(o) === stOf(w) && ['prime', 'good'].includes(o.c.code)).map(o => ({o, d: km(w.mid, o.mid)})).sort((a, b) => a.d - b.d).slice(0, 3);
 }
 function gStatus(w) {
   if (!w.gauge) return '';
@@ -1323,30 +1340,27 @@ function tabAccess(w) {
   <div class="sub"><b style="color:var(--pub)">${w.pubmi} mi public</b> of ${w.mi} mi mapped (${pct}%). Green on the map = public stretches; dashed = private or unknown.</div>
   <div class="card">${esc(w.access)}</div>
   <h3>Public stretches</h3>
-  ${segs.length ? `<div class="card">${segs.map(s => `<div class="seg"><span><b>${esc(s.name)}</b><br><small class="sub">${esc(s.mgr)} · ${s.mi.toFixed(1)} mi${s.n > 1 ? ' in ' + s.n + ' pieces' : ''}${s.acc === 'RA' ? ' · restricted access' : ''}${/STL/.test(s.mgr) ? ' · State Trust Land: closed Mar 1–Aug 31 unless posted otherwise' : ''}</small></span><button class="btn" data-zoom='${esc(JSON.stringify(s.pts))}'>Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(mid(s))}${s.url && /^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${isWY(w) ? 'WGFD access' : 'CPW rules'}</a>` : ''}</div>`).join('')}</div>` : '<p class="sub">No mapped public land along this stretch. Access may exist via easements, town parks or leases; check the notes above and posted signs.</p>'}
+  ${segs.length ? `<div class="card">${segs.map(s => `<div class="seg"><span><b>${esc(s.name)}</b><br><small class="sub">${esc(s.mgr)} · ${s.mi.toFixed(1)} mi${s.n > 1 ? ' in ' + s.n + ' pieces' : ''}${s.acc === 'RA' ? ' · restricted access' : ''}${/STL/.test(s.mgr) ? ' · State Trust Land: closed Mar 1–Aug 31 unless posted otherwise' : ''}</small></span><button class="btn" data-zoom='${esc(JSON.stringify(s.pts))}'>Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(mid(s))}${s.url && /^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${isX(w) ? 'Site info' : 'CPW rules'}</a>` : ''}</div>`).join('')}</div>` : '<p class="sub">No mapped public land along this stretch. Access may exist via easements, town parks or leases; check the notes above and posted signs.</p>'}
   <h3>Ways in from public roads</h3>
   <div id="waysIn"><p class="sub">Checking which public roads reach the public water…</p></div>
   ${roadKey()}
-  ${w.spots.length ? `<h3>${isWY(w) ? 'Access points and launches' : 'CPW access points'}</h3><div class="card">${w.spots.map(s => `<div class="seg"><span><b>${esc(s.n)}</b><br><small class="sub">${isWY(w) ? esc([s.a, s.pr].filter(Boolean).join(' · ')) : `Access ${esc(s.a || '?')} · pressure ${esc(s.pr || '?')}`}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(s.ll)}${s.u && /^https:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Info</a>` : ''}</div>`).join('')}</div>` : ''}
-  ${wyPermit(w)}${isWY(w) ? `<div class="warn"><b>Wyoming stream access:</b> ${esc(WYACCESS.replace('In Wyoming the', 'The'))} Public-land lines are approximate. Obey posted boundaries and check a land map on the water.</div>` : ''}
-  <div class="warn"${isWY(w) ? ' hidden' : ''}><b>Colorado stream access:</b> private landowners own the streambed. Floating through without touching the bed or banks is generally tolerated, but you may not wade, anchor, stand on or fish from a private streambed or bank without permission. Public-land lines are approximate. Obey posted boundaries and check onX/CalTopo or CPW maps on the water.</div>
-  <p class="src">Tap any road or spot on the map to check the road's record and who owns the land there (${isWY(w) ? 'WYDOT, USFS, BLM, USGS, OpenStreetMap; WGFD, BLM, PAD-US' : 'CDOT, USFS, BLM, USGS, OpenStreetMap; COMaP, CPW, PAD-US'}).</p></div>`;
+  ${w.spots.length ? `<h3>${isX(w) ? 'Access points and launches' : 'CPW access points'}</h3><div class="card">${w.spots.map(s => `<div class="seg"><span><b>${esc(s.n)}</b><br><small class="sub">${isX(w) ? esc([s.a, s.pr].filter(Boolean).join(' · ')) : `Access ${esc(s.a || '?')} · pressure ${esc(s.pr || '?')}`}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(s.ll)}${s.u && /^https:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Info</a>` : ''}</div>`).join('')}</div>` : ''}
+  ${xPermit(w)}${isX(w) ? `<div class="warn"><b>${esc(stName(w))} stream access:</b> ${esc(w.accessNote || cfg(w).access)} Public-land lines are approximate. Obey posted boundaries and check a land map on the water.</div>` : ''}
+  <div class="warn"${isX(w) ? ' hidden' : ''}><b>Colorado stream access:</b> private landowners own the streambed. Floating through without touching the bed or banks is generally tolerated, but you may not wade, anchor, stand on or fish from a private streambed or bank without permission. Public-land lines are approximate. Obey posted boundaries and check onX/CalTopo or CPW maps on the water.</div>
+  <p class="src">Tap any road or spot on the map to check the road's record and who owns the land there (${isX(w) ? cfg(w).dot + 'USFS, BLM, USGS, OpenStreetMap; ' + cfg(w).ag + ', BLM, PAD-US' : 'CDOT, USFS, BLM, USGS, OpenStreetMap; COMaP, CPW, PAD-US'}).</p></div>`;
 }
-const wyPermit = w => !isWY(w) ? '' : w.area === 'ynp' ? '<div class="warn"><b>Yellowstone permit:</b> you need a park fishing permit, not a Wyoming license.</div>'
-  : w.res === 1 ? '<div class="warn"><b>Reservation water:</b> you need a tribal fishing permit and recreation stamp, not a Wyoming license.</div>'
-  : w.res === 2 ? '<div class="warn"><b>Two sets of rules:</b> part of this river borders the Wind River Indian Reservation, where you need a tribal permit.</div>' : '';
-// Wyoming rules, reworded: special stretches first, then the drainage area's general limits
-function wyRegs(w) {
-  const a = areaRules(w.area), R = S.rules || {src: {}}, park = w.area === 'ynp', res = w.area === 'res';
-  return `<div class="sec">${wyPermit(w)}<h3>Special rules here</h3>
+const xPermit = w => { const t = isX(w) && cfg(w).permit(w); return t ? `<div class="warn"><b>${esc(t[0])}:</b> ${esc(t[1])}</div>` : ''; };
+// rules outside Colorado, reworded: special stretches first, then the general limits
+function xRegs(w) {
+  const C = cfg(w), a = areaRules(w.area, stOf(w)), R = S.rulesBy[stOf(w)] || {src: {}};
+  return `<div class="sec">${xPermit(w)}<h3>Special rules here</h3>
   ${w.regs.length ? w.regs.map(r => `<div class="card"><b>${esc(r.water)}</b>${r.area ? `<p class="sub" style="margin:2px 0 6px">${esc(r.area)}</p>` : ''}<ul class="tight">${r.regs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') : '<div class="card">No special rules are listed for this water. The general rules below apply.</div>'}
   ${a ? `<h3>General rules: ${esc(a.name)}</h3><ul class="tight">${a.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="src">${park ? 'From the 2026 Yellowstone regulations.' : res ? 'From the 2026 tribal regulations.' : 'From the Wyoming Game and Fish 2027 regulations, which start January 1, 2027.'} Reworded to be short, so read the <a href="${esc(a.src)}" target="_blank" rel="noopener">official rules</a> before you keep a fish.</p>` : ''}
-  <h3>Good to know</h3><ul class="tight">${park || res ? '' : `<li>Wyoming license required at 14 and up. In 2027 a day license is $6 for residents and $14 for nonresidents. <a href="${esc(R.src.lic || '')}" target="_blank" rel="noopener">All license prices</a></li><li>Most yearly licenses also need a $21.50 conservation stamp. Day licenses don't.</li><li>Nonresident kids under 14 fish free beside an adult with a license, but their fish count toward the adult's limit.</li>`}
-  ${/teton/i.test(w.access) && !park ? '<li>Grand Teton uses the Wyoming license and adds its own park rules.</li>' : ''}<li>Boats brought in from March 1 to November 30 must be inspected first, and most need a decal. Drain, clean and dry everything.</li><li>Pegged beads more than 2 inches from the hook count as snagging, which is illegal.</li></ul></div>`;
+  <p class="src">${esc(a.ed || C.edition(w))} Reworded to be short, so read the <a href="${esc(a.src)}" target="_blank" rel="noopener">official rules</a> before you keep a fish.</p>` : ''}
+  <h3>Good to know</h3><ul class="tight">${C.tips(w, R.src).map(x => `<li>${x}</li>`).join('')}</ul></div>`;
 }
 function tabRegs(w) {
-  if (isWY(w)) return wyRegs(w);
+  if (isX(w)) return xRegs(w);
   return `<div class="sec"><h3>CPW special regulations</h3>
   ${w.regs.length ? w.regs.map(r => `<div class="card"><b>${esc(r.water)}</b><p class="sub" style="margin:2px 0 6px">${esc(r.area)}</p><ul class="tight">${r.regs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') : '<div class="card">No special-regulation stretch is mapped on this reach. <b>Statewide regulations apply</b> (bag/possession limits, license required).</div>'}
   <p class="src">Regulation text is CPW's official wording, pulled from the Colorado Fishing Atlas and refreshed with each data update. Regulations change every April 1, so always verify in the current <a href="https://cpw.state.co.us/fishing" target="_blank" rel="noopener">CPW fishing brochure</a>.</p>
@@ -1356,11 +1370,11 @@ function tabAbout(w) {
   const rep = (S.reports.items || {})[w.id];
   return `<div class="sec"><p>${esc(w.summary)}</p>
   <div class="card"><b>Best time:</b> ${esc(w.best)}<br><b>Species:</b> ${esc(w.species.join(', '))}<br><b>Ideal flows:</b> ${fmtQ(w.flow[1])}–${fmtQ(w.flow[2])} cfs (wading gets hard above ~${fmtQ(w.flow[3])})</div>
-  ${isWY(w) && w.ribs && w.ribs.length ? `<h3>Ribbon class</h3><ul class="tight">${w.ribs.map(c => `<li><b>${esc(RIBBON[c][0])}</b>: ${esc(RIBBON[c][1])}</li>`).join('')}</ul><p class="src">Wyoming Game and Fish rates streams by pounds of trout per mile. ${w.ribs.length > 1 ? 'Different parts of this stretch have different ratings.' : ''}</p>` : ''}
-  <h3>Quality rating: ${w.rating}/5</h3><p class="sub">${isWY(w) ? 'Our opinion, based on ribbon class, fish size and numbers, access and pressure. It isn\'t a WGFD grade.' : 'Our rating blends CPW status (Gold Medal / Quality Water), trout density and size reported by CPW surveys and shops, how much public water there is, and pressure. It\'s a guide\'s opinion, not a CPW grade.'}</p>
+  ${stOf(w) === 'WY' && w.ribs && w.ribs.length ? `<h3>Ribbon class</h3><ul class="tight">${w.ribs.map(c => `<li><b>${esc(RIBBON[c][0])}</b>: ${esc(RIBBON[c][1])}</li>`).join('')}</ul><p class="src">Wyoming Game and Fish rates streams by pounds of trout per mile. ${w.ribs.length > 1 ? 'Different parts of this stretch have different ratings.' : ''}</p>` : ''}
+  <h3>Quality rating: ${w.rating}/5</h3><p class="sub">${isX(w) ? esc(`Our opinion, based on fish size and numbers, access and pressure. It isn't a grade from ${cfg(w).agl}.`) : 'Our rating blends CPW status (Gold Medal / Quality Water), trout density and size reported by CPW surveys and shops, how much public water there is, and pressure. It\'s a guide\'s opinion, not a CPW grade.'}</p>
   <h3>Local fly shops</h3><div class="links">${w.shops.map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s + ' fly shop ' + stName(w))}" target="_blank" rel="noopener">${esc(s)}</a>`).join('')}</div>
   <h3>Open this spot in</h3><div class="links">${navLinks(w.mid, 14)}<a href="https://www.onxmaps.com/hunt/app" target="_blank" rel="noopener">onX</a></div>
-  <p class="src" style="margin-top:14px">${isWY(w) ? 'Map line, fish and ribbon class: Wyoming Game and Fish and USGS. Public land: WGFD, BLM, PAD-US 4.' : 'Map line: Esri USA Rivers &amp; Streams (NHD). Public land: CPW properties, COMaP v10, PAD-US 4.'}${w.gauge ? ` Flows: ${esc(gName(w.gauge))}.` : ''} ${rep ? 'Shop reports: ' + esc(rep.map(r => r.source).join(', ')) + '.' : ''}</p></div>`;
+  <p class="src" style="margin-top:14px">${isX(w) ? esc(cfg(w).aboutRiver) : 'Map line: Esri USA Rivers &amp; Streams (NHD). Public land: CPW properties, COMaP v10, PAD-US 4.'}${w.gauge ? ` Flows: ${esc(gName(w.gauge))}.` : ''} ${rep ? 'Shop reports: ' + esc(rep.map(r => r.source).join(', ')) + '.' : ''}</p></div>`;
 }
 
 /* ------------------------------------------------------------------ seasonal alerts, shop-report verdicts */
@@ -1387,7 +1401,7 @@ function seasonalFor(w) {
   const out = (S.seasonal[w.id] || []).filter(s => inRange(s.from, s.to)).map(s => Object.assign({}, s));
   // CPW regulation text with a date-bounded fishing closure (usually for part of the water)
   if (out.some(a => a.level === 'closed')) return out;
-  const regs = isWY(w) ? (w.regs || []) : w.isLake ? (w.rg || []).map(i => S.lakeRegs[i]).filter(Boolean) : (w.regs || []);
+  const regs = isX(w) ? (w.regs || []) : w.isLake ? (w.rg || []).map(i => S.lakeRegs[i]).filter(Boolean) : (w.regs || []);
   const M = 'January|February|March|April|May|June|July|August|September|October|November|December';
   const re = new RegExp(`(?:fishing is prohibited|closed to (?:all )?fishing)[^.]*?(${M})\\s+(\\d{1,2})\\s+(?:through|to|until)\\s+(${M})\\s+(\\d{1,2})`, 'i');
   for (const r of regs) for (const t of r.regs || []) {
@@ -1420,13 +1434,14 @@ const BANDS = {
   b2: ['ice', 'ice', 'ice', 'thaw', 'spring', 'spring', 'summer', 'summer', 'fall', 'fall', 'freeze', 'ice'],
   b3: ['ice', 'ice', 'ice', 'ice', 'thaw', 'spring', 'summer', 'summer', 'fall', 'fall', 'freeze', 'ice'],
   b4: ['ice', 'ice', 'ice', 'ice', 'ice', 'thaw', 'summer', 'summer', 'fall', 'freeze', 'ice', 'ice']};
-// Wyoming sits farther north, so its lakes freeze like Colorado lakes about 2,500 ft higher
-const WYICE = 2500, bandOf = w => band(w.el ? w.el + (isWY(w) ? WYICE : 0) : 0);
+// farther north, lakes freeze like Colorado lakes some thousands of feet higher (C.ice, in feet)
+const iceUp = (C, p) => typeof C.ice === 'function' ? C.ice(p) : C.ice;
+const bandOf = w => band(w.el ? w.el + (isX(w) ? (w.iceAdd ?? iceUp(cfg(w), w.ll)) : 0) : 0);
 const band = el => !el ? 'b2' : el < 6000 ? 'b0' : el < 7500 ? 'b1' : el < 9000 ? 'b2' : el < 10500 ? 'b3' : 'b4';
 const ICEWIN = {b0: 'rarely safe (low elevation)', b1: 'about late Dec–Feb', b2: 'about Dec–Mar', b3: 'about Dec–Apr', b4: 'about Nov–May, often into June'};
 const SEASONNAME = {ice: 'Ice season', freeze: 'Freeze-up', thaw: 'Ice-off', spring: 'Spring', summer: 'Summer', fall: 'Fall', winter: 'Winter (open)'};
 const DRIVE_UP = new Set(['echo-lake-mbs', 'molas-lake', 'andrews-lake']);
-const lakeRegText = w => isWY(w) ? (w.regs || []).flatMap(r => r.regs).join(' ') : (w.rg || []).flatMap(i => (S.lakeRegs[i] || {}).regs || []).join(' ');
+const lakeRegText = w => isX(w) ? (w.regs || []).flatMap(r => r.regs).join(' ') : (w.rg || []).flatMap(i => (S.lakeRegs[i] || {}).regs || []).join(' ');
 function lakeCondition(w) {
   let season = BANDS[bandOf(w)][now().getMonth()];
   // big reservoirs hold heat and freeze weeks later than small lakes at the same elevation
@@ -1476,7 +1491,7 @@ function lakeVerdict(w) {
   if (c.code === 'good') return 'A recent report says it is fishing well.';
   if (c.code === 'poor' || c.code === 'avoid') return 'A recent report rates it poorly. ' + (rv ? rv.r.summary : '');
   if (c.code === 'snow') return 'High lake: usually frozen and snowbound now. Getting there means skis or snowshoes, often across avalanche terrain. Plan for July–September.';
-  if (c.code === 'noice' && isWY(w)) return w.noIceWhy === 'regs' ? 'Usually iced over now, and ice fishing isn\'t allowed here.' : w.area === 'ynp' ? 'Usually iced over now. Yellowstone\'s lakes are closed to fishing in winter.' : 'Usually iced over now, and it isn\'t one of the reservation lakes open to ice fishing.';
+  if (c.code === 'noice' && isX(w)) return w.noIceWhy === 'regs' ? 'Usually iced over now, and ice fishing isn\'t allowed here.' : w.area === 'ynp' ? 'Usually iced over now. Yellowstone\'s lakes are closed to fishing in winter.' : w.res ? 'Usually iced over now, and it isn\'t one of the reservation lakes open to ice fishing.' : 'Usually iced over now, and the lake is closed in winter.';
   if (c.code === 'noice') return w.noIceWhy === 'regs' ? 'Usually iced over now, and CPW regulations prohibit ice fishing here.' : 'Usually iced over now, and CPW does not list it for ice fishing (it may be closed, unsafe or hard to reach in winter).';
   if (c.code === 'ice') return 'Usually iced over now. Nothing here measures ice: thickness changes daily and varies across the lake, so check a dated report and drill test holes as you go.';
   if (c.code === 'unsafe') return w.season === 'freeze' ? 'Ice is usually forming now and is not reliable. Stay off until it is clearly solid; shore fishing in open water near inlets can still work.' : 'Ice is usually breaking up now. Stay off it; ice-off fishing from shore starts as soon as the edges open.';
@@ -1493,7 +1508,7 @@ function renderLake(w) {
   ${alertsHtml(al)}
   <div class="hero">
     <div class="big"><span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
-    <div class="facts"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing${isWY(w) ? '' : ' (CPW)'}</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
+    <div class="facts"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing${isX(w) ? '' : ' (CPW)'}</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
     <p class="verdict">${esc(lakeVerdict(w))}</p>
     ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
     <p class="src">Typical ice season at ${w.el ? w.el.toLocaleString() + ' ft' : 'this elevation'}: ${esc(ICEWIN[b])}. This is a typical window for the elevation, not a live ice report.</p>
@@ -1519,15 +1534,15 @@ function lakeTactics(w) {
   ${groups.slice(0, 5).map(g => { const e = T.groups[g][key] || {}; const body = (key === 'ice' ? sec('Ice', e.ice) : '') + sec('Fly', e.fly) + sec('Spin & bait', e.spin);
     return body ? `<div class="card"><b>${esc(T.groups[g].name)}</b>${body}</div>` : ''; }).join('') || '<p class="sub">No species-specific tactics for this season.</p>'}
   ${w.tips && w.tips.length ? `<h3>On this lake</h3><ul class="tight">${w.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-  <p class="src">Tactics are general for the species ${isWY(w) ? 'listed' : 'CPW lists'} here and the typical season at this elevation. Bait, second rods and snagging are legal only where the regulations allow them.</p></div>`;
+  <p class="src">Tactics are general for the species ${isX(w) ? 'listed' : 'CPW lists'} here and the typical season at this elevation. Bait, second rods and snagging are legal only where the regulations allow them.</p></div>`;
 }
 function lakeAccess(w) {
-  if (isWY(w)) return `<div class="sec">${wyPermit(w)}<h3>Getting there</h3><div class="card">${esc(w.access)}</div><div class="links">${navLinks(w.ll)}</div>
+  if (isX(w)) return `<div class="sec">${xPermit(w)}<h3>Getting there</h3><div class="card">${esc(w.access)}</div><div class="links">${navLinks(w.ll)}</div>
   ${w.priv ? '<div class="warn"><b>Some private shoreline:</b> stay on the public side and use the listed access.</div>' : ''}
   ${w.ramps && w.ramps.length ? `<h3>Boat ramps</h3><div class="card">${w.ramps.map(r => `<div class="seg"><span><b>${esc(r.n)}</b>${r.p ? `<br><small class="sub">${esc(r.p)}</small>` : ''}</span></div><div class="links" style="margin:-2px 0 8px">${navLinks(r.ll)}</div>`).join('')}</div>` : ''}
   ${w.acc && w.acc.length ? `<h3>Parking, camping and piers</h3><div class="card">${w.acc.map(r => `<div class="seg"><span><b>${esc(r.n)}</b><br><small class="sub">${esc(r.a)}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(r.ll)}</div>`).join('')}</div>` : ''}
-  ${w.kind === 'alpine' ? '<div class="warn"><b>High lakes:</b> expect afternoon lightning in summer, snow on the trails into July and avalanche terrain in winter. Much of this is grizzly country, so carry bear spray.</div>' : ''}
-  ${roadKey()}<p class="src">Ramps and facilities: Wyoming Game and Fish.</p></div>`;
+  ${w.kind === 'alpine' ? '<div class="warn"><b>High lakes:</b> expect afternoon lightning in summer, snow on the trails into July and avalanche terrain in winter. ' + (cfg(w).griz(w) ? 'This is grizzly country, so carry bear spray.' : '') + '</div>' : ''}
+  ${roadKey()}<p class="src">Ramps and facilities: ${esc(cfg(w).rampSrc)}.</p></div>`;
   const pts = (S.spots || []).filter(s => s.wc && s.wc === w.wc);
   return `<div class="sec"><h3>Getting there</h3><div class="card">${esc(w.access)}${w.p ? `<br><small class="sub">CPW property: ${esc(w.p)}${w.u && /^https:/.test(w.u) ? ` · <a href="${esc(w.u)}" target="_blank" rel="noopener">rules &amp; info</a>` : ''}</small>` : ''}</div>
   <div class="links">${navLinks(w.ll)}</div>
@@ -1539,7 +1554,7 @@ function lakeAccess(w) {
   <p class="src">State parks need a park pass; State Wildlife Areas need a license or SWA pass. Some water-supply reservoirs have their own permits and seasons.</p></div>`;
 }
 function lakeRegsTab(w) {
-  if (isWY(w)) return wyRegs(w);
+  if (isX(w)) return xRegs(w);
   const regs = (w.rg || []).map(i => S.lakeRegs[i]).filter(Boolean);
   return `<div class="sec"><h3>CPW special regulations</h3>
   ${regs.length ? regs.map(r => `<div class="card"><b>${esc(r.water)}</b>${r.area ? `<p class="sub" style="margin:2px 0 6px">${esc(r.area)}</p>` : ''}<ul class="tight">${r.regs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') : '<div class="card">No special regulations are mapped for this lake. <b>Statewide regulations apply</b> (bag/possession limits, license required).</div>'}
@@ -1548,26 +1563,26 @@ function lakeRegsTab(w) {
 }
 function lakeAbout(w) {
   return `<div class="sec"><p>${esc(w.summary)}</p>
-  <div class="card"><b>Best time:</b> ${esc(w.best)}<br><b>Fish${isWY(w) ? '' : ' (CPW)'}:</b> ${esc((w.sp || []).join(', ') || 'not listed')}<br><b>Elevation:</b> ${w.el ? w.el.toLocaleString() + ' ft' : '—'}${w.acres ? ' · <b>Size:</b> about ' + w.acres.toLocaleString() + ' acres' : ''}${w.depth ? ' · <b>Deepest:</b> about ' + w.depth + ' ft' : ''}</div>
-  <h3>Quality rating: ${w.rating}/5</h3><p class="sub">Our opinion, based on fish size and numbers, access and pressure. It isn't ${isWY(w) ? 'a WGFD' : 'a CPW'} grade.</p>
+  <div class="card"><b>Best time:</b> ${esc(w.best)}<br><b>Fish${isX(w) ? '' : ' (CPW)'}:</b> ${esc((w.sp || []).join(', ') || 'not listed')}<br><b>Elevation:</b> ${w.el ? w.el.toLocaleString() + ' ft' : '—'}${w.acres ? ' · <b>Size:</b> about ' + w.acres.toLocaleString() + ' acres' : ''}${w.depth ? ' · <b>Deepest:</b> about ' + w.depth + ' ft' : ''}</div>
+  <h3>Quality rating: ${w.rating}/5</h3><p class="sub">Our opinion, based on fish size and numbers, access and pressure. It isn't an official grade.</p>
   ${w.shops && w.shops.length ? `<h3>Local shops</h3><div class="links">${w.shops.map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s + ' ' + stName(w))}" target="_blank" rel="noopener">${esc(s)}</a>`).join('')}</div>` : ''}
   <h3>Open this spot in</h3><div class="links">${navLinks(w.mid, 14)}</div>
-  <p class="src" style="margin-top:14px">${isWY(w) ? 'Outline, fish and depth: Wyoming Game and Fish, USGS and the National Park Service.' : 'Outline, species, ice-fishing flag and regulations: CPW Colorado Fishing Atlas. Storage: Colorado DWR.'} Typical ice seasons are estimates by elevation.</p></div>`;
+  <p class="src" style="margin-top:14px">${isX(w) ? esc(cfg(w).aboutLake) : 'Outline, species, ice-fishing flag and regulations: CPW Colorado Fishing Atlas. Storage: Colorado DWR.'} Typical ice seasons are estimates by elevation.</p></div>`;
 }
 /* ------------------------------------------------------------------ species & sizes */
 const FISHKIND = {small: 'a small stream', river: 'a river this size', tail: 'a tailwater', lake: 'a mountain lake or reservoir', alpine: 'a high alpine lake', warm: 'a low-elevation reservoir'};
 const fmtNum = v => String(Math.round(v * 100) / 100);
-// Wyoming shares the species cards but has its own native status, notes and records
-let fishWyBook = null;
+// other states share the species cards but have their own native status, notes and records
+const fishBooks = {};
 function fishBook(w) {
-  if (!isWY(w)) return S.fish;
-  if (!S.fish || !S.fishWy) return null;
-  if (!fishWyBook) { const sp = {}; for (const k of new Set([...Object.keys(S.fish.sp), ...Object.keys(S.fishWy.sp)])) { const base = S.fish.sp[k], o = S.fishWy.sp[k] || {}; sp[k] = Object.assign({}, base, base && !S.fishWy.sp[k] ? {rec: {}} : {}, base ? {note: ''} : {}, o); }
-    fishWyBook = {sp, src: {}, asof: S.fish.asof, w: S.fishWy.w}; }
-  return fishWyBook;
+  if (!isX(w)) return S.fish;
+  const st = stOf(w), X = S.fishBy[st]; if (!S.fish || !X) return null;
+  if (!fishBooks[st]) { const sp = {}; for (const k of new Set([...Object.keys(S.fish.sp), ...Object.keys(X.sp)])) { const base = S.fish.sp[k], o = X.sp[k] || {}; sp[k] = Object.assign({}, base, base && !X.sp[k] ? {rec: {}} : {}, base ? {note: ''} : {}, o); }
+    fishBooks[st] = {sp, src: {}, asof: X.asof || S.fish.asof, w: X.w}; }
+  return fishBooks[st];
 }
 function tabFish(w) {
-  const F = fishBook(w), d = F && F.w && F.w[w.id], wy = isWY(w);
+  const F = fishBook(w), d = F && F.w && F.w[w.id], wy = isX(w);
   if (!d || !d.f.length) return `<div class="sec"><p class="sub">${F ? 'No fish list for this water yet.' : 'The fish list didn\'t load. Check your connection and open this tab again.'}</p></div>`;
   const cite = k => F.src[k] ? ` <a class="cite" href="${esc(F.src[k][1])}" target="_blank" rel="noopener">${esc(F.src[k][0])}</a>` : '';
   const scale = Math.max(20, ...d.f.map(([k]) => (F.sp[k].sz[d.k] || [0, 0, 0])[2])) * 1.1;
@@ -1581,12 +1596,12 @@ function tabFish(w) {
       <div class="sub">${esc(s.id)}</div>
       <div class="fmeta"><span>${esc(s.nat)}</span><span>Spawns: ${esc(s.sp)}</span></div>
       ${s.note ? `<div class="fmeta">${esc(s.note)}</div>` : ''}
-      ${rec ? `<div class="frec">${wy ? 'Wyoming' : 'Colorado'} record: ${rec}</div>` : ''}</div>`;
+      ${rec ? `<div class="frec">${esc(stName(w))} record: ${rec}</div>` : ''}</div>`;
   };
   const items = [
     w.gm ? `<li><b>Gold Medal water.</b> CPW only gives this status where its surveys keep finding at least 60 lb of trout per acre and an average of 12 or more trout of 14 in or longer per acre.${cite('gm')}</li>` : '',
     ...d.n.map(([t, k]) => `<li>${esc(t)}${cite(k)}</li>`),
-    wy && w.rib === 'blue' ? '<li><b>Blue Ribbon water.</b> At least part of it holds 600 lb or more of trout per mile, by Wyoming Game and Fish\'s rating.</li>' : '',
+    wy && w.rib === 'blue' ? `<li><b>${esc(cfg(w).ribName || 'Blue Ribbon')} water.</b> ${esc(cfg(w).ribNote)}</li>` : '',
     d.r.length ? `<li><b>State records from here:</b> ${d.r.map(esc).join('; ')}.${cite('rec')}</li>` : '',
     d.st.length ? `<li>CPW stocks ${esc(d.st.join(' and '))} here.</li>` : ''].filter(Boolean).join('');
   return `<div class="sec">
@@ -1595,7 +1610,7 @@ function tabFish(w) {
   <p class="sub">Each bar shows what's typical for ${FISHKIND[d.k]}, and the tick mark shows what counts as a big one. They're a general guide, not survey numbers for this water${d.n.length || d.r.length || w.gm ? '; the notes above are specific to it' : ''}.</p>
   ${d.f.map(card).join('')}
   ${d.sv ? `<div class="card">CPW has a fish survey for this water with measured lengths. Look for <b>${esc(d.sv)}</b> in <a href="https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries" target="_blank" rel="noopener">CPW Fishery Survey Summaries</a>.</div>` : ''}
-  ${wy ? `<p class="src">Species: ${w.area === 'ynp' ? 'National Park Service' : w.area === 'res' ? 'tribal and state sources' : 'Wyoming Game and Fish fishing guide data'}. Records: <a href="https://wgfd.wyo.gov/fishing-boating/wyomings-record-fish" target="_blank" rel="noopener">WGFD state records</a> (${esc(F.asof)}).</p>` : ''}
+  ${wy ? `<p class="src">Species: ${esc(w.area === 'ynp' ? 'National Park Service' : w.area === 'res' ? 'tribal and state sources' : cfg(w).fishSrc)}. Records: <a href="${esc(cfg(w).recUrl)}" target="_blank" rel="noopener">${esc(cfg(w).ag)} state records</a> (${esc(F.asof)}).</p>` : ''}
   <p class="src"${wy ? ' hidden' : ''}>Species: ${w.isLake ? 'CPW Colorado Fishing Atlas' : 'our river guide plus every species the CPW Colorado Fishing Atlas lists along this reach'}. Records: <a href="https://cpw.state.co.us/fishing/awards-and-records" target="_blank" rel="noopener">CPW state record tables</a> (${esc(F.asof)}); length records are fish measured and released.</p></div>`;
 }
 function tabFor(k, w) {
@@ -1643,7 +1658,7 @@ function searchIdx(q) {
   const out = [];
   for (const w of S.all) if ((w.name + ' ' + w.river.join(' ') + ' ' + w.region + (w.isLake ? ' lake reservoir ' + (w.sp || []).join(' ') : '')).toLowerCase().includes(q)) out.push({k: 'w', id: w.id, t: w.name, s: (w.isLake ? (w.kind === 'alpine' ? 'Alpine lake · ' : 'Lake · ') : '') + w.region});
   for (const [id, v] of Object.entries(S.usgsSites)) if (v[0].toLowerCase().includes(q)) out.push({k: 'g', id, t: v[0], s: 'USGS gauge', ll: [v[1], v[2]]});
-  for (const s of S.spots || []) if (((s.p || '') + ' ' + (s.w || '')).toLowerCase().includes(q)) out.push({k: 's', t: s.p || s.n, s: s.st === 'WY' ? (s.t === 'Access' ? (s.w || '') + ' · Wyoming access' : 'Wyoming lake') : (s.w || '') + ' · CPW access', ll: s.ll});
+  for (const s of S.spots || []) if (((s.p || '') + ' ' + (s.w || '')).toLowerCase().includes(q)) out.push({k: 's', t: s.p || s.n, s: s.st ? (s.t === 'Access' ? (s.w || '') + ` · ${SC[s.st].n} access` : `${SC[s.st].n} lake`) : (s.w || '') + ' · CPW access', ll: s.ll});
   return out.slice(0, 25);
 }
 $('#search').addEventListener('input', async e => {
@@ -1703,16 +1718,21 @@ addEventListener('offline', () => { $('#status').classList.add('off'); $('#statu
 (async () => {
   buildLayerMenu(); buildChips();
   const c = LS.get('live', null); if (c) { S.live = c.live; S.temps = c.temps; S.dwrMeta = c.dwrMeta || {}; S.liveAt = c.at; }
-  const wyP = fetchWy();
+  const P = Object.fromEntries(LIVE_ST.map(k => [k, null])), get1 = k => P[k] || (P[k] = fetchSt(k));
+  if (S.st !== 'all' && S.st !== 'CO') get1(S.st);
   await loadStatic();
   const hid = (location.hash.match(/w=([\w-]+)/) || [])[1];
-  if (S.st !== 'CO' || (hid && !S.byId[hid])) mergeWy(await wyP); else wyP.then(d => { mergeWy(d); computeAll(); drawWaters(); renderPanel(true); });
-  if (hid && S.byId[hid] && S.st !== 'all' && (S.st === 'WY') !== isWY(S.byId[hid])) { S.st = 'all'; buildChips(); }
+  if (S.st !== 'all' && S.st !== 'CO') mergeSt(S.st, await get1(S.st));
+  const rest = LIVE_ST.filter(k => !S.fishBy[k]);
+  if (hid && !S.byId[hid]) for (const k of rest) { mergeSt(k, await get1(k)); if (S.byId[hid]) break; }
+  if (hid && S.byId[hid] && S.st !== 'all' && S.st !== stOf(S.byId[hid])) { S.st = 'all'; buildChips(); }
   computeAll(); drawWaters(); renderPanel();
   for (const [k, on] of Object.entries(overState)) if (on && k !== 'waters') OVER[k].add(); else if (!on && k === 'waters') OVER[k].rem();
   const m = location.hash.match(/w=([\w-]+)/); if (m && S.byId[m[1]]) openWater(m[1]);
-  await loadLive();
-  loadClosures();
+  const live = loadLive();
+  // the other states follow, so the first screen doesn't wait for them
+  for (const k of rest) if (!S.fishBy[k]) { mergeSt(k, await get1(k)); if (S.st === 'all' || S.st === k) { computeAll(); drawWaters(); if (!S.sel) renderPanel(true); } else computeAll(); }
+  await live; loadClosures(); if (overState.gauges) { drawGauges(); zoomLayers(); }
   setInterval(loadLive, 15 * 60e3);
 })();
 })();
