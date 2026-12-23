@@ -15,6 +15,9 @@ for k,u in P.items():
     b=get(u); open(f'{O}/{k}.{"pdf" if b[:4]==b"%PDF" else "html"}','wb').write(b); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<(script|style)[\s\S]*?</\1>|<[^>]+>',' ',b.decode('utf8','ignore')))) if b[:4]!=b'%PDF' else 'PDF'
     print(k,len(b),len(re.findall('<tr',b.decode('utf8','ignore'))),'rows;',t[-900:-500] if len(t)>900 else t,flush=True)
     for h in sorted(set(re.findall(r'href="([^"]*(?:record|master|award)[^"]*)"',b.decode('utf8','ignore'),re.I)))[:25]: print('    ',h)
+for k in('co_length','co_weight'):
+    for n in range(1,6):
+        b=get(P[k]+f'?page={n}'); open(f'{O}/{k}_{n}.html','wb').write(b)
 # Wyoming award list, all pages
 from concurrent.futures import ThreadPoolExecutor
 import json
