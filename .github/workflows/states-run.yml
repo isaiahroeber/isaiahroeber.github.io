@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q shapely pyproj networkx pillow; sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
+      - run: pip install -q shapely pyproj networkx pillow pyogrio numpy; sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
       - name: Run
         run: |
           mkdir -p "$RUNNER_TEMP/out"
