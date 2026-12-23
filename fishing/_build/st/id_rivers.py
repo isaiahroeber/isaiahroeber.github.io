@@ -186,9 +186,9 @@ r('willow-creek-id','Willow Creek and Grays Lake Outlet',SS,'Canyon stream',3,'L
  "Lava canyon above Ririe Reservoir with cutthroat and browns.",["Hoppers in August."],"State wildlife land at Tex Creek.",SFO,'freestone_mid','Willow Creek',(43.4,-111.75,.25),(43.2500,-111.7000),(43.4900,-111.7500),'yN')
 r('little-lost','Little Lost River',SS,'Spring-fed desert stream',3,'Low','13118700',[18,35,90,250],'June-September',
  "Desert valley stream with rainbows, brookies and bull trout up high.",["Short casts under willows."],"BLM land along the valley road.",KET,'freestone_meadow','Little Lost River',(44.15,-113.2,.35),(44.4000,-113.3500),(43.8800,-113.1000),'RBuW')
-r('birch-creek-id','Birch Creek (Lemhi Valley)',SS,'Spring-fed desert stream',3,'Medium','13117020',[50,65,90,130],'May-October',
+r('birch-creek-id','Birch Creek (Lemhi Valley)',SS,'Spring-fed desert stream',3,'Medium',None,[50,65,90,130],'May-October',
  "Steady spring creek beside ID-28 stocked with rainbows, easy for beginners.",["Any small nymph under a dry."],"BLM campground along several miles.",KET,'freestone_meadow','Birch Creek',(44.13,-112.9,.2),(44.2300,-113.0100),(43.9800,-112.8200),'RB',spring=1)
-r('camas-kilgore','Camas and Beaver Creeks',SS,'Meadow stream',2.5,'Low','13108900',[15,30,150,600],'June-July',
+r('camas-kilgore','Camas and Beaver Creeks',SS,'Meadow stream',2.5,'Low',None,[15,30,150,600],'June-July',
  "Small meadow streams near Spencer and Kilgore with brookies and cutthroat.",["Fish before summer heat."],"National forest near the headwaters; ranches below.",HFA,'freestone_meadow','Camas Creek',(44.33,-111.9,.25),(44.4300,-111.8500),(44.2300,-112.0000),'ByR')
 # ---- Southeast Idaho
 r('blackfoot-upper','Blackfoot River: above the reservoir',SE,'Meadow river',4,'Medium','13063000',[50,80,250,900],'July-September',
@@ -201,7 +201,7 @@ r('portneuf-lower','Portneuf River: Lava to Pocatello',SE,'Freestone',2.5,'Low',
  "Lower river with browns above Inkom and carp in town.",["Nymph the bends near McCammon."],"US-30 and old highway bridges.",SEI,'freestone_mid','Portneuf River',(42.72,-112.25,.25),(42.6200,-112.0100),(42.8700,-112.4400),'NRW')
 r('fort-hall-bottoms','Fort Hall Bottoms: Spring Creek and Clear Creek',SE,'Spring creek',5,'Low',None,[250,300,450,600],'Late April-October',
  "Wide, cold spring creeks on the Shoshone-Bannock reservation with large wild rainbows and cutthroat. The tribes limit how many people fish.",["Scuds, damsels and PMDs on long leaders.","Buy the permit early in the year."],"Shoshone-Bannock tribal land. Tribal fishing permit required; in 2026 it was valid April 27 through October 31.",SEI,'tailwater_front','Spring Creek',(43.05,-112.55,.12),(43.0700,-112.4900),(42.9900,-112.6300),'RyNW',spring=1,res=1)
-r('bear-river-oneida','Bear River: Oneida Narrows',SE,'Tailwater',3.5,'Medium','10086500',[250,400,1200,2500],'April-June and September-October',
+r('bear-river-oneida','Bear River: Oneida Narrows',SE,'Tailwater',3.5,'Medium',None,[250,400,1200,2500],'April-June and September-October',
  "Narrow canyon below Oneida Dam with rainbows, browns, smallmouth and walleye.",["Fish the pulses: releases change daily."],"BLM and PacifiCorp land along the canyon road.",SEI,'warm_mixed','Bear River',(42.22,-111.77,.15),(42.2700,-111.7500),(42.1500,-111.8300),'RNscW')
 r('bear-river-soda','Bear River: Montpelier to Grace',SE,'Slow valley river',2.5,'Low','10068500',[90,200,1200,2800],'May-June and October',
  "Slow, cloudy river with a few large trout, plus Black Canyon at Grace.",["Fish the Black Canyon when flows are low."],"Road bridges and PacifiCorp access near Soda Springs and Grace.",SEI,'freestone_big','Bear River',(42.55,-111.6,.4),(42.4000,-111.3600),(42.5800,-111.7300),'NRcW')
