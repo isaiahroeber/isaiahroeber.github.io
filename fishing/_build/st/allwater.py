@@ -7,12 +7,12 @@ from shapely import STRtree
 H=os.path.dirname(os.path.abspath(__file__)); D=H+'/../../data/'; OUT=os.environ['OUT']+'/all'; os.makedirs(OUT,exist_ok=True); TMP=os.environ.get('RUNNER_TEMP','/tmp')
 UA={'User-Agent':'Kype fishing map (https://isaiahroeber.github.io/fishing/)'}
 STN={'co':'Colorado','wy':'Wyoming','ut':'Utah','id':'Idaho','mt':'Montana'}; only=sys.argv[1:] or list(STN)
-def js(u,data=None,tries=6):
+def js(u,data=None,tries=9):
     for i in range(tries):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,data=data,headers=UA),timeout=120).read())
         except Exception as e:
             if i==tries-1: raise
-            time.sleep(4*(i+1))
+            time.sleep(4*(i+1) if getattr(e,'code',0)!=429 else 20+15*i)
 J=lambda p: json.load(open(p))
 # ---------------------------------------------------------------- what the app already knows
 import re
@@ -60,10 +60,17 @@ else:
                 o.append((x['decimalLatitude'],x['decimalLongitude'],sp,x['year'],x['datasetKey'],x['key'],u))
             off+=300
             if r['endOfRecords']: return o
-    YR=['1800,1949','1950,1969','1970,1979','1980,1984','1985,1989','1990,1993','1994,1996','1997,1999']+[str(y) for y in range(2000,2027)]
     ks=[js(G+'species/match?rank=FAMILY&name='+f)['usageKey'] for f in('Salmonidae','Centrarchidae','Ictaluridae','Percidae','Esocidae','Lotidae')]
-    T=[(k,st,y) for k in ks for st in STN.values() for y in YR]
-    with ThreadPoolExecutor(12) as ex: GB=[g for o in ex.map(one,T) for g in o]
+    T=[]
+    for k in ks:
+        for st in STN.values():
+            r=js(G+f'occurrence/search?limit=0&hasCoordinate=true&hasGeospatialIssue=false&country=US&familyKey={k}&stateProvince={st}&occurrenceStatus=PRESENT&facet=year&facetLimit=250'); ys=sorted((int(x['name']),x['count']) for f in r['facets'] for x in f['counts'] if x['name'].isdigit()); a=None; n=0
+            for y,c in ys:                    # group quiet years so each request is well filled
+                if a is None: a=y
+                n+=c
+                if n>=280 or y==ys[-1][0]: T.append((k,st,f'{a},{y}')); a=None; n=0
+    print('sighting requests',len(T),flush=True)
+    with ThreadPoolExecutor(3) as ex: GB=[g for o in ex.map(one,T) for g in o]
     for k in {g[4] for g in GB}: DSN[k]=js(G+'dataset/'+k)['title']
     json.dump([GB,DSN],gzip.open(GBF,'wt'))
 print('sightings',len(GB),{DSN[k]:v for k,v in collections.Counter(g[4] for g in GB).most_common(14)},flush=True)
