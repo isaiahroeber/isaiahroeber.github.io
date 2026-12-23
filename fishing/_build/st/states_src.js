@@ -19,7 +19,7 @@ WY: {
   aboutRiver: 'Map line, fish and ribbon class: Wyoming Game and Fish and USGS. Public land: WGFD, BLM, PAD-US 4.', aboutLake: 'Outline, fish and depth: Wyoming Game and Fish, USGS and the National Park Service.',
 },
 UT: {
-  n: 'Utah', ag: 'Utah DWR', agl: 'Utah\'s Division of Wildlife Resources', b: [[36.99, -114.06], [42.01, -109.04]], poly: '@UT', dot: '', hwy: 'UT', ice: 700, gmChip: 'Blue Ribbon', ribName: 'Blue Ribbon', stocked: true,
+  n: 'Utah', ag: 'Utah DWR', agl: 'Utah\'s Division of Wildlife Resources', b: [[36.99, -114.06], [42.01, -109.04]], poly: '@UT', dot: '', hwy: 'UT', ice: p => p[0] > 40 ? 1700 : p[0] > 38 ? 1000 : 500, gmChip: 'Blue Ribbon', ribName: 'Blue Ribbon', stocked: true,
   regions: ['Provo, Weber & Wasatch', 'Cache Valley & Bear Lake', 'Uinta Mountains', 'Uinta Basin & Green River', 'Manti & Castle Country', 'Fishlake & Boulder Mountain', 'Southwest Utah', 'Canyon Country'],
   access: 'On most Utah streams you can\'t walk or stand on a private streambed that is posted or fenced without permission. You may float through and fish while you float, but you can\'t stop or anchor. A short portage around a dangerous obstacle is allowed.',
   shortAccess: 'You need permission to wade a posted or fenced private streambed. Floating through is allowed.',

@@ -199,7 +199,7 @@ function xSpotPopup(s) {
   return `<div class="lp"><b>${esc(s.n)}</b><small>${[s.e ? s.e.toLocaleString() + ' ft' : '', s.ac ? (s.ac >= 10 ? Math.round(s.ac).toLocaleString() : s.ac) + ' acres' : '', s.d ? 'up to ' + s.d + ' ft deep' : ''].filter(Boolean).join(' · ')}</small>
   <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>
   ${s.sy ? `<small>Last stocked: ${esc(s.sy)}</small>` : ''}${s.r ? tribeNote(s.st, s.r) : ''}
-  ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + C.ice)])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
+  ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + iceUp(C, s.ll))])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
   <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div><small>Source: ${esc(C.lakeSrc)}</small></div>`;
 }
 async function loadRamps() {
@@ -1152,7 +1152,7 @@ const stockFor = w => { if (!S.stock || !w.isLake) return []; if (isX(w)) return
 const stockRecent = w => stockFor(w).some(i => Date.now() - Date.parse(i.date + 'T12:00:00') < 45 * 864e5);
 function stockHtml(w) {
   if (isX(w)) { const it = stockFor(w), l = cfg(w).stock(w); if (!l) return '';
-    return it.length ? `<div class="stock"><b>Stocked by ${esc(cfg(w).ag)}: ${esc(it.slice(0, 3).map(i => `${fmtDate(Date.parse(i.date + 'T12:00:00'))} (${i.sp}${i.len ? ', about ' + Math.round(i.len) + ' in.' : ''})`).join('; '))}</b><p class="src">${l}</p></div>` : `<p class="src">${l}</p>`; }
+    return it.length ? `<div class="stock"><b>Stocked by ${esc(cfg(w).ag)}: ${esc(it.slice(0, 3).map(i => `${fmtDate(Date.parse(i.date + 'T12:00:00'))} (${i.sp}${i.len ? ', about ' + Math.round(parseFloat(i.len)) + (String(i.len).endsWith('+') ? '+' : '') + ' in.' : ''})`).join('; '))}</b><p class="src">${l}</p></div>` : `<p class="src">${l}</p>`; }
   const it = stockFor(w); if (!it.length) return '';
   const dates = [...new Set(it.map(i => i.date))].sort().reverse().map(d => fmtDate(Date.parse(d + 'T12:00:00')));
   const link = it.find(i => i.link);
@@ -1435,7 +1435,8 @@ const BANDS = {
   b3: ['ice', 'ice', 'ice', 'ice', 'thaw', 'spring', 'summer', 'summer', 'fall', 'fall', 'freeze', 'ice'],
   b4: ['ice', 'ice', 'ice', 'ice', 'ice', 'thaw', 'summer', 'summer', 'fall', 'freeze', 'ice', 'ice']};
 // farther north, lakes freeze like Colorado lakes some thousands of feet higher (C.ice, in feet)
-const bandOf = w => band(w.el ? w.el + (isX(w) ? (w.iceAdd ?? cfg(w).ice) : 0) : 0);
+const iceUp = (C, p) => typeof C.ice === 'function' ? C.ice(p) : C.ice;
+const bandOf = w => band(w.el ? w.el + (isX(w) ? (w.iceAdd ?? iceUp(cfg(w), w.ll)) : 0) : 0);
 const band = el => !el ? 'b2' : el < 6000 ? 'b0' : el < 7500 ? 'b1' : el < 9000 ? 'b2' : el < 10500 ? 'b3' : 'b4';
 const ICEWIN = {b0: 'rarely safe (low elevation)', b1: 'about late Dec–Feb', b2: 'about Dec–Mar', b3: 'about Dec–Apr', b4: 'about Nov–May, often into June'};
 const SEASONNAME = {ice: 'Ice season', freeze: 'Freeze-up', thaw: 'Ice-off', spring: 'Spring', summer: 'Summer', fall: 'Fall', winter: 'Winter (open)'};

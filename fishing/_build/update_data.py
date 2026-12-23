@@ -4,7 +4,7 @@ Writes, next to the other data files:
   data/wx.json        past 7 days + next 4 days of weather at every water (Open-Meteo), used for the
                       weather strip and the water-temperature estimate
   data/snow.json      snowpack near every water from NRCS SNOTEL (snow water equivalent vs. median)
-  data/stocking.json  CPW's weekly trout stocking report
+  data/stocking.json  CPW's weekly trout stocking report, plus this year's plants in Utah, Idaho and Montana lakes
   data/update_status.json  what worked and what failed on the last run
 Each part is independent: if one source fails, its old file is kept.
 Standard library only.
@@ -16,6 +16,7 @@ DATA = os.path.join(HERE, '..', 'data')
 UA = {'User-Agent': 'Kype fishing map (github.com/isaiahroeber/isaiahroeber.github.io)'}
 TZ = dt.timezone(dt.timedelta(hours=-7))
 today = dt.datetime.now(TZ).date()
+STATES = [x for x in ('wy', 'ut', 'id', 'mt') if os.path.exists(os.path.join(DATA, x, 'waters.json'))]
 status = {'run': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'parts': {}}
 
 
@@ -43,7 +44,7 @@ def km(a, b):
 
 def points():
     pts = {}
-    for d in (DATA, os.path.join(DATA, 'wy')):          # Colorado, then Wyoming
+    for d in [DATA] + [os.path.join(DATA, x) for x in STATES]:          # Colorado, then the others
         if not os.path.exists(os.path.join(d, 'waters.json')): continue
         for w in json.load(open(os.path.join(d, 'waters.json'))):
             g = w['geo']; pts[w['id']] = g[len(g) // 2]
@@ -69,14 +70,14 @@ def weather(pts):
             out[k] = {'el': round(r.get('elevation') or 0), 'tx': d['temperature_2m_max'], 'tn': d['temperature_2m_min'],
                       'pp': d['precipitation_probability_max'], 'pr': d['precipitation_sum'], 'sn': d['snowfall_sum'],
                       'ws': d['wind_speed_10m_max'], 'wg': d['wind_gusts_10m_max'], 'wc': d['weather_code']}
-        time.sleep(1)
+        time.sleep(9)          # Open-Meteo allows 600 places a minute
     save('wx.json', {'updated': status['run'], 'dates': dates, 'w': out})
     return len(out)
 
 
 def snow(pts):
     base = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/'
-    st = json.loads(get(base + 'stations?' + urllib.parse.urlencode({'stationTriplets': '*:CO:SNTL,*:WY:SNTL,*:MT:SNTL,*:ID:SNTL', 'activeOnly': 'true', 'returnForecastPointMetadata': 'false', 'returnReservoirMetadata': 'false', 'returnStationElements': 'false'})))
+    st = json.loads(get(base + 'stations?' + urllib.parse.urlencode({'stationTriplets': '*:CO:SNTL,*:WY:SNTL,*:MT:SNTL,*:ID:SNTL,*:UT:SNTL', 'activeOnly': 'true', 'returnForecastPointMetadata': 'false', 'returnReservoirMetadata': 'false', 'returnStationElements': 'false'})))
     meta = {s['stationTriplet']: s for s in st if s.get('latitude') and s.get('longitude')}
     trip = list(meta)
     vals = {}
@@ -130,13 +131,74 @@ def stocking():
     if not items:
         i = page.find('Body of Water')
         raise RuntimeError(f'no rows found in the CPW stocking table (page {len(page)} chars; near header: ' + re.sub(r'\s+', ' ', page[max(0, i - 200):i + 1500] if i >= 0 else page[:1500]) + ')')
-    save('stocking.json', {'updated': status['run'], 'source': 'https://cpw.state.co.us/fish-stocking-report', 'items': items})
+    old = oldstock()
+    save('stocking.json', {**old, 'updated': status['run'], 'source': 'https://cpw.state.co.us/fish-stocking-report', 'items': items})
     return len(items)
+
+
+def oldstock():
+    try: return json.load(open(os.path.join(DATA, 'stocking.json')))
+    except Exception: return {}
+
+
+def nice(s):
+    s = re.sub(r'\s*-\s*(Triploid|Diploid|Sterile|Unspecified|Fall).*$', '', (s or 'Trout').strip()).lower()
+    m = re.match(r'(\w+) trout\s*-\s*([\w ]+)$', s)
+    if m: s = f'{m.group(2)} {m.group(1)}'
+    s = {'cutthroat': 'cutthroat trout', 'rainbow': 'rainbow trout', 'tiger': 'tiger trout', 'tiger muskellunge': 'tiger muskie', 'tiger muskie (northern x muskie)': 'tiger muskie', 'henrys lake cutthroat': 'Henrys Lake cutthroat', 'rainbow x cutthroat trout': 'cutbow', 'cutbow - cutthroat x rainbow trout': 'cutbow', 'splake': 'splake', 'grayling arctic': 'arctic grayling', 'muskie tiger': 'tiger muskie', 'bass largemouth': 'largemouth bass', 'bass smallmouth': 'smallmouth bass', 'crappie black': 'black crappie', 'sunfish bluegill': 'bluegill', 'perch yellow': 'yellow perch', 'cutbow ctbl*rtwv': 'cutbow'}.get(s, s)
+    return s[:1].upper() + s[1:]
+
+
+def rows_ut():
+    out = []
+    for y in {today.year, (today - dt.timedelta(days=120)).year}:
+        page = get(f'https://dwrapps.utah.gov/fishstocking/FishAjax?y={y}&sort=watername&sortorder=ASC&sortspecific=&whichSpecific=')
+        for t in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S):
+            c = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<td[^>]*>(.*?)</td>', t, re.S)]
+            m = len(c) >= 6 and re.match(r'(\d\d)/(\d\d)/(\d{4})', c[5])
+            if m: out.append((c[0], f'{m.group(3)}-{m.group(1)}-{m.group(2)}', nice(c[2]), c[4]))
+    return out
+
+
+def rows_id():
+    out = []; off = 0; stop = str(today - dt.timedelta(days=400))
+    while off < 12000:
+        r = json.loads(get(f'https://idfg.idaho.gov/ifwis/fishingplanner/api/2.0/stocking/?limit=500&offset={off}'))['rows']; off += 500
+        for x in r:
+            m, d, y = x['stocked'].split('/'); n = re.search(r'\((\d+)-(\d+) inches\)', x['len'] or ''); n1 = re.search(r'\((\d+)\+ inches\)', x['len'] or '')
+            out.append((x['id'], f'{y}-{m}-{d}', nice(x['spp']), str((int(n.group(1)) + int(n.group(2))) / 2) if n else n1.group(1) + '+' if n1 else ''))
+        if len(r) < 500 or out[-1][1] < stop: break
+        time.sleep(.5)
+    return out
+
+
+def rows_mt():
+    out = []
+    for x in json.loads(get('https://myfwp.mt.gov/fishMT/plants/plantsearchgrid', timeout=120))['data']:
+        try: d = dt.datetime.strptime(x['hpDatePlanted'], '%b %d, %Y').date()
+        except Exception: continue
+        out.append((x['fwbLlid'], str(d), nice(x['fslName']), x.get('hpFishSize') or ''))
+    return out
+
+
+def stocked(st, rows):
+    lakes = json.load(open(os.path.join(DATA, st, 'lakes.json'))); by = {}; k = {}
+    for r in rows: k.setdefault(r[0], []).append(r)
+    for l in lakes:
+        if not l.get('sn') or l['sn'] not in k: continue
+        seen = set(); it = []
+        for _, d, sp, ln in sorted(k[l['sn']], key=lambda r: r[1], reverse=True):
+            if (d, sp) in seen: continue
+            seen.add((d, sp)); it.append({'date': d, 'sp': sp, 'len': ln})
+        by[l['id']] = it[:6]
+    if not by: raise RuntimeError(f'no lakes matched out of {len(rows)} rows')
+    o = oldstock(); o.setdefault('by', {})[st.upper()] = by; save('stocking.json', o)
+    return len(by)
 
 
 if __name__ == '__main__':
     pts = points()
-    for name, fn in [('weather', lambda: weather(pts)), ('snow', lambda: snow(pts)), ('stocking', stocking)]:
+    for name, fn in [('weather', lambda: weather(pts)), ('snow', lambda: snow(pts)), ('stocking', stocking)] + [('stocking_' + x, lambda x=x: stocked(x, {'ut': rows_ut, 'id': rows_id, 'mt': rows_mt}[x]())) for x in STATES if x != 'wy']:
         try:
             status['parts'][name] = {'ok': True, 'n': fn()}
         except Exception as e:

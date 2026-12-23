@@ -5,7 +5,7 @@ RA={'Panhandle':'ph','Clearwater':'cw','Salmon River Country':'sa','Boise, Payet
 RX={'little-salmon':'sw','sf-salmon':'sw','big-creek-mf':'sw','salmon-riggins':'cw','sf-boise-upper':'mv','big-lost':'us','big-lost-upper':'us','jarbidge-bruneau':'mv','blackfoot-upper':'se','blackfoot-lower':'se','snake-blackfoot-af':'se','mccoy-creek':'us','anderson-ranch':'mv','little-camas':'mv','trinity-lakes':'mv','bruneau-dunes':'mv'}
 for w in R+L: w.setdefault('area',RX.get(w['id'],RA[w['region']]))
 def spm(s):
-    s=s.lower()
+    s=(s or '').lower()
     for k,v in (('westslope','Westslope cutthroat'),('yellowstone','Yellowstone cutthroat'),('henrys lake','Yellowstone cutthroat'),('bonneville cut','Bonneville cutthroat'),('bear lake cut','Bonneville cutthroat'),('lahontan','Cutthroat trout'),('rainbow x','Cutbow'),('hybrid','Cutbow'),('cutbow','Cutbow'),('cutthroat','Cutthroat trout'),('tiger trout','Tiger trout'),('tiger musk','Tiger muskie'),('splake','Splake'),('steelhead','Steelhead'),('rainbow','Rainbow trout'),('brown trout','Brown trout'),('brook','Brook trout'),('lake trout','Lake trout'),('golden','Golden trout'),('grayling','Arctic grayling'),('kokanee','Kokanee salmon'),('sockeye',''),('chinook','Chinook salmon'),('coho','Coho salmon'),('walleye','Walleye'),('perch','Yellow perch'),('smallmouth','Smallmouth bass'),('largemouth','Largemouth bass'),('bluegill','Bluegill'),('crappie','Black crappie'),('channel cat','Channel catfish'),('sturgeon','White sturgeon'),('burbot','Burbot (ling)')):
         if k in s: return v
     return ''
