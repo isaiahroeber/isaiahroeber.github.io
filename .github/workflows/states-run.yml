@@ -19,7 +19,9 @@ jobs:
       - run: pip install -q shapely pyproj networkx pillow pyogrio numpy; sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
       - name: Run
         run: |
-          mkdir -p "$RUNNER_TEMP/out"
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/lg"
+          (cd "$RUNNER_TEMP/lg"; git init -q -b states-log; git config user.name kype-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+           while sleep 90; do tail -c 60000 "$RUNNER_TEMP/log.txt" > log.txt; git add -A; git commit -q --amend -m log 2>/dev/null || git commit -q -m log; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" states-log; done) >/dev/null 2>&1 &
           OUT="$RUNNER_TEMP/out" bash fishing/_build/st/job.sh 2>&1 | tee "$RUNNER_TEMP/log.txt" || true
           cp "$RUNNER_TEMP/log.txt" "$RUNNER_TEMP/out/log.txt"
       - name: Save results to states-out

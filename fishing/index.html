@@ -112,6 +112,12 @@ a{color:var(--river)}
 #searchWrap svg{position:absolute;left:14px;top:13px;opacity:.6}
 #results{position:absolute;top:52px;left:0;right:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);max-height:55vh;overflow:auto;display:none}
 #results button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-bottom:1px solid var(--line)}
+#fishSheet{position:fixed;z-index:40;left:10px;right:10px;max-width:420px;top:calc(112px + var(--safe-top));max-height:calc(100vh - 150px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:none}
+#fishSheet.open{display:block}
+#fishSheet h3{margin:12px 0 6px;font-size:15px}#fishSheet h3:first-child{margin-top:0}
+#fishSheet select{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;font-size:16px;background:var(--paper);color:inherit}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px}.fbtns button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;font:inherit;font-weight:600;font-size:14px}.fbtns button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ffbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px;margin:6px 0;font-weight:700}.ffbar button{min-height:34px;padding:0 12px;border:0;border-radius:6px;background:var(--ink);color:var(--paper);font:inherit;font-weight:600;font-size:14px}
 #results button small{display:block;color:var(--mute)}
 .fab{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
 .fab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -175,6 +181,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
 @media (min-width:900px){#roadLegend{left:436px;top:calc(108px + var(--safe-top));max-width:calc(100vw - 640px)}}
 
 </style>
+<div id="fishSheet" role="dialog" aria-label="Species and size"></div>
 <div id="layers" role="dialog" aria-label="Map layers">
   <h3>Base map</h3>
   <div id="baseList"></div>
@@ -216,7 +223,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
   #grab{display:none}
   #body{padding-top:calc(118px + var(--safe-top))}
   #top{left:436px}
-  #chips{left:426px}
+  #chips{left:426px}#fishSheet{left:436px;right:auto;width:400px}
   .leaflet-left{left:420px}
 }
 </style>

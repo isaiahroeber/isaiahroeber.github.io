@@ -2,7 +2,7 @@
 Sources: USGS NHD (outlines and stream network), the state records already in the app, GBIF sightings, WGFD lake classes, 3DEP elevation."""
 import os,sys,json,math,time,collections,urllib.request,urllib.parse,zipfile,glob,gc
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np,shapely,pyogrio
+import numpy as np,shapely,pyogrio,faulthandler; faulthandler.dump_traceback_later(420,repeat=True,file=sys.stdout)
 from shapely import STRtree
 H=os.path.dirname(os.path.abspath(__file__)); D=H+'/../../data/'; OUT=os.environ['OUT']+'/all'; os.makedirs(OUT,exist_ok=True); TMP=os.environ.get('RUNNER_TEMP','/tmp')
 UA={'User-Agent':'Kype fishing map (https://isaiahroeber.github.io/fishing/)'}
@@ -37,7 +37,10 @@ for st in STN:
                 for i in range(2,len(f),2): y+=f[i]; z+=f[i+1]; o.append([y/1e4,z/1e4])
                 if len(o)>1: KS.append((o,x['n'],clean(x['s'])))
 print('known lakes',len(KL),'stream lines',len(KS),flush=True)
-KLT=STRtree([shapely.Point(a[1],a[0]) for a,_,_ in KL]); KSG=np.array([shapely.LineString([(q[1],q[0]) for q in c]) for c,_,_ in KS]); KST=STRtree(KSG)
+KLT=STRtree([shapely.Point(a[1],a[0]) for a,_,_ in KL]); KSI=[];_g=[]     # short pieces, so distance checks stay fast
+for _k,(c,_,_) in enumerate(KS):
+    for _i in range(0,max(1,len(c)-1),6): _g.append(shapely.LineString([(q[1],q[0]) for q in c[_i:_i+7]])); KSI.append(_k)
+KSG=np.array(_g); KST=STRtree(KSG)
 norm=lambda n: re.sub(r'\W','',(n or '').lower().replace('creek','cr').replace('fork','fk').replace('north','n').replace('south','s').replace('middle','m').replace('east','e').replace('west','w').replace('river','r'))
 def samename(a,b): return sorted(norm(a))==sorted(norm(b)) and norm(a)!=''
 # ---------------------------------------------------------------- dated sightings (GBIF)
@@ -55,7 +58,7 @@ for fam in('Salmonidae','Centrarchidae','Ictaluridae','Percidae','Esocidae','Lot
                 GB.append((x['decimalLatitude'],x['decimalLongitude'],sp,x['year'],x['datasetKey'],x['key'],u))
             off+=300
             if r['endOfRecords'] or off>99000: break
-print('sightings',len(GB),collections.Counter(g[4] for g in GB).most_common(9),flush=True)
+print('sightings',round(time.process_time()),,len(GB),collections.Counter(g[4] for g in GB).most_common(9),flush=True)
 for k in {g[4] for g in GB}: DSN[k]=js(G+'dataset/'+k)['title']
 print({DSN[k]:v for k,v in collections.Counter(g[4] for g in GB).most_common(14)},flush=True)
 # a spot shared by very many records is a rounded or county point, not a real location
@@ -119,8 +122,9 @@ for st in only:
     # stream pieces with fish on record
     mid=shapely.line_interpolate_point(FG,.5,normalized=True); fishS={}
     q=KST.query(mid,predicate='dwithin',distance=.0012)
-    for i,j in zip(*q):
-        nm=F['gnis_name'][i]; d=mid[i].distance(KSG[j]); same=nm and samename(nm,KS[j][1])
+    print('  near pairs',len(q[0]),round(time.time()-t0),flush=True); dd=shapely.distance(mid[q[0]],KSG[q[1]])
+    for i,j,d in zip(q[0],q[1],dd):
+        j=KSI[j]; nm=F['gnis_name'][i]; same=nm and samename(nm,KS[j][1])
         if same or d<.0004:
             if fwb[i]>=0 and not same: continue
             if nm and not same and d>.00015: continue

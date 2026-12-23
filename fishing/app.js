@@ -97,6 +97,7 @@ const layerGauges = L.layerGroup();
 const layerSpots = L.layerGroup();
 const layerRamps = L.layerGroup();
 const layerStreams = L.layerGroup();
+const layerRest = L.layerGroup();                                  // every other lake: no record, seen, maybe or listed as unsuitable
 const layerClosures = L.layerGroup().addTo(map);
 const OVER = {
   waters: {name: 'Featured rivers & lakes (colored by conditions)', on: true, add: () => layerWaters.addTo(map), rem: () => map.removeLayer(layerWaters)},
@@ -105,6 +106,7 @@ const OVER = {
   gauges: {name: 'All live stream gauges (cfs)', on: true, add: () => { drawGauges(); zoomLayers(); }, rem: () => map.removeLayer(layerGauges)},
   spots: {name: 'More lakes and access points (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerSpots)},
   streams: {name: 'More fishing streams outside Colorado (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerStreams)},
+  rest: {name: 'Every other lake, with or without fish records (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerRest)},
   gold: {name: 'Gold Medal water (Colorado)', on: false, add: () => layerGold.addTo(map), rem: () => map.removeLayer(layerGold)},
   regs: {name: 'Special regulation stretches (Colorado)', on: false, add: () => cpwRegs.add(), rem: () => cpwRegs.remove()},
   hydro: {name: 'All streams & lakes (USGS hydrography)', on: false, add: () => hydro.addTo(map), rem: () => map.removeLayer(hydro)},
@@ -115,6 +117,7 @@ function zoomLayers() {
   const seen = stSeen(), out = seen.filter(k => k !== 'CO');
   if (overState.spots && z >= 9) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
   if (overState.streams && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
+  if (overState.rest && z >= 11) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
   if (overState.public && z >= 8) out.forEach(loadPaa);
   if (overState.gauges && z >= 8) layerGauges.addTo(map); else map.removeLayer(layerGauges);
 }
@@ -127,7 +130,7 @@ const overState = Object.assign(Object.fromEntries(Object.entries(OVER).map(([k,
 function buildLayerMenu() {
   $('#baseList').innerHTML = Object.entries(BASES).map(([k, b]) => `<label><input type="radio" name="base" value="${k}" ${k === baseKey ? 'checked' : ''}> ${esc(b.name)}</label>`).join('');
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
-  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); };
+  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
   $('#overList').onchange = e => { const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); (overState[k] ? OVER[k].add : OVER[k].rem)(); };
   $('#usgsKey').value = usgsKey();
   $('#usgsKey').onchange = e => { LS.set('usgsKey', e.target.value.trim()); toast('Saved. Refreshing flows…'); loadLive(); };
@@ -163,7 +166,12 @@ function prepLake(l) {
   l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
   l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[(isX(l) ? l.state : '') + l.wc] = l.id; return l;
 }
-const addSpot = (s, r, fill, pop) => layerSpots.addLayer(L.circleMarker(s.ll, {radius: r, color: '#0f4c81', weight: 2, fillColor: fill, fillOpacity: 1, bubblingMouseEvents: false}).bindPopup(() => pop(s)));
+const SMALL = [];                                                   // every small lake, stream and dot, so the fish filter can hide the ones that don't match
+const small = (grp, l, fish) => { const o = {grp, l, fish, on: !fishOn() || fishHit(fish())}; SMALL.push(o); if (o.on) grp.addLayer(l); };
+function filterSmall() { for (const o of SMALL) { const on = !fishOn() || fishHit(o.fish()); if (on !== o.on) { o.on = on; on ? o.grp.addLayer(o.l) : o.grp.removeLayer(o.l); } } }
+const spotKind = s => s.t === 'Stream or River' ? 'river' : s.k === 'alpine' || (!s.st && s.e >= 10300) ? 'alpine' : 'lake';
+const addSpot = (s, r, fill, pop) => { const l = L.circleMarker(s.ll, {radius: r, color: '#0f4c81', weight: 2, fillColor: fill, fillOpacity: 1, bubblingMouseEvents: false}).bindPopup(() => pop(s));
+  if (s.t === 'Access') layerSpots.addLayer(l); else small(layerSpots, l, () => smallFish(s.sp || [], s.st || 'CO', spotKind(s))); };
 let spotsCo = null; const spotsX = {}, streamsP = {};
 function loadSpots() {
   return spotsCo || (spotsCo = fetchJSON('data/spots.json').then(a => { S.spots = (S.spots || []).concat(a); a.forEach(s => addSpot(s, 5, s.t === 'Water Body' ? '#a9d8f2' : '#fff', spotPopup)); }, () => { spotsCo = null; }));
@@ -172,12 +180,90 @@ function loadSpotsX(st) {
   return spotsX[st] || (spotsX[st] = fetchJSON(`data/${st.toLowerCase()}/spots.json`).then(a => { a.forEach(s => { s.st = st; s.w = s.w || s.n; }); S.spots = (S.spots || []).concat(a);
     a.forEach(s => { if (s.t !== 'Access' && S.lakeByWc[st + s.wc]) return; addSpot(s, s.t === 'Access' ? 5 : 4.5, s.t === 'Access' ? '#fff' : '#a9d8f2', xSpotPopup); }); }, () => { spotsX[st] = null; }));
 }
+/* ---- every water: data/all/<lat>_<lng>.json, one file per square degree (built by _build/st/allwater.py)
+   lake: [lat, lng, acres, name, ft, status, seen, hints, connected]; status 0 no record, 1 seen, 2 listed as unsuitable
+   hint: [1 downstream | 0 upstream, water, species, miles, waterfall mapped, feet this lake sits above it]
+   stream by GNIS id: [name, status (9 on record), species or seen, hint] */
+let restIx = null; const restP = {}, restT = {};
+const restIndex = () => restIx || (restIx = fetchJSON('data/all/index.json').then(x => { x.has = new Set(x.tiles); S.rix = x; return x; }, () => { restIx = null; return null; }));
+const restTile = async k => { const ix = await restIndex(); if (!ix || !ix.has.has(k)) return null; return restP[k] || (restP[k] = fetchJSON(`data/all/${k}.json`, {timeout: 40000}).then(t => { restT[k] = t; return t; }, () => { restP[k] = null; return null; })); };
+const grade = h => h[5] == null || !h[3] ? null : h[5] / (h[3] * 5280);
+const canClimb = h => h[0] === 1 && !h[4] && grade(h) != null && grade(h) < .08;
+const maybeFish = hs => (hs || []).some(h => h[2].length && (h[0] === 0 || canClimb(h)));
+const RLOOK = {seen: {color: '#0f4c81', weight: 1.5, fillColor: '#a9d8f2', fillOpacity: .9}, maybe: {color: '#2b7bbb', weight: 2, fillColor: '#fff', fillOpacity: .95}, none: {color: '#7d8791', weight: 1.5, fillColor: '#fff', fillOpacity: .85}, no: {color: '#4b535c', weight: 1.5, fillColor: '#7d8791', fillOpacity: .95}};
+const restKind = a => a[5] === 1 ? 'seen' : a[5] === 2 ? 'no' : maybeFish(a[7]) ? 'maybe' : 'none';
+const spN = i => S.rix.sp[i];
+async function loadRest() {
+  const b = map.getBounds();
+  for (let i = Math.floor(b.getSouth()); i <= Math.floor(b.getNorth()); i++) for (let j = Math.floor(b.getWest()); j <= Math.floor(b.getEast()); j++) {
+    const k = i + '_' + j; if (restT[k]) continue;
+    const t = await restTile(k); if (!t || t.drawn) continue; t.drawn = 1;
+    for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 130]});
+      small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : []); }
+  }
+}
+const agName = st => st === 'CO' ? 'Colorado Parks and Wildlife' : SC[st].agl;
+const spList = ix => { const a = ix.map(i => spN(i).replace(/^(?!Arctic|Snake|Westslope|Yellowstone|Colorado|Bear|Bonneville)./, c => c.toLowerCase())); return a.length > 4 ? a.slice(0, 4).join(', ') + ' and more' : a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; };
+const miTxt = m => m < .15 ? 'a few hundred feet' : m + ' mi';
+const seenHtml = x => `<div style="margin-top:6px">${x[0].map(([i, y]) => `<b style="display:inline">${esc(spN(i))}</b> (${y})`).join(', ')}</div><small>Someone recorded ${x[0].length > 1 ? 'these' : 'it'} here in the year${x[0].length > 1 ? 's' : ''} shown${x[0].every(([, y]) => y < 2000) ? '. That\'s old, so they may be gone' : ''}. <a href="https://www.gbif.org/occurrence/${x[2]}" target="_blank" rel="noopener">See the record</a> (${esc(S.rix.src[x[1]])}, through GBIF)</small>`;
+function hintHtml(h, what) {
+  const nm = h[1].startsWith('a ') ? h[1] : esc(h[1]), has = h[2].length ? `, which has ${esc(spList(h[2]))}` : ', which has fish on record';
+  if (h[0] === 0) return `<li>Water flows in from <b style="display:inline">${nm}</b>${h[3] ? `, ${miTxt(h[3])} upstream` : ''}${has}. Fish often wash down.</li>`;
+  const g = grade(h), up = h[5] > 0 ? `The stream climbs ${h[5].toLocaleString()} ft to get here, ` : '';
+  return `<li>${what === 'stream' ? 'It runs into' : 'Its outlet reaches'} <b style="display:inline">${nm}</b>${h[3] ? ` in ${miTxt(h[3])}` : ''}${has}. ${h[4] ? 'A waterfall is mapped between them, so fish probably can\'t swim up.' : what === 'stream' ? 'Fish may move up from there unless something blocks them.' : g == null ? 'We can\'t tell if fish can swim up.' : g < .08 ? 'The climb is gentle enough that fish may swim up.' : up + 'which is probably too steep for fish.'}</li>`;
+}
+function nearestFish(p, max = 8) {
+  let b = null, bd = max; const L1 = 0.09;
+  for (const s of S.spots || []) if (s.t !== 'Access' && s.sp && s.sp.length && Math.abs(s.ll[0] - p[0]) < L1) { const d = km(p, s.ll); if (d < bd) { bd = d; b = [s.n || s.w, s.sp]; } }
+  for (const w of S.lakes) { const d = km(p, w.mid); if (d < bd) { bd = d; b = [w.name, w.sp || []]; } }
+  return b && [b[0], b[1].slice(0, 4).map(n => n.replace(/ \((rare|release)\)/g, '')), bd * .6214];
+}
+const nearLine = p => { const n = nearestFish(p); return n ? `<li>Closest lake with fish on record: <b style="display:inline">${esc(n[0])}</b>, ${n[2] < .1 ? 'right next to it' : n[2].toFixed(1) + ' mi away'} (${esc(n[1].join(', ').toLowerCase())}).</li>` : ''; };
+const noRec = st => st === 'CO' ? 'Colorado Parks and Wildlife\'s Fishing Atlas doesn\'t list it. That doesn\'t prove it\'s empty.' : `${agName(st)}'s public fish lists don't include it. That doesn't prove it's empty.`;
+function restHead(k, st) { return {seen: 'Fish have been seen here', maybe: 'No fish record, but there may be some', none: 'No fish records', no: `${st === 'WY' ? 'Wyoming Game and Fish' : agName(st)} lists this as unsuitable for fish`}[k]; }
+function restPopup(a) {
+  const p = [a[0], a[1]], st = stAt(p), k = restKind(a), lis = (a[5] === 0 ? (a[7] || []).map(h => hintHtml(h)).join('') + (a[8] ? '' : '<li>USGS maps no stream in or out, so any fish would have been stocked.</li>') : '') + (k === 'seen' || k === 'no' ? '' : nearLine(p));
+  return `<div class="lp"><b>${esc(a[3] || 'Unnamed lake')}</b><small>${[a[4] ? a[4].toLocaleString() + ' ft' : '', (a[2] >= 10 ? Math.round(a[2]).toLocaleString() : a[2]) + ' acres'].filter(Boolean).join(' · ')}</small>
+  <div class="rhead" style="margin-top:6px"><i style="background:${k === 'seen' ? '#5fb0e0' : k === 'maybe' ? '#2b7bbb' : '#7d8791'}"></i>${restHead(k, st)}</div>
+  ${k === 'seen' ? seenHtml(a[6]) : k === 'no' ? '<small>That usually means it\'s too shallow or freezes out in winter.</small>' : `<small>${noRec(st)}</small>`}
+  ${lis ? `<ul class="tight" style="margin:6px 0">${lis}</ul>` : ''}${k !== 'seen' && k !== 'no' && a[2] < 4 && a[4] > 9000 ? '<small>Small, high lakes can freeze out in winter.</small>' : ''}
+  <div class="links">${navLinks(p)}</div><small>Lakes and stream connections: USGS.</small></div>`;
+}
+// what water is under a tap: the nearest mapped stream or small lake
+const NHDQ = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/';
+async function waterAt(ll) {
+  const c = map.latLngToContainerPoint(ll), a = map.containerPointToLatLng(c.add([-14, 14])), b = map.containerPointToLatLng(c.add([14, -14]));
+  const q = (l, f, w) => fetchJSON(`${NHDQ}${l}/query?geometry=${a.lng},${a.lat},${b.lng},${b.lat}&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${f}&where=${encodeURIComponent(w)}&returnGeometry=true&geometryPrecision=5&f=json`, {timeout: 9000}).then(d => d.features || []);
+  const [ls, ws] = await Promise.all([q(6, 'gnis_id,gnis_name,ftype', 'ftype IN (460,558)').catch(() => null), q(12, 'gnis_name,areasqkm,ftype', 'ftype IN (390,436)').catch(() => [])]);
+  const p = [ll.lat, ll.lng], lk = ws.find(f => f.geometry && inPoly(p, f.geometry.rings.map(r => r.map(x => [x[1], x[0]])))); if (lk) return {lake: lk.attributes, d: 0, p};
+  if (!ls) return null; let best = null;
+  for (const f of ls) for (const l of (f.geometry || {}).paths || []) { const d = lineDist(p, l.map(x => [x[1], x[0]])); const dd = typeof d === 'number' ? d : d && d.d; if (dd != null && (!best || dd < best.d)) best = {s: f.attributes, d: dd, p}; }
+  return best;
+}
+async function waterHtml(w) {
+  if (!w) return ''; const p = w.p, st = stAt(p), k = Math.floor(p[0]) + '_' + Math.floor(p[1]), t = await restTile(k);
+  if (!S.rix) return '';
+  loadSpots(); const box = (c, h, x) => `<div class="rhead"><i style="background:${c}"></i>${h}</div>${x}<div class="rsep"></div>`;
+  if (w.lake) {
+    let a = null, bd = .4; for (const x of t ? t.l : []) if (Math.abs(x[0] - p[0]) < .02) { const d = km(p, x), ac = w.lake.areasqkm * 247.1; if (d < Math.max(bd, Math.sqrt(w.lake.areasqkm) * 1.5) && Math.abs(x[2] - ac) < Math.max(.3, ac * .05)) { bd = d; a = x; } }
+    if (a) return restPopup(a).replace(/<div class="links">[\s\S]*$/, '') + '</div><div class="rsep"></div>';
+    const s = (S.spots || []).find(x => x.t !== 'Access' && km(p, x.ll) < Math.max(.15, Math.sqrt(w.lake.areasqkm)) && x.sp && x.sp.length);
+    if (s) return box('#5fb0e0', 'Fish on record: ' + esc(s.n || s.w), `<small>${esc(s.sp.join(', '))}</small>`);
+    return box('#7d8791', `${esc(w.lake.gnis_name || 'Small unnamed pond')}: no fish records`, `<small>${noRec(st)}</small><ul class="tight">${nearLine(p)}</ul>`);
+  }
+  const g = w.s.gnis_id, r = g && t && t.s[g], nm = w.s.gnis_name;
+  if (!nm) return box('#7d8791', 'Unnamed stream: no fish records', `<small>Nobody publishes fish lists for unnamed streams. If it runs all year and connects to a stream with fish, small trout may use it.</small><ul class="tight">${nearLine(p)}</ul>`);
+  if (r && r[1] === 9) return box('#5fb0e0', esc(nm) + ': fish on record', `<small>${esc(r[2].map(spN).join(', '))}</small>`);
+  if (r && r[1] === 1) return box('#5fb0e0', esc(nm) + ': fish have been seen here', seenHtml(r[2]));
+  return box(r && r[3] ? '#2b7bbb' : '#7d8791', `${esc(nm)}: ${r && r[3] && r[3][2].length && !r[3][4] ? 'no fish record, but there may be some' : 'no fish records'}`, `<small>${st === 'CO' ? 'Colorado doesn\'t publish a fish list for every stream, so a blank here says very little.' : noRec(st)}</small><ul class="tight">${r && r[3] ? hintHtml(r[3], 'stream') : ''}${nearLine(p)}</ul>`);
+}
 const RIBW = {blue: ['#16407a', 4], red: ['#1f5f9e', 3.2], yellow: ['#3b82b8', 2.6], green: ['#6fa9d2', 1.9], orange: ['#7a8f4a', 2.2]};
+const streamLook = c => { const [k, w] = RIBW[c] || ['#8aa4b8', 1.6]; return isSat() ? {color: '#bfe3ff', weight: .8, opacity: .45} : {color: k, weight: w, opacity: .8}; };
 function loadStreams(st) {
   return streamsP[st] || (streamsP[st] = fetchJSON(`data/${st.toLowerCase()}/streams.json`).then(a => { for (const x of a) {
     const ls = x.g.map(f => { let y = f[0], z = f[1]; const o = [[y / 1e4, z / 1e4]]; for (let i = 2; i < f.length; i += 2) { y += f[i]; z += f[i + 1]; o.push([y / 1e4, z / 1e4]); } return o; });
-    const [c, w] = RIBW[x.c] || ['#8aa4b8', 1.6];
-    x.st = st; layerStreams.addLayer(L.polyline(ls, {color: c, weight: w, opacity: .8, smoothFactor: 1.5, bubblingMouseEvents: false}).on('click', e => { L.DomEvent.stopPropagation(e); streamPopup(x, e.latlng); }));
+    x.st = st; const l = L.polyline(ls, {...streamLook(x.c), smoothFactor: 1.5, bubblingMouseEvents: false}).on('click', e => { L.DomEvent.stopPropagation(e); streamPopup(x, e.latlng); }); l.kc = x.c;
+    small(layerStreams, l, () => smallFish(x.s, st, x.c === 'orange' ? 'warm' : 'small'));
   } for (const w of S.waters) redrawTop(w); }, () => { streamsP[st] = null; }));
 }
 // keep the featured rivers above the all-streams layer
@@ -413,12 +499,14 @@ function hatchList(w) {
 const lineOf = w => w.geo;
 // each water gets its own layer group so selecting one only redraws that one, not the whole map
 const waterGroups = {};
+// on satellite views the lines get out of the way so the real water shows
+const isSat = () => baseKey === 'sat' || baseKey === 'imgtopo';
 function waterGroup(w) {
-  const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id;
+  const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id, sat = isSat();
   if (w.isLake) {
     const open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
     if (w.poly) {
-      const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sel ? 4 : w.gm ? 3 : 2, opacity: .95, fillColor: col, fillOpacity: sel ? .38 : .22, bubblingMouseEvents: false});
+      const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sat ? 1 : sel ? 4 : w.gm ? 3 : 2, opacity: sat ? .7 : .95, fillColor: col, fillOpacity: sat ? 0.001 : sel ? .38 : .22, bubblingMouseEvents: false});
       pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); g.addLayer(pg);
     }
     if (map.getZoom() < 8 && !sel) {
@@ -430,10 +518,11 @@ function waterGroup(w) {
     return g;
   }
   const line = lineOf(w), sf = 1.6;
-  if (w.gm || w.rib === 'blue') g.addLayer(L.polyline(line, {color: w.gm ? '#c9971c' : '#2b6cb0', weight: sel ? 13 : 10, opacity: w.gm ? .55 : .38, interactive: false, smoothFactor: sf}));
+  if (!sat && (w.gm || w.rib === 'blue')) g.addLayer(L.polyline(line, {color: w.gm ? '#c9971c' : '#2b6cb0', weight: sel ? 13 : 10, opacity: w.gm ? .55 : .38, interactive: false, smoothFactor: sf}));
   // whole reach (unknown / private) dashed, public stretches solid
-  g.addLayer(L.polyline(line, {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false, smoothFactor: sf}));
-  for (const p of w.pub) g.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
+  if (sat) g.addLayer(L.polyline(line, {color: col, weight: 1, opacity: sel ? .9 : .55, interactive: false, smoothFactor: sf}));
+  else g.addLayer(L.polyline(line, {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false, smoothFactor: sf}));
+  if (!sat) for (const p of w.pub) g.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
   const hit = L.polyline(line, {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false, smoothFactor: 3});
   hit.on('click', e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); });
   hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : w.gauge ? 'no data' : w.c.label}`, {sticky: true});
@@ -995,8 +1084,8 @@ async function tapCheck(ll) {
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
   const p = [ll.lat, ll.lng];
   const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 130]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
-  const [road, land] = await Promise.all([roadAt(p).catch(() => null), landAt(p)]);
-  if (map.hasLayer(pop)) pop.setContent(tapHtml(p, road, land));
+  let wh = '', rl = null; const put = () => { if (map.hasLayer(pop) && (wh || rl)) pop.setContent(`${wh}${rl || '<small>Checking the road and the land here…</small>'}`); };
+  await Promise.all([waterAt(ll).then(waterHtml).then(h => { wh = h ? `<div class="lp">${h}</div>` : ''; put(); }).catch(() => {}), Promise.all([roadAt(p).catch(() => null), landAt(p)]).then(([road, land]) => { rl = tapHtml(p, road, land); put(); })]);
 }
 
 /* ------------------------------------------------------------------ filters, list */
@@ -1013,14 +1102,58 @@ function setState(st, fit = true) {
 }
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
+/* ---- fish filter: a group, one species and a size, on top of whatever other filter is on */
+const FGROUP = {trout: ['Trout, salmon & char', 'brown rainbow cutthroat snake cutbow brook tiger splake laker char kokanee golden bull steelhead chinook coho grayling trout'], bass: ['Bass & panfish', 'largemouth smallmouth rockbass whitebass wiper striper bluegill greensunfish pumpkinseed redear crappie'], cat: ['Catfish', 'channelcat bluecat bullhead stonecat'], pike: ['Walleye, perch & pike', 'walleye saugeye sauger perch pike tigermuskie']};
+const FSET = Object.fromEntries(Object.entries(FGROUP).map(([k, v]) => [k, new Set(v[1].split(' '))]));
+// common names on agency lists -> species keys
+const FNAME = [[/steelhead/, 'steelhead'], [/snake river cutt/, 'snake'], [/cutthroat/, 'cutthroat'], [/cutbow/, 'cutbow'], [/redband|rainbow/, 'rainbow'], [/brown trout/, 'brown'], [/brook trout/, 'brook'], [/tiger trout/, 'tiger'], [/splake/, 'splake'], [/lake trout/, 'laker'], [/arctic char/, 'char'], [/golden trout/, 'golden'], [/kokanee/, 'kokanee'], [/chinook/, 'chinook'], [/coho/, 'coho'], [/bull trout/, 'bull'], [/grayling/, 'grayling'], [/lake whitefish/, 'lakewhite'], [/whitefish/, 'whitefish'], [/tiger musk/, 'tigermuskie'], [/pike$|northern pike/, 'pike'], [/walleye/, 'walleye'], [/saugeye/, 'saugeye'], [/sauger/, 'sauger'], [/perch/, 'perch'], [/smallmouth/, 'smallmouth'], [/largemouth/, 'largemouth'], [/green sunfish/, 'greensunfish'], [/pumpkin/, 'pumpkinseed'], [/redear/, 'redear'], [/bluegill/, 'bluegill'], [/crappie/, 'crappie'], [/channel cat/, 'channelcat'], [/blue cat/, 'bluecat'], [/bullhead/, 'bullhead'], [/carp/, 'carp'], [/wiper/, 'wiper'], [/white bass/, 'whitebass'], [/striped bass/, 'striper'], [/drum/, 'drum'], [/burbot|ling/, 'burbot'], [/white sturgeon/, 'whitesturgeon'], [/sturgeon/, 'sturgeon'], [/stonecat/, 'stonecat'], [/rock bass/, 'rockbass'], [/goldeye/, 'goldeye'], [/paddlefish/, 'paddlefish'], [/^trout/, 'trout']];
+const fkMemo = {}, fkey = n => fkMemo[n] ?? (fkMemo[n] = (FNAME.find(([r]) => r.test(n.toLowerCase())) || [0, ''])[1]);
+const bigOf = (book, k, kind) => { const z = book && book.sp[k] && book.sp[k].sz; const v = z && (z[kind] || z.lake || z.river); return v ? v[2] : 0; };
+const smallFish = (names, st, kind) => { const book = fishBook({state: st === 'CO' ? undefined : st}); return names.map(n => { const k = fkey(n); return {k, n: n.replace(/ \((rare|release)\)/g, ''), big: bigOf(book, k, kind)}; }); };
+function fishOf(w) {
+  if (w._fo) return w._fo;
+  const F = fishBook(w), d = F && F.w && F.w[w.id];
+  const o = d ? d.f.map(([k, m, sub]) => ({k, n: sub || (F.sp[k] || {}).n || k, big: bigOf(F, k, d.k)})) : smallFish((w.isLake ? w.sp : w.species) || [], stOf(w), w.isLake ? w.kind === 'alpine' ? 'alpine' : 'lake' : 'river');
+  if (F) w._fo = o; return o;
+}
+S.ff = {g: '', sp: '', min: 0};
+const fishOn = () => !!(S.ff.g || S.ff.sp || S.ff.min);
+const fishMatch = x => { const f = S.ff; if (!x.k) return false; if (f.g && !FSET[f.g].has(x.k)) return false;
+  if (f.sp) { const [k, n] = f.sp.split('|'); if (n ? x.n !== n : !(x.k === k || (k === 'cutthroat' && x.k === 'snake'))) return false; } return !f.min || x.big >= f.min; };
+const fishHit = l => l.some(fishMatch);
+const fishText = () => { const f = S.ff; return [f.sp ? spLabel(f.sp) : f.g ? FGROUP[f.g][0] : 'Any fish', f.min ? f.min + ' in or bigger' : ''].filter(Boolean).join(', '); };
+const SUBS = ['Westslope cutthroat', 'Yellowstone cutthroat', 'Snake River cutthroat', 'Colorado River cutthroat', 'Bear River cutthroat', 'Bonneville cutthroat'];
+const spLabel = v => { const [k, n] = v.split('|'); return n || (k === 'cutthroat' ? 'Cutthroat trout' : allSp()[k] || k); };
+function allSp() { const o = {}; for (const F of [S.fish, ...Object.values(S.fishBy)]) for (const [k, v] of Object.entries(F && F.sp || {})) if (v.n && !o[k]) o[k] = v.n; return o; }
+function setFish(f) { Object.assign(S.ff, f); S.showN = 80; S.sel = null; buildChips(); filterSmall(); drawWaters(); renderPanel(); drawFishSheet(); }
+function drawFishSheet() {
+  const el = $('#fishSheet'); if (!el.classList.contains('open')) return;
+  const names = allSp(), used = new Set(S.all.flatMap(w => fishOf(w).map(x => x.k))), f = S.ff, ks = Object.keys(names).filter(k => used.has(k) && k !== 'snake').sort((a, b) => names[a].localeCompare(names[b]));
+  const opt = k => `<option value="${k}" ${f.sp === k ? 'selected' : ''}>${esc(k === 'cutthroat' ? 'Cutthroat trout (any kind)' : names[k])}</option>` + (k === 'cutthroat' ? SUBS.map(n => { const v = (n[0] === 'S' ? 'snake' : 'cutthroat') + '|' + n; return `<option value="${v}" ${f.sp === v ? 'selected' : ''}>\u00a0\u00a0${n}</option>`; }).join('') : '');
+  const grp = Object.entries(FGROUP).map(([g, [l]]) => [l, ks.filter(k => FSET[g].has(k))]), rest = ks.filter(k => !Object.values(FSET).some(x => x.has(k)));
+  el.innerHTML = `<h3>Kind of fish</h3><div class="fbtns">${[['', 'Any'], ...Object.entries(FGROUP).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button data-fg="${k}" aria-pressed="${f.g === k && !(f.sp && !k)}">${esc(l)}</button>`).join('')}</div>
+  <h3>Species</h3><select id="fSp" aria-label="Species"><option value="">Any species</option>${[...grp, ['Other fish', rest]].map(([l, a]) => `<optgroup label="${esc(l)}">${a.map(opt).join('')}</optgroup>`).join('')}</select>
+  <h3>Can grow to at least</h3><div class="fbtns">${[0, 12, 16, 18, 20, 24, 30, 40].map(n => `<button data-fm="${n}" aria-pressed="${f.min === n}">${n ? n + ' in' : 'Any size'}</button>`).join('')}</div>
+  <p class="note">Size is what counts as a big one in that type of water. It's a guide, not a survey of each lake or river.</p>
+  <div class="row"><button class="btn primary" id="fShow">${filtered().length ? `Show ${filtered().length.toLocaleString()} waters` : "No matches"}</button>${fishOn() ? '<button class="btn" id="fClear">Clear</button>' : ''}</div>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fg != null) setFish({g: b.dataset.fg, sp: ''}); else if (b.dataset.fm) setFish({min: +b.dataset.fm}); else if (b.id === 'fClear') setFish({g: '', sp: '', min: 0}); else if (b.id === 'fShow') { closeFish(); setPanel('mid'); } };
+  $('#fSp').onchange = e => setFish({sp: e.target.value, g: ''});
+}
+const closeFish = () => $('#fishSheet').classList.remove('open');
+map.on('click', closeFish);
 function filtered() {
   const f = S.filter;
-  return S.all.filter(w => S.st === 'all' || S.st === stOf(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
+  return S.all.filter(w => !fishOn() || fishHit(fishOf(w))).filter(w => S.st === 'all' || S.st === stOf(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
     || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'stock' && stockRecent(w)) || (f === 'alpine' && w.isLake && w.kind === 'alpine') || (f.startsWith('r:') && w.region === f.slice(2)));
 }
 function buildChips() {
-  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : S.st === k ? v.n : k}</button>`).join('')}</div>` + chipsNow().map(([k, l]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
-  $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) return setState(g.dataset.st); const b = e.target.closest('.chip'); if (!b) return; S.showN = 80; S.filter = b.dataset.k; buildChips(); drawWaters(); S.sel = null; renderPanel(); setPanel('mid'); };
+  const sx = $('#chips').scrollLeft;
+  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : S.st === k ? v.n : k}</button>`).join('')}</div>` + `<button class="chip" id="fishChip" aria-pressed="${!!(S.ff.sp || S.ff.min)}">${S.ff.sp || S.ff.min ? esc(fishText()) : 'Species & size'}</button>` + chipsNow().flatMap(([k, l], i) => i ? [[k, l]] : [[k, l], ...Object.entries(FGROUP).map(([g, v]) => ['g:' + g, v[0]])]).map(([k, l]) => k.startsWith('g:') ? `<button class="chip" data-g="${k.slice(2)}" aria-pressed="${S.ff.g === k.slice(2)}">${esc(l)}</button>` : `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
+  $('#chips').scrollLeft = sx;
+  $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) return setState(g.dataset.st); const b = e.target.closest('.chip'); if (!b) return;
+    if (b.id === 'fishChip') { $('#layers').classList.remove('open'); $('#fishSheet').classList.toggle('open'); return drawFishSheet(); }
+    if (b.dataset.g) { closeFish(); setFish({g: S.ff.g === b.dataset.g ? '' : b.dataset.g, sp: ''}); return setPanel('mid'); }
+    if (b.dataset.k === 'all' && fishOn()) { Object.assign(S.ff, {g: '', sp: '', min: 0}); filterSmall(); } closeFish(); S.showN = 80; S.filter = b.dataset.k; buildChips(); drawWaters(); S.sel = null; renderPanel(); setPanel('mid'); };
 }
 function sorted(list) {
   const by = {best: (a, b) => b.score - a.score, near: (a, b) => (a.dist ?? 1e9) - (b.dist ?? 1e9), rating: (a, b) => b.rating - a.rating || b.score - a.score, name: (a, b) => a.name.localeCompare(b.name)}[S.sort];
@@ -1032,6 +1165,7 @@ function renderList() {
   const label = (chipsNow().find(c => c[0] === S.filter) || [])[1];
   return `<div class="listHead"><h2>${esc(label === 'All waters' ? S.st === 'all' ? 'All rivers & lakes' : STATES[S.st].n + ' rivers & lakes' : label)}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
   <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span></div>
   ${shown.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
@@ -1629,6 +1763,7 @@ function renderPanel(keepScroll) {
 }
 function bindPanel() {
   const body = $('#body');
+  const ffc = $('#ffClear'); if (ffc) ffc.onclick = () => setFish({g: '', sp: '', min: 0});
   const sel = $('#sortSel'); if (sel) sel.onchange = e => { S.sort = e.target.value; if (S.sort === 'near' && !S.me) locate(); renderPanel(); };
   body.querySelectorAll('.wrow').forEach(b => b.onclick = () => openWater(b.dataset.id));
   const more = $('#moreBtn'); if (more) more.onclick = () => { S.showN = (S.showN || 80) + 80; renderPanel(true); };
@@ -1653,20 +1788,35 @@ function bindPanelInner() {
 })();
 
 /* ------------------------------------------------------------------ search */
+// "20 inch browns", "golden trout", "bass 18 in"
+const SLANG = {brookies: 'brook', browns: 'brown', bows: 'rainbow', rainbows: 'rainbow', cutts: 'cutthroat', cutties: 'cutthroat', cutthroats: 'cutthroat', lakers: 'laker', mackinaw: 'laker', macks: 'laker', goldens: 'golden', smallies: 'smallmouth', largies: 'largemouth', muskie: 'tigermuskie', musky: 'tigermuskie', ling: 'burbot', kings: 'chinook', 'king salmon': 'chinook', 'silver salmon': 'coho', 'brown trout': 'brown', 'rainbow trout': 'rainbow', whitefish: 'whitefish', crappies: 'crappie', perch: 'perch', pike: 'pike', walleyes: 'walleye', catfish: 'g:cat', cats: 'g:cat', bass: 'g:bass', panfish: 'g:bass', trout: 'g:trout', salmon: 'g:trout', char: 'g:trout'};
+function parseFish(q) {
+  const m = q.match(/\b(\d{1,2})\s*(\+|"|”|in\b|inch(es)?\b|inchers?\b)/) || (q.match(/^(\d{2})\s+\D|\D\s(\d{2})$/)), min = m ? +(m[1] || m[2]) : 0;
+  const r = q.replace(/\d+\s*(\+|"|”|in\b|inch(es)?\b|inchers?\b)?/g, ' ').replace(/\b(with|over|big|bigger|than|and|up|or|fish|waters?|for|a|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  let f = null; const names = allSp();
+  if (!r) f = m && /[a-z"”+]/.test(q) ? {} : null;
+  else if (SLANG[r]) f = SLANG[r].startsWith('g:') ? {g: SLANG[r].slice(2)} : {sp: SLANG[r]};
+  else { const sub = SUBS.find(n => n.toLowerCase().startsWith(r) && r.length > 5); const k = Object.keys(names).find(k => { const n = names[k].toLowerCase(); return n === r || n + 's' === r || (r.length > 3 && n.startsWith(r)); }) ;
+    if (sub && !(k && names[k].toLowerCase() === r)) f = {sp: (sub[0] === 'S' ? 'snake' : 'cutthroat') + '|' + sub}; else if (k) f = {sp: k}; }
+  if (!f) return null;
+  const old = S.ff; S.ff = {g: '', sp: '', min, ...f}; const o = {f: S.ff, t: fishText(), n: filtered().length}; S.ff = old; return o.n ? o : null;
+}
 function searchIdx(q) {
   q = q.toLowerCase().trim(); if (q.length < 2) return [];
-  const out = [];
+  const out = [], pf = parseFish(q); if (pf) out.push({k: 'f', f: pf.f, t: pf.t, s: pf.n + ' waters. Tap to filter the map'});
   for (const w of S.all) if ((w.name + ' ' + w.river.join(' ') + ' ' + w.region + (w.isLake ? ' lake reservoir ' + (w.sp || []).join(' ') : '')).toLowerCase().includes(q)) out.push({k: 'w', id: w.id, t: w.name, s: (w.isLake ? (w.kind === 'alpine' ? 'Alpine lake · ' : 'Lake · ') : '') + w.region});
   for (const [id, v] of Object.entries(S.usgsSites)) if (v[0].toLowerCase().includes(q)) out.push({k: 'g', id, t: v[0], s: 'USGS gauge', ll: [v[1], v[2]]});
   for (const s of S.spots || []) if (((s.p || '') + ' ' + (s.w || '')).toLowerCase().includes(q)) out.push({k: 's', t: s.p || s.n, s: s.st ? (s.t === 'Access' ? (s.w || '') + ` · ${SC[s.st].n} access` : `${SC[s.st].n} lake`) : (s.w || '') + ' · CPW access', ll: s.ll});
+  if (S.restNames && !pf) for (const x of S.restNames) if (x[0].toLowerCase().includes(q)) { out.push({k: 's', t: x[0], s: STATES[stAt([x[1], x[2]])].n + ' lake, ' + ['no fish records', 'fish seen here', 'listed as unsuitable'][x[3]], ll: [x[1], x[2]]}); if (out.length > 60) break; }
   return out.slice(0, 25);
 }
 $('#search').addEventListener('input', async e => {
-  loadSpots(); LIVE_ST.forEach(loadSpotsX);
+  loadSpots(); LIVE_ST.forEach(loadSpotsX); if (!S.restNames && !loadRest.nm) { loadRest.nm = 1; fetchJSON('data/all/names.json').then(x => { S.restNames = x; }).catch(() => { loadRest.nm = 0; }); }
   const r = searchIdx(e.target.value), box = $('#results');
   box.innerHTML = r.map((x, i) => `<button data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
   box.style.display = r.length ? 'block' : 'none';
   box.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const x = r[+b.dataset.i]; box.style.display = 'none'; $('#search').value = '';
+    if (x.k === 'f') { history.replaceState(null, '', location.pathname); setFish(x.f); return setPanel('mid'); }
     if (x.k === 'w') openWater(x.id); else { map.setView(x.ll, 14); if (innerWidth < 900) setPanel('min'); } };
 });
 $('#search').addEventListener('blur', () => setTimeout(() => $('#results').style.display = 'none', 200));
