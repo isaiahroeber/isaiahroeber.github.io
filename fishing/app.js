@@ -203,7 +203,8 @@ async function loadRest() {
   }
 }
 const agName = st => st === 'CO' ? 'Colorado Parks and Wildlife' : SC[st].agl;
-const spList = ix => { const a = ix.map(i => spN(i).replace(/^(?!Arctic|Snake|Westslope|Yellowstone|Colorado|Bear|Bonneville)./, c => c.toLowerCase())); return a.length > 4 ? a.slice(0, 4).join(', ') + ' and more' : a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; };
+const lcFish = n => n.replace(/^(?!Arctic|Snake|Yellowstone|Colorado|Bear|Bonneville)./, c => c.toLowerCase());
+const spList = ix => { const a = ix.map(i => lcFish(spN(i))); return a.length > 4 ? a.slice(0, 4).join(', ') + ' and more' : a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || ''; };
 const miTxt = m => m < .15 ? 'a few hundred feet' : m + ' mi';
 const seenHtml = x => `<div style="margin-top:6px">${x[0].map(([i, y]) => `<b style="display:inline">${esc(spN(i))}</b> (${y})`).join(', ')}</div><small>Someone recorded ${x[0].length > 1 ? 'these' : 'it'} here in the year${x[0].length > 1 ? 's' : ''} shown${x[0].every(([, y]) => y < 2000) ? '. That\'s old, so they may be gone' : ''}. <a href="https://www.gbif.org/occurrence/${x[2]}" target="_blank" rel="noopener">See the record</a> (${esc(S.rix.src[x[1]])}, through GBIF)</small>`;
 function hintHtml(h, what) {
@@ -218,7 +219,7 @@ function nearestFish(p, max = 8) {
   for (const w of S.lakes) { const d = km(p, w.mid); if (d < bd) { bd = d; b = [w.name, w.sp || []]; } }
   return b && [b[0], b[1].slice(0, 4).map(n => n.replace(/ \((rare|release)\)/g, '')), bd * .6214];
 }
-const nearLine = p => { const n = nearestFish(p); return n ? `<li>Closest lake with fish on record: <b style="display:inline">${esc(n[0])}</b>, ${n[2] < .1 ? 'right next to it' : n[2].toFixed(1) + ' mi away'} (${esc(n[1].join(', ').toLowerCase())}).</li>` : ''; };
+const nearLine = p => { const n = nearestFish(p); return n ? `<li>Closest lake with fish on record: <b style="display:inline">${esc(n[0])}</b>, ${n[2] < .1 ? 'right next to it' : n[2].toFixed(1) + ' mi away'} (${esc(n[1].map(lcFish).join(', '))}).</li>` : ''; };
 const noRec = st => st === 'CO' ? 'Colorado Parks and Wildlife\'s Fishing Atlas doesn\'t list it. That doesn\'t prove it\'s empty.' : `${agName(st)}'s public fish lists don't include it. That doesn't prove it's empty.`;
 function restHead(k, st) { return {seen: 'Fish have been seen here', maybe: 'No fish record, but there may be some', none: 'No fish records', no: `${st === 'WY' ? 'Wyoming Game and Fish' : agName(st)} lists this as unsuitable for fish`}[k]; }
 function restPopup(a) {
