@@ -1,21 +1,26 @@
-import os,subprocess,csv,glob,json,gzip,collections,sys
-csv.field_size_limit(10**8); H=os.path.dirname(os.path.abspath(__file__)); W=os.environ['RUNNER_TEMP']+'/pw'; os.makedirs(W,exist_ok=True); O=os.environ['OUT']+'/big'
-subprocess.run('npm i --silent playwright-core@1.48.0',shell=True,cwd=W); subprocess.run(['node',H+'/get_id_big.js'],env={**os.environ,'NODE_PATH':W+'/node_modules'})
-best={}; heads=set(); n=0
-for f in sorted(glob.glob(O+'/id/*.csv')):
-    k=os.path.basename(f).split('_')[0]
-    with open(f,encoding='utf-8-sig',errors='ignore',newline='') as h:
-        for r in csv.DictReader(h):
-            r={(a or '').replace(' ','').lower():(v or '').strip() for a,v in r.items() if a}; heads.add((k,tuple(r)[:60])); n+=1
-            try: L=float(r.get('length') or 0)
-            except ValueError: L=0
-            try: w=float(r.get('weight') or 0)
-            except ValueError: w=0
-            if L<=0 and w<=0: continue
-            nm=r.get('lakename') or r.get('stream'); la=r.get('lat') or r.get('newlat'); lo=r.get('long') or r.get('newlong')
-            q=(k,r.get('llid'),nm,r.get('species'),(round(float(la),2),round(float(lo),2)) if k=='stream' and la not in(None,'','NULL') and lo not in(None,'','NULL') else None)
-            o=best.setdefault(q,[0,None,0,None,0,la,lo,r.get('lengthtype')]); o[4]+=1
-            if L>o[0]: o[0]=L; o[1]=r.get('year'); o[7]=r.get('lengthtype')
-            if w>o[2]: o[2]=w; o[3]=r.get('year')
-json.dump([list(q)+v for q,v in best.items()],gzip.open(O+'/id_max.json.gz','wt')); print('fish rows',n,'maxima',len(best)); [print(h) for h in heads]
-subprocess.run(['rm','-r',O+'/id'])
+"""Idaho Fish and Game lake and stream surveys: longest and heaviest measured fish per species and water."""
+import csv,io,json,gzip,os,time,collections
+from id_try import sess,export,U
+csv.field_size_limit(10**8); O=os.environ['OUT']+'/big'; os.makedirs(O,exist_ok=True)
+best={}; n=0; o=sess(); types=collections.Counter()
+for kind,u,btn in (('lake',U+'LakeSurvey/Reports/LakeSurveyReport.aspx?eYear=','RptCSV$'),('stream',U+'streamreports/multisurvey/StreamSurveyMultipleReport.aspx?eYear=','ReportCSV$')):
+    for y in range(1956,2027):
+        x=b''
+        for t in range(3):
+            try: x,ct,cd,_,_=export(o,u+str(y),btn); break
+            except Exception as e: err=e; time.sleep(4); o=sess()
+        if not x or b'SurveyID' not in x[:200]: print(kind,y,'none',len(x)); continue
+        c=0
+        for r in csv.DictReader(io.StringIO(x.decode('utf8','ignore'))):
+            c+=1
+            def f(k):
+                try: return float(r.get(k) or 0)
+                except ValueError: return 0
+            L,w=f('Length'),f('Weight')
+            if L<=0: continue
+            la,lo=(f('LAT'),f('_Long')) if kind=='lake' else (f('NewLat'),f('NewLong')); types[kind,r.get('LengthType')]+=1
+            q=(kind,r.get('LLID'),r.get('LakeName') or r.get('Stream'),r.get('Species') or r.get('SName'),None if kind=='lake' else (round(la,2),round(lo,2)))
+            b=best.setdefault(q,[0,None,0,None,0,la,lo,None]); b[4]+=1
+            if L>b[0]: b[0]=L; b[1]=y; b[7]=r.get('LengthType'); b[2]=w; b[3]=r.get('ProjectLeader') and None
+        n+=c; print(kind,y,c,len(best),flush=True); time.sleep(.4)
+json.dump([list(q)+v for q,v in best.items()],gzip.open(O+'/id_max.json.gz','wt')); print('rows',n,'maxima',len(best),types)
