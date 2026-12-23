@@ -1,0 +1,847 @@
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services 0 folders ['Aquatics', 'Depredation', 'DNRDWR', 'DWR_Admin', 'GregTest', 'hunt', 'Pelican', 'PrivateStocking', 'ram', 'RAM_Priv', 'RangeTrendUGRC', 'Sage_grouse', 'sam', 'TileCaches', 'Utilities', 'WIA_Online', 'WMA', 'WRI']
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Aquatics 3 folders []
+   Aquatics/Aquatics_Barriers_New FeatureServer
+   Aquatics/Aquatics_Barriers_New MapServer
+   Aquatics/Aquatics_Community_Fisheries MapServer
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Depredation 3 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/DNRDWR 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/DWR_Admin 4 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/GregTest 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt 6 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Pelican 2 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/PrivateStocking 2 folders []
+   PrivateStocking/PP_Upper_Colorado_River_Basin FeatureServer
+   PrivateStocking/PP_Upper_Colorado_River_Basin MapServer
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/ram 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/RAM_Priv 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/RangeTrendUGRC 2 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Sage_grouse 9 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/sam 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/TileCaches 2 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Utilities 2 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/WIA_Online 0 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/WMA 1 folders []
+
+== https://dwrmapserv.utah.gov/dwrarcgis/rest/services/WRI 2 folders []
+
+== https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services 911 folders None
+   Access_to_Parks FeatureServer
+   BoatRamps FeatureServer
+   Drinking_Water_Infrastructure_Ranking FeatureServer
+   DWQMonitoredLakes132 FeatureServer
+   DWQStormWaterDischargers FeatureServer
+   GSL_2016_Lake_Level FeatureServer
+   GSLWaterLevel2016 FeatureServer
+   HistoricLakeBonneville FeatureServer
+   LakeMonitoring FeatureServer
+   LakeMonitorSites FeatureServer
+   Navajo_Utah_Water_Rights_Settlement_projects FeatureServer
+   Navajo_UtahWaterRightsSettlementlines FeatureServer
+   Parcels_SaltLake FeatureServer
+   Parcels_SaltLake_LIR FeatureServer
+   Presidential_Election_Results_in_Salt_Lake_County_WFL1 FeatureServer
+   Public_Broadband_Access FeatureServer
+   Residential_Growth_in_the_Salt_Lake_Valley FeatureServer
+   SaltLake_County_Addresses FeatureServer
+   ShallowGroundWater FeatureServer
+   StreamGaugesNHD FeatureServer
+   StreamMonitorSites FeatureServer
+   Unified_Water_Infrastructure_Plan__UWIP_NEW FeatureServer
+   Utah_Conservation_Easements FeatureServer
+   Utah_DNR_Secondary_Water_Systems FeatureServer
+   Utah_Lakes_Deprecated FeatureServer
+   Utah_Meandered_Water_GCDB FeatureServer
+   Utah_Streams_Deprecated FeatureServer
+   UtahLakesNHD FeatureServer
+   UtahMajor_Streams FeatureServer
+   UtahMajorLakes FeatureServer
+   UtahMajorRiversPoly FeatureServer
+   UtahStreamsNHD FeatureServer
+   UtahWaterServiceAreas FeatureServer
+   UtahWatershedsArea FeatureServer
+   WaterRelatedLandUse FeatureServer
+
+== https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services 2242 folders None
+   2025_10y_Water_Level_Trends FeatureServer
+   30DMC25_Utah_water_trend_10yr FeatureServer
+   accessPlanning_Surveys_base FeatureServer
+   accessPlanning_Surveys_edits FeatureServer
+   airboat_tracks FeatureServer
+   Aquatic_Pathogen_Detections_PubView FeatureServer
+   Bear_Lake_Survey_Line FeatureServer
+   Bear_River_Bird_Refuge_Boundary FeatureServer
+   BearRiverBasinDivisions FeatureServer
+   BearRiverBasinHUCs FeatureServer
+   BearRiverBasinRivers FeatureServer
+   BearRiverBirdRefugeBoundary FeatureServer
+   Bison_SITLA_Access FeatureServer
+   BlackBear_SITLA_Access FeatureServer
+   BLCMP_Water_Quality FeatureServer
+   Blue_Ribbon_Fisheries_VIEW FeatureServer
+   BlueRibbon_HighUintasBoulderMtn FeatureServer
+   Bonneville_Level_Lake_Bonneville FeatureServer
+   BRCMP_Agriculture_WaterRelated_Land_Use FeatureServer
+   BRCMP_BearRiverSegments FeatureServer
+   BRCMP_BoaterAccess FeatureServer
+   BRCMP_Habitat_Conservation_Easement_Cache_County FeatureServer
+   BRCMP_Hydrology_Depth_to_Groundwater FeatureServer
+   BRCMP_Hydrology_National_Hydrography_Dataset_Waterbody FeatureServer
+   BRCMP_Hydrology_Stream_Alteration_Permits FeatureServer
+   BRCMP_Hydrology_Watersheds FeatureServer
+   BRCMP_Intro_River_Use_Classes FeatureServer
+   BRCMP_PublicSafety_Flooding_Great_Salt_Lake_Flooding FeatureServer
+   BRCMP_Recreation_Access FeatureServer
+   BRCMP_Recreation_Access_Boater_Access_Points FeatureServer
+   BRCMP_Recreation_Access_Cutler_Reservoir_Recreation_Areas FeatureServer
+   BRCMP_Recreation_Access_DWR_Managed_Access_Areas FeatureServer
+   BRCMP_Recreation_Access_Trails FeatureServer
+   BRCMP_RiverUseClasses FeatureServer
+   BRCMP_WaterQuality FeatureServer
+   BRCMP_WaterQuality_Beneficial_Uses_Assessment_Units FeatureServer
+   BRCMP_WaterQuality_Water_Quality_Monitoring_Sites FeatureServer
+   BRCMP_WaterRelatedLandUse FeatureServer
+   BRCMP_Wildlife_Aquatic_Macroinvertebrate_Monitoring FeatureServer
+   Bryce_Canyon_Water_Level_Change FeatureServer
+   Bryce_Canyon_Water_Level_Change_view FeatureServer
+   CABHS_SITLA_Access FeatureServer
+   CastleValleyWaterSuppliers FeatureServer
+   Co_RiverBndry FeatureServer
+   Co_RiverMile FeatureServer
+   Co_RiverSegments FeatureServer
+   Co_WaterQuality FeatureServer
+   Co_WaterResources FeatureServer
+   Colorado_River_Irrigation_Dashboard_Map_WFL1 FeatureServer
+   Community_fisheries FeatureServer
+   DesertBHS_SITLA_Access FeatureServer
+   East_Utah_River_Campgrounds FeatureServer
+   East_Utah_River_Points_All FeatureServer
+   Elk_Antlerless_SITLA_Access FeatureServer
+   Elk_SITLA_Access FeatureServer
+   Farmington_Bay_Waterfowl_Management_Area_Camping_view FeatureServer
+   Farmington_Bay_Waterfowl_Management_Area_Motorized_Travel_view FeatureServer
+   Farmington_Bay_Waterfowl_Management_Area_view FeatureServer
+   Fishing__Loco FeatureServer
+   Flatwater_Designations FeatureServer
+   GalenaConservationEasement FeatureServer
+   Gaps_in_Utah_Lake_Boundary_Settlement FeatureServer
+   GCRCMP_RiverMile FeatureServer
+   Glen_Canyon_River_Miles FeatureServer
+   Gr_RiverBndry FeatureServer
+   Gr_RiverMile FeatureServer
+   Gr_RiverSegments FeatureServer
+   Gr_WaterQuality FeatureServer
+   Gr_WaterResources FeatureServer
+   Great_Salt_Lake_Basin FeatureServer
+   Great_Salt_Lake_lakebed_contours FeatureServer
+   Great_Salt_Lake_Phragmites_Treatment_Progression FeatureServer
+   Great_Salt_Lake_Phragmites_Treatment_Types FeatureServer
+   GreatSaltLakeBasin FeatureServer
+   Groundwater_Elevation__ft_ FeatureServer
+   Groundwater_Policy_Area_67_view FeatureServer
+   Groundwater_Policy_Area_68_view FeatureServer
+   GSL_Lake_Level_Signage FeatureServer
+   GSL_Lake_Levels_SWCA FeatureServer
+   GSL_WMA_Access_Points FeatureServer
+   HUC_8_Watersheds_Overlapping_Priority_Migration_Areas FeatureServer
+   Jordan_River_buffer_1320ft FeatureServer
+   Jordan_River_Channels FeatureServer
+   Jordan_River_polygon_AGRC FeatureServer
+   JRCMP_Access_JRC_Recreation_Planning_Lines FeatureServer
+   JRCMP_Access_JRC_Recreation_Planning_Points FeatureServer
+   JRCMP_Access_Trails FeatureServer
+   JRCMP_Habitat_Salt_Lake_County_Restoration_Projects FeatureServer
+   JRCMP_Hydrology_Jordan_River_Meander_Corridor FeatureServer
+   JRCMP_Hydrology_Jordan_River_Watershed_HUC8 FeatureServer
+   JRCMP_Hydrology_River_Cross_Sections FeatureServer
+   JRCMP_Hydrology_Shallow_Groundwater FeatureServer
+   JRCMP_Hydrology_Waste_Water_Treatment_Plants FeatureServer
+   JRCMP_Infrastructure_DWRi_Stream_Alteration_Permits FeatureServer
+   JRCMP_Infrastructure_Salt_Lake_County_Flood_Control_Access FeatureServer
+   JRCMP_Infrastructure_Salt_Lake_County_Flood_Control_Facilities FeatureServer
+   JRCMP_Infrastructure_Salt_Lake_County_Flood_Control_Hydrologic_Projects FeatureServer
+   JRCMP_Infrastructure_Salt_Lake_County_Flood_Control_Ordinance FeatureServer
+   JRCMP_Intro_Jordan_River_Segments FeatureServer
+   JRCMP_Intro_River_Use_Classifications FeatureServer
+   JRCMP_National_Hydrography_Dataset_Waterbody FeatureServer
+   JRCMP_PublicSafety_Salt_Lake_County_Navigational_Hazards FeatureServer
+   JRCMP_Recreation_Fishing_Hotspots FeatureServer
+   JRCMP_StoryMap_RiverCrossSection FeatureServer
+   JRCMP_StoryMap_RiverUseClass FeatureServer
+   JRCMP_StoryMap_WaterQuality FeatureServer
+   JRCMP_WaterQuality_DWQ_Assessment_Units FeatureServer
+   JRCMP_WaterQuality_DWQ_Monitoring_Sites FeatureServer
+   JRCMP_WaterQuality_Point_Sources FeatureServer
+   JRCMP_Wildlife_Monitoring_Locations_Aquatic_Macroinvertebrate FeatureServer
+   Lake_Bonneville_Simplified FeatureServer
+   Lake_Powell_Boater_Zip FeatureServer
+   Lakes_and_Reservoirs FeatureServer
+   LakesForAGOL_Nodes FeatureServer
+   Loconotive_Springs_WMA_Fishing___view FeatureServer
+   Mineral_Waterfront_Restoration_Project_Description FeatureServer
+   Moose_SITLA_Access FeatureServer
+   MtnGoat_SITLA_Access FeatureServer
+   MUDE_SITLA_Access FeatureServer
+   NUC_Groundwater_Policy_Map FeatureServer
+   OgdenRiverExchanges FeatureServer
+   OgdenRiverExchangesView FeatureServer
+   Order_04_19_26_SaltLakeCo_Watershed_TriCanyon FeatureServer
+   Ownership_and_Admin_Weber_River_1000m FeatureServer
+   Pahvant_Interpolated_change_in_depth_to_groundwater_ft FeatureServer
+   Powder_Mountain_Streams FeatureServer
+   Powder_Mountain_Streams_view FeatureServer
+   Previous_Bear_River_Route FeatureServer
+   Priority_Streams_for_UDAF FeatureServer
+   Pronghorn_SITLA_Access FeatureServer
+   Provo_Level_Lake_Bonneville FeatureServer
+   Public_Access_Properties_Dashboards_ FeatureServer
+   Rassmussen_Veg_Cover_2010_Colorado_River_Utah FeatureServer
+   RESTRICT_20220718_FFSL_BearRiver FeatureServer
+   RESTRICT_20220718_USFS_FishlakeNF FeatureServer
+   restrict_20240712_USFS_Fishlake FeatureServer
+   Rich_County_Trail_Assets_and_Access_WFL1 FeatureServer
+   River_Miles FeatureServer
+   Riverbend_Ranch_parcels FeatureServer
+   RiverCommishService FeatureServer
+   RiverCommishServiceView FeatureServer
+   RiverDistricts_BoardMembers FeatureServer
+   Rivers_and_Streams FeatureServer
+   RiversStreams_Major FeatureServer
+   RockyMtnBHS_SITLA_Access FeatureServer
+   RTP_Handicap_Access FeatureServer
+   Saline_Lakes_ FeatureServer
+   Shared_Stewardship_Watershed_Groupings FeatureServer
+   Snake_Valley_Groundwater_Level_Change_2010_2020 FeatureServer
+   SnakeValleyWaterLevels_Collector_public FeatureServer
+   Stockton_Bar_Line FeatureServer
+   Stream_Gauge_Weber_River FeatureServer
+   StreamAltWaters FeatureServer
+   Streamgages FeatureServer
+   streamgages_sub FeatureServer
+   Turkey_SITLA_Access FeatureServer
+   UDWR_Fish_Stocking_Events_1979_2024_VIEW FeatureServer
+   UGS_manualwaterlevels_15y_view FeatureServer
+   USAC_Weber_River_access FeatureServer
+   USGS_manualwaterlevels_30y_view FeatureServer
+   Utah_Advertised_Water_Rights FeatureServer
+   Utah_Lake_Access FeatureServer
+   Utah_Lake_Boundary_Lines FeatureServer
+   Utah_Lake_Boundary_Settlement_Notes FeatureServer
+   Utah_Lake_Boundary_Settlements FeatureServer
+   Utah_Lake_Boundary_Settlements_(Portion) FeatureServer
+   Utah_Lake_Boundary_Settlements_Public_Viewer FeatureServer
+   Utah_Lake_Compromise_Line FeatureServer
+   Utah_Lake_Established_Boundary_Line FeatureServer
+   Utah_Lake_Invasive_Tree_Removal_Public_View FeatureServer
+   Utah_Lake_Meander_Line FeatureServer
+   Utah_Lake_Phragmites_Aerial_Spray FeatureServer
+   Utah_Major_Rivers_and_Streams FeatureServer
+   Utah_Stream_Alteration_Points FeatureServer
+   Utah_Water_Level_Trends_WFL1 FeatureServer
+   Utah_Water_Measurement_Status_Features FeatureServer
+   Utah_Water_Related_Land_Use_2018_1_WFL1 FeatureServer
+   Utah_Water_Related_Land_Use_2019_WFL1 FeatureServer
+   Utah_Water_Related_Land_Use_2020_WFL1 FeatureServer
+   Utah_Water_Related_Land_Use_2021_WFL1 FeatureServer
+   Utah_Water_Related_Land_Use_2022_WFL1 FeatureServer
+   Utah_Water_Related_Land_Use_2023_WFL1 FeatureServer
+   Utah_Water_Systems FeatureServer
+   UtahWaterSystems_Geoconnex_WFL1 FeatureServer
+   UtahWaterSystems_Geoconnex2_WFL1 FeatureServer
+   Virgin_River_WFL1 FeatureServer
+   Water_Budget_WaDE_Compatible_Table FeatureServer
+   Water_Elevation_Contours FeatureServer
+   Water_Elevation_Contours_view FeatureServer
+   Water_Level_Change_Goshen_Valley FeatureServer
+   Water_Level_Change_Goshen_Valley_view FeatureServer
+   Water_Level_Contours_Cedar_Valley FeatureServer
+   Water_Level_Contours_Cedar_Valley_view FeatureServer
+   Water_Level_Trends FeatureServer
+   Water_Related_Land_Use FeatureServer
+   Water_Related_Land_Use_(2020) FeatureServer
+   Water_Related_Land_Use_(2021) FeatureServer
+   Water_Related_Land_Use_2024 FeatureServer
+   Water_Related_Land_Use_Statewide_2017_1 FeatureServer
+   Water_Related_Land_Use_Statewide_2018 FeatureServer
+   Water_Related_Land_Use_WFL1 FeatureServer
+   water_related_landuse FeatureServer
+   Water_Right_Network_Check FeatureServer
+   Water_Rights_Section_Corner FeatureServer
+   Waterfowl_BandReturns_Publisher FeatureServer
+   Waterfowl_Flyways FeatureServer
+   Waterfowl_KDE_Publisher FeatureServer
+   Waterfowl_Management_Area_Interactive_Web_Map_WFL1 FeatureServer
+   WaterRelatedLandUse_2019 FeatureServer
+   WaterRelatedLandUse_2022 FeatureServer
+   WaterRelatedLandUse_2023 FeatureServer
+   WaterRelatedLandUse1986to1992 FeatureServer
+   WaterRelatedLandUse1989to1999 FeatureServer
+   WaterRelatedLandUse2000to2005 FeatureServer
+   WaterRelatedLandUse2002to2007 FeatureServer
+   WaterRelatedLandUse2005to2010 FeatureServer
+   WaterRelatedLandUse2010to2015 FeatureServer
+   WaterRelatedLandUse2017byCounty FeatureServer
+   WaterRightsAreas_WFL1 FeatureServer
+   Watershed_Councils FeatureServer
+   WaterSource_DiversionStations_400ft_WFL1 FeatureServer
+   WaterSource_DiversionStations_Candidates_WFL1 FeatureServer
+   WaterUseNetwork_Nov7_2024_WFL1 FeatureServer
+   WaterUseService FeatureServer
+   Weber_River_access_ruling FeatureServer
+   Weber_River_NHD_Flowline FeatureServer
+   Weber_River_parcels_100m FeatureServer
+   Weber_River_WIA_Properties FeatureServer
+   Weber_River_WIA_Properties_Points FeatureServer
+   Weber_River_WMA_Properties FeatureServer
+   WeberRiverExchanges FeatureServer
+   WeberRiverExchangesView FeatureServer
+   West_CO_Watershed_Council_Members FeatureServer
+   WIA_20251217 FeatureServer
+   Yellow_Lake_Closure_Area_20241011 FeatureServer
+   Yellowlake_FireClosure_101124 FeatureServer
+   Zip_Fish FeatureServer
+   Conservation_District_vs_Watershed_Councils FeatureServer
+   Utah_Water_Right_Areas FeatureServer
+   Easement_Lines_BLM FeatureServer
+   Easement_Polygons_BLM FeatureServer
+   Easement_Polygons_USFS FeatureServer
+   Easement_Polygons_NPS FeatureServer
+   Easement_Polygons_USBR FeatureServer
+   Redear_Sunfish_Stocking_2026 FeatureServer
+   WaterRelatedLandUse_2025 FeatureServer
+   NZMS_Stocking_Decision_Public_View FeatureServer
+   SE_Colorado_River_Basin FeatureServer
+   West_Colorado_River_Basin FeatureServer
+   WRI_Stream_and_Riparian_Projects FeatureServer
+   West_Colorado_River_Basin_Board_Projects FeatureServer
+   West_Southeast_Colorado_Basin_Major_Rivers_Streams FeatureServer
+   BearRiver_Irr_Co_Service_Areas FeatureServer
+   WholesaleCulinaryWaterSuppliers FeatureServer
+   Water_Related_Land_Use_Edits FeatureServer
+   Secondary_Water_Systems FeatureServer
+   Water_System_Boundary_Updates_Layer FeatureServer
+   Water_Budget_CSV FeatureServer
+   Zion___Virgin_River_Flights_WFL1 FeatureServer
+   CulinaryWaterServiceAreas FeatureServer
+   Utah_Water_Right_Distribution_Network FeatureServer
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services 7 folders ['Access', 'AccessYes', 'Apps', 'Conservation', 'Development', 'Fire', 'Fisheries', 'Geoprocessing', 'Hosted', 'Hydrography', 'Roadkill', 'ScientificCollectionPermitting', 'Species', 'SWAP', 'Templates', 'Utilities', 'Wetland', 'Wildlife']
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Access 6 folders []
+   Access/Access MapServer
+   Access/IDFG_Fishing_and_Boating_Access_Sites_Public FeatureServer
+   Access/IDFG_Fishing_and_Boating_Access_Sites_Public MapServer
+   Access/Large_Tracts_Access_Agreements MapServer
+   Access/Managed_Hunts MapServer
+   Access/Wildlife_Habitat_Areas MapServer
+X https://gisportal-idfg.idaho.gov/hosting/rest/services/AccessYes {'code': 499, 'message': 'Token Required', 'details': []}
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Apps 5 folders []
+X https://gisportal-idfg.idaho.gov/hosting/rest/services/Conservation {'code': 499, 'message': 'Token Required', 'details': []}
+X https://gisportal-idfg.idaho.gov/hosting/rest/services/Development {'code': 499, 'message': 'Token Required', 'details': []}
+X https://gisportal-idfg.idaho.gov/hosting/rest/services/Fire {'code': 499, 'message': 'Token Required', 'details': []}
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Fisheries 8 folders []
+   Fisheries/Family_Fishing_Waters FeatureServer
+   Fisheries/Family_Fishing_Waters MapServer
+   Fisheries/Fish_Hatcheries FeatureServer
+   Fisheries/Fish_Hatcheries MapServer
+   Fisheries/Idaho_Fishing_Seasons_and_Rules FeatureServer
+   Fisheries/Idaho_Fishing_Seasons_and_Rules MapServer
+   Fisheries/SGS_Mobile_App_No_Query FeatureServer
+   Fisheries/SGS_Mobile_App_No_Query MapServer
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Geoprocessing 3 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Hosted 80 folders []
+   Hosted/2025_Pettit_Lake_prelim_redd_survey_higher_alt_Digital_Surface_Model MapServer
+   Hosted/2025_Pettit_Lake_prelim_redd_survey_higher_alt_Flight_Data FeatureServer
+   Hosted/2025_Pettit_Lake_prelim_redd_survey_higher_alt_True_Ortho MapServer
+   Hosted/Access_Yes_2026_public FeatureServer
+   Hosted/CJwaterstructures1 FeatureServer
+   Hosted/FishHabitatProjects FeatureServer
+   Hosted/road_stream_crossings_all_priest_sites FeatureServer
+   Hosted/TruebloodWaterStructures FeatureServer
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Hydrography 3 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Roadkill 2 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/ScientificCollectionPermitting 2 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Species 5 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/SWAP 2 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Templates 2 folders []
+   Templates/AccessYesPrintTemplates GPServer
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Utilities 1 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Wetland 1 folders []
+
+== https://gisportal-idfg.idaho.gov/hosting/rest/services/Wildlife 7 folders []
+   Wildlife/Pheasant_Stocking FeatureServer
+   Wildlife/Pheasant_Stocking MapServer
+
+== https://services.arcgis.com/FjJI5xHF2dUPVrgK/ArcGIS/rest/services 110 folders None
+   Access___Large_Tracts_Web_Map_WFL1 FeatureServer
+   Chinook_Evolutionarily_Significant_Units FeatureServer
+   Chinook_Redd_Count_Transects FeatureServer
+   ColumbiaRiverBasinFishFacilities FeatureServer
+   FedCriticalHabitatANDEssentialFishHabitat FeatureServer
+   Fish_Hatcheries FeatureServer
+   Fish_Regions FeatureServer
+   GeneralFishDistribution FeatureServer
+   IDFG_Access_Agreements_Extent FeatureServer
+   IDFG_Fishing_and_Boating_Access_FFW_App FeatureServer
+   Pheasant_Stocking FeatureServer
+   Regions__Fish_ FeatureServer
+   WaterfowlHuntAreas FeatureServer
+   Watershed_and_Ecological_Groups FeatureServer
+   Watershed_Conservation_Prioritization FeatureServer
+X https://gis.idfg.idaho.gov/server/rest/services HTTP Error 404: Not Found
+
+== https://fwp-gis.mt.gov/arcgis/rest/services 0 folders ['admbnd', 'cnsvtn', 'energy', 'fish', 'fwplnd', 'Geocoding', 'refrnc', 'toolboxes', 'Utilities', 'wild']
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/admbnd 1 folders []
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/cnsvtn 0 folders []
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/energy 0 folders []
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/fish 5 folders []
+   fish/fishViewer MapServer
+   fish/waterRightsPods FeatureServer
+   fish/waterRightsPods MapServer
+   fish/yctStatus FeatureServer
+   fish/yctStatus MapServer
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd 1 folders []
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/Geocoding 1 folders []
+   Geocoding/AnglerPressureSurvey_Locator GeocodeServer
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/refrnc 3 folders []
+   refrnc/riverMiles MapServer
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/toolboxes 3 folders []
+   toolboxes/waterbodyLocationEditor GPServer
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/Utilities 6 folders []
+
+== https://fwp-gis.mt.gov/arcgis/rest/services/wild 6 folders []
+   wild/hpNewAccessPrograms_MIL MapServer
+X https://gis.idfg.idaho.gov/server/rest/services/Fisheries/MapServer HTTP Error 404: Not Found
+
+# https://fwp-gis.mt.gov/arcgis/rest/services/fish/fishViewer/MapServer
+  [ 0 Fisheries Information ]
+   1 Waterbody Restrictions and Closures esriGeometryPolygon 0 ['OBJECTID', 'WATERBODY', 'TITLE', 'LOCATION', 'DESCRIPTION', 'PRESSRELEASE', 'SHAPE', 'RESTRICTID', 'UPDATEDATE', 'CREATEDATE', 'RESTRICTIONTYPE']
+  [ 2 Aquatic Invasive Species (AIS) ]
+  [ 3 AIS Distribution by Species ]
+   6 AIS Responsibility Areas esriGeometryPolygon 5 ['OBJECTID', 'CONTACT', 'TITLE', 'AREANAME', 'SHAPE']
+       e.g. {'OBJECTID': 1002, 'CONTACT': 'Tayler Templin', 'TITLE': 'AIS Supervisor', 'AREANAME': 'Northwest'}
+  [ 7 AIS Survey Locations  ]
+   8 AIS Survey Detections - 2018 to Current esriGeometryPoint 3389 ['OBJECTID', 'WATERBODYID', 'LOCATION', 'SURVEY_METHOD', 'OBSERVER', 'SECTIONID', 'SURVEY_FORM_ID', 'MAPPING_COMMENT', 'LATITUDE', 'LONGITUDE', 'SURVEY_COMMENT', 'AGENCY', 'SHAPE', 'OBS_DATE_START', 'OBS_DATE_END', 'SECLENGTH', 'ELCODE', 'S_COM_NAME', 'SCI_NAME', 'LOC_UNCERT_M', 'LOC_UNITS', 'SPECIES_OBS_DATA', 'SURVEY_REC_ID_TXT', 'OBSERVED', 'REC_CREATE_DATE', 'REVIEWEDBY', 'DATEREVIEW', 'OBSID', 'POINTNAME']
+       e.g. {'OBJECTID': 14605032, 'WATERBODYID': 42585, 'LOCATION': 'Canyon Ferry Lake', 'SURVEY_METHOD': 'Rake Toss', 'OBSERVER': 'stacy', 'SECTIONID': 42332718, 'SURVEY_FORM_ID': 44533798, 'MAPPING_COMMENT': 'Location provided by user as Lat/Long', 'LATITUDE': 46.64939073, 'LONGITUDE': -111.71826385, 'SURVEY_COMMENT': None, 'AGENCY': 'FWP', 'OBS_DATE_START': 1527006000000, 'OBS_DATE_END': 1527006000000, 'SECLENGTH': None, 'ELCODE': 'PMPOT03060', 'S_COM_NAME': 'Curlyleaf pondweed', 'SCI_NAME': 'Potamogeton crispus', 'LOC_UNCERT_M': None, 'LOC_UNITS': None, 'SPECIES_OBS_DATA': 'very few small plants bear
+   9 AIS Survey Locations - 2018 to Current esriGeometryPoint 61327 ['OBJECTID', 'LOCATION', 'SHAPE', 'WATERBODYID', 'SURVEY_METHOD', 'OBSERVER', 'SECTIONID', 'SURVEY_FORM_ID', 'MAPPING_COMMENT', 'SURVEY_COMMENT', 'AGENCY', 'SURVEY_DATE_START', 'SURVEY_DATE_END', 'SAMPLEDIST', 'DISTUNITS', 'FREQUENCY', 'FREQUNITS', 'NUMTOSSES', 'RAKETYPE', 'TOWDEPTH', 'TOWUNITS', 'SMPLDPTH', 'TOWDIST', 'PRESRVATIV', 'CONCNTRTN', 'MESHSIZE', 'MESHUNIT', 'DEPTHUNIT', 'DEPTH', 'TOWDRCTN', 'PNTNAME', 'SECTION', 'NETDIAM', 'NETUNITS']
+       e.g. {'OBJECTID': 6991031, 'LOCATION': 'Arapooish Pond', 'WATERBODYID': 40515, 'SURVEY_METHOD': 'Kick Net', 'OBSERVER': 'B.Keohane K.Dougherty ', 'SECTIONID': 44532398, 'SURVEY_FORM_ID': 44532400, 'MAPPING_COMMENT': 'Location provided by user as Lat/Long', 'SURVEY_COMMENT': 'small access, coattails along banks, muddy and lots of detritus, picked through branches/wood', 'AGENCY': 'FWP', 'SURVEY_DATE_START': 1527091560000, 'SURVEY_DATE_END': 1527091560000, 'SAMPLEDIST': 15, 'DISTUNITS': 'm', 'FREQUENCY': 2, 'FREQUNITS': 'm', 'NUMTOSSES': None, 'RAKETYPE': None, 'TOWDEPTH': None, 'TOWUNITS': None, 'SM
+   10 AIS Survey Locations - 2005 - 2017 esriGeometryPoint 6826 ['OBJECTID', 'LOCATION', 'SHAPE', 'SAMPLETYPE', 'LLID', 'FWBID', 'SITE', 'COLLECTOR', 'ZMQMADULTS', 'TOWDEPTHFE', 'PH', 'WATERTEMPF', 'CALCIUM', 'HYDRONAME', 'SAMPLEDATE', 'AGENCY', 'PLSMPLESZ', 'TOWLENGTH', 'PLNKTNDATE', 'VELIGRRSLT', 'VELIGRNOTE', 'EWM', 'TOWDIRCTN', 'AISOBSNOTE', 'NZMSDNSTY', 'SRVYCMNT', 'TEMPC', 'CNDCTIVITY', 'SMPLRADIUS', 'SECCHIDPTH', 'COLLID', 'KICKNET', 'RAKE', 'PLNKTNTOW', 'NZMS', 'CLPW', 'SHORELINE', 'PCR']
+       e.g. {'OBJECTID': 15834, 'LOCATION': 'AMC Settling Pond #3', 'SAMPLETYPE': 'Hand Grab', 'LLID': '1127791461531', 'FWBID': 16631927, 'SITE': 'BoatAccess', 'COLLECTOR': 'A. Amrein, A. Mueller', 'ZMQMADULTS': None, 'TOWDEPTHFE': '0', 'PH': None, 'WATERTEMPF': None, 'CALCIUM': None, 'HYDRONAME': 'AMC Settling Pond #3', 'SAMPLEDATE': 1501149600000, 'AGENCY': 'FWP', 'PLSMPLESZ': None, 'TOWLENGTH': 0, 'PLNKTNDATE': None, 'VELIGRRSLT': None, 'VELIGRNOTE': None, 'EWM': 'N', 'TOWDIRCTN': ' ', 'AISOBSNOTE': 'Potamogeton Species;White-stemmed pondweed', 'NZMSDNSTY': None, 'SRVYCMNT': ' ', 'TEMPC': None, 'CNDCT
+  [ 11 All AIS Detection - Historic ]
+  [ 12 All Plant AIS Detections - Historic ]
+   13 Plant AIS Detected - Historic esriGeometryPoint 1846 ['OBJECTID', 'LOCATION', 'SHAPE', 'SAMPLETYPE', 'LLID', 'FWBID', 'SITE', 'COLLECTOR', 'ZMQMADULTS', 'TOWDEPTHFE', 'PH', 'WATERTEMPF', 'CALCIUM', 'HYDRONAME', 'SAMPLEDATE', 'AGENCY', 'PLSMPLESZ', 'TOWLENGTH', 'PLNKTNDATE', 'VELIGRRSLT', 'VELIGRNOTE', 'EWM', 'TOWDIRCTN', 'AISOBSNOTE', 'NZMSDNSTY', 'SRVYCMNT', 'TEMPC', 'CNDCTIVITY', 'SMPLRADIUS', 'SECCHIDPTH', 'COLLID', 'KICKNET', 'RAKE', 'PLNKTNTOW', 'NZMS', 'CLPW', 'SHORELINE', 'PCR']
+       e.g. {'OBJECTID': 9716, 'LOCATION': 'East Gallatin River', 'SAMPLETYPE': 'Wild', 'LLID': '1113345458915', 'FWBID': 50475, 'SITE': 'Dry Creek Road', 'COLLECTOR': 'Brad Bauer', 'ZMQMADULTS': 'Not Detected', 'TOWDEPTHFE': None, 'PH': None, 'WATERTEMPF': None, 'CALCIUM': None, 'HYDRONAME': 'East Gallatin River', 'SAMPLEDATE': 1436832000000, 'AGENCY': 'DNRC', 'PLSMPLESZ': 70, 'TOWLENGTH': None, 'PLNKTNDATE': 1453161600000, 'VELIGRRSLT': 'Not Detected', 'VELIGRNOTE': None, 'EWM': 'N', 'TOWDIRCTN': None, 'AISOBSNOTE': None, 'NZMSDNSTY': None, 'SRVYCMNT': 'plant and plankton only, 1 plankton sample, 200 ft
+   14 Plant AIS NOT Detected - Historic esriGeometryPoint 5967 ['OBJECTID', 'LOCATION', 'SHAPE', 'SAMPLETYPE', 'LLID', 'FWBID', 'SITE', 'COLLECTOR', 'ZMQMADULTS', 'TOWDEPTHFE', 'PH', 'WATERTEMPF', 'CALCIUM', 'HYDRONAME', 'SAMPLEDATE', 'AGENCY', 'PLSMPLESZ', 'TOWLENGTH', 'PLNKTNDATE', 'VELIGRRSLT', 'VELIGRNOTE', 'EWM', 'TOWDIRCTN', 'AISOBSNOTE', 'NZMSDNSTY', 'SRVYCMNT', 'TEMPC', 'CNDCTIVITY', 'SMPLRADIUS', 'SECCHIDPTH', 'COLLID', 'KICKNET', 'RAKE', 'PLNKTNTOW', 'NZMS', 'CLPW', 'SHORELINE', 'PCR']
+       e.g. {'OBJECTID': 9707, 'LOCATION': 'Seeley Lake', 'SAMPLETYPE': None, 'LLID': '1135100471933', 'FWBID': 41808, 'SITE': 'Big Larch', 'COLLECTOR': 'John Wachsmuth', 'ZMQMADULTS': None, 'TOWDEPTHFE': '2', 'PH': None, 'WATERTEMPF': 68, 'CALCIUM': None, 'HYDRONAME': 'Seeley Lake', 'SAMPLEDATE': 1470873600000, 'AGENCY': 'FWP', 'PLSMPLESZ': None, 'TOWLENGTH': None, 'PLNKTNDATE': None, 'VELIGRRSLT': None, 'VELIGRNOTE': None, 'EWM': 'N', 'TOWDIRCTN': None, 'AISOBSNOTE': 'Flowering Rush', 'NZMSDNSTY': None, 'SRVYCMNT': 'Hydrilla?', 'TEMPC': None, 'CNDCTIVITY': None, 'SMPLRADIUS': None, 'SECCHIDPTH': None, '
+   15 Invertebrate AIS Detected - Historic esriGeometryPoint 143 ['OBJECTID', 'LOCATION', 'SHAPE', 'SAMPLETYPE', 'LLID', 'FWBID', 'SITE', 'COLLECTOR', 'ZMQMADULTS', 'TOWDEPTHFE', 'PH', 'WATERTEMPF', 'CALCIUM', 'HYDRONAME', 'SAMPLEDATE', 'AGENCY', 'PLSMPLESZ', 'TOWLENGTH', 'PLNKTNDATE', 'VELIGRRSLT', 'VELIGRNOTE', 'EWM', 'TOWDIRCTN', 'AISOBSNOTE', 'NZMSDNSTY', 'SRVYCMNT', 'TEMPC', 'CNDCTIVITY', 'SMPLRADIUS', 'SECCHIDPTH', 'COLLID', 'KICKNET', 'RAKE', 'PLNKTNTOW', 'NZMS', 'CLPW', 'SHORELINE', 'PCR']
+       e.g. {'OBJECTID': 9727, 'LOCATION': 'Canyon Ferry Reservoir', 'SAMPLETYPE': 'Dog Search', 'LLID': '1115272464371', 'FWBID': 42585, 'SITE': 'Yacht Basin', 'COLLECTOR': 'Hilo', 'ZMQMADULTS': 'Alert', 'TOWDEPTHFE': None, 'PH': None, 'WATERTEMPF': None, 'CALCIUM': None, 'HYDRONAME': 'Canyon Ferry Lake', 'SAMPLEDATE': 1478908800000, 'AGENCY': 'FWP', 'PLSMPLESZ': None, 'TOWLENGTH': None, 'PLNKTNDATE': None, 'VELIGRRSLT': None, 'VELIGRNOTE': None, 'EWM': None, 'TOWDIRCTN': None, 'AISOBSNOTE': None, 'NZMSDNSTY': None, 'SRVYCMNT': None, 'TEMPC': None, 'CNDCTIVITY': None, 'SMPLRADIUS': None, 'SECCHIDPTH': No
+  [ 16 AIS Watercraft Inspection Stations ]
+   17 Closed Watercraft Inspection Stations esriGeometryPoint 16 ['OBJECTID', 'SHAPE', 'DATEOPEN', 'DATECLOSE']
+       e.g. {'OBJECTID': 3304, 'DATEOPEN': 'TBD', 'DATECLOSE': 'TBD'}
+   18 FWP Watercraft Inspection Stations esriGeometryPoint 18 ['OBJECTID', 'STATIONNM', 'STATIONTYP', 'AGENCY', 'ADDRESS', 'DIRECTION', 'HOURSDAYS', 'SHAPE', 'DATEOPEN', 'DATECLOSE']
+       e.g. {'OBJECTID': 3301, 'STATIONNM': 'Missoula  - FWP Office', 'STATIONTYP': 'Class II Inspection Station', 'AGENCY': 'FWP', 'ADDRESS': '3201 Spurgin Rd, Missoula, MT 59804', 'DIRECTION': ' ', 'HOURSDAYS': 'Call 406-542-5500 to schedule an appointment; 9:00am to 4:00pm, Monday-Friday', 'DATEOPEN': None, 'DATECLOSE': None}
+   19 Partner Agency Watercraft Inspection Stations esriGeometryPoint 32 ['OBJECTID', 'STATIONNM', 'STATE', 'AGENCY', 'LATITUDE', 'LONGITUDE', 'STATIONTYP', 'STATUS', 'DIRECTION', 'OPERATNAL', 'ADDRESS', 'HOURSDAYS', 'CREATIONDATE', 'CREATOR', 'EDITDATE', 'EDITOR', 'YEAR', 'GLOBALID', 'DATEOPEN', 'DATECLOSE', 'SHAPE']
+       e.g. {'OBJECTID': 3302, 'STATIONNM': 'Coutts Port of Entry', 'STATE': 'AB', 'AGENCY': 'Alberta', 'LATITUDE': 49.015679999999996, 'LONGITUDE': -111.97674, 'STATIONTYP': 'Partner Agency Station', 'STATUS': 'Existing', 'DIRECTION': ' ', 'OPERATNAL': 'Y', 'ADDRESS': ' ', 'HOURSDAYS': ' ', 'CREATIONDATE': 1565033460000, 'CREATOR': 'GDS_MTFWP_ADMIN', 'EDITDATE': 1712088646000, 'EDITOR': 'CFB198@mt.gov_mtfwp', 'YEAR': '2024', 'GLOBALID': '8dcb0b3d-5c9e-49df-8fef-5a293828a1d2', 'DATEOPEN': None, 'DATECLOSE': None}
+  [ 20 Species of Concern (SOC) ]
+  [ 21 Species of Concern Distribution ]
+  [ 24 Genetic Status - Bull Trout ]
+  [ 27 Genetic Status - Columbia Basin Redband Trout ]
+  [ 30 Genetic Status - Westslope Cutthroat Trout ]
+  [ 33 Genetic Status - Yellowstone Cutthroat Trout ]
+   36 Species Rangemaps esriGeometryPolygon 102 ['NAME', 'FAMILY', 'SHAPE', 'SHAPE_Length', 'SHAPE_Area', 'OBJECTID']
+       e.g. {'NAME': 'Rainbow Trout', 'FAMILY': 'Trout', 'SHAPE_Length': 28997513.37019914, 'SHAPE_Area': 630817039672.7168, 'OBJECTID': 1}
+   37 Hatcheries esriGeometryPoint 12 ['HATCH_NAME', 'WEB_PAGE', 'OBJECTID', 'SHAPE']
+       e.g. {'HATCH_NAME': 'Washoe Park Trout Hatchery', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39754097', 'OBJECTID': 1}
+   38 Fish Stocking Records esriGeometryPoint 116949 ['SPECIES', 'STRAIN', 'PLANTDATE', 'NUMFISH', 'FISHSIZE', 'WATERBODY', 'LOCCOMMENT', 'PMETHOD', 'REASON', 'OBJECTID', 'HATCHERY', 'SHAPE']
+       e.g. {'SPECIES': 'Yellowstone Cutthroat Trout', 'STRAIN': 'Goose Lake', 'PLANTDATE': 1408320000000, 'NUMFISH': 1000, 'FISHSIZE': 2.87, 'WATERBODY': 'Abundance Lake', 'LOCCOMMENT': None, 'PMETHOD': 'Truck or Vehicle', 'REASON': 'Maintain Sports Fishery', 'OBJECTID': 1, 'HATCHERY': 'Yellowstone River Trout Hatchery'}
+  [ 39 Recreation and Access Information ]
+  [ 40 FWP Recreation and Access Sites ]
+   41 FAS Point Locations esriGeometryPoint 337 ['OBJECTID', 'SHAPE', 'NAME', 'WEB_PAGE', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'PDFMAP', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'OBJECTID': 1, 'NAME': 'Bigfork', 'WEB_PAGE': 'https://myfwp.mt.gov/fishMT/fas/39753993', 'BOAT_FAC': 'Dock, Ramp (Concrete)', 'CAMPING': 'No', 'HUNTING': 'NO HUNTING', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/fas/39753993.pdf', 'HUNT_ACCESS': None, 'ACRES': 2, 'LATITUDE': 48.060500000000005, 'LONGITUDE': -114.07837, 'LMS_ID': 39753993}
+   42 WMA Point Locations esriGeometryPoint 71 ['OBJECTID', 'NAME', 'WEB_PAGE', 'SHAPE', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'PDFMAP', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'OBJECTID': 1, 'NAME': 'Blackfoot-Clearwater', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39754079', 'BOAT_FAC': 'Ramp (Dirt)', 'CAMPING': 'No', 'HUNTING': 'HUNTING ALLOWED', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/wma/39754079.pdf', 'HUNT_ACCESS': 'Please contact the regional office for more information.', 'ACRES': None, 'LATITUDE': 47.05168757, 'LONGITUDE': -113.27880131, 'LMS_ID': 39754079}
+   43 State Park Point Locations esriGeometryPoint 57 ['OBJECTID', 'SHAPE', 'NAME', 'WEB_PAGE', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'PDFMAP', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'OBJECTID': 1, 'NAME': 'West Shore', 'WEB_PAGE': 'https://fwp.mt.gov/stateparks/west-shore', 'BOAT_FAC': 'Access Varies, Dock, Ramp (Concrete)', 'CAMPING': 'Yes', 'HUNTING': 'NO HUNTING', 'PDFMAP': None, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.', 'ACRES': 135, 'LATITUDE': 47.952000000000005, 'LONGITUDE': -114.19200000000001, 'LMS_ID': 39754029}
+  [ 44 Non FWP Recreation and Access Sites ]
+   45 BLM Recreation Sites esriGeometryPoint 284 ['OBJECTID', 'DESCRIPTIO', 'LAUNCH', 'FISHING', 'SHAPE']
+       e.g. {'OBJECTID': 1, 'DESCRIPTIO': 'FARAASON PARK', 'LAUNCH': None, 'FISHING': None}
+   46 BOR Recreation Sites esriGeometryPoint 40 ['OBJECTID', 'SITENAME', 'WATERBODY', 'SHAPE']
+       e.g. {'OBJECTID': 1, 'SITENAME': 'Red Rock Inlet', 'WATERBODY': 'Clark Canyon Reservoir'}
+   47 Forest Service Recreation Sites esriGeometryPoint 662 ['OBJECTID', 'RECAREANAME', 'RECAREAURL', 'FORESTNAME', 'RESERVATION_INFO', 'RECAREADESCRIPTION', 'ACCESSIBILITY', 'SHAPE']
+       e.g. {'OBJECTID': 1, 'RECAREANAME': 'Trout Creek Campground', 'RECAREAURL': 'http://www.fs.usda.gov/recarea/lolo/recarea/?recid=10333', 'FORESTNAME': 'Lolo National Forest', 'RESERVATION_INFO': 'No reservations are taken. The campground is first come, first served.', 'RECAREADESCRIPTION': '<p>This forested campground is cool and shady. Sites are spacious with lots of screening. Roads are graveled. Several sites are creekside. Rustic, woodsy, forest camping. Suited for pick-up campers, tent camping, and small travel trailers.</p>', 'ACCESSIBILITY': None}
+   48 Other Developed Access Sites esriGeometryPoint 51 ['OBJECTID', 'SITE_NAME', 'ACCESSTYPE', 'LOCATION', 'WATERBODY', 'OWNER', 'SHAPE']
+       e.g. {'OBJECTID': 10, 'SITE_NAME': 'Clear Creek Rest Area', 'ACCESSTYPE': None, 'LOCATION': 'Hwy 212 - RM 25 ', 'WATERBODY': 'Rock Creek', 'OWNER': 'County ROW/Private'}
+   49 Restoration Projects esriGeometryPoint 846 ['PROJECTNAME', 'APPDATE', 'PROGRAMDESC', 'STATUS', 'SHAPE', 'OBJECTID', 'SNPRJID', 'PROJID', 'GOAL', 'SPECIES', 'DEGREDATION', 'BENEFITS']
+       e.g. {'PROJECTNAME': 'Gold Creek', 'APPDATE': 822873600000, 'PROGRAMDESC': 'River Restoration', 'STATUS': 'Expired                                           ', 'OBJECTID': 1, 'SNPRJID': 800014, 'PROJID': '001-1989', 'GOAL': 'Unknown', 'SPECIES': None, 'DEGREDATION': None, 'BENEFITS': None}
+  [ 50 Sampling Locations ]
+   51 Fish Survey Locations - Current esriGeometryPoint 320414 ['OBJECTID', 'SPNAME', 'WATERNAME', 'SECNAME', 'SURVEYDATE', 'TOTAL_COUNT', 'MIN_LENGTH', 'MAX_LENGTH', 'AVG_LENGTH', 'LENUNITS', 'AVG_WEIGHT', 'WEIGHTUNITS', 'SECLENGTH', 'SECLENUNITS', 'GEAR', 'PASS', 'COLLECTOR', 'SHAPE', 'UNIQUEID']
+       e.g. {'OBJECTID': 1, 'SPNAME': 'Westslope Cutthroat Trout', 'WATERNAME': 'Elk Lake', 'SECNAME': 'Spring Trap Nets', 'SURVEYDATE': 1179273600000, 'TOTAL_COUNT': 1, 'MIN_LENGTH': 200.66, 'MAX_LENGTH': 200.66, 'AVG_LENGTH': 200.66, 'LENUNITS': 'in', 'AVG_WEIGHT': 90.72, 'WEIGHTUNITS': 'lb', 'SECLENGTH': None, 'SECLENUNITS': None, 'GEAR': 'Fyke', 'PASS': 1, 'COLLECTOR': 'Lula, Hockhalter', 'UNIQUEID': '11879553Westslope Cutthroat Trout'}
+   52 Fish Survey Locations - Historic esriGeometryPoint 224021 ['OBJECTID', 'SPNAME', 'SURVEYDATE', 'SECLENGTH', 'TOTAL_EST', 'MIN_LENGTH', 'MAX_LENGTH', 'AVE_LENGTH', 'AVE_WEIGHT', 'LENUNITS', 'WEIGHTUNITS', 'TOTAL_COUNT', 'BEGMEAS', 'ENDMEAS', 'SECNAME', 'GEAR', 'WATERNAME', 'COLLECTOR', 'ESTMETH', 'SECUNIT', 'SECLENUNITS', 'SHAPE']
+       e.g. {'OBJECTID': 1, 'SPNAME': 'Walleye', 'SURVEYDATE': 684374400000, 'SECLENGTH': None, 'TOTAL_EST': 14.700000000000001, 'MIN_LENGTH': None, 'MAX_LENGTH': None, 'AVE_LENGTH': 13.3, 'AVE_WEIGHT': 0.88, 'LENUNITS': 'in', 'WEIGHTUNITS': 'lbs', 'TOTAL_COUNT': '88', 'BEGMEAS': 0, 'ENDMEAS': 1, 'SECNAME': 'Gill Netting - sinking', 'GEAR': 'Gill net - sinking', 'WATERNAME': 'Fresno Reservoir', 'COLLECTOR': 'Gilge, Kent', 'ESTMETH': 'Catch per unit effort', 'SECUNIT': 'per net', 'SECLENUNITS': '98'}
+   53 Genetic Samples esriGeometryPoint 7300 ['WATERNAME', 'COLLDATE', 'NO_FISH', 'SPECIES', 'CNT', 'PRCENT', 'TARGETSPEC', 'SAMPLE_NO', 'SHAPE', 'OBJECTID']
+       e.g. {'WATERNAME': 'Wheeler Creek', 'COLLDATE': 1498608000000, 'NO_FISH': 29, 'SPECIES': 'Yellowstone Cutthroat Trout X Rainbow', 'CNT': 1, 'PRCENT': None, 'TARGETSPEC': 'Yellowstone Cutthroat Trout', 'SAMPLE_NO': 4906, 'OBJECTID': 1}
+   54 Habitat Measures esriGeometryPoint 115617 ['COLLECTOR', 'OBJECTID', 'SHAPE', 'WATER_NAME', 'LLID', 'SURVEYSECTION_NAME', 'SURVEY_COMMENT', 'DATA_STATUS', 'AGENCY', 'SURVEY_DATE', 'SECTION_COMMENT', 'SECTION_LAT_BEGIN', 'SECTION_LONG_BEGIN', 'SECTION_RM_BEGIN', 'SECTION_RM_END', 'SECTION_LONG_END', 'SECTION_LAT_END', 'COLLECTION_COMMENT', 'SAMPLE_LAT', 'SAMPLE_LONG', 'SAMPLE_LOC_DESCRIPTION', 'SAMPLE_DEPTH', 'SAMPLE_DEPTH_UNITS', 'GEAR', 'SAMPLE_TIME', 'SAMPLE_TYPE_MSR', 'SAMPLE_VALUE', 'SAMPLE_TYPE_UNIT', 'SAMPLE_NOTES', 'USGS_SITEID', 'FCH_ID', 'COLLECTION_SAMPLE_ID', 'WATER_QUALITY_SAMPLEID', 'FWQ_ID', 'FSS_ID', 'SURVEYTYPE']
+       e.g. {'COLLECTOR': 'McCormack,Opitz,Bailey', 'OBJECTID': 2913490, 'WATER_NAME': 'Shields River', 'LLID': 1104569457234, 'SURVEYSECTION_NAME': 'Convict Grade(2004-Present)', 'SURVEY_COMMENT': 'recap', 'DATA_STATUS': 'Reviewed', 'AGENCY': 'FWP', 'SURVEY_DATE': 1269475200000, 'SECTION_COMMENT': 'Horse Thief Trail Bridge to Convict Grade Road Bridge.', 'SECTION_LAT_BEGIN': 45.7257, 'SECTION_LONG_BEGIN': -110.46233, 'SECTION_RM_BEGIN': 0.3, 'SECTION_RM_END': 2.1, 'SECTION_LONG_END': -110.48283, 'SECTION_LAT_END': 45.74024, 'COLLECTION_COMMENT': None, 'SAMPLE_LAT': None, 'SAMPLE_LONG': None, 'SAMPLE_LOC_
+  [ 55 Whirling Disease Surveys ]
+   56 Detected esriGeometryPoint 2011 ['SPECIES', 'NUMFISHTST', 'NUMPOSFISH', 'RESULT', 'RESULTCMNT', 'COLLDATE', 'SITECMNT', 'DATASOURCE', 'SHAPE', 'OBJECTID']
+       e.g. {'SPECIES': 'Rainbow Trout', 'NUMFISHTST': 27, 'NUMPOSFISH': '26', 'RESULT': 'Positive', 'RESULTCMNT': '26/27 fish positive for M. cerebralis', 'COLLDATE': 1289520000000, 'SITECMNT': 'lower site on the B-R ranch 40m upstream mouth', 'DATASOURCE': 'FWP Fish Health Lab', 'OBJECTID': 1}
+   57 Undetected esriGeometryPoint 2432 ['SPECIES', 'NUMFISHTST', 'NUMPOSFISH', 'RESULT', 'RESULTCMNT', 'COLLDATE', 'SITECMNT', 'DATASOURCE', 'SHAPE', 'OBJECTID']
+       e.g. {'SPECIES': 'Cutthroat Trout', 'NUMFISHTST': 60, 'NUMPOSFISH': '0', 'RESULT': 'Undetected', 'RESULTCMNT': 'No pathogens were detected in samples submitted for testing.', 'COLLDATE': 1138060800000, 'SITECMNT': '1133 East River Road', 'DATASOURCE': 'FWP Fish Health Lab', 'OBJECTID': 2}
+  [ 58 Waterbody Classifications and Designations ]
+   59 Instream Flow Protection esriGeometryPolyline 4507 ['WATERNAME', 'WRNUMBER', 'RIGHT_TYPE', 'PRIDATE', 'PERIODOFUSE', 'LLID', 'FLOW', 'BEGMEAS', 'ENDMEAS', 'LOCDESC', 'REACHID', 'SHAPE', 'SHAPE_Length', 'OBJECTID']
+       e.g. {'WATERNAME': 'Stillwater River', 'WRNUMBER': None, 'RIGHT_TYPE': 'Reservation', 'PRIDATE': 282528000000, 'PERIODOFUSE': '10/01-10/31', 'LLID': '1092800456391', 'FLOW': 380, 'BEGMEAS': 0, 'ENDMEAS': 46.525000000000006, 'LOCDESC': 'Mouth to Sioux Charlie Lake', 'REACHID': 47, 'SHAPE_Length': 106806.77120680569, 'OBJECTID': 3}
+   60 Stream Dredging Classification esriGeometryPolyline 7797 ['CATEGORY', 'WATERNAME', 'CLOSURE_END_DATE', 'CLOSURE_BEGIN_DATE', 'SHAPE', 'OBJECTID']
+       e.g. {'CATEGORY': 'Closed', 'WATERNAME': 'South Branch Big Swamp Creek', 'CLOSURE_END_DATE': None, 'CLOSURE_BEGIN_DATE': None, 'OBJECTID': 1}
+   61 Wild and Scenic Stream Designations esriGeometryPolyline 695 ['OBJECTID', 'WILDSCEN_1', 'SHAPE', 'SHAPE_Length']
+       e.g. {'OBJECTID': 1, 'WILDSCEN_1': 125, 'SHAPE_Length': 694.8819167664112}
+  [ 62 FWP Fisheries Administrative Boundaries ]
+   63 FWP Fisheries Field Offices esriGeometryPoint 20 ['OBJECTID', 'NAME', 'LOCATION', 'ADDRESS', 'REGION', 'SHAPE', 'OFFICETYPE', 'PHONE', 'EMAIL']
+       e.g. {'OBJECTID': 1, 'NAME': 'Dillon Field Office', 'LOCATION': 'Dillon', 'ADDRESS': '730 N. Montana St. Dillon, MT 59725', 'REGION': 3, 'OFFICETYPE': None, 'PHONE': None, 'EMAIL': None}
+   64 FWP Fisheries Regional Managers esriGeometryPolygon 7 ['OBJECTID', 'CONTACT', 'TITLE', 'AREANAME', 'SHAPE']
+       e.g. {'OBJECTID': 969, 'CONTACT': 'Leo Rosenthal', 'TITLE': 'Fisheries Regional Manager', 'AREANAME': 'Region 1'}
+   65 FWP Fish Biologist Responsibility Areas esriGeometryPolygon 27 ['OBJECTID', 'CONTACT', 'AREANAME', 'REGION', 'SHAPE']
+       e.g. {'OBJECTID': 968, 'CONTACT': 'Bradley Liermann', 'AREANAME': 'Rock Creek', 'REGION': '2'}
+   66 FWP Fisheries Regions esriGeometryPolygon 7 ['REGION', 'ACRES', 'SQMILES', 'SHAPE', 'OBJECTID']
+       e.g. {'REGION': '1', 'ACRES': 9519261.33180163, 'SQMILES': 14873.84583287, 'OBJECTID': 1}
+   67 FWP Fishing Districts esriGeometryPolygon 3 ['DISTRICT', 'SHAPE', 'OBJECTID']
+       e.g. {'DISTRICT': 'WESTERN', 'OBJECTID': 1}
+   68 FWP Statewide Fisheries Management Plan Drainages esriGeometryPolygon 43 ['DRAINNAME', 'ACRES', 'SHAPE', 'OBJECTID']
+       e.g. {'DRAINNAME': 'Fort Peck Reservoir', 'ACRES': 4126133, 'OBJECTID': 1}
+  [ 69 FWP Managed Lands and Boundaries ]
+  [ 70 Fishing Access Sites ]
+   71 Fishing Access Site Locations esriGeometryPoint 337 ['NAME', 'WEB_PAGE', 'PDFMAP', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'NAME': 'Bigfork', 'WEB_PAGE': 'https://myfwp.mt.gov/fishMT/fas/39753993', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/fas/39753993.pdf', 'BOAT_FAC': 'Dock, Ramp (Concrete)', 'CAMPING': 'No', 'HUNTING': 'NO HUNTING', 'OBJECTID': 1, 'HUNT_ACCESS': None, 'ACRES': 2, 'LATITUDE': 48.060500000000005, 'LONGITUDE': -114.07837, 'LMS_ID': 39753993}
+   72 Fishing Access Site Boundaries esriGeometryPolygon 333 ['NAME', 'WEB_PAGE', 'PDFMAP', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'FWPREG', 'ACRES', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACQDATE']
+       e.g. {'NAME': 'Glen Lake', 'WEB_PAGE': 'https://myfwp.mt.gov/fishMT/fas/39753961', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/fas/39753961.pdf', 'BOAT_FAC': 'Ramp (Concrete)', 'CAMPING': 'No', 'HUNTING': 'NO HUNTING', 'FWPREG': '1', 'ACRES': 1.7387108900000001, 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.', 'ACQDATE': '2/19/1969'}
+  [ 73 State Parks ]
+   74 State Park Locations esriGeometryPoint 57 ['NAME', 'WEB_PAGE', 'PDFMAP', 'CAMPING', 'BOAT_FAC', 'HUNTING', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'NAME': 'West Shore', 'WEB_PAGE': 'https://fwp.mt.gov/stateparks/west-shore', 'PDFMAP': None, 'CAMPING': 'Yes', 'BOAT_FAC': 'Access Varies, Dock, Ramp (Concrete)', 'HUNTING': 'NO HUNTING', 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.', 'ACRES': 135, 'LATITUDE': 47.952000000000005, 'LONGITUDE': -114.19200000000001, 'LMS_ID': 39754029}
+   75 State Park Boundaries esriGeometryPolygon 55 ['NAME', 'WEB_PAGE', 'PDFMAP', 'CAMPING', 'BOAT_FAC', 'HUNTING', 'FWPREG', 'ACRES', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACQDATE']
+       e.g. {'NAME': 'Thompson Chain-of-Lakes', 'WEB_PAGE': 'https://fwp.mt.gov/stateparks/thompson-chain-of-lakes', 'PDFMAP': None, 'CAMPING': 'Yes', 'BOAT_FAC': 'Boat Facilities Present - Many Types', 'HUNTING': 'HUNTING ALLOWED', 'FWPREG': '1', 'ACRES': 2825.07165466, 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.', 'ACQDATE': '3/16/1959'}
+  [ 76 Wildlife Management Areas ]
+   77 Wildlife Management Area Locations esriGeometryPoint 71 ['NAME', 'WEB_PAGE', 'PDFMAP', 'HUNTING', 'CAMPING', 'BOAT_FAC', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'NAME': 'Blackfoot-Clearwater', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39754079', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/wma/39754079.pdf', 'HUNTING': 'HUNTING ALLOWED', 'CAMPING': 'No', 'BOAT_FAC': 'Ramp (Dirt)', 'OBJECTID': 1, 'HUNT_ACCESS': 'Please contact the regional office for more information.', 'ACRES': None, 'LATITUDE': 47.05168757, 'LONGITUDE': -113.27880131, 'LMS_ID': 39754079}
+   78 Wildlife Management Area Boundaries esriGeometryPolygon 70 ['NAME', 'WEB_PAGE', 'PDFMAP', 'HUNTING', 'CAMPING', 'BOAT_FAC', 'FWPREG', 'ACRES', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACQDATE']
+       e.g. {'NAME': 'Pablo', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39753921', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/wma/39753921.pdf', 'HUNTING': 'HUNTING ALLOWED', 'CAMPING': 'Yes', 'BOAT_FAC': 'No Boat Facilities', 'FWPREG': '1', 'ACRES': 195.12136159, 'OBJECTID': 1, 'HUNT_ACCESS': 'Walk-in only.', 'ACQDATE': '5/2/1955'}
+X https://fwp-gis.mt.gov/arcgis/rest/services/fish/fishDistribution/MapServer {'code': 404, 'message': 'Service fish/fishDistribution/MapServer not found ', 'details': []}
+
+# https://fwp-gis.mt.gov/arcgis/rest/services/fwplnd/fwpLands/MapServer
+  [ 0 Fishing Access Sites ]
+   1 Fishing Access Site Locations esriGeometryPoint 337 ['NAME', 'BOAT_FAC', 'CAMPING', 'HUNTING', 'OBJECTID', 'HUNT_ACCESS', 'PDFMAP', 'WEB_PAGE', 'SHAPE', 'LMS_ID']
+       e.g. {'NAME': 'Bigfork', 'BOAT_FAC': 'Dock, Ramp (Concrete)', 'CAMPING': 'No', 'HUNTING': 'NO HUNTING', 'OBJECTID': 1, 'HUNT_ACCESS': None, 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/fas/39753993.pdf', 'WEB_PAGE': 'https://myfwp.mt.gov/fishMT/fas/39753993', 'LMS_ID': 39753993}
+   2 Fishing Access Site Boundaries esriGeometryPolygon 333 ['NAME', 'WEB_PAGE', 'PDFMAP', 'BOAT_FAC', 'CAMPING', 'ACRES', 'HUNTING', 'FWPREG', 'OBJECTID', 'SHAPE', 'HUNT_ACCESS']
+       e.g. {'NAME': 'Glen Lake', 'WEB_PAGE': 'https://myfwp.mt.gov/fishMT/fas/39753961', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/fas/39753961.pdf', 'BOAT_FAC': 'Ramp (Concrete)', 'CAMPING': 'No', 'ACRES': 1.7387108900000001, 'HUNTING': 'NO HUNTING', 'FWPREG': '1', 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.'}
+  [ 3 State Parks ]
+   4 State Park Locations esriGeometryPoint 57 ['NAME', 'WEB_PAGE', 'PDFMAP', 'CAMPING', 'BOAT_FAC', 'HUNTING', 'SHAPE', 'OBJECTID', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'NAME': 'West Shore', 'WEB_PAGE': 'https://fwp.mt.gov/stateparks/west-shore', 'PDFMAP': None, 'CAMPING': 'Yes', 'BOAT_FAC': 'Access Varies, Dock, Ramp (Concrete)', 'HUNTING': 'NO HUNTING', 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.', 'ACRES': 135, 'LATITUDE': 47.952000000000005, 'LONGITUDE': -114.19200000000001, 'LMS_ID': 39754029}
+   5 State Park Boundaries esriGeometryPolygon 55 ['NAME', 'WEB_PAGE', 'PDFMAP', 'CAMPING', 'BOAT_FAC', 'HUNTING', 'ACRES', 'FWPREG', 'OBJECTID', 'SHAPE', 'HUNT_ACCESS']
+       e.g. {'NAME': 'Thompson Chain-of-Lakes', 'WEB_PAGE': 'https://fwp.mt.gov/stateparks/thompson-chain-of-lakes', 'PDFMAP': None, 'CAMPING': 'Yes', 'BOAT_FAC': 'Boat Facilities Present - Many Types', 'HUNTING': 'HUNTING ALLOWED', 'ACRES': 2825.07165466, 'FWPREG': '1', 'OBJECTID': 1, 'HUNT_ACCESS': 'Refer to current hunting regulations for hunting and weapons restrictions.'}
+  [ 6 Wildlife Management Areas ]
+   7 Wildlife Management Area Locations esriGeometryPoint 71 ['NAME', 'WEB_PAGE', 'PDFMAP', 'HUNTING', 'CAMPING', 'BOAT_FAC', 'OBJECTID', 'SHAPE', 'HUNT_ACCESS', 'ACRES', 'LATITUDE', 'LONGITUDE', 'LMS_ID']
+       e.g. {'NAME': 'Blackfoot-Clearwater', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39754079', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/wma/39754079.pdf', 'HUNTING': 'HUNTING ALLOWED', 'CAMPING': 'No', 'BOAT_FAC': 'Ramp (Dirt)', 'OBJECTID': 1, 'HUNT_ACCESS': 'Please contact the regional office for more information.', 'ACRES': None, 'LATITUDE': 47.05168757, 'LONGITUDE': -113.27880131, 'LMS_ID': 39754079}
+   8 Wildlife Management Area Boundaries esriGeometryPolygon 70 ['NAME', 'WEB_PAGE', 'PDFMAP', 'HUNTING', 'CAMPING', 'BOAT_FAC', 'FWPREG', 'ACRES', 'OBJECTID', 'SHAPE', 'HUNT_ACCESS']
+       e.g. {'NAME': 'Pablo', 'WEB_PAGE': 'https://myfwp.mt.gov/fwpPub/landsMgmt/siteDetail.action?lmsId=39753921', 'PDFMAP': 'https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/visitmaps/wma/39753921.pdf', 'HUNTING': 'HUNTING ALLOWED', 'CAMPING': 'Yes', 'BOAT_FAC': 'No Boat Facilities', 'FWPREG': '1', 'ACRES': 195.12136159, 'OBJECTID': 1, 'HUNT_ACCESS': 'Walk-in only.'}
+X https://gis.dnrc.mt.gov/arcgis/rest/services/WRD/PIC_Fish_Distribution_Stream/MapServer {'code': 499, 'message': 'Token Required', 'details': []}
+
+# https://dwrmapserv.utah.gov/dwrarcgis/rest/services/Aquatics/Aquatics_Community_Fisheries/MapServer
+   0 UDNR.DWR.Aquatics_Community_Fisheries esriGeometryPoint 56 ['OBJECTID', 'WaterName', 'Acres', 'Directions', 'Amenities', 'Species', 'HandicapAc', 'ContactInf', 'County', 'Stocking_R', 'WTRNAME', 'LONG_PARK', 'LAT_PARK', 'FishingClu', 'Shape', 'color', 'pic_url', 'description', 'thumb_url', 'is_video', 'google_url', 'stock_url', 'pic_order']
+       e.g. {'OBJECTID': 1, 'WaterName': 'Andy Adams Reservoir', 'Acres': '50', 'Directions': 'Next to Adams Park at 1725 E. Gordon St. in Layton', 'Amenities': 'Restrooms', 'Species': 'Rainbow trout, largemouth bass, bluegill, channel catfish and common carp', 'HandicapAc': 'There is no wheelchair access', 'ContactInf': 'Northern Region: 801-476-2740', 'County': 'Davis', 'Stocking_R': 'https://dwrapps.utah.gov/fishstocking/Fish', 'WTRNAME': 'ADAMS RESERVOIR', 'LONG_PARK': -111.93199921, 'LAT_PARK': 41.07350159, 'FishingClu': 'http://wildlife.utah.gov/cf/clubs.php', 'color': 'p', 'pic_url': '/cf/photos/an
+
+# https://gisportal-idfg.idaho.gov/hosting/rest/services/Access/IDFG_Fishing_and_Boating_Access_Sites_Public/FeatureServer
+   0 IDFG Fishing and Boating Access Sites Public esriGeometryPoint 359 ['region', 'status', 'site_name', 'public_info_notes', 'county', 'dd_x', 'dd_y', 'camp', 'rest', 'ramp', 'dock', 'ada_fish', 'fishing_boating', 'objectid', 'ID']
+       e.g. {'region': 1, 'status': 'Inactive', 'site_name': 'Moyie River', 'public_info_notes': 'Primitive Site.  River Fishing Access Only.', 'county': 'Bonner', 'dd_x': -116.1701757, 'dd_y': 48.97044428, 'camp': 'yes', 'rest': 'yes', 'ramp': 'no', 'dock': 'no', 'ada_fish': 'no', 'fishing_boating': 'Fishing', 'objectid': 1, 'ID': 1}
+
+# https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/Weber_River_access_ruling/FeatureServer
+   0 Weber_River_access_ruling esriGeometryPolyline 1 ['OBJECTID_1', 'OBJECTID', 'ComID', 'FDate', 'Resolution', 'GNIS_ID', 'GNIS_Name', 'LengthKM', 'ReachCode', 'FlowDir', 'WBAreaComI', 'FType', 'FCode', 'Enabled', 'InUtah', 'IsMajor', 'Submerged', 'Shape__Length']
+       e.g. {'OBJECTID_1': 3, 'OBJECTID': 216811, 'ComID': 60604296, 'FDate': 1036454400000, 'Resolution': 2, 'GNIS_ID': '01455832', 'GNIS_Name': 'Weber River', 'LengthKM': 0.048, 'ReachCode': '16020102000014', 'FlowDir': 1, 'WBAreaComI': 60620374, 'FType': 558, 'FCode': 55800, 'Enabled': 1, 'InUtah': 1, 'IsMajor': 1, 'Submerged': 124, 'Shape__Length': 78984.9737966835}
+UT usgs iv 183
+UT usgs dv 191
+UT snotel 141
+ID usgs iv 227
+ID usgs dv 247
+ID snotel 87
+MT usgs iv 233
+MT usgs dv 238
+MT snotel 96
+states [({'STUSAB': 'UT', 'NAME': 'Utah'}, 203), ({'STUSAB': 'WY', 'NAME': 'Wyoming'}, 233), ({'STUSAB': 'ID', 'NAME': 'Idaho'}, 5683), ({'STUSAB': 'MT', 'NAME': 'Montana'}, 4524), ({'STUSAB': 'CO', 'NAME': 'Colorado'}, 237)]
+X pdf ut_regs https://wildlife.utah.gov/guidebooks/fishing_guidebook_2026.pdf HTTP Error 404: Not Found
+
+page id_rules 157070
+http://fishandgame.idaho.gov/ifwis/huntplanner/stats/
+https://fishandgame.idaho.gov/ifwis/huntplanner/odds/
+https://idfg.idaho.gov/fish
+https://idfg.idaho.gov/fish/alpine
+https://idfg.idaho.gov/fish/chinook
+https://idfg.idaho.gov/fish/chinook/dam-counts
+https://idfg.idaho.gov/fish/chinook/harvest
+https://idfg.idaho.gov/fish/chinook/profile
+https://idfg.idaho.gov/fish/chinook/returns
+https://idfg.idaho.gov/fish/chinook/rules
+https://idfg.idaho.gov/fish/coho
+https://idfg.idaho.gov/fish/coho/rules
+https://idfg.idaho.gov/fish/etiquette
+https://idfg.idaho.gov/fish/family-fishing-waters
+https://idfg.idaho.gov/fish/ice-fishing
+https://idfg.idaho.gov/fish/learn-to
+https://idfg.idaho.gov/fish/plans
+https://idfg.idaho.gov/fish/private-ponds
+https://idfg.idaho.gov/fish/record
+https://idfg.idaho.gov/fish/record/apply
+https://idfg.idaho.gov/fish/record/catch-and-release
+https://idfg.idaho.gov/fish/record/certified-weight
+https://idfg.idaho.gov/fish/south-fork-snake
+https://idfg.idaho.gov/fish/steelhead
+https://idfg.idaho.gov/fish/steelhead/dam-counts
+https://idfg.idaho.gov/fish/steelhead/harvest
+https://idfg.idaho.gov/fish/steelhead/profile
+https://idfg.idaho.gov/fish/steelhead/returns
+https://idfg.idaho.gov/fish/steelhead/rules
+https://idfg.idaho.gov/fish/stocking
+https://idfg.idaho.gov/fish/tag/add
+https://idfg.idaho.gov/fish/tournaments
+https://idfg.idaho.gov/fish/wild
+https://idfg.idaho.gov/ifwis/fishingPlanner/
+https://idfg.idaho.gov/ifwis/fishingplanner
+https://idfg.idaho.gov/rules/fish
+https://idfg.idaho.gov/rules/fish#main-content
+https://idfg.idaho.gov/rules/fish#off-canvas
+https://idfg.idaho.gov/rules/fish/brochure
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page14
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page18
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page24
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page30
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page36
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page40
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page46
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page50
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page51
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page56
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page57
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page58
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page6
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page64
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page68
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page70
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page74
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=14
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=18
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=24
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=30
+https://idfg.idaho.gov/sites/default/f
+
+page id_rules2 157070
+http://fishandgame.idaho.gov/ifwis/huntplanner/stats/
+https://fishandgame.idaho.gov/ifwis/huntplanner/odds/
+https://idfg.idaho.gov/fish
+https://idfg.idaho.gov/fish/alpine
+https://idfg.idaho.gov/fish/chinook
+https://idfg.idaho.gov/fish/chinook/dam-counts
+https://idfg.idaho.gov/fish/chinook/harvest
+https://idfg.idaho.gov/fish/chinook/profile
+https://idfg.idaho.gov/fish/chinook/returns
+https://idfg.idaho.gov/fish/chinook/rules
+https://idfg.idaho.gov/fish/coho
+https://idfg.idaho.gov/fish/coho/rules
+https://idfg.idaho.gov/fish/etiquette
+https://idfg.idaho.gov/fish/family-fishing-waters
+https://idfg.idaho.gov/fish/ice-fishing
+https://idfg.idaho.gov/fish/learn-to
+https://idfg.idaho.gov/fish/plans
+https://idfg.idaho.gov/fish/private-ponds
+https://idfg.idaho.gov/fish/record
+https://idfg.idaho.gov/fish/record/apply
+https://idfg.idaho.gov/fish/record/catch-and-release
+https://idfg.idaho.gov/fish/record/certified-weight
+https://idfg.idaho.gov/fish/rules#main-content
+https://idfg.idaho.gov/fish/rules#off-canvas
+https://idfg.idaho.gov/fish/south-fork-snake
+https://idfg.idaho.gov/fish/steelhead
+https://idfg.idaho.gov/fish/steelhead/dam-counts
+https://idfg.idaho.gov/fish/steelhead/harvest
+https://idfg.idaho.gov/fish/steelhead/profile
+https://idfg.idaho.gov/fish/steelhead/returns
+https://idfg.idaho.gov/fish/steelhead/rules
+https://idfg.idaho.gov/fish/stocking
+https://idfg.idaho.gov/fish/tag/add
+https://idfg.idaho.gov/fish/tournaments
+https://idfg.idaho.gov/fish/wild
+https://idfg.idaho.gov/ifwis/fishingPlanner/
+https://idfg.idaho.gov/ifwis/fishingplanner
+https://idfg.idaho.gov/rules/fish
+https://idfg.idaho.gov/rules/fish/brochure
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page14
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page18
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page24
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page30
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page36
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page40
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page46
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page50
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page51
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page56
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page57
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page58
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page6
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page64
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page68
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page70
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page74
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=14
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=18
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=24
+https://idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf#page=30
+https://idfg.idaho.gov/sites/default/f
+
+page mt_regs 27509
+https://experience.arcgis.com/experience/4bde82c416634c6ab7bd388a55ab9dd6/page/Fisheries/?views=Fish-Biologist
+https://fwp.mt.gov/binaries/content/assets/fwp/fish/bull-trout/2026-bull-trout-regulations.pdf
+https://fwp.mt.gov/binaries/content/assets/fwp/fish/misc/2026-leech-dealers.pdf
+https://fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2026-boating-laws-final-for-print.pdf
+https://fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2026-fishing-regulations-final-for-web.pdf
+https://fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/r2boatregs2011sign-updated-2026.pdf
+https://fwp.mt.gov/fish
+https://fwp.mt.gov/fish/kids
+https://fwp.mt.gov/fish/licensing-basics
+https://fwp.mt.gov/fish/regulations
+https://fwp.mt.gov/fish/regulations#main
+https://fwp.mt.gov/fish/regulations/paddlefish
+https://fwp.mt.gov/fish/report-your-catch
+https://fwp.mt.gov/fish/species-guide-and-identification
+https://fwp.mt.gov/fish/stocking.html
+https://fwp.mt.gov/hunt/regulations/archive
+https://mt.gov/1240-X06.pdf
+https://myfwp.mt.gov/fishMT/explore
+https://myfwp.mt.gov/fishMT/reports/surveyreport
+
+page ut_gb 141087
+https://dwrapps.utah.gov/fishstocking/Fish
+https://fish.utah.gov/
+https://wildlife.utah.gov/fishing
+https://wildlife.utah.gov/fishing/blueribbon/
+https://wildlife.utah.gov/fishing/community-fisheries/
+https://wildlife.utah.gov/fishing/communityponds
+https://wildlife.utah.gov/fishing/records
+https://wildlife.utah.gov/guidebooks#menuMobileFindFishingSpot
+https://wildlife.utah.gov/guidebooks#menuMobileFishing
+https://wildlife.utah.gov/guidebooks#menuMobileFishingRegulations
+https://wildlife.utah.gov/guidebooks#menuMobileHuntingRegulations
+https://wildlife.utah.gov/guidebooks#subRegulations
+https://wildlife.utah.gov/guidebooks#submenuFishingFooter
+https://wildlife.utah.gov/guidebooks/2016_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2017-18_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2017-18_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2017-18_upland-turkey.pdf
+https://wildlife.utah.gov/guidebooks/2017-18_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2017_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2017_fishing.pdf
+https://wildlife.utah.gov/guidebooks/2018-19_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2018-19_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2018-19_upland-turkey.pdf
+https://wildlife.utah.gov/guidebooks/2018-19_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2018_bear.pdf
+https://wildlife.utah.gov/guidebooks/2018_biggameapp.pdf
+https://wildlife.utah.gov/guidebooks/2018_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2018_fishing.pdf
+https://wildlife.utah.gov/guidebooks/2019-20_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2019-20_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2019-20_upland_turkey.pdf
+https://wildlife.utah.gov/guidebooks/2019-20_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2019_bear.pdf
+https://wildlife.utah.gov/guidebooks/2019_biggameapp.pdf
+https://wildlife.utah.gov/guidebooks/2019_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2019_fishing.pdf
+https://wildlife.utah.gov/guidebooks/2020-21_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2020-21_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2020-21_upland_turkey.pdf
+https://wildlife.utah.gov/guidebooks/2020-21_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2020_bear.pdf
+https://wildlife.utah.gov/guidebooks/2020_biggameapp.pdf
+https://wildlife.utah.gov/guidebooks/2020_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2020_fishing.pdf
+https://wildlife.utah.gov/guidebooks/2021-22_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2021-22_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2021-22_upland_turkey.pdf
+https://wildlife.utah.gov/guidebooks/2021-22_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2021_bear.pdf
+https://wildlife.utah.gov/guidebooks/2021_biggameapp.pdf
+https://wildlife.utah.gov/guidebooks/2021_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2021_fishing_guidebook.pdf
+https://wildlife.utah.gov/guidebooks/2022-23_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2022-23_furbearer.pdf
+https://wildlife.utah.gov/guidebooks/2022-23_upland_turkey.pdf
+https://wildlife.utah.gov/guidebooks/2022-23_waterfowl.pdf
+https://wildlife.utah.gov/guidebooks/2022_bear.pdf
+https://wildlife.utah.gov/guidebooks/2022_biggameapp.pdf
+https://wildlife.utah.gov/guidebooks/2022_field_regs.pdf
+https://wildlife.utah.gov/guidebooks/2022_fishing_guidebook.pdf
+https://wildlife.utah.gov/guidebooks/2023-24_cougar.pdf
+https://wildlife.utah.gov/guidebooks/2023-24_furbearer.pdf
+https://wildlife.utah.gov/gu
+
+page ut_br 104008
+https://boards.utah.gov/s/board/a018y0000047HF8AAM/blue-ribbon-fisheries-advisory-council
+https://dwrapps.utah.gov/fishing/fStart?TY=Blue%20Ribbon
+https://dwrapps.utah.gov/fishstocking/Fish
+https://fish.utah.gov/
+https://wildlife.utah.gov/accessibility/fishing
+https://wildlife.utah.gov/blueribbon#menuMobileFindFishingSpot
+https://wildlife.utah.gov/blueribbon#menuMobileFishing
+https://wildlife.utah.gov/blueribbon#menuMobileFishingRegulations
+https://wildlife.utah.gov/blueribbon#menuMobileHuntingRegulations
+https://wildlife.utah.gov/blueribbon#submenuFishingFooter
+https://wildlife.utah.gov/blueribbon#submenuFishingOptions
+https://wildlife.utah.gov/blueribbon#submenuFishingRegulations
+https://wildlife.utah.gov/fishing
+https://wildlife.utah.gov/fishing/beginners
+https://wildlife.utah.gov/fishing/blueribbon/
+https://wildlife.utah.gov/fishing/community-fisheries/
+https://wildlife.utah.gov/fishing/communityponds
+https://wildlife.utah.gov/fishing/contests
+https://wildlife.utah.gov/fishing/privateponds
+https://wildlife.utah.gov/fishing/records
+https://wildlife.utah.gov/pdf/blue-ribbon/blue_ribbon_bingo.pdf
+https://wildlife.utah.gov/pdf/blue-ribbon/blue_ribbon_council_handbook.pdf
+https://wildlife.utah.gov/pdf/blue-ribbon/blue_ribbon_ranking_criteria.pdf
+https://wildlife.utah.gov/pdf/blue-ribbon/economic_impact_and_benefits.pdf
+https://wildlife.utah.gov/pdf/cor/youth_org_exemption.pdf
+X page https://wildlife.utah.gov/blue-ribbon-fisheries.html HTTP Error 404: Not Found

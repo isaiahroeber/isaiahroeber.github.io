@@ -1,0 +1,320 @@
+{
+  "item_type": "PortalSection",
+  "total_count": 3,
+  "offset": 0,
+  "limit": 2147483647,
+  "items": [
+    {
+      "hidden": null,
+      "id": "a38a7c5c-997c-4ec6-9b8d-37cb818b96f4",
+      "name": "Fishery Survey Summaries",
+      "type": "Banner",
+      "data": {
+        "settings": null,
+        "displaySource": null,
+        "displayType": "BANNER",
+        "backgroundColor": null,
+        "highestSwatchIndex": null,
+        "columns": null,
+        "isTocEnabled": null,
+        "tocTitle": null,
+        "hiddenTocSectionIds": null,
+        "allowDownloads": null,
+        "autoplay": null,
+        "displayFilename": null,
+        "enableSharing": null,
+        "loopPlaylist": null,
+        "sortOrderKey": null,
+        "videosPerPage": null
+      },
+      "elements": [
+        {
+          "parent_id": "a38a7c5c-997c-4ec6-9b8d-37cb818b96f4",
+          "id": "41d6f2bf-14a0-4f95-af85-4ef4995141f4",
+          "name": null,
+          "type": "Image",
+          "data": {
+            "crop": {
+              "exact": null,
+              "frozenUrl": "https://previews.us-east-1.widencdn.net/preview/21364559/prism/frozen-thumbnail/89477599-0e63-4475-bf03-737e711e49e3/thumbnail/eyJ3IjoxODAwLCJoIjo0NDksImNiIjoiY3JvcF8yMDQ4IiwicnAiOiJjcm9wIiwicCI6eyJ4IjowLCJ5IjowfX0=?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=nTA11FbXAEwSdnuZe78W1H0aQ1hU9OkPr8yDkqILorw",
+              "height": 449.0,
+              "width": 1800.0,
+              "x": 0.0,
+              "y": 0.0,
+              "imageExternalId": null,
+              "url": null,
+              "aspect": null,
+              "frozenThumbnailUuid": "89477599-0e63-4475-bf03-737e711e49e3"
+            },
+            "collectionId": null,
+            "size": "large-image",
+            "index": null,
+            "linkSettings": {
+              "alt": null,
+              "link": null,
+              "linkTarget": null
+            },
+            "left": 0.0,
+            "top": 0.0,
+            "width": null,
+            "height": null,
+            "editorState": null,
+            "modified": null,
+            "htmlContent": null,
+            "cmyk": null,
+            "colorName": null,
+            "hex": null,
+            "pms": null,
+            "rgb": null,
+            "link": null,
+            "linkTarget": null,
+            "text": null,
+            "previews": null,
+            "previewAssetIds": null,
+            "settings": null,
+            "linkedCollectionId": null,
+            "cardTitle": null
+          },
+          "image_asset": {
+            "id": "584cdb5b-49ab-4fb0-b236-6f4545b5f241",
+            "external_id": "txoq5rp3ec",
+            "wrn": "widen:assets:asset:CPWZZ:txoq5rp3ec",
+            "filename": "Fishery-Survey-Portal-Header.jpg",
+            "created_date": null,
+            "last_update_date": null,
+            "deleted_date": null,
+            "released_and_not_expired": false,
+            "asset_properties": null,
+            "file_properties": {
+              "format": "jpeg",
+              "format_type": "image",
+              "size_in_kbytes": 0,
+              "image_properties": null,
+              "video_properties": null
+            },
+            "spinset_properties": null,
+            "metadata": null,
+            "security": null,
+            "image_previews": {
+              "thumbnails": {
+                "600px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3Ijo2MDAsImgiOjYwMCwic2NvcGUiOiJhcHAifQ==?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=IJ7xayfP4JSEdNbIrxKpjDvGGuxMhfzc1Y3hjkspW8c",
+                "1080px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3IjoxMDgwLCJoIjoxMDgwLCJzY29wZSI6ImFwcCJ9?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=g53DVCzL8fUIr7A9zfv0FdoFPHWPDtWrJUbhGiiSDpI",
+                "2048px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3IjoyMDQ4LCJoIjoyMDQ4LCJzY29wZSI6ImFwcCJ9?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=aOcNIS-sihusTHEkzkdsLe7yE1STsA1b2TI_ShFgHx8",
+                "125px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3IjoxMjUsImgiOjEyNSwic2NvcGUiOiJhcHAifQ==?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=7pGcPLB3RmKvEOgxJSeJdNDUO83Wm3i4E1dIWH57Su0",
+                "160px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3IjoxNjAsImgiOjE2MCwic2NvcGUiOiJhcHAifQ==?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=Q679CBxI7nPgYgDXVhiZT3tav_eghxo4FXaLP9OuXtU",
+                "300px": "https://previews.us-east-1.widencdn.net/preview/21364559/assets/asset-view/c1ba3bae-281a-46e6-94e5-f70c76b61476/thumbnail/eyJ3IjozMDAsImgiOjMwMCwic2NvcGUiOiJhcHAifQ==?sig.ver=1&sig.keyId=us-east-1.20261209&sig.expires=1798048800&sig=ubS-poLVjr9-WxJYbLam1EJbt5arll4raDd750um-3o"
+              }
+            },
+            "embeds": {},
+            "expanded": {},
+            "_links": {}
+          },
+          "video_asset": null
+        }
+      ],
+      "parent_id": "4129b8d1-6b1c-4c15-8230-f8c67dd71162",
+      "afterModuleId": null,
+      "assets": [],
+      "assetCount": 0,
+      "pinnedAssets": [],
+      "collections": [],
+      "pinnedCollections": []
+    },
+    {
+      "hidden": null,
+      "id": "8fd4e8c2-d455-4c68-816b-4fbf097e40cb",
+      "name": "Banner section 2",
+      "type": "Banner",
+      "data": {
+        "settings": null,
+        "displaySource": null,
+        "displayType": "BANNER",
+        "backgroundColor": "#a1d2f1",
+        "highestSwatchIndex": null,
+        "columns": null,
+        "isTocEnabled": null,
+        "tocTitle": null,
+        "hiddenTocSectionIds": null,
+        "allowDownloads": null,
+        "autoplay": null,
+        "displayFilename": null,
+        "enableSharing": null,
+        "loopPlaylist": null,
+        "sortOrderKey": null,
+        "videosPerPage": null
+      },
+      "elements": [
+        {
+          "parent_id": "8fd4e8c2-d455-4c68-816b-4fbf097e40cb",
+          "id": "b3bed76f-a73f-406c-888d-b3b05436e95c",
+          "name": null,
+          "type": "Text",
+          "data": {
+            "crop": null,
+            "collectionId": null,
+            "size": null,
+            "index": null,
+            "linkSettings": null,
+            "left": 63.0,
+            "top": 92.0,
+            "width": 0.9443681318681318,
+            "height": null,
+            "editorState": null,
+            "modified": true,
+            "htmlContent": "<p><span style=\"font-family:Lato, sans-serif\"><span style=\"font-size:var(--font-size-huge)\"><span style=\"color:rgb(0, 0, 0)\">Fishery Survey Summaries</span></span></span></p><p><span style=\"font-family:Lato, sans-serif\"><span style=\"font-size:var(--font-size-normal)\"><span style=\"color:rgb(0, 0, 0)\">Colorado Parks and Wildlife (CPW) fisheries biologists are now providing to the public online survey summaries by water. The first page of the documents provide general information about fishing particular waters, such as location and access. A second page highlights detailed information regarding fishery management aspects. More waters will be added over time, and updates will be provided for waters that are currently available. CPW​ conducts hundreds of lakes and streams surveys each year. High priority and brood waters such as Chatfield, Pueblo, Horsetooth, and the Gunnison River are surveyed annually while smaller, more remote, or lightly used lakes or streams may only be surveyed once every 5-10 years. </span></span></span></p>",
+            "cmyk": null,
+            "colorName": null,
+            "hex": null,
+            "pms": null,
+            "rgb": null,
+            "link": null,
+            "linkTarget": null,
+            "text": null,
+            "previews": null,
+            "previewAssetIds": null,
+            "settings": null,
+            "linkedCollectionId": null,
+            "cardTitle": null
+          },
+          "image_asset": null,
+          "video_asset": null
+        }
+      ],
+      "parent_id": "4129b8d1-6b1c-4c15-8230-f8c67dd71162",
+      "afterModuleId": null,
+      "assets": [],
+      "assetCount": 0,
+      "pinnedAssets": [],
+      "collections": [],
+      "pinnedCollections": []
+    },
+    {
+      "hidden": null,
+      "id": "08424074-93ab-4416-a5fc-335424bbc665",
+      "name": " View Fishery Survey Summaries ",
+      "type": "Assets",
+      "data": {
+        "settings": {
+          "allowDownloads": true,
+          "allowQuickDownloads": true,
+          "assetsPerPage": 100,
+          "displayNameOption": {
+            "displayName": "Display Name (for portals)",
+            "displayKey": "displayNameforportals"
+          },
+          "displayFilename": true,
+          "enableFilters": true,
+          "enableQuickViewMetadata": true,
+          "enableSharing": true,
+          "filterOptions": [
+            null,
+            {
+              "displayKey": "year",
+              "displayName": "Year"
+            },
+            null,
+            null,
+            null
+          ],
+          "quickSearch": true,
+          "sortOrder": null,
+          "sortOrderKey": "sort-asset-filename-v2-asc",
+          "sharingFileTypes": [
+            "original-format"
+          ],
+          "quickDownloadSharingFileType": "original-format",
+          "dynamicSearchTags": [],
+          "dynamicSearchValue": null,
+          "isDynamicGallery": false,
+          "autoplay": null,
+          "loopPlaylist": null,
+          "videosPerPage": null,
+          "activeColor": null,
+          "displayFont": null,
+          "headerBackgroundColor": null,
+          "headerHoverColor": null,
+          "headerTextColor": null,
+          "hoverColor": null,
+          "menuActiveColor": null,
+          "menuBackgroundColor": null,
+          "menuIconColor": null,
+          "menuTextColor": null,
+          "menuHoverColor": null,
+          "textColor": null
+        },
+        "displaySource": "ASSETS",
+        "displayType": "GALLERY",
+        "backgroundColor": null,
+        "highestSwatchIndex": null,
+        "columns": null,
+        "isTocEnabled": null,
+        "tocTitle": null,
+        "hiddenTocSectionIds": null,
+        "allowDownloads": null,
+        "autoplay": null,
+        "displayFilename": null,
+        "enableSharing": null,
+        "loopPlaylist": null,
+        "sortOrderKey": null,
+        "videosPerPage": null
+      },
+      "elements": [
+        {
+          "parent_id": "08424074-93ab-4416-a5fc-335424bbc665",
+          "id": "f0bb4eaf-356b-4432-8a56-7e8f6fd440c7",
+          "name": null,
+          "type": "Text",
+          "data": {
+            "crop": null,
+            "collectionId": null,
+            "size": null,
+            "index": null,
+            "linkSettings": null,
+            "left": null,
+            "top": null,
+            "width": null,
+            "height": null,
+            "editorState": {
+              "blocks": [
+                {
+                  "key": "87hmp",
+                  "data": {},
+                  "text": " View Fishery Survey Summaries ",
+                  "type": "unstyled",
+                  "depth": 0,
+                  "entityRanges": [],
+                  "inlineStyleRanges": []
+                }
+              ],
+              "entityMap": {}
+            },
+            "modified": true,
+            "htmlContent": "<p><span style=\"font-family:Lato, sans-serif\"><span style=\"font-size:var(--font-size-large)\">View Fishery Survey Summaries </span></span></p>",
+            "cmyk": null,
+            "colorName": null,
+            "hex": null,
+            "pms": null,
+            "rgb": null,
+            "link": null,
+            "linkTarget": null,
+            "text": null,
+            "previews": null,
+            "previewAssetIds": null,
+            "settings": null,
+            "linkedCollectionId": null,
+            "cardTitle": null
+          },
+          "image_asset": null,
+          "video_asset": null
+        }
+      ],
+      "parent_id": "4129b8d1-6b1c-4c15-8230-f8c67dd71162",
+      "afterModuleId": null,
+      "assets": [],
+      "assetCount": 107,
+      "pinnedAssets": [],
+      "collections": [],
+      "pinnedCollections": []
+    }
+  ]
+}

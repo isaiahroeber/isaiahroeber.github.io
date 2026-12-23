@@ -1,0 +1,1994 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html><html lang="en-US"><head><title>FISHMT :: Waterbody Details</title><meta http-equiv='X-UA-Compatible' content='IE=edge'><meta name='viewport' content='width=device-width, initial-scale=1'/><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/><meta name='MSSmartTagsPreventParsing' content='TRUE'><script src='/fwpPubCommon/js/jquery/jquery-1.11.0.min.js' type='text/javascript'></script><script type='text/javascript'>function formSubmit() { document.getElementById('searchBar').submit();}</script><style type='text/css'>	@import url('/fwpPubCommon/css/fwppub/reset.css');	@import url('/fwpPubCommon/css/fwppub/jqueryui/jquery-ui.min.css');	@import url('/fwpPubCommon/css/fwppub/bootstrap/css/bootstrap.min.css');	@import url('/fwpPubCommon/css/fwppub/bootstrap/css/animate.css');	@import url('/fwpPubCommon/css/fwppub/font-awesome/css/font-awesome.min.css');	@import url('/fwpPubCommon/css/fwppub/font-awesome/css/awesome-bootstrap-checkbox.css');	@import url('/pubInclude/css/fwp-pub-layout.css');	@import url('/fwpPubCommon/css/fwppub/datatables/datatables.min.css');</style>
+
+		
+
+
+
+
+        <script type="text/javascript" src="/fishMT/struts/js/base/jquery-2.2.4.min.js"></script>
+        <script type="text/javascript" src="/fishMT/struts/js/base/core.min.js?s2j=4.0.1-SNAPSHOT"></script>
+<script type="text/javascript" src="/fishMT/struts/js/plugins/jquery.subscribe.min.js?s2j=4.0.1-SNAPSHOT"></script>
+
+<script type="text/javascript" src="/fishMT/struts/js/struts2/jquery.struts2.min.js?s2j=4.0.1-SNAPSHOT"></script>
+
+<script type="text/javascript">
+    $(function () {
+        jQuery.struts2_jquery.version = "4.0.1-SNAPSHOT";
+        jQuery.scriptPath = "/fishMT/struts/";
+        jQuery.struts2_jquery.gridLocal = "en";
+        jQuery.struts2_jquery.timeLocal = "en";
+        jQuery.struts2_jquery.datatablesLocal = "en";
+        jQuery.ajaxSettings.traditional = true;
+
+        jQuery.ajaxSetup({
+            cache: false
+        });
+
+        jQuery.struts2_jquery.require("js/struts2/jquery.ui.struts2.min.js?s2j=4.0.1-SNAPSHOT");
+
+    });
+</script>
+
+    <link id="jquery_theme_link" rel="stylesheet"
+          href="/fishMT/struts/themes/smoothness/jquery-ui.css?s2j=4.0.1-SNAPSHOT" type="text/css"/>
+
+
+		<link rel="stylesheet" type="text/css" href="/pubInclude/css/imageCarousel.css" />
+		<link rel="stylesheet" type="text/css" href="/pubInclude/css/readmore.css" />
+
+		<link rel="stylesheet" type="text/css" href="/pubInclude/css/datatables.css" />
+		<script type="text/javascript" src="/fishMT/js/readmore.min.js"></script>
+        <script type="text/javascript" src="/fishMT/js/customCarousel.js"></script>
+		<script type="text/javascript" src="/fishMT/js/fishMapper.js"></script>
+
+		<link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css" /> 
+		<script type="module"> 
+			import { createFwpMap } from "/gis/MashupResources/newMapFramework/fwpMapFramework.js"; 
+			window.createMap = createFwpMap; 
+		</script> 
+
+		<script type="text/javascript" src="/fishMT/reports/scripts/surveyInfoReport.js"></script>
+
+		<script type="text/javascript">
+			
+			function searchSubmit() {
+				document.getElementById("waterBodySearch").submit();
+			}
+		</script>
+		
+	</head><body><div style='display:none'><form id='menuHidVal' name='menuHidVal'>		<input id='prntMenu' type='hidden' name='prntMenu' value='FISHMT'>		<input id='menuScrnName' type='hidden' name='scrnName'>		<input id='levelName' type='hidden'  name='levelName'>		<input id='privRole' type='hidden' name='privRole'>		<input id='selAppId' type='hidden' name='selAppId'></form></div><nav id='fwp-pub-menu' class='navbar navbar-expand-md navbar-light navbar-default navbar-nav'><div id='logo'> <div class='container-fluid'>   <div class='row'>     <div id='bear' class='col-lg-9 img img-fluid'>       <a href='#' title='Home'>         <span class='d-none d-lg-block d-xl-block'>           <h2 class='text-center'><span></span>&nbsp;</h2>           <h2>MONTANA</h2>           <h1><strong>FISH, WILDLIFE & PARKS</strong></h1>         </span>         <span class='d-block d-lg-none '>           <h5><span></span>&nbsp;</h5>           <h4>MONTANA</h4>           <h3><strong>FISH, WILDLIFE & PARKS                                         </strong></h3>         </span>       </a>     </div>   </div>  </div></div><div class='container-fluid navbar-header'>   <a class='navbar-brand' href='https://fwp.mt.gov/' data-toggle='popover'                  rel='popover' data-content='FWP Website' data-placement='bottom'                  data-trigger='hover' data-container='body' alt='FWP website' aria-label='FWP Website'>     <i class='fa fa-home fa-lg'></i>   </a>   <button class='navbar-toggler' type='button' data-toggle='collapse'                  data-target='#fwpmenu-website-body' aria-expanded='false' aria-label='Toggle navigation'>     <span class='sr-only'>Toggle navigation</span>     <span class='navbar-toggler-icon'></span>   </button> <div class='collapse navbar-collapse' id='fwpmenu-website-body'><ul class='navbar-nav mr-auto'><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Everything Hunting' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/hunt'>Hunt</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Montana Fishing' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/fish'>Fish</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Montana's State Parks' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/stateparks'>State Parks</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Outdoor activities in Montana' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/activities'>Activities</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Conservation in Montana' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/conservation'>Conservation</a></li><li class='d-block d-sm-none d-xl-block nav-item'><a data-toggle='popover' rel='popover' data-content='FWP Education Programs' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/education'>Education</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='About Montana FWP' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/aboutfwp'>About FWP</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='Licenses and permits' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/buyandapply'>Buy &amp; Apply</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='FWP News' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='https://fwp.mt.gov/news'>News</a></li><li class='nav-item'><a data-toggle='popover' rel='popover' data-content='FWP Public Portal' data-placement='bottom' data-trigger='hover' data-container='body' class='nav-link'href='http://myfwp.mt.gov/myfwpApps/myfwp_input.action'>MyFWP</a></li></ul> </div></div></nav><div class="container-fluid"><div id='fwp-row-content' class='row'><div id='fwp-pub-nav-content' class='col-lg-2'><nav><aside><div class='nav-side-menu' role='navigation'><div class='brand'>FishMT Menu </div><i class='toggle-btn d-block d-lg-none fas fa fa-chevron-down fa-lg' data-toggle="collapse" data-target="#fwpmenu-navbar-collapse-1"></i><div class='menu-list'><ul id='fwpmenu-navbar-collapse-1' class='menu-content collapse out'><li class='nav-item'><a id='FISHMT_Website0left' onClick='pubMenuNavClick("V","FISHMT Website","FISHMT",$(this).attr("id"))' href='http://fwp.mt.gov/fish' title='FishMT Home' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>FishMT Home</span></a></li><li class='nav-item'><a id='FISHMT_Website1left' onClick='pubMenuNavClick("V","FISHMT Website","FISHMT",$(this).attr("id"))' href='/fishMT/explore' title='Where To Fish' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Explore</span></a></li><li class='nav-item'><a id='STOCK_MAIN2left' onClick='pubMenuNavClick("V","STOCK_MAIN","FISHMT",$(this).attr("id"))' href=' https://fwp.mt.gov/fish/stocking.html' title='View Fish Stocking Plans and Data' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Stocking</span></a></li><li class='nav-item'><a id='Other_FishMT_Items3left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='/fishMT/reports/surveyreport' title='Fish Survey and Inventory Report' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Data</span></a></li><li class='nav-item'><a id='Other_FishMT_Items4left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='https://fwp.mt.gov/fish/regulations' title='View Fishing Regulations' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Regulations</span></a></li><li class='nav-item'><a id='Other_FishMT_Items5left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='https://fwp.mt.gov/buyandapply/fishinglicenses' title='View Fishing License Information	' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Licenses</span></a></li><li class='nav-item'><a id='Other_FishMT_Items6left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='https://fwp.mt.gov/fish/report-your-catch' title='Tagged Fish Submission Form' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Report Your Catch</span></a></li><li class='nav-item'><a id='Other_FishMT_Items7left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='https://fwp.mt.gov/fish/species-guide-and-identification' title='View Species Information' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Species</span></a></li><li class='nav-item'><a id='Other_FishMT_Items8left' onClick='pubMenuNavClick("V","Other FishMT Items","FISHMT",$(this).attr("id"))' href='https://experience.arcgis.com/experience/4bde82c416634c6ab7bd388a55ab9dd6/page/Fisheries/?views=Fish-Biologist' title='Contact Us information' style="display:block"><span class='nav-side-menu-li-left'>&nbsp;&nbsp;</span><span class='nav-side-menu-li-right'>Contact</span></a></li><li><a href="#" onclick="$('#fwpSupportModal').modal('show');" style="display:block"><span class='nav-side-menu-li-left'><i class="fa fa-phone fa-lg"></i></span><span class='nav-side-menu-li-right'>Support</span></a></li></ul></div></div></aside></nav></div><div id='fwp-pub-content' class='col-lg-10 col-xl-9' role='main'>
+
+	
+
+	<div class="row wbDetails">
+		<div class="col-lg-9">
+
+			
+				
+
+					<div class="row">
+						<div class="col-lg-12">
+							<div class="card panel-fwp">
+								<div class="card-header">
+									<h3 class="card-title">
+										<img
+											src="/fishMT/images/fishMT/water-icon.png"
+											alt="Where to Fish" />&nbsp;Our Lake
+									</h3>
+								</div>
+								<div class="card-body">
+
+									
+									
+
+
+
+
+<p></p>
+
+    
+    
+        <img
+            src="/fishMT/images/fishMT/glacier.jpg"
+            class="img img-fluid mx-auto"
+            alt="Our Lake" />
+    
+
+<div class="carousel-slideNumber-below"></div>
+<div class="carousel-caption-below"></div>
+
+									<article class="text-justify"><p><br/></p></article>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-lg-3"></div>
+						<div class="col-lg-6 text-center">
+							<div class="dropdown float-left d-block d-lg-none">
+								<button class="btn btn-primary dropdown-toggle" type="button"
+									id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="true">
+									More Information <span class="caret"></span>
+								</button>
+								<ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+									<li class="text-center small"><a href="#"
+										onClick="mapSelectedWater('https://fwp.mt.gov/', 'fwp*1128099478364','L');">
+											<small>View Interactive Map</small>
+									</a></li>
+								</ul>
+								<p></p>
+							</div>
+						</div>
+						<div class="col-lg-3"></div>
+					</div>
+					<div class="row">
+						<div class="col-lg-12">
+
+							
+							
+
+
+
+
+
+
+
+<script type="text/javascript">
+	//Map stuff is on the bottom to avoid using a $(document).ready()
+	$(document).ready(function() {
+	var map3params = {
+		utils : [ {
+			'id' : "fishUtil"
+		} ],
+		tools : [ "drawTools", "overview", "print" ],
+		initialBasemap : 'streets-relief-vector',
+		mapLoadedFunction : wbMapComplete
+		//defaultClickEvent : searchMapClicked
+	};/* {
+		tools : [ 'print' ],
+		basemaps : [ 'satellite', 'ownership', 'lightGray', 'natGeo',
+				'worldTopo', 'usaTopo', 'mtTopo' ],
+		utils : [ {
+			'id' : "fishUtil",
+			'addFishMTMap' : true
+		} ],
+		initialBasemap : 'streets-relief-vector',
+		defaultClickEvent : 'fishMT_V2',
+		scaleMax : 10000,
+		mapLoadedFunction : function() {
+			wbfwpMap.fishUtil.mapWaterbodies([ {
+				waterbodies : [ 42978 ],
+				symbolMods : {
+					polygonBorderColor : [ 0, 255, 0, 1 ],
+					polygonFillColor: [ 0, 255, 0, 1 ],
+					polygonBorderWidth : 10,
+					lineWidth : 10,
+					lineColor : [ 0, 255, 0, 1 ]
+				} 
+			} ],
+			{
+				"zoomTo" : true
+			})
+		}	
+	};	 */
+		window.createMap("wbfwpMap", "wbfwpMapDiv", map3params);
+	
+	});
+
+	function wbMapComplete() {
+	    const wbIds = $('#wbID').val();
+	    const waterbodyId = $('#waterBodyID').val();
+		
+		if (wbIds != null) {
+			const wbLakeSearch = {whereClause: 'FWB_ID = ' + wbIds + '', layerName:'LAKES',  outFields: ["*"] };
+		    wbfwpMap.selectFeatures(wbLakeSearch, {addToMap:true, zoomTo:true, symbolMods: {pointColor:[255,0,255,1],pointSize:8}, clearGraphics: false});
+		    const wbStreamSearch = {whereClause: 'FWB_ID = ' + wbIds + '', layerName:'STREAMS',  outFields: ["*"] };
+		    wbfwpMap.selectFeatures(wbStreamSearch, {addToMap:true, zoomTo:true, symbolMods: {pointColor:[255,0,255,1],pointSize:8}, clearGraphics: false});
+		} else if (waterbodyId != null) {
+			const wbIdLakeSearch = {whereClause: 'FWB_ID = ' + waterbodyId + '', layerName:'LAKES', outFields: ['*'] };
+			wbfwpMap.selectFeatures(wbIdLakeSearch, {addToMap:true, zoomTo:true, symbolMods: {pointColor:[255,0,255,1],pointSize:8}, clearGraphics: false});
+			const wbIdStreamSearch = {whereClause: 'FWB_ID = ' + waterbodyId + '', layerName:'STREAMS', outFields: ['*'] };
+			wbfwpMap.selectFeatures(wbIdStreamSearch, {addToMap:true, zoomTo:true, symbolMods: {pointColor:[255,0,255,1],pointSize:8}, clearGraphics: false});
+		}
+	}
+</script>
+<form id="waterbodyInfoForm" name="waterbodyInfoForm" action="/fishMT/waterbody/42978" method="post">
+
+	<input type="hidden" name="waterBodyID" value="42978" id="waterBodyID"/>
+    <input type="hidden" name="wbID" value="42978" id="wbID"/>
+</form>
+
+
+
+<div class="panel-group wbDetails" id="accordion" role="tablist"
+	aria-multiselectable="true">
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingNine"
+			data-toggle="collapse" data-target="#collapseNine"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseNine" aria-expanded="false"
+					aria-controls="collapseNine">&nbsp;Waterbody Information</a>
+			</h4>
+		</div>
+        <div id="collapseNine" class="panel-collapse collapse" role="tabpanel" 
+        data-parent="#accordion" aria-labelledby="headingNine">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-lg-6 wbInformation">
+                        <table id="wbInformationTbl" class="table table-sm table-responsive-sm borderless dt-responsive w-100">
+							
+							
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Size:</td>
+									<td class="float-left detailsData">
+									   14.06&nbsp;acres
+									</td>
+								</tr>
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Elevation:</td>
+									<td class="float-left detailsData">
+									   7283.56&nbsp;ft
+									</td>
+								</tr>
+							
+							
+							
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Directions:</td>
+									<td class="float-left detailsData">Access is available via USFS trail. Consult USFS map for further direction.</td>
+								</tr>
+							
+							
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Status of the Fishery:</td>
+									<td class="float-left detailsData">Westslope Cutthroat Trout, Sculpin</td>
+								</tr>
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Township/Range/Section:</td>
+									<td class="float-left detailsData">24N&nbsp;9W&nbsp;18</td>
+								</tr>
+								<tr>
+									<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Latitude/Longitude:</td>
+									<td class="float-left detailsData">47.83642&nbsp;-112.80986</td>
+								</tr>
+							
+							
+							<tr>
+								<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">FWP Region:</td>			
+								<td class="float-left detailsData">
+								    
+										
+											<a href="https://fwp.mt.gov/aboutfwp/regions/region4/" target="_new" class="fwp-link">Region 4 </a>&nbsp;
+										
+									
+								</td>
+							</tr>
+							<tr>
+								<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">County:</td>
+								<td class="float-left detailsData">
+								    
+										
+											
+											
+										
+									
+								</td>
+							</tr>
+							<tr>
+								<td class="col-12 col-sm-3 col-md-4 text-brown text-nowrap strong">Fishing District:</td>
+								<td class="float-left detailsData">
+								    
+										
+											Central
+											
+										
+									
+								</td>
+							</tr>
+							
+							
+						</table>
+					</div>
+                    <div class="col-12 col-lg-6">
+                        <div id="wbfwpMapDiv" style="height:400px;"></div>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="card panel-success accordion-card">
+        <div class="card-header" role="tab" id="headingFourteen"
+            data-toggle="collapse" data-target="#collapseFourteen"
+            data-parent="#accordion">
+            <h4 class="card-title">
+                <a role="button" class="collapsed" data-toggle="collapse" data-parent="#accordion"
+                    href="#collapseFourteen" aria-expanded="true"
+                    aria-controls="collapseFourteen">&nbsp;Current Waterbody Report </a>
+            </h4>
+        </div>
+		<div id="collapseFourteen" class="panel-collapse collapse" role="tabpanel" 
+		      data-parent="#accordion" aria-labelledby="headingFourteen">
+			<div class="card-body">
+				<div id="wbReportInformation">
+					<img class="img img-fluid mx-auto"
+					    src="/fishMT/images/fishMT/ajax-loader.gif"
+					    alt="Loading..." />
+				</div>
+			</div>
+		</div>
+    </div>
+	
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingOne"
+			data-toggle="collapse" data-target="#collapseOne"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a role="button" data-toggle="collapse" data-parent="#accordion"
+					href="#collapseOne" aria-expanded="true"
+					aria-controls="collapseOne">&nbsp;Fish Species </a>
+			</h4>
+		</div>
+		<div id="collapseOne" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			aria-labelledby="headingOne">
+			<div class="card-body">
+				<div id="speciesInformation">
+					<img class="img img-fluid mx-auto"
+						src="/fishMT/images/fishMT/ajax-loader.gif"
+						alt="Loading..." />
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingThirteen"
+			data-toggle="collapse" data-target="#collapseThirteen"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a role="button" data-toggle="collapse" data-parent="#accordion"
+					href="#collapseThirteen" aria-expanded="true"
+					aria-controls="collapseThirteen">&nbsp;Contact Information </a>
+			</h4>
+		</div>
+		<div id="collapseThirteen" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			role="tabpanel" aria-labelledby="headingThirteen">
+			<div class="card-body">
+			    
+                <div id="sJDivWaterBodyContactInformation"
+ name="sJDivWaterBodyContactInformation"
+
+
+
+></div>
+<script type='text/javascript'>
+jQuery(document).ready(function () { 
+	var options_sJDivWaterBodyContactInformation = {};
+	options_sJDivWaterBodyContactInformation.jqueryaction = "container";
+	options_sJDivWaterBodyContactInformation.id = "sJDivWaterBodyContactInformation";
+	options_sJDivWaterBodyContactInformation.name = "sJDivWaterBodyContactInformation";
+	options_sJDivWaterBodyContactInformation.href = "/fishMT/waterBodyContactDiv";
+	options_sJDivWaterBodyContactInformation.formids = "waterbodyInfoForm";
+	options_sJDivWaterBodyContactInformation.reloadtopics = "reloadWaterBodyContactInformation";
+  
+
+jQuery.struts2_jquery.bind(jQuery('#sJDivWaterBodyContactInformation'),options_sJDivWaterBodyContactInformation);
+
+ });  
+</script>
+  
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingTen"
+			data-toggle="collapse" data-target="#collapseTen"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a role="button" data-toggle="collapse" data-parent="#accordion"
+					href="#collapseTen" aria-expanded="true"
+					aria-controls="collapseTen">&nbsp;Survey Data </a>
+			</h4>
+		</div>
+		<div id="collapseTen" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			aria-labelledby="headingTen">
+			<div class="card-body">
+					
+
+
+
+
+
+
+<div class="row">
+	<div class="col-lg-12">
+
+		<form id="surveyInforeportfilterform" name="surveyInforeportfilterform" action="/fishMT/waterbody/42978" method="post">
+			<input type="hidden" name="fssIdList" value="" id="fssIdList"/>
+			<input type="hidden" id="waterList" name="waterList"
+				value="42978" />
+		</form>
+
+
+
+		
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="card card-body">
+			<div id='fwpMapDivSI' style="height:400px;"></div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="row">
+	<div class="col-lg-12">
+		<div id="tabHolder">
+			<!-- Nav tabs -->
+			<ul class="nav nav-tabs flex-wrap" role="tablist" id="surveyInfoTabs">
+				<li role="presentation" class="nav-item"  id="collectionTable_Tab">
+					<a href="#collectionDiv" class="nav-link active min-sizing link-color" aria-controls="collectionDiv" 
+					role="tab" data-toggle="tab">Collection Info</a>
+				</li>
+				<li role="presentation" class="nav-item" id="speciessummaryTable_Tab">
+					<a href="#speciesSummaryDiv" class="nav-link min-sizing link-color" aria-controls="#speciesSummaryDiv" 
+					role="tab" data-toggle="tab" onClick="getSelectedRows('speciessummaryTable');" >Species Summary</a>
+				</li>
+				<li role="presentation" class="nav-item" id="speciessummarysurveyTable_Tab">
+					<a href="#speciesSummarySurveyDiv" class="nav-link min-sizing link-color" aria-controls="speciesSummarySurveyDiv" 
+					role="tab" data-toggle="tab" onClick="getSelectedRows('speciessummarysurveyTable');" >Species Summary by Survey</a>
+				</li>
+				<li role="presentation" class="nav-item" id="speciessummarysurveysecyearTable_Tab">
+					<a href="#speciesSummarySurveySecYearDiv" class="nav-link min-sizing link-color" aria-controls="speciesSummarySurveySecYearDiv" 
+					role="tab" data-toggle="tab" onClick="getSelectedRows('speciessummarysurveysecyearTable');" >Species Summary by Section and Year</a>
+				</li>
+				<li role="presentation" class="nav-item" id="calcTable_Tab">
+					<a href="#calcTableDiv" class="nav-link min-sizing link-color" aria-controls="calcTableDiv" 
+					role="tab" data-toggle="tab" onClick="getSelectedRows('calcTable');" >Raw Data Download</a>
+				</li>
+			</ul>
+
+			<!-- Tab panes -->
+			<div class="tab-content">
+				<div role="tabpanel" class="tab-pane fade show active" id="collectionDiv">
+					<h5 role="heading" aria-level="4"><strong>Click on rows to select them for use in other tabs.</strong></h5>
+					<p/>
+					<div class="table-responsive">
+						<table id="collection" class="table table-bordered table-sm display dt-responsive" style="width:100%">
+							<thead>
+								<tr>
+									<th></th>
+									<th>Waterbody</th>
+									<th>Section</th>
+									<th>Field Form Type</th>
+									<th>Date</th>
+									<th>Purpose</th>
+									<th>Species</th>
+									<th></th>
+									<th></th>
+									<th></th>
+								</tr>
+							</thead>
+						</table>
+					</div>
+				</div>
+				<div role="tabpanel" class="tab-pane fade" id="speciesSummaryDiv">
+					<div id="speciessummaryTable_noTableToShow">
+						<h5>To see this data, first select one or more rows from the Collection Info tab.</h5>
+					</div>
+					<div id="speciessummaryTable_tableToShow">
+						<h5>For Comparative analysis all Length Units are
+							millimeters : all Weights are grams</h5>
+						<p/>	
+						<div class="table-responsive">
+							<table id="speciessummary" class="table table-bordered table-sm display dt-responsive" style="width:100%">
+								<thead>
+									<tr>
+										<th>Species</th>
+										<th>Count</th>
+										<th>Avg</th>
+										<th>StdDev</th>
+										<th>Min</th>
+										<th>Max</th>
+										<th>AvgWgt</th>
+										<th>StdDevWgt</th>
+										<th>MinWeight</th>
+										<th>S/L</th>
+										<th>Sects</th>
+										<th>Surveys</th>
+										<th>Waterbody</th>
+									</tr>
+								</thead>
+							</table>
+						</div>
+					</div>
+				</div>
+				<div role="tabpanel" class="tab-pane fade" id="speciesSummarySurveyDiv">
+					<div id="speciessummarysurveyTable_noTableToShow">
+						<h5>To see this data, first select one or more rows from the Collection Info tab.</h5>
+					</div>
+					<div id="speciessummarysurveyTable_tableToShow">
+						<h5>For Comparative analysis all Length Units are millimeters : all Weights are grams</h5>
+						<p/>
+						<div class="table-responsive">
+							<table id="speciessummarysurvey" class="table table-bordered table-sm display dt-responsive" style="width:100%">
+								<thead>
+									<tr>
+										<th>Waterbody</th>
+										<th>Section</th>
+										<th>Species</th>
+										<th>Count</th>
+										<th>AveLength</th>
+										<th>StdDevLength</th>
+										<th>MinLength</th>
+										<th>MaxLength</th>
+										<th>AveWeight</th>
+										<th>StdDevWeight</th>
+										<th>MinWeight</th>
+										<th>MaxWeight</th>
+									</tr>
+								</thead>
+							</table>
+						</div><!-- close of table-responsive -->
+					</div><!-- close of  speciessummarysurveyTable_tableToShow -->
+				</div>
+				<div role="tabpanel" class="tab-pane fade " id="speciesSummarySurveySecYearDiv">
+					<div id="speciessummarysurveysecyearTable_noTableToShow">
+						<h5>To see this data, first select one or more rows from the Collection Info tab.</h5>
+					</div>
+					<div id="speciessummarysurveysecyearTable_tableToShow">
+						<h5>For Comparative analysis all Length Units are
+							millimeters : all Weights are grams</h5>
+						<p/>
+						<div class="table-responsive">
+							<table id="speciessummarysurveysecyear"
+								class="table table-bordered table-sm display dt-responsive" style="width:100%">
+								<thead>
+									<tr>
+										<th>Waterbody</th>
+										<th>Year</th>
+										<th>Section</th>
+										<th>Species</th>
+										<th>Count</th>
+										<th>AveLength</th>
+										<th>StdDevLength</th>
+										<th>MinLength</th>
+										<th>MaxLength</th>
+										<th>AveWeight</th>
+										<th>StdDevWeight</th>
+										<th>MinWeight</th>
+										<th>MaxWeight</th>
+									</tr>
+								</thead>
+							</table>
+						</div><!-- close of table-responsive -->
+					</div><!-- close of  speciessummarysurveysecyearTable_tableToShow-->
+				</div><!--  close of speciesSummarySurveySecYearDiv -->
+				<div role="tabpanel" class="tab-pane fade" id="calcTableDiv">
+					<div id="calcTable_noTableToShow">
+						<h5>To see this data, first select one or more rows from the Collection Info tab.</h5>
+					</div>
+					<div id="calcTable_tableToShow">
+						<h5>This is a preview, all fields will be visible by selecting a download option. For Comparative analysis all Length Units are
+							millimeters : all Weights are grams.</h5>
+						<p/>
+						<div class="table-responsive">
+							<table id="calcTable" class="table table-bordered table-sm display dt-responsive" style="width:100%">
+								<thead>
+									<tr>
+										<th class="exportable">Year</th>
+										<th class="exportable">Species Abbrv</th>
+										<th class="exportable">Length</th>
+										<th class="exportable">Weight</th>
+										<th class="exportable">M/C</th>
+										<th class="exportable">Count</th>
+										<th class="exportable">Sex</th>
+										<th class="exportable">Mort</th>
+										<th class="exportable">Hook Scar</th>
+										<th class="exportable">Disease</th>
+										<th class="exportable">Scales</th>
+										<th class="exportable">Otolith</th>
+										<th class="exportable">Fin Clip</th>
+										<th class="exportable">Tag</th>
+										<th class="exportable">Comment</th>
+										<th class="exportable">Genetics</th>
+										<th class="exportable">Age</th>
+										<th class="exportable">Stomach</th>
+										<th class="exportable">Intercept</th>
+										<th class="exportable">Slope</th>
+										<th class="exportable">Gear</th>
+										<th class="exportable">Equipment</th>
+										<th class="exportable">Trip</th>
+										<th class="exportable">Date</th>
+										<th class="exportable">Pass/Run</th>
+										<th class="exportable">Water</th>
+										<th class="exportable">Section</th>
+										<th class="exportable">Lat/Down</th>
+										<th class="exportable">Lon/Down</th>
+										<th class="exportable">Lat/Up</th>
+										<th class="exportable">Lon/Up</th>
+										<th class="exportable">Agency</th>	
+										<th class="exportable">Start Depth</th>
+										<th class="exportable">End Depth</th>
+									</tr>
+								</thead>
+							</table>
+						</div><!-- close of  calcTable table-responsive -->
+					</div><!--  close of calcTable_tableToShow -->
+				</div><!-- close of  calcTableDiv -->
+			</div><!-- close of tab-content -->
+		</div><!-- close of tabHolder -->
+	</div><!-- close of col-lg-12 -->
+</div><!-- close of row -->
+
+
+
+
+<script type="text/javascript">
+	function loadCollectionDatatable() {
+		if (typeof collectionTable != 'undefined') {
+			collectionTable.ajax.reload();
+		} else {
+			collectionTable = $('#collection')
+					.DataTable(
+							{
+								"processing" : true,
+								"ajax" : {
+									"url" : "/fishMT/reports/siGridUpdate",
+									"type" : "POST",
+									"cache" : false,
+									"language" : {"emptyTable": "No data available in table"},
+									"data" : function(d) {									
+										populateDatatableRequestParams(d, false);										
+									},
+									"complete" : function(data) {
+																											
+									},
+									"error" : function(xhr, ajaxOptions,
+											thrownError) {
+									}
+								},
+								
+								"deferRender" : false,
+								"select" : {
+									style : "multi"
+								},
+								"responsive" : true,
+								"order" : [ 9, "desc" ],
+								"dom" : '<"top"i>frt<"bottom"lpB><"clear">',
+								"buttons" : [ 
+										{extend: 'copyHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ,
+										{extend: 'excelHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										},
+										{extend: 'csvHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										}],
+									
+								"columns" : [
+										{
+											"name" : "fchId",
+											"data" : "fchId",
+											"defaultContent": ""
+										},
+										{
+											"data" : "water",
+											"defaultContent":""
+										},
+										{
+											"data" : "fssSecname",
+											"defaultContent":""
+										},
+										{
+											"data" : "fchGear",
+											"defaultContent":""
+										},
+										{
+											"data" : "fchDate",
+											"orderData" : 9,
+											"defaultContent":""
+										},
+										{
+											"data" : "fchPurpose",
+											"defaultContent":""
+										},
+										{
+											"data" : "species",
+											"defaultContent":""
+										},
+										{
+											"data" : "fwbId",
+											"defaultContent":""
+										},
+										{
+											"name" : "fssId",
+											"data" : "fssId",
+											"defaultContent":""
+										},
+										{
+											"targets" : 9,
+											"export" : false,
+											"visible" : false,
+											"render" : function(data, type, row) {
+												var hpDate = new Date(
+														row.fchDate);
+												var todayUTC = new Date(
+														Date
+																.UTC(
+																		hpDate
+																				.getFullYear(),
+																		hpDate
+																				.getMonth() - 1,
+																		hpDate
+																				.getDate()));
+												return todayUTC.toISOString()
+														.slice(0, 10).replace(
+																/-/g, '');
+											}
+										}
+
+								],
+								"columnDefs" : [
+										{
+											"targets" : 0,
+											"visible" : false
+										},
+										{
+											"targets" : 1,
+											"render" : function(data, type, row) {
+												var wok = "<a href='../waterbody/"
+									+ row.fwbId
+									+ "' class='fwp-link'>"
+														+ row.water + "</a>";
+												return wok;
+											}
+										},
+										{
+											"targets" : 4,
+											"render" : function(oObj, type, row) {
+												var javascriptDate = new Date(
+														oObj);
+												javascriptDate = (javascriptDate
+														.getMonth() + 1)
+														+ "-"
+														+ javascriptDate
+																.getDate()
+														+ "-"
+														+ javascriptDate
+																.getFullYear();
+												return javascriptDate;
+											}
+										}, {
+											"targets" : 7,
+											"visible" : false
+										}, {
+											"targets" : 8,
+											"visible" : false
+										} ]
+							});
+				collectionTable.on("select",function(e,dt,type,indexes){
+					resetTables();				
+					highlightAllSections();
+				});
+				collectionTable.on("deselect",function(e,dt,type,indexes){
+					resetTables();
+					highlightAllSections();
+					
+				});
+		}
+	}
+
+	function getSelectedRows(tableToReload) {
+		fssids = [];
+		fchids = [];
+		for (var i = 0; i < collectionTable.rows('.selected').data().length; i++) {
+			fssids.push(collectionTable.rows('.selected').data()[i].fssId);
+			fchids.push(collectionTable.rows('.selected').data()[i].fchId);
+		}
+	
+		if(fssids.length > 0){
+			$('div#'+tableToReload+"_tableToShow").show();
+			$('div#'+tableToReload+"_noTableToShow").hide();
+			if (tableToReload === 'speciessummaryTable') {
+				if(typeof speciessummaryTable == 'undefined' ||  speciessummaryTable.data().length == 0){
+					loadSpeciesSummaryDatatable();
+				}
+			} else if (tableToReload === 'speciessummarysurveyTable') {
+				if(typeof speciessummarysurveyTable == 'undefined' ||  speciessummarysurveyTable.data().length == 0){
+					loadSpeciesSummarySurveyDataTable();
+				}
+			} else if (tableToReload === 'speciessummarysurveysecyearTable') {
+				if(typeof speciessummarysurveysecyearTable == 'undefined'  ||  speciessummarysurveysecyearTable.data().length == 0){
+					loadSpeciesSummarySurveySecYearDataTable();
+				}
+			} else if (tableToReload === 'calcTable') {
+				if(typeof calcTable == 'undefined' ||  calcTable.data().length == 0){
+					loadCalcDataTable();
+				}
+			}
+		}else{
+			$('div#'+tableToReload+"_tableToShow").hide();
+			$('div#'+tableToReload+"_noTableToShow").show();
+		}
+		$(window).trigger('resize');
+		$(window).trigger('resize');
+	}
+
+	function loadSpeciesSummaryDatatable() {
+			speciessummaryTable = $('#speciessummary')
+					.DataTable(
+							{
+							    "destroy": true,
+								"processing" : true,
+								"ajax" : {
+									"url" : "/fishMT/reports/siSpeciesSum",
+									"type" : "POST",
+									"cache" : false,
+									"data" : function(d) {
+										populateDatatableRequestParams(d, true);										
+									},
+									"complete" : function(data) {
+									},
+									"error" : function(xhr, ajaxOptions,
+											thrownError) {
+										console.log(thrownError);
+									}
+								},
+								"responsive" : true,
+								"deferRender" : false,
+								"order" : [],
+								"dom" : "frtipB",
+								"buttons" : [ 
+										{extend: 'copyHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ,
+										{extend: 'excelHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										},
+										{extend: 'csvHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										}],
+								"columns" : [ {
+									"data" : "species",
+									"defaultContent":""
+								}, {
+									"data" : "count",
+									"defaultContent":""
+								}, {
+									"data" : "aveLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "maxLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "aveWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "streamLake",
+									"defaultContent":""
+								}, {
+									"data" : "numberSections",
+									"defaultContent":""
+								}, {
+									"data" : "numberSurveys",
+									"defaultContent":""
+								}, {
+									"data" : "numberWaterbodies",
+									"defaultContent":""
+								} ]
+							});
+	}
+
+	function loadSpeciesSummarySurveyDataTable() {
+			speciessummarysurveyTable = $('#speciessummarysurvey')
+					.DataTable(
+							{
+							    "destroy": true,
+								"processing" : true,
+								"ajax" : {
+									"url" : "/fishMT/reports/siLongtermAve",
+									"type" : "POST",
+									"cache" : false,
+									"data" : function(d) {								
+										populateDatatableRequestParams(d, true);										
+									},
+									"complete" : function(data) {
+									},
+									"error" : function(xhr, ajaxOptions,
+											thrownError) {
+									}
+
+								},
+								"responsive" : true,
+								"deferRender" : false,
+								"order" : [],
+								"dom" : "frtipB",
+								"buttons" : [ 
+										{extend: 'copyHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ,
+										{extend: 'excelHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										},
+										{extend: 'csvHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ],
+								"columns" : [ {
+									"data" : "waterbody",
+									"defaultContent":""
+								}, {
+									"data" : "section",
+									"defaultContent":""
+								}, {
+									"data" : "species",
+									"defaultContent":""
+								}, {
+									"data" : "count",
+									"defaultContent":""
+								}, {
+									"data" : "aveLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "maxLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "aveWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "maxWeight",
+									"defaultContent":"0.00"
+								} ]
+							});
+	}
+
+	function loadSpeciesSummarySurveySecYearDataTable() {
+			speciessummarysurveysecyearTable = $('#speciessummarysurveysecyear')
+					.DataTable(
+							{
+							    "destroy": true,
+								"processing" : true,
+								"ajax" : {
+									"url" : "/fishMT/reports/siSpeciesSurveySum",
+									"type" : "POST",
+									"cache" : false,
+									"data" : function(d) {								
+										populateDatatableRequestParams(d, true);									
+									},
+									"complete" : function(data) {
+									},
+									"error" : function(xhr, ajaxOptions,
+											thrownError) {
+									}
+								},
+								"responsive" : true,
+								"deferRender" : false,
+								"order" : [ 1, "desc" ],
+								"dom" : "frtipB",
+								"buttons" : [
+										{extend: 'copyHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ,
+										{extend: 'excelHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										},
+										{extend: 'csvHtml5',
+										className : 'btn btn-default',
+										  exportOptions: {
+                    						columns: ':visible'
+                						  }
+										} ],
+								"columns" : [ {
+									"data" : "waterbody",
+									"defaultContent":""
+								}, {
+									"data" : "surveyYear",
+									"defaultContent":""
+								}, {
+									"data" : "section",
+									"defaultContent":""
+								}, {
+									"data" : "species",
+									"defaultContent":""
+								}, {
+									"data" : "count",
+									"defaultContent":""
+								}, {
+									"data" : "aveLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "maxLength",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "aveWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "stddevWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "minWeight",
+									"defaultContent":"0.00"
+								}, {
+									"data" : "maxWeight",
+									"defaultContent":"0.00"
+								} ]
+							});
+
+	}
+
+	function loadCalcDataTable() {
+			calcTable = $('#calcTable')
+					.DataTable(
+							{
+							    "destroy": true,
+								"processing" : true,
+								"ajax" : {
+									"url" : "/fishMT/reports/siCalcFishDtls",
+									"type" : "POST",
+									"cache" : false,
+									"data" : function(d) {
+									
+										populateDatatableRequestParams(d, true);
+									
+									},
+									"complete" : function(data) {
+									},
+									"error" : function(xhr, ajaxOptions,
+											thrownError) {
+										console.log('loading calctable...'
+												+ thrownError);
+
+									}
+								},
+								"responsive" : true,
+								"deferRender" : false,
+								"order" : [ 4, "desc" ],
+								"dom" : "frtipB",
+								"buttons" : [
+										{extend: 'copyHtml5',
+										className : 'btn btn-default',
+										} ,
+										{extend: 'excelHtml5',
+										className : 'btn btn-default',
+										},
+										{extend: 'csvHtml5',
+										className : 'btn btn-default',
+										},
+								        {extend : 'pdfHtml5',
+											className : 'btn btn-default',
+											orientation : 'landscape',
+											pageSize : 'A2'
+										} ],
+								"columns" : [{
+									"data" : "year",
+									"defaultContent":""
+								}, {
+									"data" : "fsdStrain",
+									"defaultContent":""
+								}, {
+									"data" : "fsdLength",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",","","0")
+								}, {
+									"data" : "fsdWeight",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",","","0")
+								}, {
+									"data" : "fsdMarkCapture",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",","","0")
+								}, {
+									"data" : "fsdCount",
+									"defaultContent":""
+								}, {
+									"data" : "fsdSex",
+									"defaultContent":""
+								}, {
+									"data" : "fsdMort",
+									"defaultContent":""
+								}, {
+									"data" : "fsdHookScar",
+									"defaultContent":""
+								}, {
+									"data" : "fsdDisease",
+									"defaultContent":""
+								}, {
+									"data" : "fsdScales",
+									"defaultContent":""
+								}, {
+									"data" : "fsdOtolith",
+									"defaultContent":""
+								}, {
+									"data" : "fsdFinClip",
+									"defaultContent":""
+								}, {
+									"data" : "fsdTag",
+									"defaultContent":""
+								}, {
+									"data" : "fsdComment",
+									"defaultContent":""
+								}, {
+									"data" : "fsdGenetics",
+									"defaultContent":""
+								}, {
+									"data" : "fsdAge",
+									"defaultContent":""
+								}, {
+									"data" : "fsdStomach",
+									"defaultContent":""
+								}, {
+									"data" : "intercept",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","3")
+								}, {
+									"data" : "slope",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","3")
+								}, {
+									"data" : "gear",
+									"defaultContent":""
+								}, {
+									"data" : "equipment",
+									"defaultContent":""
+								}, {
+									"data" : "trip",
+									"defaultContent":""
+								}, {
+									"data" : "fchDate",
+									"defaultContent":""
+								}, {
+									"data" : "pass",
+									"defaultContent":""
+								}, {
+									"data" : "waterName",
+									"defaultContent":""
+								}, {
+									"data" : "sectionName",
+									"defaultContent":""
+								}, {
+									"data" : "latitude",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","4")
+								}, {
+									"data" : "longitude",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","4")
+								}, {
+									"data" : "endLat",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","4")
+								}, {
+									"data" : "endLong",
+									"defaultContent":"",
+									"render": $.fn.dataTable.render.number(",",".","4")
+								}, {									
+									"data" : "fchAgency",
+									"defaultContent":""
+								}, {
+									"data" : "fndDepthStart",
+									"defaultContent":""
+								}, {
+									"data" : "fndDepthEnd",
+									"defaultContent":""
+								}
+								
+								 ],
+								"columnDefs" : [ {
+									className : "text-right",
+									"targets" : [ 2, 3, 4, 5 ]
+								}, {
+									"targets" : 7,
+									"visible" : false
+								}, {
+									"targets" : 8,
+									"visible" : false
+								}, {
+									"targets" : 10,
+									"visible" : false
+								}, {
+									"targets" : 11,
+									"visible" : false
+								}, {
+									"targets" : 12,
+									"visible" : false
+								}, {
+									"targets" : 15,
+									"visible" : false
+								}, {
+									"targets" : 16,
+									"visible" : false
+								}, {
+									"targets" : 17,
+									"visible" : false
+								}, {
+									"targets" : 18,
+									"visible" : false
+								}, {
+									"targets" : 19,
+									"visible" : false
+								}, {
+									"targets" : 20,
+									"visible" : false
+								}, {
+									"targets" : 21,
+									"visible" : false
+								}, {
+									"targets" : 22,
+									"visible" : false
+								}, {
+									"targets" : 23,
+									"visible" : false,
+									"orderData" : 35
+								}, {
+									"targets" : 24,
+									"visible" : false
+								}, {
+									"targets" : 25,
+									"visible" : false
+								}, {
+									"targets" : 26,
+									"visible" : false
+								}, {
+									"targets" : 27,
+									"visible" : false
+								}, {
+									"targets" : 28,
+									"visible" : false
+								}, {
+									"targets" : 29,
+									"visible" : false
+								}, {
+									"targets" : 30,
+									"visible" : false
+								}, {
+									"targets" : 31,
+									"visible" : false
+								}, {
+									"targets" : 32,
+									"visible" : false
+								}, {
+									"targets" : 33,
+									"visible" : false									
+								} ]
+
+							});
+
+	}
+
+	function resetTables() {
+
+		if (typeof speciessummaryTable != 'undefined') {
+			speciessummaryTable.clear().draw();
+		}
+		if (typeof speciessummarysurveyTable != 'undefined') {
+			speciessummarysurveyTable.clear().draw();
+		}
+		if (typeof speciessummarysurveysecyearTable != 'undefined') {
+			speciessummarysurveysecyearTable.clear().draw();
+		}
+		if (typeof calcTable != 'undefined') {
+			calcTable.clear().draw();
+		}
+
+	}
+
+	function clearSelection() {
+		if (typeof collectionTable != 'undefined') {
+			collectionTable.rows().deselect();
+		}
+	}
+
+ 	function selectAll() {
+		if (typeof collectionTable != 'undefined') {
+ 			collectionTable.rows().select();
+ 		}
+	} 
+
+	function populateDatatableRequestParams(paramObj, useSelectedRowFilters) {
+		if ($("#waterList").length
+				&& $("#waterList").val() !== null
+				&& $("#waterList").val() !== '') {
+			paramObj.waterList = $("#waterList").val();
+		} else if($("#waterSelectList").val() != null){
+			paramObj.waterList = $("#waterList").val();
+		}
+
+		if ($("#regionList").length && $("#regionList").val() != null
+				&& $("#regionList").val() !== '') {
+			paramObj.regionList = $("#regionList").val();
+		}
+
+		var speciesText = [];
+		$("#speciesList option:selected").each(function () {
+		   var $this = $(this);
+		   if ($this.length) {
+			      var selText = $this.text();
+		      speciesText.push(selText);
+		   }
+		});
+		paramObj.speciesTextList = speciesText;
+		if ($("#speciesList").length && $("#speciesList").val() != null
+				&& $("#speciesList").val() !== '') {
+			paramObj.speciesList =  $("#speciesList").val();	
+		}
+		if (useSelectedRowFilters) {
+			paramObj.fssIdList = fssids;
+			paramObj.fchIdList = fchids;			
+		}
+	}
+</script>
+
+
+
+
+				</div>
+			</div>
+		</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingThree"
+			data-toggle="collapse" data-target="#collapseThree"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseThree"
+					aria-expanded="false" aria-controls="collapseThree">&nbsp;FWP
+					Fishing Access Sites </a>
+			</h4>
+		</div>
+		<div id="collapseThree" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+		 aria-labelledby="headingThree">
+			<div class="card-body">
+				<div id="fasInformation">
+					<img class="img img-fluid mx-auto"
+						src="/fishMT/images/fishMT/ajax-loader.gif"
+						alt="Loading..." />
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingFour"
+			data-toggle="collapse" data-target="#collapseFour"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseFour" aria-expanded="false"
+					aria-controls="collapseFour">&nbsp;Fishing Pressure </a>
+			</h4>
+		</div>
+		<div id="collapseFour" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			aria-labelledby="headingFour">
+			<div class="card-body">
+				
+					
+						
+							
+								<table id="pressures" class="table table-hover table-bordered table-responsive-sm dt-responsive w-100 nowrap">
+									<thead>
+										<tr>
+											<th>Year</th>
+											<th class="text-right">Angler Days</th>
+											<th class="text-right">Std. Error</th>
+										</tr>
+									</thead>
+									<tbody>
+										
+											<tr>
+												<td>2020</td>
+												<td class="text-right">263</td>
+												<td class="text-right">186</td>
+											</tr>
+										
+											<tr>
+												<td>2019</td>
+												<td class="text-right">104</td>
+												<td class="text-right">104</td>
+											</tr>
+										
+									</tbody>
+									<tfoot></tfoot>
+								</table>
+							
+							
+						
+					
+					
+				
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingFive"
+			data-toggle="collapse" data-target="#collapseFive"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseFive" aria-expanded="false"
+					aria-controls="collapseFive">&nbsp;Stocking Information </a>
+			</h4>
+		</div>
+		<div id="collapseFive" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			aria-labelledby="headingFive">
+			<div class="card-body">
+				<div id="stockingInformation">
+					<img class="img img-fluid mx-auto"
+						src="/fishMT/images/fishMT/ajax-loader.gif"
+						alt="Loading..." />
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingTwo"
+			data-toggle="collapse" data-target="#collapseTwo"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseTwo" aria-expanded="false"
+					aria-controls="collapseTwo">&nbsp;Regulations </a>
+			</h4>
+		</div>
+		<div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" data-parent="#accordion"
+			aria-labelledby="headingTwo">
+			<div class="card-body show-font">
+					View the latest Montana <a
+						href="https://fwp.mt.gov/fish/regulations" target="_new"
+						class="fwp-link"> Fishing Regulations</a>.
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingSeven"
+			data-toggle="collapse" data-target="#collapseSeven"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseSeven"
+					aria-expanded="false" aria-controls="collapseSeven">&nbsp;Gauging Stations </a>
+			</h4>
+		</div>
+		<div id="collapseSeven" class="panel-collapse collapse" role="tabpanel" 
+		data-parent="#accordion" aria-labelledby="headingSeven">
+			<div class="card-body">
+				
+					
+					
+						<div class="alert alert-info" role="alert">
+							No Gauging Stations found.
+						</div>
+					
+				
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingEight"
+			data-toggle="collapse" data-target="#collapseEight"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a class="collapsed" role="button" data-toggle="collapse"
+					data-parent="#accordion" href="#collapseEight"
+					aria-expanded="false" aria-controls="collapseEight"
+				>
+					&nbsp;Fish Consumption Advisory
+				</a>
+			</h4>
+		</div>
+		<div id="collapseEight" class="panel-collapse collapse" role="tabpanel" 
+		 data-parent="#accordion" aria-labelledby="headingEight">
+			<div class="card-body">
+				
+			        
+    				
+    					<div class="alert alert-info" role="alert">
+							There is no fish consumption advisory for this waterbody.
+						</div>
+    				
+				
+			</div>
+		</div>
+	</div>
+	<div class="card panel-success accordion-card">
+		<div class="card-header" role="tab" id="headingEleven"
+			data-toggle="collapse" data-target="#collapseEleven"
+			data-parent="#accordion">
+			<h4 class="card-title">
+				<a role="button" data-toggle="collapse" data-parent="#accordion"
+					href="#collapseEleven" aria-expanded="true"
+					aria-controls="collapseEleven">&nbsp;Reports </a>
+			</h4>
+		</div>
+		<div id="collapseEleven" class="panel-collapse collapse" role="tabpanel" 
+		data-parent="#accordion" aria-labelledby="headingEleven">
+			<div class="card-body">
+				<div id="referencesInformation">
+					<img class="img img-fluid mx-auto"
+						src="/fishMT/images/fishMT/ajax-loader.gif"
+						alt="Loading..." />
+				</div>
+			</div>
+		</div>
+	</div>
+
+	
+</div>
+
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-lg-12">
+							<p>
+								<a href="/fishMT/explore"
+									class="btn btn-primary"> <span
+									class="fas fa fa-arrow-left" aria-hidden="true"></span>
+									&nbsp;Back
+								</a>
+							</p>
+						</div>
+					</div>
+				
+				
+			
+		</div>
+		<div class="col-lg-3">
+
+			
+			
+
+
+
+
+
+<div class="card panel-fwp d-none d-lg-block">
+	<div class="card-header">
+		<h4 class="card-title">Additional Information</h4>
+	</div>
+	<div class="card-body">
+		
+		
+
+
+
+
+<div class="row">
+	<div class="col-lg-12 float-left">
+		<h4 class="text-center">Fishing Information</h4>
+		<ul class="nav float-left">
+				<li class="float-left"><a href="https://fwp.mt.gov/buyandapply/fishinglicenses"
+				target="_blank" class="fwp-link text-left"><i class="fas fa fa-id-card-o"
+					aria-hidden="true"></i> Buy a Fishing License </a></li>
+
+			<li class="float-left"><a href="https://fwp.mt.gov/fish/regulations"
+				target="_blank" class="fwp-link text-left"><i class="fas fa fa-book"
+					aria-hidden="true"></i> Montana Fishing Regulations </a></li>
+
+			<li class="float-left"><a href="https://fwp.mt.gov/binaries/content/assets/fwp/fish/misc/2023-fisheries-newsletter.pdf"
+				target="_blank" class="fwp-link text-left"><i class="fas fa fa-file-pdf-o"
+					aria-hidden="true"></i> Fishing Newsletter </a></li>
+		</ul>
+	</div>
+</div>
+		<p />
+	</div>
+
+</div>
+
+		</div>
+	</div>
+
+	
+	
+	
+
+	
+	<script type="text/javascript">
+	$(document).ready(function() {
+
+		var fasTable;
+		var speciesTable;
+		var fwpMap;
+		var plantTable;
+		var planTable;
+		var consumAdvisTable;
+		var referencesTable;
+		var wbReportTable;
+		var gaugesTable;
+		var pressuresTable;
+		
+		/* Ajax Information Calls */
+
+		loadSpeciesInformation();
+		loadFASInformation();
+ 		loadStockingInformation();
+ 		loadConsumAdvisoryInformation();
+ 		loadReferencesInformation();
+ 		loadWBReportsInformation();
+ 				
+ 		/* regular stuff */
+ 				
+		$('#pressures').DataTable();
+		$('#gauges').DataTable();
+		$('#species').DataTable();
+		$('#consumAdvisories').DataTable();
+		$('#references').DataTable();
+		$('#wbReports').DataTable();
+	});
+
+	function loadSpeciesInformation() {
+		$.ajax({
+			url : '/fishMT/getSpeciesInformationAction', // action to be perform
+			type : 'GET', //type of posting the data
+			data : {
+				llid : '1128099478364',
+				wbID : '42978'
+			}, // data to set to Action Class waterBody.getLLID
+			dataType : 'html',
+			success : function(html) {
+				$('#speciesInformation').html(html); //set result.jsp output to leftDiv
+				renderSpeciesDatatable({			
+				"responsive" : true}); 				
+			},
+			error : function(xhr, ajaxOptions, thrownError) {
+				console.log('Species Information error!' + thrownError);
+			}
+		});
+		return;
+	}
+	
+	function renderSpeciesDatatable() {
+		speciesTable = $('#species').DataTable({
+			"responsive" : true
+		}).columns.adjust()
+    .responsive.recalc();		
+	}
+
+	function loadFASInformation() {
+		$.ajax({
+			url : '/fishMT/getFASInformationAction', // action to be perform
+			type : 'GET', //type of posting the data
+			data : {
+				llid : '1128099478364'
+			}, // data to set to Action ClasswaterBody.getLLID
+			dataType : 'html',
+			success : function(html) {
+				$('#fasInformation').html(html); //set result.jsp output to leftDiv 
+				renderFASDatatable({			
+				"responsive" : true});
+				renderFASMap();
+			},
+			error : function(xhr, ajaxOptions, thrownError) {
+				console.log('Species Information error!' + thrownError);
+			}
+		});
+		return;
+	}
+	
+	function loadStockingInformation() {
+		$.ajax({
+			url : '/fishMT/getStockingInformationAction', // action to be perform
+			type : 'GET', //type of posting the data
+			data : {
+				wbID : '42978'
+			}, // data to set to Action ClasswaterBody.getLLID
+			dataType : 'html',
+			success : function(html) {
+				$('#stockingInformation').html(html); //set result.jsp output to leftDiv 
+				renderStockingDatatable({			
+				"responsive" : true});
+			},
+			error : function(xhr, ajaxOptions, thrownError) {
+				console.log('Species Information error!' + thrownError);
+			}
+		});
+		return;
+	}
+	
+	function loadConsumAdvisoryInformation() {
+        $.ajax({
+            url : '/fishMT/getConsumAdvisoryInformationAction', // action to perform
+            type : 'GET', //type of posting the data
+            data : {
+                wbID : '42978'
+            }, // data to set to Action ClasswaterBody.getLLID
+            dataType : 'html',
+            success : function(html) {
+                $('#consumAdvisoryInformation').html(html); //set result.jsp output to leftDiv 
+                renderConsumAdvisoryDatatable();
+            },
+            error : function(xhr, ajaxOptions, thrownError) {
+                console.log('Consumption Advisory Information error!' + thrownError);
+            }
+        });
+        return;
+    }
+	
+	function loadReferencesInformation() {
+		$.ajax({
+			url : '/fishMT/getReferencesInformationAction', // action to be perform
+			type : 'GET', //type of posting the data
+			data : {
+				wbID : '42978'
+			}, // data to set to Action ClasswaterBody.getLLID
+			dataType : 'html',
+			success : function(html) {
+				$('#referencesInformation').html(html); //set result.jsp output to leftDiv 
+				renderReferencesDatatable();
+			},
+			error : function(xhr, ajaxOptions, thrownError) {
+				console.log('References Information error!' + thrownError);
+			}
+		});
+		return;
+	}
+	
+	function loadWBReportsInformation() {
+	     $.ajax({
+	         url : '/fishMT/getWBReportsInformationAction', // action to be perform
+	         type : 'GET', //type of posting the data
+	         data : {
+	             wbID : '42978'
+	         }, // data to set to Action ClasswaterBody.getLLID
+	         dataType : 'html',
+	         success : function(html) {
+	             $('#wbReportInformation').html(html); //set result.jsp output to leftDiv 
+	             renderWbReportDatatable();
+	         },
+	         error : function(xhr, ajaxOptions, thrownError) {
+	             console.log('WB Reports Information error!' + thrownError);
+	         }
+	     });
+	     return;
+	 }
+
+	function renderFASDatatable() {
+
+		// FAS Datatable 
+		fasTable = $('#fas').DataTable({
+			"pageLength" : 5,
+			"responsive" : true,
+			"order" : [ [ 3, "asc" ] ],
+			"oLanguage" : {
+				"sSearch" : "Search:"
+			},
+			"columnDefs" : [ {
+				"targets" : 0,
+				"visible" : false
+			}, {
+				"targets" : 5,
+				"visible" : false
+			}, {
+				"targets" : 6,
+				"visible" : false
+			}, {
+				"targets" : 7,
+				"visible" : false
+			} ]
+		});
+		return;
+	}
+
+	function renderFASMap() {
+		//Map stuff is on the bottom to avoid using a $(document).ready()
+		var map1Params = {
+			tools : [ 'overview' ],
+			/* basemaps : [ 'satellite', 'ownership', 'lightGray', 'natGeo',
+					'worldTopo', 'usaTopo', 'mtTopo' ], */
+			/* utils : [ {
+				'id' : "fishUtil",
+				'addFishMTMap' : true
+			} ], */
+			initialBasemap : 'streets-relief-vector',
+			defaultClickEvent : 'fishMT_V2',
+			scaleMax : 10000/* ,
+			mapLoadedFunction : function() {
+				fwpFASMap.fishUtil.mapWaterbodies([ {
+					waterbodies : [ 42978 ],
+					symbolMods : {
+						polygonBorderColor : [ 0, 255, 0, 1 ],
+						polygonFillColor : [ 0, 255, 0, 1 ],
+						polygonBorderWidth : 10,
+						lineWidth : 10,
+						lineColor : [ 0, 255, 0, 1 ]
+					}
+				} ], {
+					"zoomTo" : true
+				})
+			} */
+		};
+		window.createMap("fwpFASMap", "fwpFASMapDiv", map1Params);
+		return;
+	}
+
+	function renderConsumAdvisoryDatatable() {
+		consumAdvisTable = $('#consumAdvisories').DataTable({
+            "order" : [  ],
+            "responsive" : true,
+            "pageLength" : 5
+        }).columns.adjust()
+        .responsive.recalc();       
+    }
+	
+	function renderReferencesDatatable() {
+		referencesTable = $('#references').DataTable({
+			"order" : [ [ 1, "desc" ] ],
+			"responsive" : true,
+			"pageLength" : 5
+		}).columns.adjust()
+        .responsive.recalc();		
+	}
+	
+	function renderWbReportDatatable(){
+		wbReportTable = $('#wbReports').DataTable({
+            "order" : [ [ 1, "desc" ] ],
+            "responsive" : true,
+            "pageLength" : 5
+        }).columns.adjust()
+        .responsive.recalc();   
+	}
+	
+
+	
+	function renderStockingDatatable() {
+	
+		plantTable = $('#plant').DataTable({
+			"pageLength" : 5,
+			"responsive" : true,
+			"order" : [ [ 9, "desc" ] ],
+			"oLanguage" : {
+				"sSearch" : "Search Results:"
+			},
+			"columnDefs" : [ {
+				"orderData" : [ 9 ],
+				"targets" : 0
+			}, {
+				"targets" : 9,
+				"visible" : false
+			}, {
+				"targets" : 7,
+				"visible" : false
+			} ]
+		});
+
+		planTable = $('#plan').DataTable({
+			"pageLength" : 5,
+			"responsive" : true,
+			"order" : [ [ 0, "desc" ] ],
+			"oLanguage" : {
+				"sSearch" : "Search Results:"
+			},
+			"columnDefs" : [ {}, {
+				"targets" : 3,
+				"visible" : false
+			} ]
+		});
+	
+	}	
+</script>
+
+	<script type="text/javascript">
+		$('article').readmore({
+			collapsedHeight : 100,
+			speed : 75
+		});
+	</script>
+	<script type="text/javascript">
+		$('#accordion').on('show.bs.collapse', function(e) {
+			// fires when opening...
+			if (e.target.id === 'collapseTen') {
+				if($("div#fwpMapDivSI")[0].innerHTML.length == 0){
+					createInitialMap();
+				}				
+			}
+			if(e.target.id === 'collapseOne'){
+				setTimeout(function(){speciesTable.columns.adjust().draw().responsive.recalc()}, 100);
+			}			
+			if(e.target.id === 'collapseThree'){ 
+				setTimeout(function(){fasTable.columns.adjust().draw().responsive.recalc()}, 100);
+			}
+			if(e.target.id === 'collapseFour'){
+				setTimeout(function(){$('#pressures').DataTable().columns.adjust().draw().responsive.recalc()}, 100);
+			}
+			if(e.target.id === 'collapseFive'){
+				setTimeout(function(){plantTable.columns.adjust().draw().responsive.recalc()}, 100);
+				setTimeout(function(){planTable.columns.adjust().draw().responsive.recalc()}, 100);
+			}			
+			if(e.target.id === 'collapseSeven'){
+				setTimeout(function(){$('#gauges').DataTable().columns.adjust().draw().responsive.recalc()}, 100);
+			}
+			if(e.target.id === 'collapseEight'){
+                setTimeout(function(){consumAdvisTable.columns.adjust().draw().responsive.recalc()}, 100);
+            }
+			if(e.target.id === 'collapseEleven'){
+				setTimeout(function(){referencesTable.columns.adjust().draw().responsive.recalc()}, 100);
+			}	
+			if(e.target.id === 'collapseFourteen'){
+                setTimeout(function(){wbReportTable.columns.adjust().draw().responsive.recalc()}, 100);
+            }       
+		});
+	</script>
+</div></div><div class='row'><div class='col-md-12'>&nbsp;</div></div><div id='fwpSupportModal' class='modal fade' role='dialog' aria-hidden='true'><div class='modal-dialog'><div class='modal-content'><div class='modal-header-fwp'><button type='button' class='close' data-dismiss='modal' aria-label='Close'>&times;</button><h1 class='modal-title'><span class='fa fa-question-circle-o fa-lg'></span>&nbsp;FishMT Help</h1></div><div class='modal-body'><div class='card-body panel-fwp-grey'><p>For assistance with <strong>FishMT</strong> please use the contact information below.</p><div class='text-center'><p><a href="https://fwp.mt.gov/aboutfwp/contact-us" aria-label="Email" target="_blank"><span class="fa fa-envelope"></span>&nbsp;Email</a></div></div><div class='modal-footer'><button type='button' class='btn btn-primary' data-dismiss='modal' aria-label='OK'>OK&nbsp;<span class='fas fa fa-check'></span></button></div></div></div></div></div><div class='container-full'>			<footer>				<div class='footer-content fixed-bottom'>					<ul class='list-inline'>						<li class='list-inline-item'><a href='http://mt.gov/govt/agencylisting.aspx' target='_blank'><small>Related Websites</small></a>&nbsp;&bull;</li>						<li class='list-inline-item'><a href='https://fwp.mt.gov/search' ><small>Site Index</small></a>&nbsp;&bull;</li>						<li class='list-inline-item'><a href='https://fwp.mt.gov/aboutfwp/employment/' ><small>Employment</small></a>&nbsp;&bull;</li>						<li class='list-inline-item'><a href='https://fwp.mt.gov/aboutfwp/contact-us/' ><small>Contact FWP</small></a>&nbsp;&bull;</li>						<li class='list-inline-item'><a href='http://mt.gov/1240-X06.pdf' target='_blank'  ><small>Privacy Policy</small></a></li> 				</ul>				</div>			</footer></div><script src='/fwpPubCommon/js/jquery/jquery.smartmenus.js' type='text/javascript'></script><script src='/fwpPubCommon/scripts/blockUI.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/scripts/pubMenuNav.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/bootstrap//js/bootstrap.bundle.min.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/datatables/datatables.min.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/jqueryui/jquery-ui.min.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/bootstrap/js/bootstrap-notify.min.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/bootstrap/js/bootbox.min.js' type='text/javascript'></script><script src='/fwpPubCommon/js/jquery/jquery.mask.min.js' type='text/javascript'></script><script src='/fwpPubCommon/css/fwppub/scripts/fwp-captcha.js' type='text/javascript'></script><script type='text/javascript'>$(document).ready(function(){$('#fwpSupportModal .modal-dialog').draggable();$('[data-toggle="popover"]').popover();$('a[href="#"]').click(function(e){e.preventDefault();});});</script></body></html>
