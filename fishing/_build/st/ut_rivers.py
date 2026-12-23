@@ -25,22 +25,22 @@ r('upper-provo','Provo River: Upper (Uintas to Woodland)',PW,'Mountain freestone
 r('provo-victory','Provo River: Woodland to Jordanelle',PW,'Freestone',3.5,'Medium','10155000',[60,120,400,1200],'July-October',
  "Browns and rainbows above Jordanelle, with special rules to protect spawning fish from the reservoir.",["Swing streamers in October for browns moving up from Jordanelle.","PMDs and caddis on July evenings."],
  "Mostly private. Jordanelle's Rock Cliff area and a leased walk-in stretch at Victory Ranch are the public ways in.",TB,'freestone_mid','Provo River',(40.58,-111.25,.25),(40.5580,-111.1690),(40.6020,-111.3380),'NRC')
-r('weber-upper','Weber River: Holiday Park to Oakley',PW,'Mountain freestone',3.5,'Medium','10128500',[40,80,300,900],'July-September',
+r('weber-upper','Weber River: Holiday Park to Oakley',PW,'Mountain freestone',3.5,'Medium','10128500',[40,65,300,900],'July-September',
  "Clear mountain river with wild cutthroat, browns and whitefish. A court ruling lets you wade the bed here if you enter legally.",["Dry-dropper with a size 14 attractor.","Look for deep green slots below the Smith and Morehouse junction."],
  "National forest above Thousand Peaks and at Holiday Park; mostly private below.",TB,'freestone_mid','Weber River',(40.77,-111.12,.35),(40.7870,-110.9480),(40.7180,-111.2900),'CNRW',accessNote="On the Weber from Holiday Park down to Echo Reservoir you may wade the streambed below the permanent plant line, even beside private land, if you get in at a public access point. Everywhere above that line is still private.")
 r('weber-peoa','Weber River: Oakley to Rockport',PW,'Freestone',3.5,'Medium','10129300',[50,100,350,1000],'July-October',
  "Valley water with bigger browns and whitefish between private ranches.",["Caddis on summer evenings.","Nymph the tails of deep runs in fall."],
  "Few public ways in: bridges, and small leased stretches near Peoa. Read signs before you walk.",TB,'freestone_mid','Weber River',(40.74,-111.33,.2),(40.7180,-111.2900),(40.7560,-111.3780),'NRCW',accessNote="On the Weber from Holiday Park down to Echo Reservoir you may wade the streambed below the permanent plant line, even beside private land, if you get in at a public access point. Everywhere above that line is still private.")
-r('weber-rockport-echo','Weber River: Rockport to Echo',PW,'Tailwater',4,'High','10129500',[60,110,350,700],'March-June and September-November',
+r('weber-rockport-echo','Weber River: Rockport to Echo',PW,'Tailwater',4,'High','10129500',[35,60,280,600],'March-June and September-November',
  "Wild browns below Rockport Dam. When releases drop in winter the fish crowd into a few holes and need a rest.",["Mother's Day caddis from late April is the event of the year.","Skip it when winter releases fall below about 50 cfs.","Pheasant tails and sowbugs under a small indicator."],
  "Several leased walk-in stretches between Wanship and Coalville, plus the Rail Trail.",TB,'tailwater_front','Weber River',(40.86,-111.40,.25),(40.7930,-111.4050),(40.9300,-111.4030),'NRWc',rib='blue',accessNote="On the Weber from Holiday Park down to Echo Reservoir you may wade the streambed below the permanent plant line, even beside private land, if you get in at a public access point. Everywhere above that line is still private.")
-r('weber-echo-morgan','Weber River: Echo to Morgan',PW,'Tailwater',4,'Medium','10132000',[80,150,500,1100],'March-June and October',
+r('weber-echo-morgan','Weber River: Echo to Morgan',PW,'Tailwater',4,'Medium','10132000',[30,80,450,900],'March-June and October',
  "Big, brushy river along I-84 with strong numbers of browns, native cutthroat and whitefish.",["Caddis larva and pheasant tails in the riffles.","Release every cutthroat below Echo Dam."],
- "Walk-in areas around Henefer, Croydon and Devils Slide.",WS,'freestone_mid','Weber River',(41.03,-111.55,.3),(40.9690,-111.4330),(41.0390,-111.6800),'NRWc')
-r('weber-morgan-gateway','Weber River: Morgan to Gateway',PW,'Large freestone',4,'Medium','10133550',[120,200,700,1500],'March-May and September-November',
+ "Walk-in areas around Henefer, Croydon and Devils Slide.",WS,'freestone_mid','Weber River',(41.03,-111.55,.31),(40.9690,-111.4330),(41.0390,-111.6800),'NRWc')
+r('weber-morgan-gateway','Weber River: Morgan to Gateway',PW,'Large freestone',4,'Medium','10133550',[45,110,600,1300],'March-May and September-November',
  "Wide river through Morgan Valley and Weber Canyon with big browns and a run of large native cutthroat.",["Deep nymph rigs in winter, streamers in fall.","Drift boats can float parts of it in spring."],
  "Walk-in areas near Peterson, Stoddard and Morgan, and highway rest areas in the canyon.",WS,'freestone_big','Weber River',(41.09,-111.77,.25),(41.0390,-111.6800),(41.1370,-111.9000),'NRWc',rib='blue')
-r('east-canyon-creek','East Canyon Creek',PW,'Small tailwater',3,'Medium','10134500',[10,20,80,200],'April-June and fall',
+r('east-canyon-creek','East Canyon Creek',PW,'Small tailwater',3,'Medium','10134500',[6,12,90,200],'April-June and fall',
  "Small brown trout stream below East Canyon Reservoir that joins the Weber at Morgan.",["Short casts and dry-droppers under the willows.","Terrestrials in August."],
  "Mostly private, with several state walk-in stretches near Morgan and Porterville.",WS,'tailwater_front','East Canyon Creek',(40.97,-111.62,.2),(40.9220,-111.6010),'mouth','NRc')
 r('lost-creek','Lost Creek (below the dam)',PW,'Small tailwater',3,'Low','10132500',[8,15,60,150],'May-October',
@@ -65,7 +65,7 @@ r('thistle-creek','Thistle Creek',PW,'Small meadow stream',2.5,'Low',None,[8,15,
  "Small valley stream along US-89 with browns under the banks.",["Single dry or a small streamer, fished upstream."],"Private, with state walk-in stretches. Sign in at the box.",FH,'freestone_meadow','Thistle Creek',(39.93,-111.5,.25),(39.8800,-111.5400),'mouth','NR',near='10150500')
 r('hobble-creek','Hobble Creek',PW,'Small freestone',3,'Medium','10153100',[10,20,70,200],'April-June and fall',
  "Browns and cutthroat in both forks above Springville.",["High-stick the pools beside the canyon road."],"City parks and national forest up the canyon; private in between.",FH,'freestone_front','Hobble Creek',(40.17,-111.55,.2),(40.1600,-111.4980),(40.1650,-111.6200),'NRc')
-r('salt-creek-nephi','Salt Creek (Nephi)',PW,'Small freestone',2.5,'Low','10145400',[6,12,40,100],'May-October',
+r('salt-creek-nephi','Salt Creek (Nephi)',PW,'Small freestone',2.5,'Low','10145400',[3,5,25,80],'May-October',
  "Little brown trout creek on the Nebo Loop.",["Beetles and small caddis in the shade."],"State walk-in areas east of Nephi and national forest above.",FH,'freestone_front','Salt Creek',(39.74,-111.75,.15),(39.7700,-111.6900),(39.7110,-111.8100),'NR')
 # ---- Cache Valley & Bear Lake
 r('logan-river','Logan River: Logan Canyon',CB,'Canyon freestone',4.5,'High','10109000',[70,110,300,700],'July-October and winter midges',
@@ -74,33 +74,33 @@ r('logan-river','Logan River: Logan Canyon',CB,'Canyon freestone',4.5,'High','10
 r('blacksmith-fork','Blacksmith Fork River',CB,'Canyon freestone',4,'Medium','10113500',[50,80,220,500],'June-October and winter',
  "Quieter neighbor of the Logan with plenty of browns and whitefish below Hardware Ranch.",["Salmonflies in early June.","Nymph deep for whitefish in winter."],"National forest and state land along UT-101.",RR,'freestone_mid','Blacksmith Fork',(41.63,-111.65,.3),(41.6000,-111.5650),(41.6270,-111.7500),'NcWR')
 r('left-hand-fork','Blacksmith Fork: Left Hand Fork',CB,'Small freestone',3,'Medium',None,[8,15,50,120],'June-October',
- "Small pocket water with cutthroat and browns.",["Attractor dries, one or two casts per pocket."],"National forest road beside it.",RR,'freestone_highcountry','*',(41.68,-111.58,.13),(41.7160,-111.5400),(41.6240,-111.6610),'cN',near='10113500')
+ "Small pocket water with cutthroat and browns.",["Attractor dries, one or two casts per pocket."],"National forest road beside it.",RR,'freestone_highcountry','*',(41.68,-111.58,.13),(41.7160,-111.5400),(41.63448,-111.7087),'cN',near='10113500')
 r('little-bear','Little Bear River: East Fork',CB,'Small tailwater',3,'Medium','10105900',[10,25,90,250],'April-June and fall',
  "Below Porcupine Dam this small stream grows browns and draws spawning kokanee above the reservoir.",["Small nymphs under the banks.","Leave spawning kokanee alone above Porcupine."],"State walk-in stretch and a few bridges; mostly private.",RR,'tailwater_front','East Fork Little Bear River',(41.53,-111.78,.15),(41.5190,-111.7450),'mouth','NCR')
 r('bear-cache','Bear River: Cache Valley',CB,'Warmwater river',2,'Low','10102250',[300,600,2000,4000],'April-June',
  "Slow, muddy river for channel catfish, walleye and carp.",["Cut bait on the bottom at night for catfish."],"Bridge crossings and state wildlife land near Benson and Amalga.",RR,'plains_river','Bear River',(41.90,-111.95,.3),(41.9900,-111.9100),(41.8350,-111.9700),'hwk')
-r('bear-uinta','Bear River: Uinta headwaters',UM,'Mountain freestone',3.5,'Medium','10011500',[60,120,400,1200],'July-September',
+r('bear-uinta','Bear River: Uinta headwaters',UM,'Mountain freestone',3.5,'Medium','10011500',[40,65,350,1000],'July-September',
  "East Fork, Hayden Fork and Stillwater Fork join here to make a pretty pocket-water river of cutthroat, brookies and stocked rainbows.",["Elk hair caddis and stimulators.","Move often: one or two fish per hole."],"National forest campgrounds along UT-150 near the Wyoming line.",TB,'freestone_highcountry',['Bear River','Hayden Fork'],(40.87,-110.83,.2),(40.7900,-110.8800),(40.9980,-110.8500),'cBRW')
 # ---- Uinta Mountains
-r('blacks-fork-ut','Blacks Fork (Uintas)',UM,'Mountain freestone',3.5,'Low','09217900',[40,80,300,900],'July-September',
+r('blacks-fork-ut','Blacks Fork (Uintas)',UM,'Mountain freestone',3.5,'Low','09217900',[20,45,300,900],'July-September',
  "Wide gravel-bar river on the north slope with cutthroat, brookies and whitefish.",["Dry-dropper along the log jams."],"National forest by gravel road from UT-150 or Robertson, Wyoming.",TB,'freestone_highcountry',['Blacks Fork','East Fork Blacks Fork'],(40.90,-110.6,.25),(40.8850,-110.5400),(40.9970,-110.5830),'qBWR')
 r('smiths-fork-ut','Henrys Fork and Smiths Fork (Uintas)',UM,'Mountain freestone',3,'Low',None,[20,40,150,500],'July-September',
  "Trailhead streams below Kings Peak with small wild trout.",["Any small dry, fished upstream."],"National forest at the China Meadows and Henrys Fork trailheads.",TB,'freestone_highcountry','East Fork Smiths Fork',(40.90,-110.4,.25),(40.8500,-110.4100),(40.9970,-110.4060),'qBR',near='09217900')
 r('sheep-creek-ut','Sheep Creek',UM,'Small freestone',3,'Low',None,[8,15,60,150],'June-August',
  "Small canyon stream in a geologic loop, with a fall run of kokanee from Flaming Gorge that you may watch but not fish.",["Small dries for browns and cutthroat in summer."],"Ashley National Forest along the Sheep Creek loop road.",DJ,'freestone_mid','Sheep Creek',(40.92,-109.72,.2),(40.8900,-109.7800),(40.9280,-109.6500),'NCK',near='09266500')
-r('duchesne-upper','Duchesne River: North Fork to Hanna',UM,'Mountain freestone',3.5,'Medium','09276700',[40,80,250,800],'July-October',
+r('duchesne-upper','Duchesne River: North Fork to Hanna',UM,'Mountain freestone',3.5,'Medium','09276700',[30,50,150,600],'July-October',
  "Pretty forest river with stocked rainbows, browns and cutthroat.",["Caddis and PMDs in July.","Deep nymphs through the bends in fall."],"National forest up the North Fork; leased and state access around Hanna.",UO,'freestone_mid',['Duchesne River','North Fork Duchesne River'],(40.50,-110.86,.25),(40.6100,-110.8900),(40.4100,-110.7600),'NRCBW',rib='blue')
 r('west-fork-duchesne','Duchesne River: West Fork',UM,'Small freestone',3.5,'Low',None,[12,25,90,300],'Mid July-October',
  "Native Colorado River cutthroat stream, closed in spring to protect them.",["Parachute Adams and small stimulators."],"Uinta-Wasatch-Cache National Forest along the West Fork road.",UO,'freestone_highcountry','West Fork Duchesne River',(40.47,-110.98,.25),'head',(40.4560,-110.8900),'qN',near='09276700',rib='blue')
 r('rock-creek-ut','Rock Creek (Uintas)',UM,'Mountain freestone',3.5,'Low','09279000',[40,90,250,700],'July-October',
  "Cold, bouldery stream below Upper Stillwater Reservoir with browns, rainbows and brookies.",["Heavy nymphs in the plunge pools.","Drakes and big attractors in July."],"National forest above the reservation line. The stretch on tribal land from the forest line to Farm Creek Bridge is closed to non-members.",UO,'freestone_mid','Rock Creek',(40.52,-110.63,.25),(40.5550,-110.6990),(40.4930,-110.5770),'NRBC',res=2)
-r('lake-fork','Lake Fork River',UM,'Tailwater',3,'Low','09291000',[40,90,300,900],'July-October',
+r('lake-fork','Lake Fork River',UM,'Tailwater',3,'Low','09291000',[20,60,300,700],'July-October',
  "Boulder river below Moon Lake with browns and cutthroat. Flows follow irrigation demand.",["Big stonefly nymphs behind boulders."],"National forest below Moon Lake, then tribal and private land, with several state walk-in stretches near Altamont.",UO,'freestone_mid','Lake Fork River',(40.45,-110.4,.35),(40.5560,-110.4850),(40.2900,-110.2700),'NRC',res=2)
 r('yellowstone-ut','Yellowstone River (Uintas)',UM,'Mountain freestone',3.5,'Low','09292500',[40,80,250,800],'July-September',
  "South-slope freestone with browns and cutthroat that leads to the high basins.",["Stimulators and royal Wulffs.","Hike above the campgrounds for less pressure."],"National forest campgrounds along the Yellowstone Canyon road; tribal land below.",UO,'freestone_highcountry','Yellowstone River',(40.55,-110.33,.2),(40.6350,-110.3500),(40.5120,-110.3410),'NRCB',res=2)
-r('uinta-river','Uinta River',UM,'Mountain freestone',3.5,'Low','09296800',[50,100,350,1200],'July-September',
+r('uinta-river','Uinta River',UM,'Mountain freestone',3.5,'Low','09296800',[30,55,300,900],'July-September',
  "Steep pocket water north of Neola with browns, rainbows and brookies.",["Short-line nymphs through the pockets."],"National forest above the power plant. Tribal permit needed on reservation land below.",UO,'freestone_highcountry','Uinta River',(40.65,-110.15,.25),(40.7100,-110.2000),(40.5910,-110.1140),'NRBC',res=2)
-r('whiterocks-river','Whiterocks River',UM,'Mountain freestone',3.5,'Low','09299500',[40,80,250,900],'July-September',
+r('whiterocks-river','Whiterocks River',UM,'Mountain freestone',3.5,'Low','09299500',[25,45,220,700],'July-September',
  "Remote canyon with cutthroat and brookies up high and browns near the mouth.",["Hike in from either end and fish dries all day."],"National forest canyon; tribal land below the mouth.",UO,'freestone_highcountry','Whiterocks River',(40.68,-109.95,.25),(40.7700,-109.9900),(40.5930,-109.9320),'CBNR',res=2)
 r('ashley-creek','Ashley Creek and Dry Fork',UM,'Small freestone',3,'Low','09266500',[20,40,120,400],'July-October',
  "Limestone gorge north of Vernal with browns and cutthroat.",["Small streamers in the plunge pools."],"National forest and BLM in the gorge; private near Vernal.",DJ,'freestone_mid','Ashley Creek',(40.62,-109.65,.25),(40.7000,-109.6900),(40.5500,-109.6000),'NRC')
@@ -141,10 +141,10 @@ r('huntington-left','Huntington Creek: Left Fork',MC,'Small freestone',4,'Medium
 r('huntington-main','Huntington Creek: below the forks',MC,'Canyon freestone',3,'Medium',None,[25,50,150,400],'April-June and fall',
  "Browns and stocked rainbows along the canyon highway to the power plant.",["Nymph the deeper pools beside the road."],"National forest and BLM pullouts along UT-31.",SK,'freestone_mid','Huntington Creek',(39.44,-111.12,.15),(39.5000,-111.1540),(39.3790,-111.0800),'NR',near='09326500')
 r('straight-canyon','Straight Canyon Creek and Cottonwood Creek',MC,'Tailwater',3.5,'Medium',None,[20,40,120,300],'April-October',
- "Boulder-filled stream below Joes Valley Reservoir with wild browns.",["Pocket-pick with heavy nymphs.","Watch flows: releases change with irrigation."],"National forest and BLM along UT-29.",SK,'tailwater_front','*',(39.27,-111.18,.12),(39.2870,-111.2680),(39.2700,-111.0900),'NRT',near='09326500',rib='blue')
+ "Boulder-filled stream below Joes Valley Reservoir with wild browns.",["Pocket-pick with heavy nymphs.","Watch flows: releases change with irrigation."],"National forest and BLM along UT-29.",SK,'tailwater_front','*',(39.27,-111.18,.12),(39.2870,-111.2680),(39.24781,-111.0927),'NRT',near='09326500',rib='blue')
 r('ferron-creek','Ferron Creek',MC,'Mountain freestone',3,'Low','09326500',[15,30,100,400],'July-October',
  "Quiet canyon stream above Millsite Reservoir with cutthroat and browns.",["Any attractor dry in the pockets."],"Manti-La Sal National Forest road above Millsite.",SK,'freestone_highcountry','Ferron Creek',(39.12,-111.32,.2),(39.1400,-111.4300),(39.1040,-111.2160),'CN')
-r('price-river','Price River: Helper',MC,'Small tailwater',2.5,'Medium','09313520',[30,60,200,500],'April-June and fall',
+r('price-river','Price River: Helper',MC,'Small tailwater',2.5,'Medium','09313520',[10,25,150,400],'April-June and fall',
  "Restored in-town river with browns and stocked rainbows.",["Fish early in summer: it warms by noon."],"Helper river parkway and US-6 pullouts.",SK,'freestone_mid','Price River',(39.71,-110.87,.15),(39.7800,-110.9100),(39.6370,-110.8570),'NR')
 r('san-pitch','San Pitch River',MC,'Valley stream',2.5,'Low',None,[8,15,60,200],'April-June',
  "Small Sanpete Valley stream with browns in its restored upper reaches.",["Small streamers under willows."],"State easements near Fairview and Moroni; the rest is private.",SK,'freestone_meadow','San Pitch River',(39.60,-111.47,.2),(39.7200,-111.4600),(39.5200,-111.5900),'NR',near='10215900')
@@ -159,24 +159,24 @@ r('sevenmile-creek','Sevenmile Creek',FB,'Mountain meadow stream',3.5,'Low','093
  "Winding meadow stream north of Fish Lake with browns, brookies and stocked tigers.",["Small terrestrials over the undercuts."],"Fishlake National Forest.",BM,'freestone_highcountry',['Seven Mile Creek','Sevenmile Creek'],(38.66,-111.66,.15),'head',(38.6200,-111.6450),'NBC')
 r('boulder-creek-ut','Boulder Creek (Boulder Mountain)',FB,'Small freestone',3.5,'Low',None,[8,15,50,200],'May-October',
  "East and West forks drop off the Aquarius Plateau with brook trout above and browns and cutthroat below.",["Bushy dries in the pools.","Keep brook trout: there is no limit on the East Fork."],"Dixie National Forest north of Boulder; the canyon below is in Grand Staircase-Escalante.",BM,'freestone_mid',['Boulder Creek','East Fork Boulder Creek'],(37.93,-111.42,.25),(38.0400,-111.4500),(37.8200,-111.3900),'BNC',near='09337000')
-r('pine-creek-esc','Pine Creek (Escalante)',FB,'Small freestone',3,'Low','09337000',[4,8,25,80],'May-October',
+r('pine-creek-esc','Pine Creek (Escalante)',FB,'Small freestone',3,'Low','09337000',[2,4,12,40],'May-October',
  "Box-Death Hollow canyon stream with browns and cutthroat.",["Wade wet and fish upstream through the Box."],"Dixie National Forest wilderness trail.",BM,'freestone_highcountry','Pine Creek',(37.90,-111.63,.2),(38.0000,-111.6500),(37.7750,-111.6200),'NC')
 r('otter-creek-ut','Otter Creek (Piute County)',FB,'Meadow stream',2.5,'Low',None,[8,15,50,150],'July-November',
  "Slow valley stream between Koosharem and Otter Creek Reservoir with browns and rainbows.",["Small streamers in deep bends."],"BLM and state stretches near Greenwich and Angle; the rest is private.",BM,'freestone_meadow','Otter Creek',(38.33,-111.95,.25),(38.5000,-111.8900),(38.2300,-111.9800),'NR',near='10189000')
 # ---- Southwest Utah
 r('east-fork-sevier-black','East Fork Sevier: Black Canyon',SW,'Canyon freestone',4,'Low',None,[25,45,120,300],'April-June and September-November',
  "Blue Ribbon canyon south of Antimony with large browns and rainbows.",["Streamers at dawn, hoppers by noon in August.","Check clarity first: storms turn it red."],"BLM and state wildlife land along UT-22. Flies and lures only.",SU,'freestone_mid','East Fork Sevier River',(37.98,-112.02,.25),(37.9000,-112.0400),(38.0700,-111.9950),'NRC',near='10189000',rib='blue')
-r('east-fork-sevier-kingston','East Fork Sevier: Kingston Canyon',SW,'Tailwater',3.5,'Low','10189000',[40,70,250,500],'April-June and September-November',
+r('east-fork-sevier-kingston','East Fork Sevier: Kingston Canyon',SW,'Tailwater',3.5,'Low','10189000',[15,40,200,450],'April-June and September-November',
  "Below Otter Creek Reservoir the river runs through Kingston Canyon with heavy browns.",["Fish it as summer irrigation releases drop.","Crayfish and leech patterns near the banks."],"State walk-in ranch and BLM land along UT-62.",SU,'tailwater_front','East Fork Sevier River',(38.19,-112.09,.15),(38.1660,-112.0230),(38.2030,-112.1900),'NR',rib='blue')
 r('sevier-hatch','Sevier River: Hatch to Panguitch',SW,'Meadow river',3,'Low','10174500',[50,90,250,600],'April-June and fall',
  "Upper Sevier with browns in slow bends beside US-89.",["Swing small streamers along undercut banks."],"Scattered state and BLM stretches; mostly private ranches.",SU,'freestone_meadow','Sevier River',(37.72,-112.42,.25),(37.6200,-112.4500),(37.8300,-112.4300),'NRC')
 r('asay-creek','Asay Creek',SW,'Spring-fed meadow stream',3.5,'Low',None,[20,35,80,150],'April-October',
  "Spring-fed source of the Sevier with a good head of browns.",["Long leaders and small caddis.","Wet flies swung through the riffles."],"Mixed BLM, state and private land west of US-89. Watch signs.",SU,'freestone_meadow',['Asay Creek','Sevier River'],(37.58,-112.52,.15),(37.5800,-112.5900),(37.6200,-112.4500),'NRC',near='10174500',rib='blue')
-r('mammoth-creek','Mammoth Creek',SW,'Spring-fed meadow stream',4,'Medium','10173450',[15,30,90,250],'May-October',
+r('mammoth-creek','Mammoth Creek',SW,'Spring-fed meadow stream',4,'Medium','10173450',[10,18,80,200],'May-October',
  "Meadow and pocket water with browns and rainbows, and a slot limit through Hatch Meadow.",["PMDs and Tricos on the flat water.","Hoppers from late July."],"Dixie National Forest and state easements near Hatch; private homes above.",SU,'freestone_meadow','Mammoth Creek',(37.63,-112.60,.2),(37.6500,-112.7300),'mouth','NRC')
 r('panguitch-creek','Panguitch Creek',SW,'Small freestone',3,'Low',None,[8,15,60,200],'May-October',
  "Brushy brown trout stream below Panguitch Lake.",["Small nymphs under a dry in the pockets."],"National forest near the lake and a long state walk-in stretch near Panguitch.",SU,'freestone_mid','Panguitch Creek',(37.77,-112.55,.2),(37.7300,-112.6300),(37.8200,-112.4500),'NR',near='10174500')
-r('beaver-river','Beaver River: Beaver Canyon',SW,'Mountain freestone',3.5,'Medium','10234500',[25,45,130,400],'June-October',
+r('beaver-river','Beaver River: Beaver Canyon',SW,'Mountain freestone',3.5,'Medium','10234500',[15,25,110,300],'June-October',
  "Canyon stream east of Beaver with wild browns and stocked rainbows.",["Caddis and Yellow Sallies in July.","Fish between the campgrounds, not in them."],"Fishlake National Forest along UT-153.",SU,'freestone_mid','Beaver River',(38.26,-112.52,.2),(38.2400,-112.4200),(38.2800,-112.5700),'NRC')
 r('beaver-minersville','Beaver River: below Minersville',SW,'Small tailwater',3,'Low',None,[8,15,60,150],'April-June and fall',
  "Short brown trout stretch below Minersville Reservoir.",["Midges and scuds under the banks."],"State walk-in area east of Minersville.",SU,'tailwater_front','Beaver River',(38.22,-112.87,.1),(38.2170,-112.8300),(38.2150,-112.9200),'NR',near='10234500')
@@ -184,7 +184,7 @@ r('clear-creek-sevier','Clear Creek (Sevier County)',SW,'Mountain freestone',3.5
  "Blue Ribbon stream beside I-70 at Fremont Indian State Park, with wild browns and rainbows.",["High-stick nymphs through the boulder pools."],"Fremont Indian State Park and Fishlake National Forest.",SU,'freestone_mid','Clear Creek',(38.57,-112.38,.2),(38.5600,-112.4800),(38.5790,-112.2880),'NRC',rib='blue')
 r('salina-creek','Salina Creek',SW,'Small freestone',2.5,'Low','10205030',[5,10,40,150],'June-October',
  "Small canyon stream along I-70 with cutthroat and browns up high.",["Terrestrials in the upper forest water."],"Fishlake National Forest above the freeway exits.",SU,'freestone_highcountry','Salina Creek',(38.92,-111.6,.25),(38.9100,-111.5300),(38.9400,-111.7600),'CNR')
-r('santa-clara','Santa Clara River: Pine Valley',SW,'Small freestone',3,'Medium','09408400',[5,10,30,100],'May-October',
+r('santa-clara','Santa Clara River: Pine Valley',SW,'Small freestone',3,'Medium','09408400',[2,4,20,80],'May-October',
  "Alpine-feeling creek an hour from St. George with rainbows, browns and brookies.",["Light rods and small dries."],"Dixie National Forest at Pine Valley.",SU,'freestone_highcountry','Santa Clara River',(37.37,-113.5,.15),(37.3700,-113.4400),(37.3950,-113.5200),'RNB')
 r('sevier-yuba','Sevier River: Piute to Yuba',SW,'Warmwater river',2,'Low','10183500',[60,150,500,1200],'Spring and fall',
  "Slow, tinted valley river with browns near the dams and pike, walleye and catfish below.",["Fish close to the dams for trout.","Big flies or spoons in backwaters for pike."],"State wildlife areas near Sigurd and Redmond; mostly private farmland.",SU,'warm_mixed','Sevier River',(38.75,-112.05,.6),(38.3300,-112.1800),(39.1500,-111.8800),'NPwh')
