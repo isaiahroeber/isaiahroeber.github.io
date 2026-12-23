@@ -1710,12 +1710,12 @@ const FISHKIND = {small: 'a small stream', river: 'a river this size', tail: 'a 
 const fmtNum = v => String(Math.round(v * 100) / 100);
 // other states share the species cards but have their own native status, notes and records
 // the biggest one on record from a water: [inches, pounds, year, kind of record, 1 if it only says which river, fish measured]
-const BIGKIND = {r: 'state record', m: 'Wyoming Master Angler award', h: 'Colorado Master Angler list, before 2020', s: 'state survey'};
-const bigSize = x => [x[0] ? fmtNum(x[0]) + ' in' : '', x[1] ? fmtNum(x[1]) + ' lb' : ''].filter(Boolean).join(', ');
-const bigOne = x => `<b>${bigSize(x)}</b> <span class="sub">(${[x[2] || '', BIGKIND[x[3]] + (x[3] === 's' && x[5] ? ` of ${x[5].toLocaleString()} fish` : '')].filter(Boolean).join(', ')})</span>`;
+const BIGKIND = {r: 'state record', m: 'Wyoming Master Angler award', h: 'Colorado Master Angler list, before 2020', s: 'state survey', c: 'read off a state survey chart'};
+const bigSize = x => (x[3] === 'c' ? 'about ' : '') + [x[0] ? fmtNum(x[0]) + ' in' : '', x[1] ? fmtNum(x[1]) + ' lb' : ''].filter(Boolean).join(', ');
+const bigOne = x => `<b>${bigSize(x)}</b> <span class="sub">(${[x[2] || '', x[3] === 's' && x[5] ? `state surveys of ${x[5].toLocaleString()} fish` : BIGKIND[x[3]]].filter(Boolean).join(', ')})</span>`;
 function bigLine(rows, river) {
   if (!rows || !rows.length) return '<div class="fbig sub">No record of the biggest one here yet.</div>';
-  const own = rows.filter(x => !x[4]), wide = rows.filter(x => x[4]), svy = own.length && own.every(x => x[3] === 's');
+  const own = rows.filter(x => !x[4]), wide = rows.filter(x => x[4]), svy = own.length && own.every(x => x[3] === 's' || x[3] === 'c');
   return `<div class="fbig">${own.length ? `<div>${svy ? 'Biggest in state surveys here' : 'Biggest on record here'}: ${own.map(bigOne).join(' and ')}</div>` : ''}${wide.length ? `<div>Biggest from anywhere on the ${esc(river || 'river')}: ${wide.map(bigOne).join(' and ')}</div>` : ''}</div>`;
 }
 // small lakes and streams: one file per state, only loaded when a dot or stream is tapped
@@ -1730,7 +1730,7 @@ function bigSlot(st, name, ll, lake) {
     const nm = Object.assign({sunfish: 'Sunfish'}, allSp()), top = {};
     for (const [, x] of at) for (const [k, v] of x[2]) if (!top[k] || v[0] > top[k][0]) top[k] = v;
     el.innerHTML = `<div class="bigs"><b>${lake ? 'Biggest on record here' : 'Biggest on record on this stream, within about 10 miles'}</b>${Object.entries(top).sort((a, b) => b[1][0] - a[1][0]).map(([k, x]) => `<div>${esc(nm[k] || k)}: ${bigOne(x)}</div>`).join('')}</div>`;
-    const p = map._popup; if (p && p.isOpen()) p._adjustPan && p._adjustPan();
+    const p = map._popup; if (p && p.isOpen()) { p._updateLayout(); p._updatePosition(); p._adjustPan(); }
   });
   return `<div id="${id}"></div>`;
 }
@@ -1751,7 +1751,8 @@ function tabFish(w) {
   const pct = v => (v / scale * 100).toFixed(1) + '%';
   const card = ([k, main, sub]) => {
     const s = F.sp[k], z = s.sz[d.k], r = s.rec || {};
-    const rec = [r.lb ? `${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : '', r.inch ? `${fmtNum(r.inch[0])} in, caught and released (${r.inch[1]}, ${esc(r.inch[2])})` : ''].filter(Boolean).join(' · ');
+    const same = r.lb && r.inch && r.lb[1] === r.inch[1] && r.lb[2] === r.inch[2];
+    const rec = same ? `${fmtNum(r.inch[0])} in, ${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : [r.lb ? `${fmtNum(r.lb[0])} lb (${r.lb[1]}, ${esc(r.lb[2])})` : '', r.inch ? `${fmtNum(r.inch[0])} in, caught and released (${r.inch[1]}, ${esc(r.inch[2])})` : ''].filter(Boolean).join(' · ');
     return `<div class="card fish"><div><b>${esc(sub || s.n)}</b>${main ? '' : (wy ? ' <span class="sub">· also found here</span>' : ' <span class="sub">· also listed by CPW</span>')}</div>
       ${z ? `<div class="fbar" aria-hidden="true"><i style="left:${pct(z[0])};width:${pct(z[1] - z[0])}"></i><u style="left:${pct(z[2])}"></u></div>
       <div class="fsz"><b>${z[0]}–${z[1]} in</b> is typical · <b>${z[2]} in+</b> is a big one here</div>` : ''}

@@ -92,6 +92,7 @@ for sp,L,w,dt in json.load(open(SRC+'wy_ma.json')):
 print('Wyoming awards not placed:',sum(unm.values()),dict(unm.most_common(25)))
 # 3. Colorado survey sheets
 for i,k,L,w,y in BR.COSV: add(i,k,L,w,y,'s')
+for i,k,L,w,y in BR.CHART: assert i in W,i; add(i,k,L,w,y,'c')
 YR={'Blue Mesa Reservoir':('blue-mesa-res',2022),'Boyd Lake':('boyd-lake',2025),'Carter Lake':('carter-lake',2025),'Clear Creek Reservoir':('clear-creek-res',2019),'Eggleston Lake':('eggleston-lake',2017),'Estes Lake 2026 Fishery Survey Summary AC':('lake-estes',2025),'Henry Lake':('henry-lake',0),'Jackson Reservoir':('jackson-res',2024),'Jumbo Reservoir':('jumbo-res',2025),'Lon Hagler':('lon-hagler-res',2024),
  'McPhee Reservoir':('mcphee-res',2021),'Meredith Reservoir':('meredith-res',0),'North Sterling Reservoir':('north-sterling-res',2025),'Prewitt Reservoir':('prewitt-res',2025),'Pueblo Reservoir':('pueblo-res',2023),'Skaguay Reservoir':('skaguay-res',2019),'Stalker Lake':('stalker-lake',2025),'Taylor Park Reservoir':('taylor-park-res',2022),'Trinidad Reservoir':('trinidad-res',2023),'Turquoise Reservoir':('turquoise-lake',2017),'Twin Lakes Reservoirs':('twin-lakes',2019),'Union Reservoir':('union-res',2025),'Vallecito Reservoir':('vallecito-res',2021),
  'Barker Reservoir':(0,0),'Big Thompson River':('big-thompson',0),
@@ -162,14 +163,36 @@ def place(st,lakeish,llid,name,ll,k,L,w,y,n,tot=None):
     adds(st,name,ll,k,L,w,y,'s',n); return 'stream'
 if os.path.exists(SRC+'mt_max.json.gz'):
     sec={(a,b):(c,d) for f in('mt_sec.json','mt_loc.json') if os.path.exists(SRC+f) for a,b,c,d in json.load(open(SRC+f))}
+    MTN=collections.defaultdict(list); MTR={}; LL=collections.defaultdict(collections.Counter); ckey=lambda n:(rnz(n),'creek' in n.lower() or ' cr' in n.lower())
+    for w in W.values():
+        if w['st']=='MT' and not w.get('lake'):
+            for x in json.loads(w['key'])[0]: MTN[ckey(x)].append(w['id'])
+    for r in json.load(gzip.open(SRC+'mt_max.json.gz')): LL[ckey(r[1] or '')][str(r[0])]+=r[4] if re.fullmatch(r'\d{13}',str(r[0])) else 0
     GR={rnz(x) for w in W.values() if w['st']=='MT' and not w.get('lake') for x in json.loads(w['key'])[0]}
     for r in json.load(gzip.open(SRC+'mt_max.json.gz')):
-        llid,wb,sc,sp,n,top=r[:6]; k=fkey(sp or '')
+        llid,wb,sc,sp,n,top=r[:6]; k=fkey(sp or ''); real=wb
+        if wb in('DePuy Spring Creek','Armstrong Spring Creek','Nelson Spring Cr') and k:
+            t=pick(k,[(a/25.4,int(y) if str(y).isdigit() else 0,0) for a,y in top])
+            if t: add('armstrong-depuy',k,t[0],0,t[2],'s',0,n)
+            continue
         if not k: continue
         t=pick(k,[(a/25.4,int(y) if str(y).isdigit() else 0,0) for a,y in top])
         if not t: stat['MT rejected']+=1; continue
         ll=sec.get((wb,sc)); lakeish=bool(re.search(r'lake|reservoir|pond|afterbay|dredge',wb.lower())) and not re.search(r'(creek|river)$',wb.lower())
         if not ll and re.fullmatch(r'\d{13}',str(llid)) and (lakeish or rnz(wb) not in GR): ll=(int(llid[7:])/1e4 if int(llid[7:])>99999 else 0,-int(llid[:7])/1e4)   # the state's water number is its longitude and latitude
+        if not ll and not lakeish:                        # no spot given for this survey: say it's from the river, not the reach
+            q=ckey(wb); ids=MTR.get((q,str(llid)))
+            if ids is None:
+                m=(int(llid[7:])/1e4,-int(llid[:7])/1e4) if re.fullmatch(r'\d{13}',str(llid)) else None; g=MTN.get(q,[]); ids=[]
+                if g and len(LL[q])==1: ids=g
+                elif g and m:
+                    near=[(min(km(m,p) for p in W[i]['geo'][::2]),i) for i in g]; d,i0=min(near)
+                    rival=max(LL[q],key=lambda l:LL[q][l] if min(km((int(l[7:])/1e4,-int(l[:7])/1e4),p) for p in W[i0]['geo'][::2])<30 else -1)
+                    if d<30 and rival==str(llid): ids=[i for i in g if W[i]['name'].split(':')[0]==W[i0]['name'].split(':')[0]]
+                MTR[q,str(llid)]=ids
+            for i in ids:
+                if k in [f[0] for f in F['MT'].get(i,{'f':[]})['f']]: add(i,k,t[0],0,t[2],'s',1,n); RIVER[i]=wb
+            stat['MT river-wide' if ids else 'MT other stream of that name']+=1; continue
         stat['MT '+place('MT',lakeish,llid,wb,ll,k,t[0],0,t[2],n)]+=1
 if os.path.exists(SRC+'id_max.json.gz'):
     for kind,llid,wb,sp,_,n,la,lo,top in json.load(gzip.open(SRC+'id_max.json.gz')):
@@ -182,7 +205,11 @@ if os.path.exists(SRC+'id_max.json.gz'):
             t=pick(k,[(L/25.4,y,w/453.592) for L,y,w,_ in top if L/25.4<=20])
             if not t: continue
         stat['ID '+place('ID',kind=='lake',llid,wb,(la,lo),k,t[0],t[1],t[2],n)]+=1
-for r in BR.UTSV if hasattr(BR,'UTSV') else []: add(*r[:5],'s')
+for i,k,mm,g,y,n in BR.UT_SV:
+    if i[0]!='>': assert i in W,i; add(i,k,mm/25.4,g/453.592,y,'s',0,n); continue
+    m=[x for x in SP['UT'] if i[1:].lower() in x['n'].lower()]
+    if len(m)==1: adds('UT',m[0]['n'],m[0]['ll'],k,mm/25.4,g/453.592,y,'s',n)
+    else: stat['UT small none '+i+str(len(m))]+=1
 print(stat)
 # choose: the longest, and the heaviest when that's a different fish
 def choose(rows,typ):
@@ -191,13 +218,13 @@ def choose(rows,typ):
         v=[r for r in rows if r[4]==wd]
         if not v: continue
         if wd and out and max(r[0] for r in v)<=out[0][0]: continue
-        n=sum(r[5] for r in v if r[3]=='s'); s=[r for r in v if r[3]=='s']; o=[r for r in v if r[3]!='s']
+        n=sum(r[5] for r in v if r[3]=='s'); s=[r for r in v if r[3] in 'sc']; o=[r for r in v if r[3] not in 'sc']
         if s and typ and max(r[0] for r in s)<typ and not o: continue       # a survey that only turned up small ones says nothing
         v=[r for r in v if not(r[3]=='s' and typ and r[0]<typ)]
         if not v: continue
         a=max(v,key=lambda r:(r[0],r[1],r[2])); h=max(v,key=lambda r:(r[1],r[0]))
         pickd=[a] if a[0] else []
-        if h is not a and h[1]>(a[1] or 0)*(1.3 if h[3]=='s' else 1.03) and not(h[3]=='s' and a[3]=='s' and not a[1]) and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
+        if h is not a and h[1]>(a[1] or 0)*(1.3 if h[3] in 'sc' else 1.03) and not(h[3] in 'sc' and a[3] in 'sc' and not a[1]) and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
         for r in pickd:
             r=list(r); r[5]=n if r[3]=='s' else 0; out.append(r)
     for r in out:

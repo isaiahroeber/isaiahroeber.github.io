@@ -1,0 +1,714 @@
+### Adobe Creek Reservoir | yrs []
+### Animas River, Durango | yrs ['2020', '2021', '2022']
+    Brown Trout ::, 40,200 fingerlings 2021 3,000 10-12 inch RBT and 46,179 fingerling RBT. 15,795 
+### Antero Reservoir | yrs ['2024', '2025', '2026']
+    Tiger Muskie :: caught in gill nets during the 2025 annual survey. All trout stocked in Antero are 1-5 inches 
+### Arkansas River Pueblo | yrs ['2018', '2019', '2020']
+    ~  sampled using a raft electro- fishing unit in 2019 and captured fish as large as 24 inches in length. The largest
+    ~ g unit in 2019 and captured fish as large as 24 inches in length. The largest groups of rainbows were around 6 -8" and 11-18" (Figure 1). N
+    ~  more challeng- ing type of fishing. Sampling in 2019 captured browns as large as 26" in length, but most are 
+### Arkansas River Upper | yrs ['2018', '2019', '2020']
+    Brown Trout ::  Most common species repre- senting over 80% of the trout community  Average 12" with high n
+    rainbow trout :: (GRR) stocking at Salida East, and results are still pending. ~60,000 3-4" GRRs (~20k annually
+    ~  Sportfishing Notes Brown Trout  Most common species repre- senting over 80% of the trout community  Average 12" with high num- bers to 1
+    ~  Average 12" with high num- bers to 16" and an occasional fish taken over 20" Rainbow Trout  Add angl
+    ~ t grow well in the Arkansas with a higher proportion reaching lengths over 16" and 20"  New strain, Gu
+    ~ ches long with good numbers to 16 inches and an occasional fish taken over 18 inches. They sustain themselv
+    ~ sas, averaging 14 inches, with a higher propor- tion reaching lengths over 16 and 20 inches. Historically, rainbow
+### Arvada Blunn Reservoir | yrs ['2023', '2024', '2025']
+    walleye :: from 2022-2024, but they are on the stocking schedule again for 2025. • Fish early and late in
+    ~ gh September. Walleye • Arvada has a good population of walleye, some up to 25" in length (5 lbs). • The
+    ~ high number in the collections indicates a robust population. Catfish up to 30" were sampled (15.4 lbs).
+### Aurora Reservoir | yrs ['2023', '2024', '2025']
+    ~  at a particular length. Bass showed a good range of sizes, with fish up to 20" collected, and walleye u
+    ~ wed a good range of sizes, with fish up to 20" collected, and walleye up to 26" (8 lbs). 
+### Barker Reservoir | yrs ['2021', '2022', '2023']
+    Rainbow trout :: are stocked at both sub-catchable (3-5") and catchable size (10"). 
+    SPLAKE :: 10.20 14.06 14.06 0.93 0.93 0.93 
+    RAINBOW :: X CUTTHROAT 14.06 6.89 15.20 0.32 0.12 1.29 
+    RAINBOW TROUT :: 9.15 5.47 27.56 3.48 0.06 11.06 
+    BROWN TROUT :: 17.24 3.86 13.66 0.16 0.02 0.90 
+### Barr Lake | yrs ['2023', '2024', '2025']
+    ~  water quality. Walleye • Walleye are not as abundant and do not grow as large as at other lakes like Chatfield or Cherry Creek, but fish up to 26" are present. Rainbow Tro
+    ~ st, and gizzard shad populations help support a population of walleye up to 26". 
+### Bear Creek Reservoir | yrs ['2023', '2024', '2025']
+    ~ uality. Smallmouth Bass • Walleye are not as abundant and do not grow as large as at other lakes like Chatfield or Cherry Creek, but fish up to 26" are present. Saugeye • T
+    ~ represent the number of fish at a particular length. Walleye/ Saugeye up to 30" were present in the surv
+### Bear Creek | yrs ['2023', '2024', '2026']
+    ~ y estimates for Bear Creek at Dedisse Park from 2015 to 2024 for fish over 120mm (4.72 inches) in length. 2024 estim
+    ~ stimate for the Bear Creek at O'Fallon Park for 2015 to 2024 for fish over 120mm (4.72 inches) in length. 2024 estim
+    ~ for the Bear Creek at Lair O' the Bear Park for 2016 to 2024 for fish over 120mm (4.72 inches) in length. 2024 estim
+    ~ stimate for the Bear Creek at Morrison Park for 2015 to 2024 for fish over 120mm (4.72 inches) in length. 2024 estim
+### Big Creek Lake Lower | yrs ['2020', '2021', '2022']
+    Grayling :: 2018 17000/10"; 130,000/3" 35024/2" 900/8" 0 2019 17019/10"; 60,000/3" 35000/2" 300/7" 0 2020 
+    lake trout :: captured during all sampling events between 2011-2021. Over the last decade CPW crews have han
+### Big Thompson River | yrs ['2024', '2025', '2026']
+    BROOK TROUT :: 1 9.1 9.1 9.1 0.25 0.25 0.25 
+    BROWN TROUT :: 149 10.3 3.9 18.1 0.49 0.02 2.92 
+    TIGER TROUT :: 10 8.2 5.8 10.2 0.21 0.06 0.46 
+    RAINBOW TROUT :: 538 6.1 2.4 12.9 0.15 0.00 0.86 
+    RAINBOW :: X CUTTHROAT 83 8.1 4.3 14.9 0.26 0.04 1.11 SCULPIN SPECIES 15 3.3 1.8 4.2 0.02 0.00 0.04 Figur
+    BROWN TROUT :: 133 8.0 3.5 12.5 0.23 0.01 0.8 
+    RAINBOW TROUT :: 193 6.5 2.6 14.0 0.14 0.01 1.04 Figure 9. The Big Thompson River at the fishing pier site. Thi
+    BROWN TROUT :: 194 7.5 3.5 15.8 0.22 0 1.82 
+    RAINBOW TROUT :: 298 7.3 2.5 20.0 0.19 0 3.48 Figure 11. Fingerling 
+    BROWN TROUT :: 73 8.3 3.0 14.6 0.27 0.01 1.26 
+    RAINBOW TROUT :: 193 6.7 2.6 13.6 0.16 0.01 0.81 Figure 13. Dam removal at the Idlewild site, combined with lar
+    Rainbow ::/Cuttbow 5,022 27,052 32,074 Average Catch/hour 0.89 0.82 0.86 Ave. Trip Length (hrs) 2.57 2.93
+### Blue Mesa Reservoir | yrs ['2021', '2022', '2023']
+    kokanee :: stocking totals by location 1965-2022. Stocking has been in- creased to offset increased preda
+    kokanee :: egg availability. 0 200 400 600 800 1000 1200 0.1 0.2 0.3 0.4 0.5 0.6 0.7 1995 2002 2009 2016 
+    Yellow Perch :: Blue Mesa Reservoir CREEL SURVEY INFORMATION Figure 4. Bank angler catch by species for May-Oc
+    Kokanee :: 4 50 50 .04 11.2 6.9 – 15.7 
+    Brown trout :: 186 21 72 7 1.82 14.7 4.7 – 20.8 
+    Lake Trout :: 14 67 33 14.0 9.3 – 23.9 
+    Yellow Perch :: 116 67 22 11 1.13 6.4 3.4 – 11.5 Blue Mesa Reservoir 
+    lake trout :: captured during consecutive SPIN surveys on Blue Mesa Reservoir, 2011-2022. Figure 11 (below).
+    lake trout :: sampling (SPIN) population estimates 2011-2022 (right) for trout greater than 275 mm (blue bar
+    ~ hore anglers and ice fishing anglers. Lake Trout  Lake trout provide trophy opportunity with fish up to 50 pounds caught. Lake trout catc
+    ~ mber 31 Bag and possession for lake trout is unlimited for lake trout up to 32 inches, one fish over 32 inch
+    ~  for lake trout is unlimited for lake trout up to 32 inches, one fish over 32 inches Bag limit for kokanee 
+### Blue-River-near-Kremmling-Report-12-12-2025 | yrs ['2022', '2023', '2025']
+### Boedecker Reservoir | yrs ['2024', '2025', '2026']
+    Saugeye ::. • These fish should be 8-10" during 2025. Boedecker Reservoir Annual Survey Information: surv
+    BLACK CRAPPIE :: 10 6.68 3.46 11.93 0.25 0.01 0.90 
+    BLUEGILL :: 169 4.81 3.39 6.93 0.05 0.01 0.30 
+    CHANNEL CATFISH :: 2 15.47 15.35 15.59 1.23 1.13 1.32 
+    COMMON CARP :: 37 9.07 5.67 21.93 0.49 0.01 4.35 
+    LARGEMOUTH BASS :: 2 6.67 5.31 8.03 0.14 0.05 0.23 
+    RAINBOW TROUT :: 1 16.57 16.57 16.57 1.87 1.87 1.87 
+    GREEN SUNFISH :: 2 5.30 5.24 5.35 0.11 0.10 0.12 SPOTTAIL SHINER 4 3.94 3.94 3.94 0.00 0.00 0.00 
+    WALLEYE ::/SAUG EYE 51 10.84 4.92 22.05 0.54 0.07 3.55 
+    WHITE BASS :: 23 13.02 3.98 14.76 1.02 0.03 1.41 
+    WHITE CRAPPIE :: 127 7.54 3.74 13.90 0.31 0.04 1.39 
+    YELLOW PERCH :: 49 6.73 3.54 10.35 0.15 0.02 0.44 Figure 1. Length-frequency distribution for 
+### Boyd Lake | yrs ['2024', '2025', '2026']
+    Walleye ::: 15" min. only 1 over 21" (5) • 
+    BLACK CRAPPIE :: 2 8.88 8.27 9.49 0.40 0.33 0.48 
+    BLUEGILL :: 6 7.17 6.69 7.76 0.30 0.22 0.46 
+    CHANNEL CATFISH :: 6 21.80 13.07 30.39 5.23 0.64 13.04 
+    COMMON CARP :: 22 16.71 13.15 24.21 1.07 0.31 4.75 
+    L.M. BASS :: 1 12.05 12.05 12.05 0.87 0.87 0.87 
+    RAINBOW TROUT :: 1 12.44 12.44 12.44 0.79 0.79 0.79 
+    SAUGEYE :: 3 13.02 12.60 13.54 0.72 0.68 0.78 
+    S.M. BASS :: 10 11.67 4.65 15.35 0.89 0.23 1.75 
+    TIGER MUSKIE :: 1 30.67 30.67 30.67 8.02 8.02 8.02 
+    WALLEYE :: 132 13.76 7.01 24.02 0.75 0.04 2.68 
+    WHITE BASS :: 72 11.56 5.39 14.61 0.92 0.07 1.69 
+    YELLOW PERCH :: 24 7.02 6.06 8.35 0.11 0.02 0.25 Figure 1. Length-frequency distribution by incremental catego
+    Walleye :: caught in standardized gillnets fished overnight. 17.4 9.9 9.2 8.2 47.1 37.6 35.6 40 35.5 52.4
+    Walleye :: by Length (% in each category) %<10" %10-15" %>15" %>21" 0 50 100 150 200 250 4 5 6 7 8 9 10 1
+    ~ ishing Special Fishing Regulations • Saugeye/Walleye: 15" min. only 1 over 21" (5) • White Bass: 10" mi
+    ~ ss water in Colorado (see John Martin) Rainbow Trout • Many trout holdover and reach 20"+ • Bite slows June 15 – 
+### Brush Hollow | yrs ['2017', '2018', '2019']
+### CO River GWS Fishery Survey Summary 2026 AC | yrs ['2023', '2024', '2025']
+    Rainbow Trout :: Gold Medal Figure 2. Quality Trout Abundance (number of trout over 14 inches per acre) in lowe
+    ~ flies. You can suspect you have caught an HHN if it is approaching or exceeding 20 inches and puts up a dramatic
+    ~ w Trout Gold Medal Figure 2. Quality Trout Abundance (number of trout over 14 inches per acre) in lower Gle
+    ~ 0 pounds of trout 6 inches or larger) and Abundance (12 or more trout over 14 inches per acre) will qualify
+### Cache la Poudre River Canyon | yrs ['2020', '2021', '2022']
+### Carter Lake | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 1 15.1 15.1 15.1 2.1 2.1 2.1 
+    LAKE TROUT :: 1 15.6 15.6 15.6 1.6 1.6 1.6 
+    RAINBOW TROUT :: 37 13.4 9.8 25.7 1.2 0.5 7.6 
+    SMALLMOUTH BASS :: 1 14.0 14.0 14.0 1.5 1.5 1.5 
+    WALLEYE :: 146 16.9 7.3 23.9 2.0 0.1 5.9 
+### Chambers Lake | yrs ['2020', '2021', '2022']
+### Chatfield Reservoir | yrs ['2023', '2024', '2025']
+    Walleye :: up to 30" were present in the survey (11.4 lbs), with most fish in the 15-18 inch range. 
+    ~ cal bars represent the number of fish at a particular length. Walleye up to 30" were present in the surv
+    ~  lbs), with most fish in the 15-18 inch range. Smallmouth bass ranged up to 17" and rainbow trout up to 
+    ~  15-18 inch range. Smallmouth bass ranged up to 17" and rainbow trout up to 20" were caught. 
+### Cherry Creek Reservoir | yrs ['2023', '2024', '2025']
+    Walleye :: up to 28" were present in the survey (8.6 lbs), with most fish in the 14-19 inch range. 
+    ~ cal bars represent the number of fish at a particular length. Walleye up to 28" were present in the surv
+    ~  lbs), with most fish in the 14-19 inch range. Largemouth bass ranged up to 19". 
+### Clear Creek Reservoir | yrs ['2018', '2019', '2020']
+    Kokanee Salmon :: 3 7.3 (6.8-7.7) 0.11 
+    Brown Trout :: 4 11.0 (6.0-15.6) 0.66 
+    Rainbow Trout :: 98 11.7 (9.5-17.9) 0.55 
+    Tiger Muskie :: 75 19.6 (11.8-39.5) 2.68 
+    northern pike :: and a muskie, were first introduced to this res- ervoir from 2004-2006 and more recently from 
+    ~ ishing for trout that average 12 inches with an occasional fish taken over 16 inches. Catchable trout (10-1
+    ~ hing for stocked (10 inch) trout with an occasional large trout taken over 16 inches. Clear Creek Reservoir
+    ~ ovement. Angler opportunity has also increased recently and many fish exceeding 40 inches have been caught. The 
+### Clear Creek | yrs ['2019', '2020', '2021']
+    brown trout ::. Clear Creek FISH SURVEY AND MANAGEMENT DATA Paul Winkle, Aquatic Biologist, Denver paul.winkl
+### Colorado River Pumphouse to Dotsero | yrs ['2019', '2020', '2021']
+    Rainbow Trout :: stocking by CPW in the Lyons Gulch reach, 2012-2019. 12 
+    ~ out biomass and Quality Trout density (Figures 4 & 6) have always far exceeded the minimum Gold Medal criteria of at least 60 pounds of trout biomass and 12
+    ~ 60 lbs/acre), the density of large trout is still excellent and often exceeds Gold Medal crite- ria (12 trout >14" per acre). Rainbow Trout
+### Colorado River near Parshall | yrs ['2019', '2020', '2021']
+    Rainbow Trout :: in pounds per surface acre, Parshall-Sunset, 2009-2020. 158 131 111 108 117 126 122 134 134 15
+    Brown trout :: Figure 2. Estimates of fish per mile larger than 6", Parshall- Sunset, 2009-2020. 3410 3557 38
+    Brown trout :: Figure 3. Estimates of fish per surface acre larger than 14" (defined as a "quality trout"), P
+    rainbow trout :: >35 CM per surface acre, Parshall-Sunset, 1981-2004. 0 50 100 150 0 4 8 12 16 20 24 28 32 36 4
+    Brown Trout :: captured in Parshall- Sunset reach, 2015-2020. 3 adult population, because mortality rates are
+    rainbow trout :: >6" per mile, Parshall- Sunset 2009-2020. Figure 12. This Parshall Hole 
+    Rainbow :: numbers. The 8" age-1 year class seen in 2016, the 12" Age-2 group in 2017, and the robust 13"
+    Rainbow :: fry from 2015. The 7-9" group in 2017 and 2018 are wild fish, and through fry monitoring we ha
+    Rainbow :: fishery. We stocked fry again in 2020. These fish are apparent in the 2-4" size range. We will
+    Rainbow Trout :: captured on the Parshall-Sunset reach, 2015-2020. Figure 14. 
+    Mountain Whitefish :: captured in electro- fishing surveys of the Parshall-Sunset reach, 2013-2020. Figure 17. Size 
+    Mountain Whitefish :: captured in the Parshall-Sunset reach, 2018-2020. 8 Paul Gilbert—Lone Buck In the spring of 20
+    ~  statistically significant. In all years this estimate has generously exceeded the minimum Gold Medal criteria of at least 60 lbs./acre. During this peri
+    ~  world. In 1981, there were estimated to be 75 rainbow trout per acre over 14" (Figure 4). These fish w
+    ~ all Hole Rainbow had recently eaten a 10" Brown Trout. Figure 13. The largest rainbow we captured in 2018, measuring 22". 6 not the case we shoul
+### Cowdrey Reservoir | yrs ['2020', '2021', '2022']
+    Largemouth Bass :: (30.8K @ 0.2"; 3.5K @ 1") 
+    Sauger :: stocked as 1.3" fish in June 2021 grew to 5-8" by November sampling. You can also see age-1 
+### Crawford Reservoir | yrs ['2018', '2019', '2020']
+    perch :: sampled over 6 inches. Ice fishing reports from the winter of 2019-2020 have indicated large n
+    perch :: from 7-9 inches, So the population appears to be rebounding Figure 4. Relative weights of 
+    largemouth bass :: are living to adult sizes, and a good age-class of 11-14 inch fish was sampled in 2019. Unfort
+    ~ icnic Shelters Regulations  NEW: Limit for largemouth bass is 1 fish over 18" in length.  No bag or p
+    ~ g increased predation on prey species, reducing the number of crappie over 6 inches. Crawford Reservoir FI
+    ~ 8 drought also resulted in de- creases in the number of perch sampled over 6 inches. Ice fishing reports f
+    ~ th bass starting in 2016 to allow harvest of only one largemouth bass over 18 inches. This regulation chang
+    ~ rch, largemouth bass, rainbow trout and channel catfish. The one fish over 18 inch regula- tion for largemo
+### DePoorter Lake | yrs ['2020', '2021', '2022']
+### DeWeese Reservoir | yrs ['2018', '2019', '2020']
+    ~ uskie Regulations  Tiger muskie has a bag and possession limit of 1, over 36 inches in length.  There is 
+    ~ - tion on tiger muskies, and the bag and possession limit is one fish over 36 inches in length. Tiger muski
+### Dillon Reservoir | yrs ['2021', '2022', '2023']
+    Rainbow Trout :: stocked by CPW in Dillon Reservoir, 2018-2022. 2017 2018 2019 2020 2021 2022 February 24 March
+    Arctic Char :: stocking in Dillon Reservoir, 2008-2015. 2011 as a response to the lack of availability of cat
+    Brown Trout :: from 14" and larger, ex- cept for 20" fish (Figure 6). Due to this apparent decline in the occ
+    Kokanee Salmon :: are known to be difficult to capture and monitor with gillnet surveys. Neither of our two sur-
+    Brown Trout :: <15", >15", and the difference between the two groups. Differences in bold are statistically s
+    Brown Trout :: captured in Dillon Res- ervoir gillnet surveys, 2008-2020 pooled (black bars) and 2022 (grey b
+    Brown Trout :: >15" in the catch of standard overnight gillnet surveys, Dillon Reservoir 2008-2022. 5 vey app
+    Arctic Char :: was 2015. That year's survey captured fish as small as 5". In 2017 no fish smaller than 7" wer
+    Arctic Char :: captured in random- ized gillnet surveys, Dillon Reservoir, 2015-2021. Figure 11. State record
+### Douglas Reservoir | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 3 6.52 5.59 8.39 0.16 0.08 0.32 
+    COMMON CARP :: 2 20.94 20.63 21.26 3.93 3.9 3.96 
+    RAINBOW TROUT :: 21 14.21 12.44 15.83 1.05 0.73 1.44 
+    SAUGEYE :: 1 10 10 10 0.3 0.3 0.3 
+    SAUGER :: 15 11.75 7.52 18.5 0.61 0.1 1.75 
+    WIPER :: 5 19.7 16.3 22.76 3.31 1.84 4.98 
+    WALLEYE :: 13 24.69 10.28 29.76 5.48 0.32 8.35 
+    YELLOW PERCH :: 44 5.94 5.2 6.89 0.08 0.05 0.14 Table 2. Summary of the trapnet (4) catch from November 2025 a
+    BLACK CRAPPIE :: 443 3.13 2.32 6.34 0.01 0 0.13 
+    BLUEGILL :: 46 3.67 1.85 6.81 0.04 0.01 0.24 
+    COMMON CARP :: 1 21.46 21.46 21.46 4.74 4.74 4.74 
+    LARGEMOUTH BASS :: 12 3.33 2.52 5.63 0.02 0.01 0.07 
+    RAINBOW TROUT :: 2 13.8 13.66 13.94 0.95 0.94 0.95 
+    SAUGER :: 50 5.67 4.61 6.81 0.04 0.01 0.08 
+    WALLEYE :: 3 18.25 6.1 28.82 3.48 0.06 7.56 
+    YELLOW PERCH :: 99 4.73 3.19 8.9 0.04 0 0.31 Figure 2. Pie Chart depicting the breakdown of all species caught
+### East Delaney Butte Lake | yrs ['2020', '2021', '2022']
+### Eggleston Lake | yrs ['2017', '2018', '2019']
+    Brown Trout :: 6, 0 11.6, N/A 8.1-18.0, N/A 
+    Cutthroat Trout :: 1, 5 12.2, 9.8 12.2, 7.3-11.8 
+    Splake :: 6, 0 15, N/A 12.4-15.7, N/A 
+### Elevenmile Reservoir | yrs ['2024', '2025', '2026']
+    ~  Regulations • Bag and possession limit for trout is 4. Only 2 can be over 16 inches long. • Bag and posses
+### Estes Lake 2026 Fishery Survey Summary AC | yrs ['2024', '2025', '2026']
+    BROWN TROUT :: 7 13.61 8.27 24.02 1.57 0.22 6.70 
+    RAINBOW TROUT :: 17 11.54 10.35 15.31 0.55 0.39 1.17 
+    TIGER MUSKIE :: 12 9.19 5.94 30.24 0.73 0.05 7.65 
+    YELLOW PERCH :: 7 8.00 7.32 9.06 0.29 0.21 0.41 Estes Lake Creel Survey Information. Fish surveys using nets o
+### Fraser River | yrs ['2022', '2023', '2024']
+    Rainbow Trout :: from 2010-2013 in the Fraser River (Table 1, following page) and again in 2020-2022. The goal 
+    Brook Trout :: in high- Figure 6. Trout population estimates, Idlewild Campground station, Fraser River 2014-
+    Rainbow Trout :: estimates correspond with CPW stocking events. We stocked fingerlings in 2013 but not again un
+    Rainbow trout :: cap- tured in electrofishing surveys of the Confluence Park station on the Fraser River, 2012-
+    Brown Trout :: captured in electro- fishing surveys at the Confluence Park site, Fraser river 2017- 2022. 9 F
+    Brown Trout :: have contributed an average of 61% of the biomass, 53% of the fish>6" per mile, and 66% of fis
+    Rainbow Trout :: have contribut- ed an average of 23% of biomass, 18% of the fish >6" per mile, and 34% of fish
+    Rainbow :: population can be directly attributed to stocking patterns. From 2010-13, we stocked an averag
+    Rainbow :: fingerlings from 1-4" in length, for a total of 196,861 fish stocked over the four-year period
+    Rainbow Trout :: from the Safeway site. Figure 19. Trout population estimates, Fraser River Safeway site 2013-2
+    Rainbow Trout :: cap- tured in the Safeway reach. Figure 22. Sculpin capture, Fraser River Safeway site 2003-20
+    Rainbow Trout :: cap- tured in electrofishing surveys, Fraser Flats station 2007-2022. 14 the reach in search o
+    Brown Trout ::: pounds per acre 34 111 148 > 14" per acre 4 9 39 > 6" per mile 895 1,487 1,529 
+    Rainbow Trout ::: pounds per acre — 7 9 >14" per acre — — 4 >6" per mile 27 110 50 Total trout biomass 34 118 1
+    Brown Trout :: population estimates, Fraser River Kai- bab Park site 2011-2022. Top: Biomass in pounds per su
+### Green Mountain Reservoir | yrs ['2022', '2023', '2024']
+    Lake Trout :: per 6-hour gillnet set ( N = 40 for all years included) with 80% confidence intervals dis- pla
+    Lake Trout :: catch in our surveys as two separate groups, <24" and >24". Figure 8. Average size in inches o
+    Lake Trout :: <24" captured in gillnet surveys of Green Mountain Reservoir, 2011-2023. The average size of 
+    Lake Trout :: <24" that we captured in these surveys reached a peak in 2013 and declined by more than 2" by 
+    Lake Trout :: in the 10-13" range and fewer in the 14-18" range than we have histori- cally. Interestingly, 
+    Rainbow Trout :: fingerlings, usually 3-5" in length, with a typical annual stocking of 100,000 fish (Table 1).
+    Lake Trout :: >24", Green Mountain Reservoir. 2011-2015 (prior to stocking reduction) results are pooled. Fi
+    Lake Trout :: >24" captured in CPW gillnet surveys, Green Mountain Reservoir 2011-2023. Figure 9. The larges
+    Kokanee ::, stocked in 2022 and appearing in the catch again as 5-7" fish (Figure 17). Most importantly, 
+    Kokanee :: averaging 5-7" captured in the 2021 Green Mountain Reservoir gillnet survey. Figure 17. Juveni
+    Kokanee :: averaging 5-7" captured in the 2023 Green Mountain Reservoir gillnet survey. Figure 18. A larg
+    ~ PW gillnet surveys, Green Mountain Reservoir 2011-2023. Figure 9. The largest Lake Trout captured in 2013, measuring 38" and weighing 24.5 lbs. (
+### Gross Reservoir | yrs ['2024', '2025', '2026']
+### Gunnison Gorge | yrs ['2015', '2019', '2020']
+    rainbow trout :: fry estimated at each of eight 50-foot long sites sampled through the Gunnison Gorge 2015-2019
+    ~ olorado and anywhere in the west with 5 to 10 thousand trout per mile over 6 inches long. The fishery is s
+### Gunnison River at Gunnison | yrs ['2023', '2024', '2026']
+    rainbow trout :: one year old and older from three reaches of the Gunnison River. 0.0 10.0 20.0 30.0 40.0 50.0 
+    ~  27 lbs. per acre of rainbow trout, with an estimated 63 fish present over 14 inches long per acre. Fish Sa
+    ~ 42 lbs. of rainbow trout per acre with an estimated 56 trout per acre over 14 inches in length. Fish Sampli
+    ~ edal water in January, 2023. Biomass estimates within this reach were over 145 pounds per acre on both reache
+    ~  60 pounds per acre). Estimates of densities of quality- sized trout (over 14 inches in length) were an est
+    ~ zed trout (over 14 inches in length) were an estimated 56 to 63 trout over 14 inches per acre (the Gold Med
+### Henry Lake | yrs ['2018', '2019', '2020']
+    B. BULLHEAD :: 86.5 82.2 79.2 - - - - - - - - - 99.5 85.4 85.5 77.3 79.9 84.4 
+    CRAPPIE :: 115.0 112.6 110.3 - - - 114.2 - - - 106.9 108.7 100.6 117.8 91.8 108.7 
+    C. CATFISH :: 102.9 91.7 93.4 - - - 89.0 - - - 118.9 109.3 89.3 107.4 96.0 99.8 
+    SAUGEYE :: - - - 96.9 98.2 - - - 88.2 - - - 100.0 95.7 91.3 97.7 94.3 95.3 
+    WIPER :: 100.8 104.2 100.7 - - - - - - - - - 90.4 93.1 82.6 91.1 80.6 92.9 SPECIES 09 10 11 12 13 14 15
+    B. BULLHEAD :: 7.3" 6.3" 9.6" 
+    B. CATFISH :: 5.9" 5.7" 6.5" 
+    CARP :: 14.7" 10.2" 22.8" 
+    C. CATFISH :: 10.8" 4.5" 27.6" 
+    CRAPPIE :: 9.6" 8.3" 11.0" 
+    LM BASS :: 15.9" 15.9" 15.9" 
+    SAUGEYE :: 8.1" 6.9" 22.6" W. SUCKER 10.2" 9.3" 11.6" 
+    WIPER :: 18.8" 14.2" 20.1" PERCENT RELATIVE ABUNDANCE * Subsample of Total used in LF Table 
+### Hohnholz Lake | yrs ['2020', '2021', '2022']
+    rainbow trout :: between 13-17 inches. These two larger cohorts are from stocking events from 2020, showing ove
+    rainbow trout :: are putting on 3-7 inches of growth. The fact that no trout larger than 17 inches were capture
+### Horseshoe Reservoir | yrs ['2018', '2019', '2020']
+    ~ 15" total length.  Tiger muskie has a bag and possession limit of 1, over 36 inches in length.  Bag and p
+### Horsetooth Reservoir | yrs ['2020', '2021', '2022']
+    walleye :: recruit into 10-15 inch fish in 2-3 years. Horsetooth Reservoir FISH SURVEY AND MANAGEMENT DAT
+    ~ to the left) shows a diverse size range of smallmouth bass, with fish up to 16 inches being sampled. The num
+### Indian Peaks Wilderness Lakes | yrs ['2023', '2024', '2026']
+### Jackson Reservoir | yrs ['2024', '2025', '2026']
+    BLACK BULLHEAD :: 6 7.9 7.2 8.8 0.27 0.21 0.38 
+    CHANNEL CATFISH :: 3 16.6 16.6 16.6 1.55 1.55 1.55 
+    COMMON CARP :: 7 25.9 24.2 28.9 8.75 7.18 11.01 
+    FRESHWATER DRUM :: 23 14.9 5.1 17.4 1.71 0.03 2.46 
+    WIPER ::) 87 22.0 20.6 25.1 5.66 3.71 8.81 
+    SAUGEYE :: 130 12.5 8.7 16.0 0.81 0.22 1.75 
+    WALLEYE :: 541 13.6 8.5 20.5 1.03 0.19 3.21 
+    YELLOW PERCH :: 2 8.5 8.5 8.5 0.30 0.25 0.35 Figure 1. Length-frequency distribution for 
+    ~ al Fishing Regulations Walleye and saugeye: 15" minimum. Only one can exceed 21". Hybrid Striped Bass (wi
+### James Peak Wilderness Lakes | yrs ['2023', '2024', '2026']
+    Lake Trout :: also present: 26 fish, mean 10.6 (range4.5-14.4). Natural reproduction. No stocking. **Golden 
+    Tiger Trout :: also present: 46 fish, Mean 9.5 inches (range 8.2-14.7"). Just outside James Peak Wilderness. 
+    Tiger Trout :: present: 89 fish, mean length 7.3 inches (range 4.6-16.4"). Just outside James Peak Wilderness
+### Joe Wright Reservoir | yrs ['2019', '2020', '2021']
+    grayling :: ranging from 10-13 inches, representing a mix of ages, likely between 3-6 years old. In the fi
+    ~ ayling numbers. Tiger muskies grow slowly in the cold water, with the largest tiger muskie captured to date being 28". Sterile tiger trout wer
+    ~ roduced in 2013 with the same intent and have performed well with the largest in- dividual sampled being 26.7". These additions are and
+### John Martin Reservoir | yrs ['2020', '2021', '2022']
+    C. CATFISH :: 98.2 86.1 92.1 89.5 108.5 99.7 97.0 88.8 84.5 85.3 84.2 92.2 
+    CRAPPIE :: 93.4 99.2 —- 101.5 107.5 99.2 93.2 96.0 99.9 96.2 91.2 97.8 
+    SAUGEYE :: 97.5 99.2 99.2 101.8 96.1 102.4 95.6 88.0 88.8 92.7 95.1 96.0 
+    WHITE BASS :: 102.0 96.7 93.1 106.8 100.9 78.0 93.2 90.4 96.5 90.6 95.0 94.8 
+    WIPER :: 91.2 83.6 —-- —-- 100.5 76.4 102.3 86.4 90.1 85.9 90.9 89.7 SPECIES 11 12 13 14 15 16 17 18 19
+    Crappie :: fishing is expected to be good in 2022. The population is still bene- fitting from the high wa
+    ~ centrated with the smaller lake. Wiper sizes are impressive, and fish over 20" are common. If an angler
+### Jumbo Annex Reservoir | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 1 9.7 9.7 9.7 0.58 0.58 0.58 
+    BLUEGILL :: 2 5.2 3.9 6.4 0.12 0.04 0.21 
+    CHANNEL CATFISH :: 13 14.7 10.8 22.6 1.40 0.38 3.38 
+    COMMON CARP :: 7 18.3 15.4 20.1 2.77 1.69 3.20 
+    FRESHWATER DRUM :: 9 14.5 13.5 15.5 1.14 0.96 1.47 
+    LARGEMOUTH BASS :: 3 12.2 11.4 13.3 1.14 0.88 1.49 QUILLBACK 10 16.8 14.5 22.4 2.28 1.47 4.09 
+    SAUGEYE :: 5 13.2 11.7 15.1 0.68 0.68 0.68 
+    SMALLMOUTH BASS :: 4 13.1 12.6 13.7 1.11 0.89 1.25 
+    WALLEYE :: 285 13.5 7.2 24.2 0.86 0.13 4.72 
+    YELLOW PERCH :: 1 10.9 10.9 10.9 0.57 0.57 0.57 Table 1. Summary of the catch from seven gill nets during the 
+    BLACK CRAPPIE :: 111 4.1 2.0 12.8 0.10 0.01 1.16 
+    BLUEGILL :: 237 4.2 1.2 7.3 0.09 0.01 0.34 
+    CHANNEL CATFISH :: 12 8.2 4.3 16.6 0.22 0.02 1.33 
+    COMMON CARP :: 1 17.5 17.5 17.5 2.46 2.46 2.46 
+    LARGEMOUTH BASS :: 3 3.2 2.9 3.6 0.01 0.01 0.02 
+    SAUGEYE :: 3 13.5 13.0 14.0 0.69 0.60 0.76 
+### Jumbo Reservoir | yrs ['2024', '2025', '2026']
+    BLACK BULLHEAD :: 3 11.1 9.1 12.2 0.93 0.45 1.21 
+    BLACK CRAPPIE :: 72 5.6 3.2 11.0 0.18 0.02 0.98 
+    BLUEGILL :: 57 6.5 4.3 9.3 0.26 0.06 0.51 
+    CHANNEL CATFISH :: 96 11.2 4.0 27.8 0.91 0.06 9.21 
+    GREEN SUNFISH :: 1 8.0 8.0 8.0 0.40 0.40 0.40 
+    HYBRID SUNFISH :: 1 6.5 6.5 6.5 0.20 0.20 0.20 QUILLBACK 4 16.3 15.1 16.9 2.11 1.85 2.33 
+    SMALLMOUTH BASS :: 3 13.8 13.7 13.8 1.61 1.58 1.64 
+    WALLEYE :: 410 15.2 9.0 28.1 1.47 0.24 10.63 
+    YELLOW PERCH :: 4 11.2 11.1 11.5 0.76 0.68 0.89 Figure 1. Length-frequency distribution for 
+    ~ al Fishing Regulations Walleye and saugeye: 15" minimum. Only one can exceed 21". Hybrid Striped Bass (wi
+### Lake Fork of the Gunnison | yrs ['2024', '2025', '2026']
+    Rainbow Trout :: sampled in 2025 Figure 2. Estimated trout biomass in the Lake Fork from all surveys 2003 – 202
+### Lake Granby | yrs ['2022', '2023', '2024']
+    Rainbow Trout :: stocking by month Lake Granby 2018-2023. 2018 2019 2020 2021 2022 2023 Jan n/a n/a n/a 33,487 
+    Rainbow Trout :: stocking success. In 2018-2020, those 8 nets were fished for six hours during the day simultan
+    Lake Trout :: catch per 6-hour net set, Lake Granby 2011-2023. N = 30 nets for 2011 and 2012. N = 32 for all
+    Lake Trout :: in the 13-16" range are typi­ cally 3-4 years old. This is the size group that was missing in 
+    Lake Trout :: <24"avg. >24" average catch per net catch per net 2 R = 0.00 2 R = 0.61 Lake elevation P = 0.9
+    Lake Trout :: in Lake Granby gillnet surveys, 2011-2023. Figure 11. Relationship of catch rate of large (>24
+    Lake Trout :: body condition by size, Lake Granby 2011-2023. N = 2,229 
+    Lake Trout :: captured in Lake Granby gillnet surveys, 2011-2023. Year <24" >24" Diff. Year <24" >24" Diff. 
+    Kokanee :: in Granby from 2004-2011 appears to be a response to the low-water peri-od of 2001-2008 (Figur
+    Kokanee :: run that occurred in 2016 was likely a result of similar, but more brief low water conditions 
+    Kokanee Salmon :: egg harvest at Lake Granby in millions of eggs, 2001-2023. 8 
+    ~ e trend in the density of Lake Trout >24" in the lake. Figure 12. The largest Lake Trout captured in the 2020 survey, measuring 38.6" and weighing 23.9 pounds
+### Lake John | yrs ['2020', '2021', '2022']
+    rainbow :: that died in gill net that had 10 stickleback in it's stomach, showing stickleback as valuable
+### Lake Loveland | yrs ['2024', '2025', '2026']
+    Walleye ::: 15" min. only 1 over 21" (5) • Statewide bag and possession limits also apply CPW Fishing Reg
+    CHANNEL CATFISH :: 1 31.57 31.57 31.57 13.78 13.78 13.78 
+    LARGEMOUTH BASS :: 4 17.07 16.57 17.80 2.92 2.77 3.15 
+    SAUGEYE :: 18 15.04 11.61 16.89 1.05 0.50 1.51 
+    SMALLMOUTH BASS :: 35 15.49 11.14 17.80 1.86 0.63 3.06 
+    WALLEYE :: 58 15.55 13.39 19.21 1.15 0.70 2.02 
+    YELLOW PERCH :: 3 12.07 10.79 13.03 0.90 0.59 1.06 Photo 1: 
+    ~  • Ice fishing Fishing Regulations • Saugeye/Walleye: 15" min. only 1 over 21" (5) • Statewide bag and 
+### Lon Hagler | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 19 19 6.57 1.81 11.81 0.54 0.33 0.84 
+    BLUEGILL :: 106 106 4.80 1.81 7.80 0.20 0.01 0.42 
+    CHANNEL CATFISH :: 31 31 13.15 2.60 28.78 1.52 0.04 10.91 
+    COMMON CARP :: 17 17 16.00 5.12 21.81 1.83 0.74 4.50 EMERALD SHINER 21 21 4.06 3.98 4.21 n/a 0.00 0.00 
+    HYBRID SUNFISH :: 1 1 4.96 4.96 4.96 0.13 0.13 0.13 
+    LARGEMOUTH BASS :: 61 61 5.74 2.44 15.35 1.41 0.93 2.33 
+    NORTHERN PIKE :: 6 6 30.88 21.50 35.83 8.89 2.14 12.94 
+    RAINBOW TROUT :: 59 59 11.66 9.61 13.86 0.50 0.17 0.90 
+    SMALLMOUTH BASS :: 11 11 3.24 2.68 4.02 n/a n/a n/a 
+    GREEN SUNFISH :: 5 5 3.63 2.76 4.53 0.07 0.04 0.09 HYBRID 
+    STRIPED BASS :: 19 19 13.97 9.76 18.07 1.24 0.31 2.31 
+    WALLEYE :: 7 7 22.04 15.00 26.50 4.25 0.95 6.28 
+    WHITE BASS :: 10 10 12.08 10.04 14.17 0.71 0.33 1.06 
+    YELLOW PERCH :: 12 12 4.17 2.91 6.50 0.04 0.04 0.04 Notes on 
+    Largemouth Bass :: from a pond near Longmont, CO. y = 7.6324ln(x) + 3.8499 R² = 0.8544 0.0 2.0 4.0 6.0 8.0 10.0 1
+    ~ diately • Only one Channel Catfish in the bag or possession limit may exceed 20 inches long • Tiger Muskie mu
+    ~ bag or possession limit may exceed 20 inches long • Tiger Muskie must exceed 36", 1 fish limit • A valid 
+    ~ 5 and 2025. The data indicates about 32% of LMB in a given population exceeds 14", while about 8% of LMB i
+    ~ a given population exceeds 14", while about 8% of LMB in a population exceeds the master angler length of 18 inches. 17 237 328 467 296 36
+    ~ catch and release regulation likely produces a greater number of bass over 12" but it should be noted t
+### Martin Lake | yrs ['2018', '2019', '2020']
+    ~ h an aver- age size of 16.1". They ranged from 9.4 to 27.1 inches and up to 8.24 pounds (see table on page 2). 
+    ~ ood qual- ity walleye/saugeye fishing opportunities are available, as trophy sized fish reaching 28" and 10.34 pounds were se
+    ~ tion is persisting, and the fish are in excellent condition, with the largest at 44.5 inches and 21.75 lbs. Pike fi
+### McCall Lake | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 62 4.69 3.58 6.93 0.05 0.01 0.14 
+    BLUEGILL :: 1013 4.11 2.36 5.91 0.01 0.00 0.15 
+    CHANNEL CATFISH :: 9 18.68 15.51 22.60 2.52 1.29 4.23 
+    COMMON CARP :: 8 16.31 12.87 20.71 1.86 1.08 3.13 
+    HYBRID SUNFISH :: 2 4.47 4.13 4.80 0.05 0.04 0.06 
+    LARGEMOUTH BASS :: 4 12.73 9.49 19.21 1.51 0.40 4.25 
+    RAINBOW TROUT :: 35 11.85 8.66 14.21 0.53 0.24 0.99 
+    GREEN SUNFISH :: 17 3.42 2.36 4.17 0.02 0.00 0.04 HYBRID 
+    STRIPED BASS :: 3 22.20 21.65 23.23 5.17 4.22 6.58 
+    WALLEYE :: 7 22.69 20.31 25.75 4.91 2.81 7.56 
+    WHITE CRAPPIE :: 78 5.89 4.84 6.77 0.08 0.02 0.15 
+    YELLOW PERCH :: 7 4.49 3.74 5.04 0.03 0.02 0.05 
+    ~  does not automatically equate to increased population size but these exceed 12" and will be readily avai
+### McIntosh Lake | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 15 8.10 4.41 18.11 0.50 0.04 2.89 
+    CHANNEL CATFISH :: 12 16.98 7.48 23.27 2.13 0.13 5.33 
+    COMMON CARP :: 13 15.07 8.11 19.13 1.79 0.22 3.32 
+    LARGEMOUTH BASS :: 1 11.85 11.85 11.85 0.89 0.89 0.89 HYBRID 
+    STRIPED BASS :: 15 15.28 8.07 21.57 1.82 0.24 4.80 
+    WALLEYE :: 23 16.62 11.10 23.82 1.63 0.39 5.25 
+    WHITE BASS :: 11 13.15 11.02 15.35 0.97 0.58 1.50 
+    YELLOW PERCH :: 15 8.77 5.55 10.16 0.33 0.06 0.52 Table 2. Summary of the trapnet (2) catch data at McIntosh R
+    BLACK CRAPPIE :: 45 5.07 3.15 10.47 0.07 0.02 0.60 
+    BLUEGILL :: 16 5.31 2.56 7.48 0.11 0.00 0.27 
+    CHANNEL CATFISH :: 2 15.43 6.93 23.94 3.12 0.09 6.14 
+    WALLEYE :: 7 14.22 11.69 15.79 0.89 0.42 1.18 
+### McPhee Reservoir | yrs ['2019', '2020', '2021']
+    Largemouth Bass :: 10-15 inches must be re- leased. Daily bag limit for bass under or over the slot is 5.  Daily
+    Smallmouth Bass :: 38 12.3" (8.7 - 17.3) 1.0 
+    Kokanee Salmon :: 10 11" (5.3 - 12.8) 0.5 
+    Rainbow Trout :: 6 11.6" (10 - 13.8) 0.6 
+    Walleye ::** 38 11.8" (7.9 - 18.5) 0.6 
+    Yellow Perch :: 11 7.8" (4.3 - 11.7) 0.2 
+    Black Crappie :: 4 6" (4 - 11) 0.3 
+    Carp :: 7 13.6" (8.8 - 23.2) 1.8 2021 Gill Net Survey Results* *Gillnet surveys consist of setting fou
+    kokanee :: egg take at the old Dolores Hatchery above McPhee from 1996 to 2021 is 599,148 eggs (~4-7% of 
+    ~  release rates appear to be working to increase the abundance of fish over 14 inches 3 31 18 16 19 17 19 10
+    ~ 1 2003 2005 2007 2009 2011 2013 2015 2017 2019 2021 % SMB in GN catch over 14 in Year % SMB over 14 inche
+    ~ 2011 2013 2015 2017 2019 2021 % SMB in GN catch over 14 in Year % SMB over 14 inches Regulation Change McPh
+### Meadow Creek Reservoir | yrs ['2019', '2020', '2021']
+    Tiger Trout :: (3-4") 2014 5,130 2,042 2015 3,411 2016 3,260 3,037 2017 3,722 2018 3,400 2,004 2019 3,856 202
+    Tiger Trout :: captured in gillnet surveys, Meadow Creek Reservoir 2016-2020. 3 our surveys (Figure 4, right)
+    ~ r. Gillnet sampling locations indicated by red markers. Figure 2. The largest Tiger Trout from 2017, 17.6", 1.8 lbs. 2 Figure 4. Si
+    ~ r first year in the lake, but this is common among trout species. The largest individual captured in 2016 was 12.4". Based on stomach conten
+    ~  smaller and larger than the median size, respectively. Figure 6. The largest Tiger Trout that we captured in 2020, measuring 20.3" and weighing 3.3 pounds.
+### Meredith Reservoir | yrs ['2018', '2019', '2020']
+    B. BULLHEAD :: 78.3 81.7 76.0 - - - - - - - - - 94.7 84.2 83.3 85.2 72.2 82.0 
+    CRAPPIE :: 103.2 107.7 114.3 - - - - - - - - - 123.6 116.6 109.5 97.6 99.0 108.9 
+    C. CATFISH :: 110.0 100.4 93.9 - - - - - - - - - - - - 103.1 89.4 105.3 97.2 99.9 
+    SAUGEYE :: 89.1 93.5 95.0 - - - - - - - - - 93.8 99.0 97.5 95.6 93.4 94.6 
+    WIPER :: 97.2 102.1 97.7 - - - - - - - - - 87.5 109.0 93.1 89.3 89.5 95.7 SPECIES 09 10 11 12 13 14 15 
+    B. BULLHEAD :: 8.0" 6.7" 11.6" 
+    CARP :: 17.5" 4.3" 23.6" 
+    C. CATFISH :: 17.1" 13.2" 19.3" 
+    CRAPPIE :: 10.7" 5.1" 12.0" 
+    LM BASS :: 11.9" 5.7" 18.7" 
+    SAUGEYE :: 8.5" 7.1" 20.1" 
+    WIPER :: 20.0" 19.5" 22.0" PERCENT RELATIVE ABUNDANCE 
+### Milavec Reservoir | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 4 3.88 3.58 4.13 0.04 0.03 0.06 
+    BLUEGILL :: 1 5.51 5.51 5.51 0.19 0.19 0.19 
+    CHANNEL CATFISH :: 6 20.23 12.60 26.38 3.78 0.58 7.20 
+    LARGEMOUTH BASS :: 2 11.42 7.87 14.96 1.26 0.30 2.23 
+    NORTHERN PIKE :: 10 26.47 20.12 35.83 4.79 1.71 10.90 
+    RAINBOW TROUT :: 1 13.58 13.58 13.58 0.82 0.82 0.82 HYBRID 
+    STRIPED BASS :: 38 16.33 12.13 17.52 2.01 0.81 2.55 
+    YELLOW PERCH :: 45 9.44 7.24 10.28 0.43 0.15 0.65 Table 2. Summary of the trapnet (2) catch data at Milavec Re
+    BLACK CRAPPIE :: 116 3.38 2.87 3.82 0.01 0.00 0.03 
+    BLUEGILL :: 1 5.51 5.51 5.51 0.19 0.19 0.19 
+    LARGEMOUTH BASS :: 10 4.17 3.74 4.49 0.03 0.02 0.04 
+    NORTHERN PIKE :: 4 25.34 18.11 31.89 4.24 1.13 8.29 
+    SAUGEYE :: 1 6.10 6.10 6.10 0.05 0.05 0.05 HYBRID 
+    STRIPED BASS :: 1 15.98 15.98 15.98 1.61 1.61 1.61 
+    YELLOW PERCH :: 12 5.60 3.62 10.43 0.15 0.02 0.57 Figure 1. Norther Pike are transferred annually into Milavec
+### Miramonte Reservoir | yrs ['2017', '2018', '2019']
+    Rainbow Trout :: (3"): 30,000 Cutt-bows (3"): 39000 
+    Rainbow Trout :: (3"): 30,000 Cutt-bows (3"): 0 
+    Rainbow Trout :: (3"): 40,000 Cut-bow Trout (3"): 10,000 
+    ~  lower number of fish are resulting faster growth rates and more fish over 15 inches than in previous years
+    ~ ent numbers of 12 to 15 inch rain- bows with some cut-bows and browns up to 20 inches reported. By switching
+    ~  reported. By switching from rainbows to cut-bows, the number of fish over 16 inches should increase in fut
+    ~  total, the fishery should continue to produce good num- bers of fish over 16 inches. 
+### Mt Elbert Forebay Reservoir | yrs ['2017', '2018', '2019']
+    Rainbow Trout :: 291 11.4 (7.6-14.9) 0.54 
+    Brown Trout :: 28 11.5 (7.1-18.1) 0.60 
+    Lake Trout :: 20 17.9 (10.1-26.5) 2.1 
+    lake trout :: fishing regulation (one fish bag and possession limit, all fish 22-34 inches long must be rele
+    ~ tes Trout  Consistent action for trout averaging 12 inches with fish up to 20 inches routinely taken. Catch
+    ~ out are stocked from May through August. Good ice- out action for holdover trout averaging 15 inches using wooly buggers or
+    ~ rkansas River basin. Lake trout average 15 inches with fish regularly exceeding 40 inches. Trolling or jig- ging
+### Nee Noshe Reservoir | yrs ['2020', '2021', '2022']
+    Wiper :: 1.4" General Information: Nee Noshe Reservoir had been too low to support a fishery from 2010-
+    CRAPPIE :: - - - - - - - - - - - - - - - 103.8 114.8 112.9 104.4 92.7 99.3 104.7 
+    C. CATFISH :: - - - - - - - - - - - - - - - 119.4 117.6 118.9 100.6 89.3 94.3 106.7 
+    SAUGEYE :: - - - - - - - - - - - - - - - 82.8 104.3 109.6 98.4 89.8 89.3 95.7 
+    WHITE BASS :: - - - - - - - - - - - - - - - - - - 113.6 101.6 98.3 90.5 87.5 98.3 
+    WIPER :: - - - - - - - - - - - - - - - 82.4 106.9 93.8 84.7 83.6 82.9 89.0 SPECIES 11 12 13 14 15 16 17
+    ~ wn some very nice white crappies. White crappies have to potential to exceed 16". These fish should grow 
+    ~  be good to excellent for WAL/SAG in 2022. The average fish should be over 16" in 2022. Anglers typical
+### North Delaney Buttes Lake | yrs ['2019', '2020', '2021']
+    cutthroat trout :: 18-22 inches long must be returned to the water imme- diately  Fishing is prohibited from the
+    brown trout :: sampled during elec- trofishing in the 10-13" range or 2019 stocking cohort (i.e. 2 year old f
+    brown trout :: which was stocked in on 6/20, 2020 as a 4.2" fish, showing 2.6" of growth in ~10 months Middle
+    ~ uctivity in the lake, this also provides a great opportunity to catch trophy sized fish, that range up to 25 inches and over 8 pounds. Nor
+    ~ pportunity to catch trophy sized fish, that range up to 25 inches and over 8 pounds. North Delaney is a hig
+### North Sterling Reservoir | yrs ['2024', '2025', '2026']
+    BLACK BULLHEAD :: 3 9.3 8.7 9.9 0.39 0.27 0.47 
+    BLACK CRAPPIE :: 24 8.4 3.1 9.9 0.36 0.02 0.49 
+    BLUEGILL :: 6 6.8 6.5 7.2 0.27 0.23 0.32 
+    CHANNEL CATFISH :: 22 15.6 11.5 23.7 1.57 0.39 7.58 
+    COMMON CARP :: 31 20.3 15.0 27.0 3.96 1.64 6.41 
+    FRESHWATER DRUM :: 30 10.2 5.1 13.4 0.43 0.04 0.86 
+    GREEN SUNFISH :: 1 5.5 5.5 5.5 0.11 0.11 0.11 HYBRID 
+    WIPER ::) 5 12.3 11.4 14.6 0.74 0.59 1.14 QUILLBACK 138 16.5 11.3 24.9 2.5 0.63 8.76 
+    WALLEYE :: 53 13.5 4.9 23.0 0.93 0.02 4.78 
+    WHITE CRAPPIE :: 21 7.8 3.1 11.2 0.26 0.02 0.60 
+    YELLOW PERCH :: 6 8.9 8.0 9.8 0.33 0.24 0.44 Table 1. Summary of the catch from four gill nets and four trap n
+    ~  Fishing Regulations • Walleye and saugeye: 15" minimum. Only one can exceed 21". • Hybrid Striped Bass (
+    ~  exceed 21". • Hybrid Striped Bass (wiper): 15" minimum. Only one can exceed 25". • Crappie (black and wh
+### Prewitt Reservoir | yrs ['2024', '2025', '2026']
+    BLACK BULLHEAD :: 45 8.8 4.5 11.3 0.39 0.04 0.86 
+    BLACK CRAPPIE :: 72 4.5 2.8 12.4 0.11 0.01 1.47 
+    BLUEGILL :: 1 6.9 6.9 6.9 0.29 0.29 0.29 
+    CHANNEL CATFISH :: 8 10.0 4.3 21.3 0.85 0.03 3.38 
+    COMMON CARP :: 6 19.6 12.3 24.7 3.60 0.97 6.03 
+    FRESHWATER DRUM :: 57 8.0 5.2 15.4 0.30 0.06 1.50 
+    WIPER ::) 6 22.7 21.9 23.1 6.31 5.66 6.92 
+    LARGEMOUTH BASS :: 1 9.7 9.7 9.7 0.62 0.62 0.62 QUILLBACK 64 16.4 10.0 21.5 2.51 0.46 5.26 RIVER CARPSUCKER 3 17.
+    SAUGEYE :: 17 13.4 7.7 18.1 1.16 0.15 2.65 
+    SMALLMOUTH BASS :: 1 13.3 13.3 13.3 1.52 1.52 1.52 
+    WALLEYE :: 128 15.3 7.2 26.9 1.77 0.11 8.61 
+    WHITE CRAPPIE :: 1 3.4 3.4 3.4 0.01 0.01 0.01 
+    ~ al Fishing Regulations Walleye and saugeye: 15" minimum. Only one can exceed 21". Hybrid Striped Bass (wi
+### Prospect Lake | yrs ['2017', '2018', '2019']
+    ~  for stocking in 2019. Prospect Lake was stocked with 32 catfish that exceeded 24 inches in length, and some of
+    ~  32 catfish that exceeded 24 inches in length, and some of those were over 28 inches long! Along with catfi
+### Pueblo Reservoir | yrs ['2021', '2022', '2023']
+    walleye :: is 5 fish over 18" in length with no more than 1 fish > 21"  Minimum size for largemouth, sma
+    wiper :: is 5 fish with no more than 1 fish > 21"  Daily bag/possession for crap- pie is 10, minimum s
+    Blue Catfish :: (BCF) 1 0.13 37.80 (37.80-37.80) 21.62 (21.62-21.62) 100.00 82.96 
+    Black Crappie :: (BCR) 1 0.13 9.84 (9.84-9.84) 0.49 (0.49-0.49) 100.00 86.96 
+    Bluegill :: (BGL) 2 0.25 6.99 (4.92-9.06) 0.33 (0.10-0.56) 50.00 98.23 
+    Channel Catfish :: (CCF) 5 0.63 30.97 (26.77-33.94) 12.34 (8.35-15.43) 100.00 100.53 
+    Common Carp :: (CPP) 3 0.38 26.12 (24.61-28.35) 8.15 (7.07-9.96) 100.00 92.29 
+    Flathead Catfish :: (FLC) 5 0.63 21.13 (17.68-25.79) 3.65 (0.36-8.43) 60.00 76.07 
+    Largemouth Bass :: (LMB) 2 0.25 8.37 (8.27-8.46) 0.27 (0.25-0.3) 0.00 95.86 
+    Rainbow Trout :: (RBT) 2 0.25 17.97 (14.72-21.22) 2.23 (1.19-3.27) 50.00 83.04 
+    Smallmouth Bass :: (SMB) 79 9.88 12.21 (3.86-18.78) 1.08 (0.03-3.02) 66.22 89.73 
+    Spotted Bass :: (SPB) 38 4.75 12.29 (5.67-15.94) 1.03 (0.08-2.20) 83.78 91.11 
+    Wiper :: (SXW) 11 1.38 19.50 (8.66-24.69) 4.64 (2.5-7.19) 90.91 177.09 
+    Walleye :: (WAL) 98 12.25 15.89 (7.17-27.01) 1.51 (0.11-8.69) 69.47 90.75 
+    Yellow Perch :: (YPE) 2 0.25 5.91 (5.47-6.34) 0.22 (0.1-0.35) 0.00 271.64 TOTALS 313 39 Length (in) Weight (lb
+    WAlleye :: The total number of walleyes caught in gillnets in 2023 was significantly lower than the past 
+    ~ us/ Pages/RegulationsBrochures.aspx  Daily bag for walleye is 5 fish over 18" in length with no more t
+    ~ d in recent years. Most fish are smaller than 15" in length, but some over 15" can be caught. Bass were
+    ~ three bass larger than 15" were sampled in 2023 gillnetting, with the largest being 20". Gill- netting is not th
+    ~ d appear to be made up of fairly large fish. A good number of catfish over 18" can be caught. Blue catf
+### Queens Reservoir | yrs ['2018', '2019', '2020']
+    C. CATFISH :: - - - - - - - - - - - - - - - - - - - - - 103.6 101.3 94.8 101.4 100.3 
+    CRAPPIE :: - - - - - - - - - - - - - - - - - - - - - 101.7 96.2 94.9 92.5 96.3 
+    LM BASS :: - - - - - - - - - - - - - - - - - - - - - 100.4 110.1 128.7 - - - 113.1 
+    SAUGEYE :: - - - - - - - - - - - - - - - - - - - - - 103.8 104.2 104.3 103.7 104.0 
+    WIPER :: - - - - - - - - - - - - - - - - - - - - - 92.6 88.6 85.2 88.5 88.7 SPECIES 09 10 11 12 13 14 1
+    ~ ears to have been very good for walleye/saugeye. Good numbers of fish up to 24" were indicated by our sa
+    ~ 2020 as the population has progressed nicely and is dominated by fish over 16". 0 5 10 15 20 25 30 35 9
+### Quincy Reservoir | yrs ['2023', '2024', '2025']
+    smallmouth bass :: is 18". • Bag and possession limit for trout is 2. • Minimum size for tiger muskies is 40". St
+### Rampart Reservoir | yrs ['2017', '2018', '2019']
+    ~ of that size. There are some larger rainbow and cutbow trout that can exceed 15 inches, but generally there a
+    ~ voir. Most in catchable sizes are between 11 and 14 inches with a few over 15 inches. Lake trout have not b
+    ~ vely action on medium-sized fish as well as the occasional lake trout exceeding 30 inches. Because lake trout ar
+### Ridgway Reservoir | yrs ['2017', '2018', '2019']
+    smallmouth bass :: over 4 inches both pre– and post– tournament for tournaments held in 2015-2019. 
+    ~ legally introduced smallmouth bass. There is a strong popula- tion of trophy brown trout with fish over 30 inches possible. There is no 
+    ~  not as numerous, and are difficult to catch, but do reach lengths of over 30 inches and 15 pounds. Figure 
+    ~  pounds. Figure 3. Population estimates for number of smallmouth bass over 4 inches both pre– and post– to
+### Rio Grande River | yrs ['2020', '2021', '2022']
+### Rivers Edge Natural Area | yrs ['2012', '2022', '2023']
+    Rainbow Trout :: ∙Stocked into Jayhawker South and Dragonfly Ponds only. ∙Some trout stocked at 16-20". Google 
+    ~ ng for catfish this season. Quality catfish were found with some cats exceeding 20 inches. Seasonal stocking of 
+### Ruedi Reservoir | yrs ['2020', '2021', '2022']
+    Brown Trout :: 12 (7-18) 11 (7-20) 11 (7-25 ) 
+    Lake Trout :: (Mackinaw) 16 (0-35) 16 (9-35) 15 (11-24 ) 
+    Mtn Whitefish :: 9 (6-10) 11 (na) 
+    Rainbow Trout :: 10 (4-13) 10 (8-13) 11 (5-12) 
+    Yellow Perch :: 9 (8-12) 6 (4-9) 7 (6-9) 2018 - 2021 Gill Net Surveys NS = not sampled; na = not applicable 
+### Runyon Lake | yrs ['2022', '2023', '2024']
+    Bluegill :: (BGL) 24 24.9 5.5 (0.9-7.8) 0.17 (0.01-0.36) 42.9 106.07 
+    Channel catfish :: (CCF) 4 4.1 8.3 (6.9-10.6) 0.11 (0.09-0.15) n/a n/a 
+    Common carp :: (CPP) 35 36.3 23.7 (16.3-33.7) 7.15 (2.28-20.5) 100 102.72 
+    Flathead Catfish :: (FLC) 1 1 19.5 (19.5-19.5) 3.27 (3.27-3.27) n/s 102.16 
+    Largemouth bass :: (LMB) 14 14.5 16.2 (8.7-19.5) 2.5 (0.31-3.69) 92.9 100.99 
+    Rainbow trout :: (RBT) 26 26.9 11.9 (10.8-22.4) 0.66 (0.40-3.54) n/s 82.76 
+    Saugeye :: (SAG) 17 17.6 13.7 (2.4-26.1) 2.33 (0.0-8.43) 66.7 97.57 
+    Smallmouth bass :: (SMB) 26 26.9 12.7 (4.8-17.9) 1.29 (0.05-2.71) 76 106.49 
+    Spotted Bass :: (SPB) 4 4.1 14.8 (12.6-16.5) 1.93 (1.19-2.65) 100 104.73 
+    Green sunfish :: (SNF) 9 9.3 4 (2.4-5.2) 0.06 (0.01-0.11) n/a 105 
+    Walleye :: (WAL) 1 1 21.1 (21.1-21.1) 3.46 (3.46-3.46) 100 92.81 
+    channel catfish :: was sampled in 2023 and averaged 18.5" in length, with the largest catfish at 30". The average
+    Black Bullhead :: (BBH) 2 3 8.6 (7.48-9.65) 0.31 (0.22-0.39 50 80.15 
+    Bluegill :: (BGL) 3 4 6.8 (5.67-7.76) 0.29 (0.15-0.42 66.67 70.12 
+    Largemouth Bass :: (LMB) 5 7 17.7 15.24-19.65 3.97 (2.08-6.57 100 102.61 
+    Rainbow Trout :: (RBT) 1 1 11.2 (11.2-11.2) 0.43 (0.43-0.43 - 111.35 
+    ~ pproxi­ mately 10 inches in length. Occasionally, broodfish measuring up to 20 inches in length are availabl
+    ~ el catfish was sampled in 2023 and averaged 18.5" in length, with the largest catfish at 30". The average weight of c
+    ~ catfish in previous sampling efforts was almost 3.34 pounds, with the largest caught weighing 10.96 pounds. The number of catfish 
+### San Juan River, Pagosa Springs | yrs ['2019', '2020', '2021']
+    rainbow :: fingerlings The Town of Pagosa Springs also supplements CPW stocking with up to 2,000 catchabl
+    Rainbow Trout :: were fish in the 8-11 inch range suggesting these were pri- marily stocked fish.  The rainbow
+    ~ erlings The Town of Pagosa Springs also supplements CPW stocking with up to 2,000 catchable trout ranging from 10-16 inches Previous Stocking San 
+### Shadow Mountain Reservoir | yrs ['2023', '2024', '2025']
+    Brown Trout :: captured across all years is 11.7"(N = 909), whereas White Suckers averaged 13.9" (N=3,303) (F
+### Skaguay Reservoir | yrs ['2018', '2019', '2020']
+    Brown Trout :: 7 12.1 (10-14.7) 0.66 
+    Rainbow Trout :: 76 12.0 (7.2-15) 0.69 
+    Northern Pike :: 13 21.6 (9.9-35.5) 4.23 2019 Gillnetting Survey Skaguay Reservoir 2019 LAKE SURVEY DATA Michae
+    ~  recent years, comprising 30% of the total catch and reaching lengths over 16 inches. Northern Pike  Thoug
+    ~ pports a population of northern pike that average 20 inches with fish exceeding 40 inches present. Anglers are e
+    ~  total catch in 2013, but only 7% in 2019, and they can reach lengths over 16 inches. Though some- what sca
+    ~ e, this reservoir supports a population of northern pike that average over 20 inches with fish exceeding 40
+    ~ s a population of northern pike that average over 20 inches with fish exceeding 40 inches in length. There is no
+### South Delaney Buttes Lake | yrs ['2019', '2020', '2021']
+    Snake River cutthroat :: stocked in June 2020 grew to 8 inches on average. South Delaney has a protective slot limit fo
+### South Platte River At Cheesman Canyon | yrs ['2021', '2024', '2025']
+### South Platte River At Deckers | yrs ['2022', '2024', '2025']
+### South Platte River at the Dream Stream | yrs ['2024', '2025', '2026']
+### Spinney Mountain Reservoir | yrs ['2024', '2025', '2026']
+### Stalker Lake | yrs ['2024', '2025', '2026']
+    BLACK CRAPPIE :: 1 7.5 7.5 7.5 0.21 0.21 0.21 
+    BLUEGILL :: 2075 4.9 3.2 8.7 0.08 0.02 0.58 
+    CHANNEL CATFISH :: 303 14.1 7.2 23.9 1.01 0.08 5.76 
+    GREEN SUNFISH :: 31 3.7 2.9 5.9 0.04 0.01 0.12 
+    HYBRID SUNFISH :: 78 5.6 3.7 8.6 0.14 0.03 0.40 
+    LARGEMOUTH BASS :: 10 12.3 5.8 17.1 1.32 0.08 3.02 
+    REDEAR SUNFISH :: 1687 4.7 3.5 10.1 0.09 0.02 0.79 
+    BULLHEAD :: 10 8.4 4.1 10.6 0.35 0.15 0.66 Table 2. Summary of the catch from 1.98 hours of boat electrofi
+    BLACK CRAPPIE :: 25 6.7 5.7 8.2 0.14 0.08 0.31 
+    BLUEGILL :: 125 4.6 0.8 6.9 0.07 0.01 0.21 
+    CHANNEL CATFISH :: 114 9.7 4.0 21.7 0.32 0.02 3.79 
+    GREEN SUNFISH :: 62 3.4 1.5 6.9 0.03 0.01 0.22 HYBRID GRASS 
+    CARP :: 12 14.9 5.5 17.3 2.35 0.97 3.13 
+    HYBRID SUNFISH :: 26 4.3 2.8 5.6 0.05 0.02 0.10 
+    LARGEMOUTH BASS :: 240 7.8 1.7 19.7 0.64 0.01 4.08 
+    REDEAR SUNFISH :: 349 3.9 1.2 6.6 0.04 0.01 0.16 
+### Taylor Park Reservoir | yrs ['2021', '2022', '2023']
+    Brown Trout :: 31 14.9 .29 16.6 8.9 – 21.1 
+    Lake Trout :: 17 8.2 .16 17.8 14.2 – 30.8 
+    Northern Pike :: 36 17.3 .34 17.1 5.8 – 37.1 
+    Rainbow Trout :: 122 58.7 1.15 12.3 10.0 – 16.8 
+    Yellow Perch :: 2 1.0 .02 8.0 6.7 – 9.3 Management Notes — Taylor Reservoir provides a great fishing experienc
+    Rainbow trout :: 0.236 12.4 0.023 16.2 0.004 13.1 0.033 13.6 0.002 23.8 Species 
+    ~ ies of about 6 fish per acre and an overall population of 12,000 fish over 10.6 inches in length. Summer 2022
+### Taylor River Below Taylor Park Reservoir | yrs ['2019', '2021', '2023']
+    ~  Medal water in January, 2023, reflecting that the lower Taylor River exceeds Gold Medal standards for biomass and quality trout density (Gold Med- al standards are 60 pounds of trout and 12 trout o
+    ~ t density (Gold Med- al standards are 60 pounds of trout and 12 trout over 14 inches in length per acre). M
+### Trinidad Reservoir | yrs ['2022', '2023', '2024']
+    Black Crappie :: (BCR) 2 0.2 9.7 (9.7-9.7) 0.57 (0.57-0.57) 100 82.27 
+    Brown Trout :: (LOC) 1 0.1 20.0 (20.0-20.0) 2.57 (2.57-2.57) 100 122.91 
+    Rainbow Trout :: (RBT) 5 0.5 13.9 (11.9-15.8) 0.97 (0.62-1.35) 20 87.99 
+    Saugeye :: (SAG) 38 3.8 15.0 (9.5-19.7) 1.14 (0.28-2.45) 71.05 132.67 
+    Smallmouth Bass :: (SMB) 38 3.8 13.5 (6.1-20.2) 1.43 (0.11-4.77) 85.29 94.99 
+    Wiper :: (SXW) 50 5.0 19.2 (8.9-28.4) 3.95 (1.0-12.88) 97.96 84.21 
+    Walleye :: (WAL) 168 16.8 14.9 (5.7-27.4) 1.29 (0.28-8.92) 49.69 84.08 
+    Yellow Perch :: (YPE) 79 7.9 6.8 (5.8-12.2) 0.16 (0.07-0.84) 9.72 107.63 TOTALS 497 49.7 Length (in) Weight (l
+    ~ t for walleye/saugeye is 5 fish in aggregate with no more than 1 fish over 18 inches in length.  Bass (lar
+    ~ no channel catfish were captured. Most of the catfish in Trinidad are over 20 inches in length. Anglers who
+    ~  and August. Please read the mercury advisory for walleye and saugeye over 15" in length. CPUE # Caught
+### Turks Pond | yrs ['2018', '2019', '2020']
+    B. BULLHEAD :: 92.6 106.9 80.1 75.5 78.6 85.4 72.8 81.3 63.8 78.0 98.4 83.0 B. 
+    CRAPPIE :: 98.4 117.9 105.1 124.0 136.9 113.5 112.8 106.6 109.4 97.7 100.7 111.2 
+    BLUEGILL :: 122.1 134.1 114.6 109.3 113.9 90.7 - - - 114.0 99.8 99.5 114.0 111.2 
+    C. CATFISH :: 88.3 98.0 90.3 92.7 109.1 118.0 87.4 92.0 87.2 90.1 97.2 95.5 
+    SAUGEYE :: 112.6 99.6 101.3 132.7 - - - - - - - - - 94.3 81.0 88.1 105.1 101.8 
+    WIPER :: 97.9 79.2 58.8 - - - - - - - - - - - - - - - - - - 92.7 - - - 82.2 SPECIES 09 10 11 12 13 14 1
+    ~ needs to be increased. The average bullhead at Turks Pond is slightly over 8 inches. Bullheads make decent
+### Turquoise Reservoir | yrs ['2018', '2019', '2020']
+    Brown Trout :: 100 11.1 (7-27.3) 0.53 
+    Lake Trout :: 18 15.5 (8.0-26) 1.31 
+    Rainbow Trout :: 14 11.2 (9.3-14.0) 0.49 
+    Lake trout :: number less than 15 inches has generally de- clined since 1994 while fish abun- dance from 15-
+    ~ ly caught. Brown Trout  Brown trout fishing is im- proving with fish over 20 inches occasionally taken. La
+    ~ Lake Trout  Abundant population with most under 20 inches. More fish over 30 inches collected in recent ye
+    ~ ers to catch an often hard-to-catch species. An occasional large fish up to 40 inches is taken (see photo). 
+    ~ ears, and they average 11" in length. An occasional large brown trout up to 30 inches is landed at Turquoise
+    ~ f the fishing experience. Turquoise Reservoir produces few lake trout over 18 inches, but good numbers are 
+### Twin Lakes Reservoirs | yrs ['2018', '2019', '2020']
+    Brown Trout :: 10 14.5 (11.8-16.7) 1.08 
+    Lake Trout :: 63 19.1 (8.2-38.0) 3.42 
+    Rainbow Trout :: 195 12.4 (10.0-15.4) 0.68 
+    lake trout :: fishing regulation (one fish bag and possession limit, all fish 22-34 inches long must be rele
+    ~ ction has picked up in recent years. They average 13 inches with fish up to 20 inches taken. Catchables (10+
+    ~ ic Biologist Salida Service Center Twin Lakes is once again producing trophy lake trout! They average just under 19 inches but large, fat fish li
+    ~ 17 from Blue Mesa Reservoir but they averaged 22 inches and none were over 30 inches. Some of the best acti
+    ~ ent from ice-out well into the fall. They average 12 inches with fish up to 20 inches taken. 2019 produced a
+### Two Buttes Reservoir | yrs ['2020']
+### Union Reservoir | yrs ['2024', '2025', '2026']
+    Carp ::. Location: Weld County, 7 miles west of I-25 and HWY 66 exit. Recreational Management: City of
+    Saugeye :: • Minimal natural reproduction, maintained by stocking • Best fishing 65⁰F, 8-20 feet of water
+    BLACK CRAPPIE :: 70 8.1 4.4 11.8 0.6 0.2 1.0 
+    BLUEGILL :: 20 3.8 2.2 5.9 0.1 0.0 0.2 
+    COMMON CARP :: 7 22.2 20.3 24.7 5.0 3.8 7.4 
+    STRIPED BASS :: 103 13.5 6.9 20.9 1.4 0.2 3.9 
+    WALLEYE :: 87 13.3 6.5 22.4 0.9 0.1 3.8 
+    YELLOW PERCH :: 3 10.0 8.0 11.3 0.5 0.3 0.7 Figure 1. Length-frequency distribution for Hybrid 
+    Walleye :: caught in standardized gillnets fished overnight over the past decade. 17.4 9.9 9.2 8.2 47.1 3
+    Walleye :: by Length (% in each category) %<10" %10-15" %>15" %>21" Figure 4. Length-frequency distributi
+    Walleye :: sampled and measured (inches) from four select reservoirs along the Northern front range of Co
+### Vallecito Reservoir | yrs ['2019', '2020', '2021']
+    Rainbow Trout :: (43,996 12" catchables plus 65,995 sub- catchables between 3-5") 
+    Kokanee Salmon :: (503,204 finger- lings) 2020 Rainbows 54,352 (10-16 inches) 
+    Brown Trout :: 20,146 3-inch fish 2021 Rainbows 57,275 (10-13 inch) 
+    Rainbow Trout :: 74 14.3 (12.5 - 21.7) 1.2 
+    Northern Pike :: 15 28.5 (15.5 - 43.3) 7.6 
+    Walleye :: 21 17.0 (11.8 - 24.4) 1.9 
+    Kokanee Salmon :: up to about 1/2 their body length meaning trout over 11-12 inches should be able to escape pre
+    Walleye :: which average around 17-20 inches. Stocked a smaller sizes (3 inches), 
+    Rainbow Trout :: # RBT Stocked # RBT in GN (following Spring) R² = 0.593 -5 0 5 10 15 20 25 30 35 0 5 10 15 20 
+    ~ ry Ridge fire  Walleye can and do eat Rainbow Trout & Kokanee Salmon up to about 1/2 their body length meaning trout over 11-12 inches should be able to esca
+### Williams Fork Reservoir | yrs ['2023', '2024', '2025']
+    Kokanee :: eggs at the inlet of the reser- voir from 2001-2018. This effort has not occurred since 2018 f
+    Kokanee :: eggs harvested at Williams Fork inlet by year, 2001-2018 Figure 3. Ice formation on Williams F
+    Kokanee ::, Williams Fork River, 2010 Gillnet surveys From 2011 – 2024, we conducted nine gillnet surveys
+    Lake Trout :: captured from 2011-2022 in order to display what is "normal" or "expected" in these surveys. O
+    Lake Trout :: contributed 7.4% of the total catch from 2011-2022 and 27.3% of the catch in 2024. Interesting
+    Lake Trout :: catch per net in WFR gillnet sur- veys, 2011-2024 with 80% confidence intervals displayed. Fig
+    Lake Trout :: size distribution in Williams Fork gillnet surveys in 2011-2022 (black bars, pooled) and 2024 
+    Lake Trout :: size and body con- dition, Williams Fork Reservoir 2011-2024. 5 In the surveys from 2011-2016,
+    Lake Trout :: captured in the 2013 survey, measuring 39" and weighing 36.0 lbs. Relative weight = 131. Figur
+    ~ ne and in 2024 was the poorest on record for the lake. Figure 12. The largest Lake Trout captured in the 2013 survey, measuring 39" and weighing 36.0 lbs. R
+### Wolford Mountain Reservoir | yrs ['2021', '2022', '2023']
+    Cutbow :: 2017 18,200 50,000 121,000 50,000 50,000 2018 12,200 52,800 120,000 66,700 110,800 2019 17,000
+    Rainbow Trout :: captured in gillnet surveys at Wolford Mountain Reservoir, 2019-2021. The date of all three su
+    kokanee :: captured in spring gillnet surveys, Wolford Mountain Reservoir 2018-2021. 4 
+    Northern Pike :: captured in spring trapping efforts, Wolford Mountain Reservoir 2017-2021. No trapping took pl
