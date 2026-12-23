@@ -4,7 +4,7 @@ import json,re,sys,os,gzip,math,collections
 import big_records as BR
 SRC=sys.argv[1]+'/'; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../data/'); ST=['CO','WY','UT','ID','MT']
 load=lambda st,n: json.load(open(D+('' if st=='CO' else st.lower()+'/')+n+'.json'))
-FN=[(r'steelhead','steelhead'),(r'snake river( fine\S*)? cutt','snake'),(r'cutbow|rainbow ?x ?cutt|cutt\S* ?x ?rainbow|rainbow.{0,3}cutthroat','cutbow'),(r'cutthroat','cutthroat'),(r'redband|rainbow|gerrard|^rbt','rainbow'),(r'brown trout|german brown','brown'),(r'brook trout','brook'),(r'tiger trout','tiger'),(r'splake','splake'),
+FN=[(r'^sunfish \(','sunfish'),(r'steelhead','steelhead'),(r'snake river( fine\S*)? cutt','snake'),(r'cutbow|rainbow ?x ?cutt|cutt\S* ?x ?rainbow|rainbow.{0,3}cutthroat','cutbow'),(r'cutthroat','cutthroat'),(r'redband|rainbow|gerrard|^rbt','rainbow'),(r'brown trout|german brown','brown'),(r'brook trout','brook'),(r'tiger trout','tiger'),(r'splake','splake'),
  (r'lake trout','laker'),(r'arctic char','char'),(r'golden trout','golden'),(r'kokanee','kokanee'),(r'chinook','chinook'),(r'coho','coho'),(r'bull trout','bull'),(r'grayling','grayling'),(r'lake whitefish','lakewhite'),(r'mountain whitefish|mtn whitefish','whitefish'),(r'tiger musk','tigermuskie'),(r'pike$|northern pike','pike'),(r'saug ?eye','saugeye'),(r'walleye','walleye'),
  (r'sauger','sauger'),(r'yellow perch','perch'),(r'smallmouth|s\.m\.','smallmouth'),(r'largemouth|l\.?m\.? bass','largemouth'),(r'green sunfish','greensunfish'),(r'pumpkin','pumpkinseed'),(r'redear','redear'),(r'^sunfish \(','sunfish'),(r'bluegill','bluegill'),(r'crappie','crappie'),(r'channel cat|c\. catfish','channelcat'),(r'blue catfish','bluecat'),(r'flathead cat',None),
  (r'bullhead','bullhead'),(r'common carp|^carp','carp'),(r'wiper|striped bass hy|hybrid striped','wiper'),(r'white bass','whitebass'),(r'striped bass','striper'),(r'freshwater drum','drum'),(r'burbot|^ling','burbot'),(r'white sturgeon','whitesturgeon'),(r'shovelnose','sturgeon'),(r'stonecat','stonecat'),(r'rock bass','rockbass'),(r'goldeye','goldeye'),(r'paddlefish','paddlefish')]
@@ -191,7 +191,7 @@ if os.path.exists(SRC+'mt_max.json.gz'):
                     if d<30 and rival==str(llid): ids=[i for i in g if W[i]['name'].split(':')[0]==W[i0]['name'].split(':')[0]]
                 MTR[q,str(llid)]=ids
             for i in ids:
-                if k in [f[0] for f in F['MT'].get(i,{'f':[]})['f']]: add(i,k,t[0],0,t[2],'s',1,n); RIVER[i]=wb
+                if k in [f[0] for f in F['MT'].get(i,{'f':[]})['f']]: add(i,k,t[0],0,t[2],'s',1,n); RIVER[i]='Judith River' if i=='judith-river' else wb
             stat['MT river-wide' if ids else 'MT other stream of that name']+=1; continue
         stat['MT '+place('MT',lakeish,llid,wb,ll,k,t[0],0,t[2],n)]+=1
 if os.path.exists(SRC+'id_max.json.gz'):
@@ -242,8 +242,8 @@ for i,sp in raw.items():
     if o: out[i]=dict(sorted(o.items(),key=lambda x:-max(r[0] for r in x[1])))
 srcs={'CO':[["CPW state records and Master Angler lists","https://cpw.state.co.us/fishing/awards-and-records"],["CPW fishery survey summaries","https://cpw.widencollective.com/portals/2xfhhjnf/FisherySurveySummaries"]],
  'WY':[["Wyoming state records","https://wgfd.wyo.gov/fishing-boating/wyomings-record-fish"],["Master Angler awards since 2019","https://wgfd.wyo.gov/fishing-boating/fishing-challenges/master-angler"]],
- 'UT':[["Utah state records","https://wildlife.utah.gov/fishing/records"],["Utah fishery survey reports","https://wildlife.utah.gov/fisheries-technical-reports.html"]],
- 'ID':[["Idaho state records","https://idfg.idaho.gov/fish/record"],["Idaho Fish and Game lake and stream surveys","https://idfg.idaho.gov/ifwis/LakeSurvey/"]],
+ 'UT':[["Utah state records","https://wildlife.utah.gov/fishing/records"],["Utah net survey reports, such as this one","https://wildlife.utah.gov/pdf/fish/technical-reports/otter_creek_2019_trend_net_survey.pdf"]],
+ 'ID':[["Idaho state records","https://idfg.idaho.gov/fish/record"],["Idaho Fish and Game lake and stream surveys","https://idfg.idaho.gov/ifwis/fishingplanner/"]],
  'MT':[["Montana state records","https://fwp.mt.gov/fish/anglingData/records"],["Montana FWP fish surveys (FishMT)","https://myfwp.mt.gov/fishMT/explore"]]}
 json.dump({'src':srcs,'river':{i:n for i,n in RIVER.items() if any(r[4:] and r[4] for v in out.get(i,{}).values() for r in v)},'w':out},open(D+'big.json','w'),separators=(',',':'),ensure_ascii=False)
 os.makedirs(D+'big',exist_ok=True)
