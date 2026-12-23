@@ -1,0 +1,57 @@
+[
+  {
+    "id": "f037651c-eccd-4caf-8363-e6164f23cc66",
+    "lookupKey": "ADVERTISEMENT",
+    "displayName": "Advertisement"
+  },
+  {
+    "id": "cafe3381-1622-4559-990d-bf06fd9407b0",
+    "lookupKey": "BROCHURE_CATALOG",
+    "displayName": "Brochure/Catalog"
+  },
+  {
+    "id": "3ba489a9-af05-448b-9d76-615b79ddd2e0",
+    "lookupKey": "DIGITAL_DISPLAY",
+    "displayName": "Digital Display"
+  },
+  {
+    "id": "6fe3821a-2783-4f9b-9605-c45948b46105",
+    "lookupKey": "EMAIL",
+    "displayName": "Email"
+  },
+  {
+    "id": "4c53ce6b-6742-4a0d-8cc1-bf5f877b7f44",
+    "lookupKey": "ONLINE_AD",
+    "displayName": "Online Ad"
+  },
+  {
+    "id": "eba2a6cd-c497-48fd-9ce1-0567528024c7",
+    "lookupKey": "PRESENTATION",
+    "displayName": "Presentation"
+  },
+  {
+    "id": "1081472f-9da0-4219-b659-d9561b5e08a1",
+    "lookupKey": "SALES_USE",
+    "displayName": "Sales Use"
+  },
+  {
+    "id": "2c937a12-3c4c-410a-b9bd-b161e0bd2f96",
+    "lookupKey": "SOCIAL_MEDIA",
+    "displayName": "Social Media"
+  },
+  {
+    "id": "c1025e5a-2585-4c00-9372-6889d2a33970",
+    "lookupKey": "TRADE_SHOW",
+    "displayName": "Trade Show/Conference"
+  },
+  {
+    "id": "e6a58875-8463-4955-acdc-c4537fff68da",
+    "lookupKey": "WEBSITE",
+    "displayName": "Website"
+  },
+  {
+    "id": "eaa19672-32c2-4323-8f19-2d6b101ced9f",
+    "lookupKey": "OTHER",
+    "displayName": "Other"
+  }
+]

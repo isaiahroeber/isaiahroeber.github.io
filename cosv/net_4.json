@@ -1,0 +1,103 @@
+{
+  "id": "4129b8d1-6b1c-4c15-8230-f8c67dd71162",
+  "portalWrn": "widen:portals:portal:CPWZZ:2xfhhjnf",
+  "name": "Fishery Survey Summaries",
+  "type": "standard",
+  "expiration_date": null,
+  "created_date": "2024-09-23T18:02:51Z",
+  "deleted_date": null,
+  "short_code": "2xfhhjnf",
+  "last_update_date": "2026-10-07T19:03:09Z",
+  "creator": {
+    "id": "e1e7465f-0407-4196-a4d5-65991a795805",
+    "external_id": "xyuvvu",
+    "user_name": "douglas.skinner@state.co.us",
+    "first_name": "Douglas",
+    "last_name": "Skinner",
+    "email": "douglas.skinner@state.co.us",
+    "time_zone": "US/Central",
+    "superuser": false,
+    "widen_user": false,
+    "loginEulaAccepted": false,
+    "userWrn": "widen:users:user:CPWZZ:xyuvvu",
+    "applications": null
+  },
+  "modules": null,
+  "data": {
+    "brandColors": {
+      "gray": {
+        "hex": "#555555"
+      },
+      "black": {
+        "hex": "#000000"
+      },
+      "white": {
+        "hex": "#FFFFFF"
+      },
+      "custom0": {
+        "hex": "#000000"
+      },
+      "custom1": {
+        "hex": "#d2f5ff"
+      },
+      "custom2": {
+        "hex": "#a1d2f1"
+      },
+      "primary": {
+        "hex": "#394756"
+      }
+    },
+    "settings": {
+      "theme": "day"
+    },
+    "fonts": [],
+    "preview": {
+      "imageExternalId": "xljtdq6gbu",
+      "thumbnailWrn": "widen:portals:image:CPWZZ:2xfhhjnf-THUMBNAIL-bzKzgtqnyfwwcFhc",
+      "crop": {
+        "exact": null,
+        "frozenUrl": "https://previews.us-east-1.widencdn.net/preview/21364559/prism/frozen-thumbnail/b2a90785-f4a1-42d5-98d5-f14a04d2f1a0/thumbnail/eyJ3Ijo0MDAsImgiOjQwMCwiY2IiOiJjcm9wXzIwNDgiLCJycCI6ImNyb3AiLCJwIjp7IngiOjAsInkiOjB9fQ==?sig.ver=1&sig.keyId=us-east-1.20240821&sig.expires=1774551600&sig=m7yZ9PNNgao8VU1nWqHv5Y7iyXw_XiJrktJFYjJwQVU",
+        "height": 400.0,
+        "width": 400.0,
+        "x": 0.0,
+        "y": 0.0,
+        "imageExternalId": null,
+        "url": null,
+        "aspect": null,
+        "frozenThumbnailUuid": "b2a90785-f4a1-42d5-98d5-f14a04d2f1a0"
+      },
+      "image_asset": {
+        "id": "e8539c2c-687b-4cb6-ae2c-5e4e2eb5d1a7",
+        "external_id": "rmoi6xmoaz",
+        "wrn": "widen:assets:asset:CPWZZ:rmoi6xmoaz",
+        "filename": "MonthlyCollaredWolfActivityAreaMap_December2026_Final.pdf",
+        "created_date": null,
+        "last_update_date": null,
+        "deleted_date": null,
+        "released_and_not_expired": false,
+        "asset_properties": null,
+        "file_properties": {
+          "format": "pdf",
+          "format_type": "pdf",
+          "size_in_kbytes": 0,
+          "image_properties": null,
+          "video_properties": null
+        },
+        "spinset_properties": null,
+        "metadata": null,
+        "security": null,
+        "image_previews": {
+          "thumbnails": {}
+        },
+        "embeds": {},
+        "expanded": {},
+        "_links": {}
+      }
+    },
+    "security": null
+  },
+  "users": [],
+  "accessCode": null,
+  "requireAccessCode": false,
+  "requireCollectiveLogin": false
+}
