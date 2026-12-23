@@ -8,6 +8,11 @@ if os.path.exists(O+'/all.zip'):
     z=zipfile.ZipFile(O+'/all.zip')
     for n in z.namelist():
         if n.lower().endswith('.pdf'):
+            d=fitz.open(stream=z.read(n),filetype='pdf')
+            if os.environ.get('PICS','1'):
+                import re
+                for i,p in enumerate(d):
+                    if re.search(r'(?i)(length|size)[ -]*(frequency|distribution|structure)|histogram|inches\)|length \(',p.get_text()): os.makedirs(O+'/pic',exist_ok=True); p.get_pixmap(dpi=95).save(O+'/pic/'+re.sub(r'[^A-Za-z0-9]+','_',n.split('/')[-1][:-4])+f'_{i+1}.jpg',jpg_quality=70)
             try: R[n]='\n'.join(p.get_text() for p in fitz.open(stream=z.read(n),filetype='pdf'))
             except Exception as e: print('bad',n,repr(e)[:60])
     os.remove(O+'/all.zip')
