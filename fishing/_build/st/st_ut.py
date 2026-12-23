@@ -33,7 +33,7 @@ def has(l): return wid(l) in LP and not l.get('nhd')
 def lake_poly(l): return unary_union(LP[wid(l)]) if has(l) else None
 def lake_sp(l):
     if l.get('only'): return l['add']
-    s=[x for x,c_ in STK.get(LN.get(wid(l),''),{}).most_common() if c_>=1] if has(l) else []
+    s=[x for x,c_ in STK.get(LN.get(wid(l),''),collections.Counter()).most_common() if c_>=1] if has(l) else []
     return merge(s,l['add'])
 def lake_more(l): return {'sn':LN[wid(l)]} if has(l) else {}
 def nice(n):

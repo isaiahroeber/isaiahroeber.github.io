@@ -21,7 +21,7 @@ R=ns(lo+'_rivers.py')['R']; L=ns(lo+'_lakes.py')['L']; RU=ns(lo+'_rules.py'); F=
 only=os.environ.get('ONLY'); R=[r for r in R if not only or r['id'] in only.split(',')]
 def raw(n): return json.load(gzip.open(f'{RAW}/{ST}/{n}.json.gz'))
 def save(n,o):
-    p=f'{OUT}/{n}.json'; json.dump(o,open(p,'w'),separators=(',',':'),ensure_ascii=False); print('  wrote',n,os.path.getsize(p)//1024,'KB',flush=True)
+    p=f'{OUT}/{n}.json'; json.dump(o,open(p,'w'),allow_nan=False,separators=(',',':'),ensure_ascii=False); print('  wrote',n,os.path.getsize(p)//1024,'KB',flush=True)
 UA={'User-Agent':'Kype fishing map (https://isaiahroeber.github.io/fishing/)'}
 def usgs(u,tries=5):
     for i in range(tries):
@@ -47,7 +47,8 @@ X=ns('st_'+lo+'.py',**ctx)
 # ---- river lines
 esc=lambda n:n.replace("'","''")
 def nhd(names,bb,extra=''):
-    fs=B.q(B.NHD,where='('+' OR '.join("gnis_name='%s'"%esc(n) for n in names)+')'+extra,bbox=bb,fields='gnis_name,ftype')
+    if names==['*']: fs=B.q(B.NHD,where='ftype IN (460,558)',bbox=bb,fields='gnis_name,ftype')
+    else: fs=B.q(B.NHD,where='('+' OR '.join("gnis_name='%s'"%esc(n) for n in names)+')'+extra,bbox=bb,fields='gnis_name,ftype')
     return [[tuple(p[:2]) for p in l.coords] for f in fs for l in ([shape(f['geometry'])] if f['geometry']['type']=='LineString' else shape(f['geometry']).geoms)]
 def river(r):
     a,b=r['a'],r['b']; la,lo_,rad=r['at']; bb=[lo_-rad*1.3,la-rad,lo_+rad*1.3,la+rad]
@@ -79,7 +80,7 @@ def river(r):
         if best[0]>9000 or (keep and best[0]>2500):
             for c in cs[1:]: U.remove_nodes_from(list(c))
             break
-        gaps=max(gaps,best[0]); U.add_edge(best[1],best[2],w=best[0]*3+1)
+        U.add_edge(best[1],best[2],w=best[0]*3+1,gap=best[0])
     P={n:P[n] for n in U}; near=lambda m:min(P,key=lambda n:math.dist(P[n],m)); snap=[0,0]
     ends=[n for n in U if U.degree(n)==1] or list(U)
     heads=[n for n in ends if G.out_degree(n)>=1 and G.in_degree(n)==0]; mouths=[n for n in ends if G.in_degree(n)>=1 and G.out_degree(n)==0]
@@ -95,7 +96,17 @@ def river(r):
         d1=nx.single_source_dijkstra_path_length(U,h,weight='w'); m=max((n for n in (mouths or ends) if n in d1),key=d1.get); A,Z=(h,m) if a=='head' else (m,h)
     elif a in('head','mouth'): Z=pick(b,None,1); A=pick(a,Z,0)
     else: A=pick(a,None,0); Z=pick(b,A,1)
-    p=nx.shortest_path(U,A,Z,weight='w')
+    p=nx.shortest_path(U,A,Z,weight='w'); g2=[(u,v) for u,v in zip(p,p[1:]) if U[u][v].get('gap',0)>250]
+    if g2:                              # fill holes in the named line with whatever stream USGS drew there
+        for u,v in g2:
+            U.remove_edge(u,v); fb=[min(u[0],v[0])-.015,min(u[1],v[1])-.015,max(u[0],v[0])+.015,max(u[1],v[1])+.015]
+            for l in nhd(['*'],fb):
+                for x,y in zip(l,l[1:]):
+                    x,y=K(x),K(y); P.setdefault(x,to_m(*x)); P.setdefault(y,to_m(*y))
+                    if x!=y and not U.has_edge(x,y): U.add_edge(x,y,w=math.dist(P[x],P[y])*2)
+            if not nx.has_path(U,u,v): U.add_edge(u,v,w=math.dist(P[u],P[v])*3+1,gap=math.dist(P[u],P[v]))
+        p=nx.shortest_path(U,A,Z,weight='w')
+    gaps=max([U[u][v].get('gap',0) for u,v in zip(p,p[1:])] or [0])
     # fishable water starts at the dam or inlet: trim ends that run out into a lake
     try:
         W=[make_valid(shape(f['geometry'])) for f in B.q(B.WB,where="ftype IN (390,436) AND areasqkm > 0.05",bbox=[min(q[0] for q in p)-.01,min(q[1] for q in p)-.01,max(q[0] for q in p)+.01,max(q[1] for q in p)+.01],fields='ftype')]
@@ -165,11 +176,11 @@ def public(bb):
     return ps
 FAC=X['FAC']; fpt=[(x,Point(to_m(x['ll'][1],x['ll'][0]))) for x in FAC]
 prev=json.load(open(f'{RAW}/{lo}/waters.json')) if os.path.exists(f'{RAW}/{lo}/waters.json') else []; PV={w['id']:w for w in prev}
-KEY=lambda r:json.dumps([r['nhd'],r['at'],r['a'],r['b']]); waters=[]; bad=[]; gset=set()
+KEY=lambda r:json.dumps([r['nhd'],r['at'],r['a'],r['b']]+([r['corr']] if r.get('corr') else [])); waters=[]; bad=[]; gset=set()
 for r in R:
     for k in('gauge','near'):
         if r.get(k): gset.add(r[k])
-    o=PV.get(r['id']); w={k:v for k,v in r.items() if k not in('a','b','at','nhd')}
+    o=PV.get(r['id']); w={k:v for k,v in r.items() if k not in('a','b','at','nhd','corr')}
     if o and o.get('key')==KEY(r) and not os.environ.get('FRESH'): w.update({k:o[k] for k in('geo','mi','pubmi','pub','spots','snap','key','trib')})
     else:
         try:
@@ -187,6 +198,9 @@ for r in R:
             if q:
                 if x['a'].lower() not in q['a'].lower(): q['a']+=', '+x['a'].lower()
             else: keep.append(x)
+        
+        if r.get('corr'):
+            n_,m_,u_=r['corr']; segs=[{'name':n_,'mgr':m_,'acc':'OA','src':'curated','url':u_,'mi':mi,'c':[[round(y,5),round(x,5)] for x,y in ll.simplify(.0001).coords]}]; pub=mi
         cs=list(ll.simplify(.0001).coords); w.update(geo=B.rnd([(y,x) for x,y in cs]),mi=mi,pubmi=min(pub,mi),pub=segs,spots=keep[:40],snap=snap+[gap],key=KEY(r),trib=round(trib,2))
     w.update(river=[r['name']],sp2=[],rib=r.get('rib',''),ribs=[],gm=False,state=ST,area='res' if r.get('res')==1 else r.get('area','state'),regs=RU['REGS'].get(r['id'],[]))
     waters.append(w); print(f"{r['id']:28s} {w['mi']:6.1f} mi pub {w['pubmi']:6.1f} trib {w['trib']} spots {len(w['spots']):3d} snap/gap {w['snap']} pts {len(w['geo'])}",flush=True)
@@ -261,7 +275,8 @@ def title(s):
     s=re.sub(r'\s+',' ',s).title(); s=re.sub(r',? (Wy|Wyo|Mt|Ut|Utah|Id|Idaho|Co|Mont|Montana)\.?$','',s); s=re.sub(r' @ ',' at ',s)
     for a,b in((' Nr ',' near '),(' Near ',' near '),(' Ab ',' above '),(' Abv ',' above '),(' Above ',' above '),(' Bl ',' below '),(' Below ',' below '),(' At ',' at '),(' Blw ',' below '),(' Riv ',' River '),(' R ',' River '),(' Res,',' Reservoir,'),(' Res ',' Reservoir '),(' Cr ',' Creek '),(' Crk ',' Creek '),(' Fk ',' Fork '),('Sf ','South Fork '),('Nf ','North Fork '),('Mf ','Middle Fork '),('Ef ','East Fork '),(' C ',' Creek '),(' To ',' to '),(' Of ',' of ')): s=s.replace(a,b)
     return s
-old=lambda n:json.load(open(f'{RAW}/{lo}/{n}.json')) if os.path.exists(f'{RAW}/{lo}/{n}.json') else {}
+NN=lambda s:re.sub(r'\bNaN\b','null',s)
+old=lambda n:json.loads(NN(open(f'{RAW}/{lo}/{n}.json').read())) if os.path.exists(f'{RAW}/{lo}/{n}.json') else {}
 og,om,oi,os_=old('gauges'),old('medians'),old('gaugeinfo'),old('usgs_sites'); sites={}; gauges={}; medians={}; ginfo={}; DM=[31,29,31,30,31,30,31,31,30,31,30,31]
 for g in sorted(set(rows)|gset):
     sf=f'{RAW}/{lo}/stats/{g}.json'
@@ -271,7 +286,7 @@ for g in sorted(set(rows)|gset):
         if g in oi: ginfo[g]=oi[g]
         if g in gset:
             gauges[g]=dict(og[g],name=sites[g][0])
-            if os.path.exists(sf): open(f'{OUT}/stats/{g}.json','w').write(open(sf).read())
+            if os.path.exists(sf): open(f'{OUT}/stats/{g}.json','w').write(re.sub(r'\[[^\[\]]*null[^\[\]]*\]','null',NN(open(sf).read())))
         continue
     if g in rows: c=rows[g]; nm,la,lo_=c[2],float(c[4]),float(c[5])
     else:
@@ -285,7 +300,7 @@ for g in sorted(set(rows)|gset):
         blk=d['features'][0]['properties']['data']; v=next((b for b in blk if b.get('parent_statistic_name')=='Mean'),blk[0])['values']
         for x in v:
             pc=dict(zip(x['percentiles'],x['values'])); mo,da=map(int,x['time_of_year'].split('-')); i=sum(DM[:mo-1])+da-1
-            try: arr[i]=[round(float(pc[k]),1) for k in('10','25','50','75','90')]
+            try: a_=[round(float(pc[k]),1) for k in('10','25','50','75','90')]; arr[i]=a_ if all(z==z for z in a_) else None
             except Exception: pass
             n=max(n,x.get('sample_count') or 0)
     if any(arr):
