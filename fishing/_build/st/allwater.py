@@ -213,15 +213,19 @@ for st in only:
         STAT[st,s,bool(rec[3]),bool(hs)]+=1
     print('  lakes to add',len(res),'elevations',len(pts),round(time.time()-t0),flush=True)
     E=[None]*len(pts)
-    def samp(i0):
-        c=pts[i0:i0+400]; g=json.dumps({'points':[[round(x,5),round(y,5)] for x,y in c],'spatialReference':{'wkid':4326}})
-        try:
-            r=js('https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples',urllib.parse.urlencode({'f':'json','returnFirstValueOnly':'true','geometryType':'esriGeometryMultipoint','geometry':g}).encode(),4)
-            for x in r['samples']:
-                try: E[i0+x['locationId']]=round(float(x['value'])*3.28084)
-                except Exception: pass
-        except Exception as e: print('  elev',i0,repr(e)[:80],flush=True)
-    with ThreadPoolExecutor(6) as ex_: list(ex_.map(samp,range(0,len(pts),400)))
+    import io; from PIL import Image          # Mapzen/AWS open terrain tiles (USGS 3DEP inside the US)
+    T=collections.defaultdict(list); n=2**12*256
+    for q,(x,y) in enumerate(pts):
+        px=(x+180)/360*n; py=(1-math.asinh(math.tan(math.radians(y)))/math.pi)/2*n; T[int(px//256),int(py//256)].append((q,int(px%256),int(py%256)))
+    def samp(t):
+        for k in range(5):
+            try:
+                im=Image.open(io.BytesIO(urllib.request.urlopen(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/{t[0]}/{t[1]}.png',timeout=40).read())).convert('RGB')
+                for q,a_,b_ in T[t]: r,g,b2=im.getpixel((a_,b_)); E[q]=round((r*256+g+b2/256-32768)*3.28084)
+                return
+            except Exception as e: err=e; time.sleep(2*k+1)
+        print('  elev',t,repr(err)[:80],flush=True)
+    with ThreadPoolExecutor(32) as ex_: list(ex_.map(samp,list(T)))
     print('  elevations ok',sum(e is not None for e in E),round(time.time()-t0),flush=True)
     i=0
     for rec,s,ex,hs,net in res:
@@ -253,6 +257,8 @@ for st in only:
     print('  streams',ns,round(time.time()-t0),flush=True)
     del W,WG,F,FG,FTR,WT; gc.collect(); os.remove(P)
 for t,o in TILE.items(): json.dump(o,open(f'{OUT}/{t[0]}_{t[1]}.json','w'),separators=(',',':'),ensure_ascii=False)
+NM=sorted([a[3],a[0],a[1],a[5]] for o in TILE.values() for a in o['l'] if a[3])
+json.dump(NM,open(OUT+'/names.json','w'),separators=(',',':'),ensure_ascii=False)
 json.dump({'sp':SPX,'src':SRC,'tiles':sorted(f'{a}_{b}' for a,b in TILE)},open(OUT+'/index.json','w'),separators=(',',':'),ensure_ascii=False)
 for k,v in sorted(STAT.items(),key=str): print(k,v)
 sz=[os.path.getsize(f) for f in glob.glob(OUT+'/*.json')]; print('files',len(sz),'total MB',round(sum(sz)/1e6,1),'biggest KB',max(sz)//1000)
