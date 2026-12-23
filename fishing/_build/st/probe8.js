@@ -1,14 +1,8 @@
-const {chromium}=require('playwright-core');
-(async()=>{const b=await chromium.launch({channel:'chrome'}),p=await (await b.newContext({viewport:{width:1300,height:900}})).newPage();
-p.on('request',r=>{if(r.method()==='POST'&&/fishMT|ifwis|idfg/.test(r.url()))console.log('POST',r.url(),(r.postData()||'').slice(0,700))});
-p.on('response',async r=>{const t=r.headers()['content-type']||'';if(/json/.test(t)&&/fishMT\/reports|ifwis|idfg/.test(r.url())){const x=await r.text().catch(()=>'');console.log('RESP',r.url().slice(0,160),x.length,x.slice(0,900))}});
-const S=ms=>p.waitForTimeout(ms);
-for(const u of ['https://myfwp.mt.gov/fishMT/waterbody/41346','https://myfwp.mt.gov/fishMT/waterbody/39735']){await p.goto(u,{timeout:90000}).catch(e=>console.log(String(e).slice(0,100)));await S(6000);
- console.log('TITLE',await p.title(),await p.$$eval('#collection tbody tr',a=>a.length).catch(()=>-1));
- await p.evaluate(()=>{try{loadCollectionDatatable()}catch(e){console.log(e)}});await S(6000);
- await p.evaluate(()=>{const r=document.querySelectorAll('#collection tbody tr');r.forEach(x=>x.click())});await S(1500);
- for(const f of ['loadSpeciesSummarySurveySecYearDataTable'])await p.evaluate(f=>{try{window[f]()}catch(e){}},f);await S(7000);}
-for(const u of ['https://idfg.idaho.gov/ifwis/streamreports/multisurvey/','https://fishandgame.idaho.gov/ifwis/LakeSurvey/Reports/']){await p.goto(u,{timeout:90000}).catch(e=>console.log(String(e).slice(0,100)));await S(5000);
- console.log('ID',p.url(),await p.title(),(await p.innerText('body').catch(()=>'')).replace(/\s+/g,' ').slice(0,1200));
- console.log(await p.$$eval('form,select,input,button,a.btn',a=>a.slice(0,60).map(x=>x.tagName+' '+(x.id||'')+' '+(x.name||'')+' '+(x.type||'')+' '+(x.action||'')+' '+(x.tagName==='SELECT'?x.options.length+' opts '+[...x.options].slice(0,4).map(o=>o.value+'='+o.text).join(';'):(x.value||x.innerText||'').slice(0,40))).join('\n')).catch(()=>''));}
+const {chromium}=require('playwright-core'),fs=require('fs');
+(async()=>{const b=await chromium.launch({channel:'chrome'}),p=await (await b.newContext({viewport:{width:1300,height:900},acceptDownloads:true})).newPage();const S=ms=>p.waitForTimeout(ms);
+const show=async t=>{console.log('##',t,p.url(),(await p.innerText('body').catch(()=>'')).replace(/\s+/g,' ').slice(0,300));console.log(await p.$$eval('input[type=submit],input[type=image],button,a',a=>a.filter(x=>/csv|excel|export|download|fish|pivot|view/i.test((x.id||'')+(x.value||'')+(x.innerText||'')+(x.href||''))).slice(0,40).map(x=>x.tagName+' '+x.id+' '+(x.value||x.innerText||'').slice(0,40)+' '+(x.href||'').slice(0,120)).join('\n')));
+ console.log(await p.$$eval('table tr',a=>a.slice(0,400).map(r=>[...r.children].map(c=>c.innerText.trim().slice(0,28)).join(' | ')).filter(x=>x.length>30&&x.length<900).slice(0,14).join('\n')))};
+for(const [u,sp] of [['https://idfg.idaho.gov/ifwis/LakeSurvey/Reports/','#ctl00_MainContent_srch_Search_col_srch_Search_LakeName'],['https://idfg.idaho.gov/ifwis/streamreports/multisurvey/','#ctl00_MainContent_srch_Search_col_srch_Search_Stream']]){
+ await p.goto(u,{timeout:90000});await S(3000);await p.selectOption(sp,sp.includes('Lake')?['Henrys Lake','Lake Cascade','Alice Lake']:['Alice Lake','Big Wood River','Henrys Lake']).catch(async e=>{console.log('sel',String(e).slice(0,150));await p.selectOption(sp,{index:5})});
+ await p.click('#ctl00_MainContent_srch_Search_SearchButton');await S(12000);await show('after search');}
 await b.close()})().catch(e=>{console.log('ERR',String(e).slice(0,500));process.exit(0)});
