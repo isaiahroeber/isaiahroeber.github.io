@@ -1,7 +1,7 @@
 {
   "name": "Kype",
   "short_name": "Kype",
-  "description": "Kype: Colorado, Wyoming and Utah fishing map with live flows, lakes, public access, regulations and fly recommendations.",
+  "description": "Kype: Colorado, Wyoming, Utah and Idaho fishing map with live flows, lakes, public access, regulations and fly recommendations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

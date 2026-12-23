@@ -129,3 +129,6 @@ for l in L:
     if l['id'] in('flathead-lake','koocanusa','st-mary-lake','lake-mcdonald','bighorn-lake-mt','afterbay'): l['iceAdd']=0
 _n={'twin-lakes-lolo':'bass-lake-bitterroot','front-alpine':'our-lake','medicine-rocks-pond':'spotted-eagle','island-lakes-boulder':'lake-plateau'}
 for l in L: l['id']=_n.get(l['id'],l['id'])
+
+for l in L: # deep lakes freeze late or not at all
+    if l['id'] in (_i:={'flathead-lake': 0, 'koocanusa': 0, 'st-mary-lake': 0, 'lake-mcdonald': 0, 'bighorn-lake-mt': 0, 'afterbay': 0, 'hungry-horse': 3000, 'whitefish-lake': 3500, 'mcgregor-lake': 2500, 'little-bitterroot-lake': 2500, 'ashley-lake': 2500, 'swan-lake-mt': 3500, 'wade-lake': 0}): l['iceAdd']=_i[l['id']]

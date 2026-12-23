@@ -144,3 +144,6 @@ next(l for l in L if l['id']=='grouse-creek-lakes').update(id='boulder-lake-mcca
 _ll={'roman-nose':'1165725486328','milner':'1136319425662','fish-lake-nf':'1149120468178','norton-lakes':'1146562437519','sawtooth-lake':'1150647441741','fourth-of-july-lake':'1146211440319','independence-lakes':'1136679421991','hagerman-wma':'1148699427612','bruneau-dunes':'','jensen-grove':'1123547432059','montpelier-res':'1111744423561','born-lakes':'1146129440596'}
 for l in L:
     if _ll.get(l['id']): l['llid']=_ll[l['id']]
+
+for l in L: # deep lakes freeze late or not at all
+    if l['id'] in (_i:={'pend-oreille': 0, 'coeur-dalene': 0, 'priest-lake': 0, 'dworshak': 0, 'bear-lake-id': 0, 'payette-lake': 1200, 'redfish': 0, 'pettit': 0, 'alturas': 0, 'palisades-res-id': 1000}): l['iceAdd']=_i[l['id']]

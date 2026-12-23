@@ -1,6 +1,6 @@
 import re,glob,urllib.request
 u=set()
-for f in glob.glob('*_rules.py')+['states_src.js','add_reports.py']: u|=set(re.findall(r"https?://[^\\s'\"<>)]+",open(f).read()))
+for f in glob.glob('*_rules.py')+['states_src.js','add_reports.py']: u|=set(re.findall(r"https?://[^\s'\"<>)]+",open(f).read()))
 for x in sorted(u):
     if x.endswith('/') and 'worldcast' in x and x.count('/')==3: continue
     try:
