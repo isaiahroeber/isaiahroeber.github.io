@@ -22,9 +22,8 @@ with ThreadPoolExecutor(3) as ex:
     for n,d in enumerate(ex.map(batch,range(0,len(ids),25))):
         rows+=len(d)
         for x in d:
-            k=(x.get('llid'),x.get('waterbody'),x.get('section'),x.get('species')); o=best.setdefault(k,[0,None,0,None,0]); o[4]+=x.get('count') or 0
-            if (x.get('maxLength') or 0)>o[0]: o[0]=x['maxLength']; o[1]=x.get('surveyYear')
-            if (x.get('maxWeight') or 0)>o[2]: o[2]=x['maxWeight']; o[3]=x.get('surveyYear')
+            k=(x.get('llid'),x.get('waterbody'),x.get('section'),x.get('species')); o=best.setdefault(k,[0,[]]); o[0]+=x.get('count') or 0
+            if x.get('maxLength'): o[1]=sorted(set(o[1]+[(x['maxLength'],str(x.get('surveyYear')))]),reverse=True)[:6]
         if n%40==0: print(n,rows,len(best),round(time.time()-t),flush=True)
 json.dump([list(k)+v for k,v in best.items()],gzip.open(O+'/mt_max.json.gz','wt')); print('rows',rows,'maxima',len(best))
 # where each river section is
@@ -35,6 +34,6 @@ def place(k):
     d=post('siCalcFishDtls',{'fchIdList':sec[k][3][:1],'fssIdList':[k]}); time.sleep(.1)
     return k,next(([x['latitude'],x['longitude']] for x in d if x.get('latitude')),None)
 with ThreadPoolExecutor(4) as ex:
-    for k,p in ex.map(place,big[:4000]):
+    for k,p in ex.map(place,big[:3000]):
         if p: pos[k]=p
 json.dump([[sec[k][1],sec[k][2]]+p for k,p in pos.items()],open(O+'/mt_sec.json','w')); print('placed',len(pos))
