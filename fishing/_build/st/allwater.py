@@ -58,7 +58,7 @@ for fam in('Salmonidae','Centrarchidae','Ictaluridae','Percidae','Esocidae','Lot
                 GB.append((x['decimalLatitude'],x['decimalLongitude'],sp,x['year'],x['datasetKey'],x['key'],u))
             off+=300
             if r['endOfRecords'] or off>99000: break
-print('sightings',round(time.process_time()),,len(GB),collections.Counter(g[4] for g in GB).most_common(9),flush=True)
+print('sightings',round(time.process_time()),len(GB),collections.Counter(g[4] for g in GB).most_common(9),flush=True)
 for k in {g[4] for g in GB}: DSN[k]=js(G+'dataset/'+k)['title']
 print({DSN[k]:v for k,v in collections.Counter(g[4] for g in GB).most_common(14)},flush=True)
 # a spot shared by very many records is a rounded or county point, not a real location
