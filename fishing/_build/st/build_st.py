@@ -202,7 +202,7 @@ for r in R:
         if r.get('corr'):
             n_,m_,u_=r['corr']; segs=[{'name':n_,'mgr':m_,'acc':'OA','src':'curated','url':u_,'mi':mi,'c':[[round(y,5),round(x,5)] for x,y in ll.simplify(.0001).coords]}]; pub=mi
         cs=list(ll.simplify(.0001).coords); w.update(geo=B.rnd([(y,x) for x,y in cs]),mi=mi,pubmi=min(pub,mi),pub=segs,spots=keep[:40],snap=snap+[gap],key=KEY(r),trib=round(trib,2))
-    w.update(river=[r['name']],sp2=[],rib=r.get('rib',''),ribs=[],gm=False,state=ST,area='res' if r.get('res')==1 else r.get('area','state'),regs=RU['REGS'].get(r['id'],[]))
+    w.update(river=[r['name']],sp2=[],rib=r.get('rib',''),ribs=[],gm=False,state=ST,area=r.get('area') or ('res' if r.get('res')==1 else 'state'),regs=RU['REGS'].get(r['id'],[]))
     waters.append(w); print(f"{r['id']:28s} {w['mi']:6.1f} mi pub {w['pubmi']:6.1f} trib {w['trib']} spots {len(w['spots']):3d} snap/gap {w['snap']} pts {len(w['geo'])}",flush=True)
 save('waters',waters)
 # ---- lakes
@@ -225,7 +225,7 @@ for l in L:
         ramps=[{'n':x['n'],'p':x['o'],'ll':x['ll']} for x,p in fpt if 'ramp' in x['t'].lower() and gm.distance(p)<800][:10]
         acc=[{'n':x['n'],'a':x['t'],'ll':x['ll']} for x,p in fpt if 'ramp' not in x['t'].lower() and gm.distance(p)<600][:12]
         w={k:v for k,v in l.items() if k not in('nhd','add','only','wid','wid2','noout')}
-        w.update(wc=l.get('wid2') or (l['wid'] if X['has'](l) else l['id']),ll=ll,c=ll,el=l.get('el'),acres=ac if not l.get('noout') else None,sp=X['lake_sp'](l),depth=l.get('depth'),ice=l.get('ice') or 'Allowed',area='res' if l.get('res') else l.get('area','state'),priv=False,regs=RU['LREGS'].get(l['id'],[]),rg=[],ramps=ramps,acc=acc,dwr=None,gm=False,rib=l.get('rib',''),state=ST,poly=pgeo(g,.00004 if ac<100 else .0001 if ac<1500 else .0004),**X['lake_more'](l))
+        w.update(wc=l.get('wid2') or (l['wid'] if X['has'](l) else l['id']),ll=ll,c=ll,el=l.get('el'),acres=ac if not l.get('noout') else None,sp=X['lake_sp'](l),depth=l.get('depth'),ice=l.get('ice') or 'Allowed',area=l.get('area') or ('res' if l.get('res') else 'state'),priv=False,regs=RU['LREGS'].get(l['id'],[]),rg=[],ramps=ramps,acc=acc,dwr=None,gm=False,rib=l.get('rib',''),state=ST,poly=pgeo(g,.00004 if ac<100 else .0001 if ac<1500 else .0004),**X['lake_more'](l))
         lakes.append(w)
     except Exception as e: print('!! lake',l['id'],repr(e)[:200]); bad.append(l['id'])
 oel={w['id']:w['el'] for w in (json.load(open(f'{RAW}/{lo}/lakes.json')) if os.path.exists(f'{RAW}/{lo}/lakes.json') else [])}

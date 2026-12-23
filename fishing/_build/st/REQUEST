@@ -1,2 +1,2 @@
-live UT
-build ID
+py get_mt2.py
+build MT
