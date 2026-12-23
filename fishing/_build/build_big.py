@@ -223,8 +223,8 @@ def choose(rows,typ):
         v=[r for r in v if not(r[3]=='s' and typ and r[0]<typ)]
         if not v: continue
         a=max(v,key=lambda r:(r[0],r[1],r[2])); h=max(v,key=lambda r:(r[1],r[0]))
-        pickd=[a] if a[0] else []
-        if h is not a and h[1]>(a[1] or 0)*(1.3 if h[3] in 'sc' else 1.03) and not(h[3] in 'sc' and a[3] in 'sc' and not a[1]) and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
+        pickd=[a] if a[0] else [h] if h[1] else []
+        if a[0] and h is not a and h[1]>(a[1] or 0)*(1.3 if h[3] in 'sc' else 1.03) and not(h[3] in 'sc' and a[3] in 'sc' and not a[1]) and not(a[0] and not a[1] and h[0] and a[0]>h[0]*1.12): pickd.append(h)
         for r in pickd:
             r=list(r); r[5]=n if r[3]=='s' else 0; out.append(r)
     for r in out:

@@ -300,7 +300,7 @@ function spotPopup(s) {
   return `<div class="lp"><b>${esc(s.p || s.n)}</b><small>${esc(s.w || '')} · ${esc(s.co || '')} County · ${s.e ? s.e.toLocaleString() + ' ft' : ''}</small>
   <div style="margin-top:6px">Access: <b style="display:inline">${esc(s.a || '—')}</b> · Pressure: <b style="display:inline">${esc(s.pr || '—')}</b></div>
   ${s.s && s.s !== 'No' ? `<div>Stocked: ${esc(s.s)}</div>` : ''}${s.gm === 'Yes' ? '<div><span class="gm">GOLD MEDAL</span></div>' : ''}
-  ${s.sp && s.sp.length ? `<div><small>Fish (CPW): ${esc(s.sp.join(', '))}</small></div>` : ''}${bigSlot('CO', s.n, s.ll, 1)}
+  ${s.sp && s.sp.length ? `<div><small>Fish (CPW): ${esc(s.sp.join(', '))}</small></div>` : ''}${s.fx ? `<div><small>${esc(s.fx)}</small></div>` : ''}${bigSlot('CO', s.n, s.ll, 1)}
   ${s.t === 'Water Body' ? `<div><small>Ice fishing (CPW): ${esc(s.ice || 'not listed')}${s.e ? ' · typical ice ' + esc(ICEWIN[band(s.e)]) : ''}</small></div>` : ''}
   ${s.rg && s.rg.length ? `<details><summary>Special regulations (CPW)</summary><ul class="tight">${s.rg.flatMap(i => (S.lakeRegs[i] || {}).regs || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
   ${S.lakeByWc[s.wc] ? `<div class="links"><a href="#w=${S.lakeByWc[s.wc]}">Open lake guide</a></div>` : ''}
@@ -1821,8 +1821,9 @@ function bindPanelInner() {
 
 /* ------------------------------------------------------------------ search */
 // "20 inch browns", "golden trout", "bass 18 in"
-const SLANG = {brookies: 'brook', browns: 'brown', bows: 'rainbow', rainbows: 'rainbow', cutts: 'cutthroat', cutties: 'cutthroat', cutthroats: 'cutthroat', lakers: 'laker', mackinaw: 'laker', macks: 'laker', goldens: 'golden', smallies: 'smallmouth', largies: 'largemouth', muskie: 'tigermuskie', musky: 'tigermuskie', ling: 'burbot', kings: 'chinook', 'king salmon': 'chinook', 'silver salmon': 'coho', 'brown trout': 'brown', 'rainbow trout': 'rainbow', whitefish: 'whitefish', crappies: 'crappie', perch: 'perch', pike: 'pike', walleyes: 'walleye', catfish: 'g:cat', cats: 'g:cat', bass: 'g:bass', panfish: 'g:bass', trout: 'g:trout', salmon: 'g:trout', char: 'g:trout'};
+const SLANG = {grayling: 'grayling', brookies: 'brook', browns: 'brown', bows: 'rainbow', rainbows: 'rainbow', cutts: 'cutthroat', cutties: 'cutthroat', cutthroats: 'cutthroat', lakers: 'laker', mackinaw: 'laker', macks: 'laker', goldens: 'golden', smallies: 'smallmouth', largies: 'largemouth', muskie: 'tigermuskie', musky: 'tigermuskie', ling: 'burbot', kings: 'chinook', 'king salmon': 'chinook', 'silver salmon': 'coho', 'brown trout': 'brown', 'rainbow trout': 'rainbow', whitefish: 'whitefish', crappies: 'crappie', perch: 'perch', pike: 'pike', walleyes: 'walleye', catfish: 'g:cat', cats: 'g:cat', bass: 'g:bass', panfish: 'g:bass', trout: 'g:trout', salmon: 'g:trout', char: 'g:trout'};
 function parseFish(q) {
+  q = q.replace(/greyling/g, 'grayling');
   const m = q.match(/\b(\d{1,2})\s*(\+|"|”|in\b|inch(es)?\b|inchers?\b)/) || (q.match(/^(\d{2})\s+\D|\D\s(\d{2})$/)), min = m ? +(m[1] || m[2]) : 0;
   const r = q.replace(/\d+\s*(\+|"|”|in\b|inch(es)?\b|inchers?\b)?/g, ' ').replace(/\b(with|over|big|bigger|than|and|up|or|fish|waters?|for|a|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
   let f = null; const names = allSp();
