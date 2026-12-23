@@ -45,23 +45,28 @@ norm=lambda n: re.sub(r'\W','',(n or '').lower().replace('creek','cr').replace('
 def samename(a,b): return sorted(norm(a))==sorted(norm(b)) and norm(a)!=''
 # ---------------------------------------------------------------- dated sightings (GBIF)
 SCI={'Oncorhynchus mykiss':'Rainbow trout','Oncorhynchus clarkii':'Cutthroat trout','Oncorhynchus virginalis':'Cutthroat trout','Oncorhynchus lewisi':'Cutthroat trout','Oncorhynchus henshawi':'Cutthroat trout','Oncorhynchus aguabonita':'Golden trout','Oncorhynchus nerka':'Kokanee salmon','Salmo trutta':'Brown trout','Salvelinus fontinalis':'Brook trout','Salvelinus namaycush':'Lake trout','Salvelinus confluentus':'Bull trout','Thymallus arcticus':'Arctic grayling','Prosopium williamsoni':'Mountain whitefish','Coregonus clupeaformis':'Lake whitefish','Micropterus salmoides':'Largemouth bass','Micropterus nigricans':'Largemouth bass','Micropterus dolomieu':'Smallmouth bass','Lepomis macrochirus':'Bluegill','Lepomis cyanellus':'Green sunfish','Lepomis gibbosus':'Pumpkinseed','Pomoxis nigromaculatus':'Black crappie','Pomoxis annularis':'White crappie','Ictalurus punctatus':'Channel catfish','Ameiurus melas':'Black bullhead','Ameiurus nebulosus':'Brown bullhead','Sander vitreus':'Walleye','Sander canadensis':'Sauger','Perca flavescens':'Yellow perch','Esox lucius':'Northern pike','Esox masquinongy':'Tiger muskie','Lota lota':'Burbot (ling)'}
-G='https://api.gbif.org/v1/'; GB=[]; DSN={}
-for fam in('Salmonidae','Centrarchidae','Ictaluridae','Percidae','Esocidae','Lotidae'):
-    k=js(G+'species/match?rank=FAMILY&name='+fam)['usageKey']
-    for st in STN.values():
-        off=0
+import gzip
+GBF=os.environ['OUT']+'/gb.json.gz'
+if os.path.exists(GBF): GB,DSN=json.load(gzip.open(GBF,'rt'))
+else:
+    G='https://api.gbif.org/v1/'; GB=[]; DSN={}
+    def one(t):
+        k,st,yr=t; o=[]; off=0
         while True:
-            r=js(G+f'occurrence/search?limit=300&offset={off}&hasCoordinate=true&hasGeospatialIssue=false&country=US&familyKey={k}&stateProvince={st}&occurrenceStatus=PRESENT')
+            r=js(G+f'occurrence/search?limit=300&offset={off}&hasCoordinate=true&hasGeospatialIssue=false&country=US&familyKey={k}&stateProvince={st}&occurrenceStatus=PRESENT&year={yr}')
             for x in r['results']:
                 sp=SCI.get(x.get('species')); u=x.get('coordinateUncertaintyInMeters')
                 if not sp or x.get('basisOfRecord')=='FOSSIL_SPECIMEN' or not x.get('year') or (u and u>300) or x.get('informationWithheld'): continue
-                GB.append((x['decimalLatitude'],x['decimalLongitude'],sp,x['year'],x['datasetKey'],x['key'],u))
+                o.append((x['decimalLatitude'],x['decimalLongitude'],sp,x['year'],x['datasetKey'],x['key'],u))
             off+=300
-            if r['endOfRecords'] or off>99000: break
-print('sightings',round(time.process_time()),len(GB),collections.Counter(g[4] for g in GB).most_common(9),flush=True)
-for k in {g[4] for g in GB}: DSN[k]=js(G+'dataset/'+k)['title']
-print({DSN[k]:v for k,v in collections.Counter(g[4] for g in GB).most_common(14)},flush=True)
-# a spot shared by very many records is a rounded or county point, not a real location
+            if r['endOfRecords']: return o
+    YR=['1800,1949','1950,1969','1970,1979','1980,1984','1985,1989','1990,1993','1994,1996','1997,1999']+[str(y) for y in range(2000,2027)]
+    ks=[js(G+'species/match?rank=FAMILY&name='+f)['usageKey'] for f in('Salmonidae','Centrarchidae','Ictaluridae','Percidae','Esocidae','Lotidae')]
+    T=[(k,st,y) for k in ks for st in STN.values() for y in YR]
+    with ThreadPoolExecutor(12) as ex: GB=[g for o in ex.map(one,T) for g in o]
+    for k in {g[4] for g in GB}: DSN[k]=js(G+'dataset/'+k)['title']
+    json.dump([GB,DSN],gzip.open(GBF,'wt'))
+print('sightings',len(GB),{DSN[k]:v for k,v in collections.Counter(g[4] for g in GB).most_common(14)},flush=True)
 cc=collections.Counter((g[0],g[1]) for g in GB); GB=[g for g in GB if len(str(g[0]).split('.')[-1])>=3]
 GBT=STRtree([shapely.Point(g[1],g[0]) for g in GB])
 WYS=J(H+'/wy_status.json'); WYT=STRtree([shapely.Point(a[2],a[1]) for a in WYS])
