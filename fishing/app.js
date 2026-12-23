@@ -198,7 +198,7 @@ async function loadRest() {
   for (let i = Math.floor(b.getSouth()); i <= Math.floor(b.getNorth()); i++) for (let j = Math.floor(b.getWest()); j <= Math.floor(b.getEast()); j++) {
     const k = i + '_' + j; if (restT[k]) continue;
     const t = await restTile(k); if (!t || t.drawn) continue; t.drawn = 1;
-    for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 178]});
+    for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 194]});
       small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : []); }
   }
 }
@@ -219,8 +219,9 @@ function nearestFish(p, max = 8) {
   for (const w of S.lakes) { const d = km(p, w.mid); if (d < bd) { bd = d; b = [w.name, w.sp || []]; } }
   return b && [b[0], b[1].slice(0, 4).map(n => n.replace(/ \((rare|release)\)/g, '')), bd * .6214];
 }
-const nearLine = p => { const n = nearestFish(p); return n ? `<li>Closest lake with fish on record: <b style="display:inline">${esc(n[0])}</b>, ${n[2] < .1 ? 'right next to it' : n[2].toFixed(1) + ' mi away'} (${esc(n[1].map(lcFish).join(', '))}).</li>` : ''; };
-const noRec = st => st === 'CO' ? 'Colorado Parks and Wildlife\'s Fishing Atlas doesn\'t list it. That doesn\'t prove it\'s empty.' : `${agName(st)}'s public fish lists don't include it. That doesn't prove it's empty.`;
+const nearLine = p => { const n = nearestFish(p); return n ? `<li>Closest fish on record: <b style="display:inline">${esc(n[0])}</b>, ${n[2] < .1 ? 'right next to it' : n[2].toFixed(1) + ' mi away'} (${esc(n[1].map(lcFish).join(', '))}).</li>` : ''; };
+const poss = n => n + (n.endsWith('s') ? '\'' : '\'s');
+const noRec = st => st === 'CO' ? 'Colorado Parks and Wildlife\'s Fishing Atlas doesn\'t list it. That doesn\'t prove it\'s empty.' : `${poss(agName(st))} public fish lists don't include it. That doesn't prove it's empty.`;
 function restHead(k, st) { return {seen: 'Fish have been seen here', maybe: 'No fish record, but there may be some', none: 'No fish records', no: `${st === 'WY' ? 'Wyoming Game and Fish' : agName(st)} lists this as unsuitable for fish`}[k]; }
 function restPopup(a) {
   const p = [a[0], a[1]], st = stAt(p), k = restKind(a), lis = (a[5] === 0 ? (a[7] || []).map(h => hintHtml(h)).join('') + (a[8] ? '' : '<li>USGS maps no stream in or out, so any fish would have been stocked.</li>') : '') + (k === 'seen' || k === 'no' ? '' : nearLine(p));
@@ -237,13 +238,13 @@ async function waterAt(ll) {
   const q = (l, f, w) => fetchJSON(`${NHDQ}${l}/query?geometry=${a.lng},${a.lat},${b.lng},${b.lat}&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${f}&where=${encodeURIComponent(w)}&returnGeometry=true&geometryPrecision=5&f=json`, {timeout: 9000}).then(d => d.features || []);
   const [ls, ws] = await Promise.all([q(6, 'gnis_id,gnis_name,ftype', 'ftype IN (460,558)').catch(() => null), q(12, 'gnis_name,areasqkm,ftype', 'ftype IN (390,436)').catch(() => [])]);
   const p = [ll.lat, ll.lng], lk = ws.find(f => f.geometry && inPoly(p, f.geometry.rings.map(r => r.map(x => [x[1], x[0]])))); if (lk) return {lake: lk.attributes, d: 0, p};
-  if (!ls) return null; let best = null;
+  if (!ls) return {fail: 1, p}; let best = null;
   for (const f of ls) for (const l of (f.geometry || {}).paths || []) { const d = lineDist(p, l.map(x => [x[1], x[0]])); const dd = typeof d === 'number' ? d : d && d.d; if (dd != null && (!best || dd < best.d)) best = {s: f.attributes, d: dd, p}; }
   return best;
 }
 async function waterHtml(w) {
   if (!w) return ''; const p = w.p, st = stAt(p), k = Math.floor(p[0]) + '_' + Math.floor(p[1]), t = await restTile(k);
-  if (!S.rix) return '';
+  if (!S.rix) return ''; if (w.fail) return '<small>The stream map didn\'t answer, so tap again to check for fish here.</small><div class="rsep"></div>';
   loadSpots(); const box = (c, h, x) => `<div class="rhead"><i style="background:${c}"></i>${h}</div>${x}<div class="rsep"></div>`;
   if (w.lake) {
     let a = null, bd = .4; for (const x of t ? t.l : []) if (Math.abs(x[0] - p[0]) < .02) { const d = km(p, x), ac = w.lake.areasqkm * 247.1; if (d < Math.max(bd, Math.sqrt(w.lake.areasqkm) * 1.5) && Math.abs(x[2] - ac) < Math.max(.3, ac * .05)) { bd = d; a = x; } }
@@ -254,7 +255,7 @@ async function waterHtml(w) {
   }
   const g = w.s.gnis_id, r = g && t && t.s[g], nm = w.s.gnis_name;
   if (!nm) return box('#7d8791', 'Unnamed stream: no fish records', `<small>Nobody publishes fish lists for unnamed streams. If it runs all year and connects to a stream with fish, small trout may use it.</small><ul class="tight">${nearLine(p)}</ul>`);
-  if (r && r[1] === 9) return box('#5fb0e0', esc(nm) + ': fish on record', `<small>${esc(r[2].map(spN).join(', '))}</small>`);
+  if (r && r[1] === 9) return box('#5fb0e0', esc(nm) + ': fish on record', `<small>${r[2].length ? esc(r[2].map(spN).join(', ')) : 'The state classes it as cold water that can hold trout, but doesn\'t list which kinds.'}</small>`);
   if (r && r[1] === 1) return box('#5fb0e0', esc(nm) + ': fish have been seen here', seenHtml(r[2]));
   return box(r && r[3] ? '#2b7bbb' : '#7d8791', `${esc(nm)}: ${r && r[3] && r[3][2].length && !r[3][4] ? 'no fish record, but there may be some' : 'no fish records'}`, `<small>${st === 'CO' ? 'Colorado doesn\'t publish a fish list for every stream, so a blank here says very little.' : noRec(st)}</small><ul class="tight">${r && r[3] ? hintHtml(r[3], 'stream') : ''}${nearLine(p)}</ul>`);
 }
@@ -273,7 +274,7 @@ const areaRules = (a, st) => { const r = S.rulesBy[st]; return r && r.areas[a] |
 const tribeNote = (st, r) => `<small class="rnote"><b style="display:inline">Reservation water:</b> ${esc(r === 1 || r === true ? 'tribal permit required.' : r)}</small>`;
 function streamPopup(x, ll) {
   const r = RIBBON[x.c], a = areaRules(x.a, x.st), C = SC[x.st];
-  L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 178]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
+  L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}).setLatLng(ll).setContent(`<div class="lp"><b>${esc(x.n)}</b>${r ? `<small>${esc(r[0])}: ${esc(r[1])}</small>` : ''}
     <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(x.s.join(', '))}</small></div>
     ${x.r ? tribeNote(x.st, x.r) : x.p ? '<small class="rnote"><b style="display:inline">Part of this stream crosses private land.</b> Check the land before you fish.</small>' : ''}
     <p class="advice">${esc(C.shortAccess)}</p>
@@ -1084,7 +1085,7 @@ map.on('click', e => tapCheck(e.latlng));
 async function tapCheck(ll) {
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
   const p = [ll.lat, ll.lng];
-  const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 178]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
+  const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
   let wh = '', rl = null; const put = () => { if (map.hasLayer(pop) && (wh || rl)) pop.setContent(`${wh}${rl || '<small>Checking the road and the land here…</small>'}`); };
   await Promise.all([waterAt(ll).then(waterHtml).then(h => { wh = h ? `<div class="lp">${h}</div>` : ''; put(); }).catch(() => {}), Promise.all([roadAt(p).catch(() => null), landAt(p)]).then(([road, land]) => { rl = tapHtml(p, road, land); put(); })]);
 }

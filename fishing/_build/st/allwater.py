@@ -16,9 +16,11 @@ def js(u,data=None,tries=9):
 J=lambda p: json.load(open(p))
 # ---------------------------------------------------------------- what the app already knows
 import re
+SHORT={'Brown':'Brown trout','Rainbow':'Rainbow trout','Brook':'Brook trout','Cutthroat':'Cutthroat trout','Kokanee':'Kokanee salmon','Whitefish':'Mountain whitefish','Tiger':'Tiger trout','Lake':'Lake trout','Snake River Cutthroat':'Snake River cutthroat','Pike':'Northern pike','Smallmouth':'Smallmouth bass','Largemouth':'Largemouth bass'}
 def clean(l):
     o=[]
     for s in l:
+        s=SHORT.get(s,s)
         s=re.sub(r' \((rare|release|ling)\)','',s)
         if s and not s.startswith('Trout where') and s not in o: o.append(s)
     return o
@@ -141,7 +143,12 @@ for st in only:
             if fwb[i]>=0 and not same: continue
             if nm and not same and d>.00015: continue
             o=fishS.setdefault(i,[KS[j][1],[]]); o[1]+=[x for x in KS[j][2] if x not in o[1]]
-    nmfish=collections.defaultdict(set)
+    # single points (Colorado's atlas) sit a little off the line: match them to the same-named stream nearby
+    pk=[k for k,(c,_,_) in enumerate(KS) if len(c)==2 and abs(c[0][0]-c[1][0])<2e-5]; q=STRtree(FG).query([shapely.Point(KS[k][0][0][1],KS[k][0][0][0]) for k in pk],predicate='dwithin',distance=.008)
+    for i,j in zip(*q):
+        nm=F['gnis_name'][j]
+        if nm and samename(nm,KS[pk[i]][1]):
+            o=fishS.setdefault(j,[nm,[]]); o[1]+=[x for x in KS[pk[i]][2] if x not in o[1]]
     print('  lakes with fish',len(fishL),'stream pieces with fish',len(fishS),round(time.time()-t0),flush=True)
     # sightings on lakes and streams
     seenL=collections.defaultdict(list); gp=np.array(GBT.geometries); q=WT.query(gp,predicate='dwithin',distance=.0006)
@@ -242,7 +249,7 @@ for st in only:
     for g,ix in byn.items():
         nm=F['gnis_name'][ix[0]]; fx=[i for i in ix if i in fishS]
         rec=[nm,0,0,0]
-        if fx and sum(L_[i] or 0 for i in fx)>.25*sum(L_[i] or 0 for i in ix): rec[1]=9; rec[2]=sx(fishS[max(fx,key=lambda i:L_[i] or 0)][1][:8])     # on record
+        if fx and (any(samename(nm,fishS[i][0]) for i in fx) or sum(L_[i] or 0 for i in fx)>.25*sum(L_[i] or 0 for i in ix)): rec[1]=9; rec[2]=sx(fishS[max(fx,key=lambda i:L_[i] or 0)][1][:8])     # on record
         else:
             sg=[y for i in ix for y in seenS.get(i,[])]
             if sg: sp,sn,k=seen(sg); rec[1]=1; rec[2]=[sp,srcix(sn),k]
