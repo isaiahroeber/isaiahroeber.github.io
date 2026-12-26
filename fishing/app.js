@@ -49,7 +49,13 @@ map.createPane('roads').style.zIndex = 390;  // road access lines, under the fea
 if (!STATES[S.st]) S.st = 'all';
 const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, innerHeight * .44]});
 fitState();
-L.control.zoom({position: 'bottomright'}).addTo(map);
+// + and - zoom on the part of the map you can see, not the part hidden behind the list
+const seenMid = () => { const s = map.getSize(), r = $('#panel').getBoundingClientRect(); return innerWidth >= 900 ? L.point((r.right + s.x) / 2, s.y / 2) : L.point(s.x / 2, (110 + Math.max(200, Math.min(s.y, r.top))) / 2); };
+const ZoomSeen = L.Control.Zoom.extend({
+  _zoomIn(e) { if (!this._disabled && map.getZoom() < map.getMaxZoom()) map.setZoomAround(seenMid(), map.getZoom() + (e.shiftKey ? 3 : 1)); },
+  _zoomOut(e) { if (!this._disabled && map.getZoom() > map.getMinZoom()) map.setZoomAround(seenMid(), map.getZoom() - (e.shiftKey ? 3 : 1)); }
+});
+new ZoomSeen({position: 'bottomright'}).addTo(map);
 L.control.scale({imperial: true, metric: false, position: 'bottomright'}).addTo(map);
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
 const BASES = {
@@ -126,7 +132,7 @@ map.on('moveend', () => zoomLayers());
 // 0 far out: rivers only, 1 a region: small lake dots, 2 close: full pins and river markers
 const zTier = () => { const z = map.getZoom(); return z < 6 ? -1 : z < 8 ? 0 : z < 10 ? 1 : 2; };
 let tier = null;
-map.on('zoomend', () => { if (zTier() !== tier && S.all.length) drawWaters(); });
+map.on('zoomend', () => { if (zTier() !== tier && S.all.length) { drawWaters(); layerClosures.eachLayer(g => g.setStyle && g.setStyle(closureLook)); } });
 // lakes stay hidden far out unless you've picked something that's about particular lakes
 const lakesFar = () => !['all', 'rivers', 'gm', 'tail'].includes(S.filter) || !!(S.ff.sp || S.ff.min || S.ff.g);
 const overState = Object.assign(Object.fromEntries(Object.entries(OVER).map(([k, v]) => [k, v.on])), LS.get('over', {}));
@@ -517,8 +523,10 @@ function waterGroup(w) {
       pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); g.addLayer(pg);
     }
     if (t < 2 && !sel) {
-      const d = L.circleMarker(w.center || w.ll, {radius: t < 1 ? 2.5 : 3.5, color: '#fff', weight: 1, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
-      d.on('click', open); d.bindTooltip(esc(w.name), {direction: 'top'}); g.addLayer(d); return g;
+      const d = L.circleMarker(w.center || w.ll, {radius: t < 1 ? 2.5 : 3.5, color: '#fff', weight: 1, fillColor: col, fillOpacity: 1, interactive: false});
+      g.addLayer(d);
+      const h = L.circleMarker(w.center || w.ll, {radius: 11, stroke: false, fillColor: '#000', fillOpacity: 0.001, bubblingMouseEvents: false});   // thumb-sized tap area
+      h.on('click', open); h.bindTooltip(esc(w.name), {direction: 'top'}); g.addLayer(h); return g;
     }
     const mk = L.marker(w.center || w.ll, {icon: L.divIcon({className: 'lkPin' + (sel ? ' sel' : ''), html: `<i style="background:${col}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9]}), keyboard: false});
     mk.on('click', open); mk.bindTooltip(esc(w.name), {direction: 'top', offset: [0, -8]}); g.addLayer(mk);
@@ -554,7 +562,9 @@ function drawWaters() {
   const ids = new Set(filtered().map(w => w.id));
   // lakes first so river lines draw on top
   const top = w => w.c.color === COLORS.prime ? 1 : 0;   // fishing-well rivers go on last so nothing covers them
-  for (const w of S.lakes.concat(S.waters.slice().sort((a, b) => top(a) - top(b)))) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
+  // zoomed out, small lake dots sit on top so a tap on one gets the lake
+  const rv = S.waters.slice().sort((a, b) => top(a) - top(b));
+  for (const w of zTier() < 2 ? rv.concat(S.lakes) : S.lakes.concat(rv)) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
   tier = zTier();
 }
 // redraw just the waters whose selection state changed
@@ -599,6 +609,8 @@ function gaugePopup(id, name, g, med) {
 }
 
 /* ------------------------------------------------------------------ closures (CPW drought/voluntary) */
+// closures stay on the map at every zoom, but small when you're far out
+const closureLook = f => { const t = zTier(); return /Point/.test(f.geometry ? f.geometry.type : f.type) ? {radius: t < 1 ? 3.5 : t < 2 ? 5 : 9, color: '#fff', weight: t < 1 ? 1 : 2, fillColor: '#cf3e4f', fillOpacity: 1, opacity: 1} : {color: '#cf3e4f', weight: t < 1 ? 2.5 : t < 2 ? 4 : 7, opacity: .9}; };
 async function loadClosures() {
   const base = 'https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/Drought_Related_Fishing_Regulations/FeatureServer/';
   const res = await Promise.allSettled([1, 2].map(l => fetchJSON(base + l + '/query?where=1%3D1&outFields=*&outSR=4326&f=geojson', {timeout: 15000})));
@@ -609,7 +621,7 @@ async function loadClosures() {
   res.forEach((r, i) => { if (r.status !== 'fulfilled') return; for (const f of r.value.features || []) { if (!f.geometry || !f.properties || !f.properties.Water || !active(f.properties)) continue; S.closures.push({kind: (f.properties.Type || '') + ' closure', props: f.properties, geo: f.geometry}); } });
   layerClosures.clearLayers();
   for (const c of S.closures) {
-    const gj = L.geoJSON(c.geo, {style: {color: '#cf3e4f', weight: 7, opacity: .9}, pointToLayer: (f, ll) => L.circleMarker(ll, {radius: 9, color: '#fff', weight: 2, fillColor: '#cf3e4f', fillOpacity: 1, bubblingMouseEvents: false}), bubblingMouseEvents: false});
+    const gj = L.geoJSON(c.geo, {style: closureLook, pointToLayer: (f, ll) => L.circleMarker(ll, {bubblingMouseEvents: false}), bubblingMouseEvents: false});
     gj.bindPopup(closureHtml(c)); layerClosures.addLayer(gj);
   }
   if (S.closures.length) { computeAll(); drawWaters(); renderPanel(); }
