@@ -115,16 +115,20 @@ const OVER = {
 function zoomLayers() {
   const z = map.getZoom();
   const seen = stSeen(), out = seen.filter(k => k !== 'CO');
-  if (overState.spots && z >= 9) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
+  if (overState.spots && z >= 10) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
   if (overState.streams && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
   if (overState.rest && z >= 11) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
   if (overState.public && z >= 8) out.forEach(loadPaa);
-  if (overState.gauges && z >= 8) layerGauges.addTo(map); else map.removeLayer(layerGauges);
+  map.getPane('land').style.display = z < 8 ? 'none' : '';   // far out it's just the rivers
+  if (overState.gauges && z >= 10) layerGauges.addTo(map); else map.removeLayer(layerGauges);
 }
 map.on('moveend', () => zoomLayers());
-// far out, lakes are small dots instead of pins (hundreds of pins make panning stutter)
-let farOut = null;
-map.on('zoomend', () => { const f = map.getZoom() < 8; if (f !== farOut) { farOut = f; if (S.all.length) drawWaters(); } });
+// 0 far out: rivers only, 1 a region: small lake dots, 2 close: full pins and river markers
+const zTier = () => { const z = map.getZoom(); return z < 6 ? -1 : z < 8 ? 0 : z < 10 ? 1 : 2; };
+let tier = null;
+map.on('zoomend', () => { if (zTier() !== tier && S.all.length) drawWaters(); });
+// lakes stay hidden far out unless you've picked something that's about particular lakes
+const lakesFar = () => !['all', 'rivers', 'gm', 'tail'].includes(S.filter) || !!(S.ff.sp || S.ff.min || S.ff.g);
 const overState = Object.assign(Object.fromEntries(Object.entries(OVER).map(([k, v]) => [k, v.on])), LS.get('over', {}));
 
 function buildLayerMenu() {
@@ -504,32 +508,41 @@ const waterGroups = {};
 // on satellite views the lines get out of the way so the real water shows
 const isSat = () => baseKey === 'sat' || baseKey === 'imgtopo';
 function waterGroup(w) {
-  const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id, sat = isSat();
+  const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id, sat = isSat(), t = zTier();
   if (w.isLake) {
+    if (t < 1 && !sel && !lakesFar()) return g;
     const open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
-    if (w.poly) {
+    if (w.poly && (t > 0 || sel)) {
       const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sat ? 1 : sel ? 4 : w.gm ? 3 : 2, opacity: sat ? .7 : .95, fillColor: col, fillOpacity: sat ? 0.001 : sel ? .38 : .22, bubblingMouseEvents: false});
       pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); g.addLayer(pg);
     }
-    if (map.getZoom() < 8 && !sel) {
-      const d = L.circleMarker(w.center || w.ll, {radius: 3.5, color: '#fff', weight: 1, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
+    if (t < 2 && !sel) {
+      const d = L.circleMarker(w.center || w.ll, {radius: t < 1 ? 2.5 : 3.5, color: '#fff', weight: 1, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
       d.on('click', open); d.bindTooltip(esc(w.name), {direction: 'top'}); g.addLayer(d); return g;
     }
     const mk = L.marker(w.center || w.ll, {icon: L.divIcon({className: 'lkPin' + (sel ? ' sel' : ''), html: `<i style="background:${col}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9]}), keyboard: false});
     mk.on('click', open); mk.bindTooltip(esc(w.name), {direction: 'top', offset: [0, -8]}); g.addLayer(mk);
     return g;
   }
-  const line = lineOf(w), sf = 1.6;
+  const line = lineOf(w), sf = 1.6, open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
+  if (t < 1 && !sel) {   // one clean line, with a thin white edge so it reads against the map
+    const good = col === COLORS.prime, wt = good ? (t < 0 ? 3.5 : 4.5) : t < 0 ? 1.6 : 2.6, sm = .6;   // the ones fishing well stand out, the rest sit back
+    if (!sat && (good || t === 0)) g.addLayer(L.polyline(line, {color: '#fff', weight: wt + 2, opacity: .85, interactive: false, smoothFactor: sm}));
+    g.addLayer(L.polyline(line, {color: col, weight: wt, opacity: good ? 1 : .8, interactive: false, smoothFactor: sm}));
+    const h = L.polyline(line, {color: '#000', weight: 16, opacity: 0.001, bubblingMouseEvents: false, smoothFactor: 3});
+    h.on('click', open); h.bindTooltip(esc(w.name), {sticky: true}); g.addLayer(h); return g;
+  }
   if (!sat && (w.gm || w.rib === 'blue')) g.addLayer(L.polyline(line, {color: w.gm ? '#c9971c' : '#2b6cb0', weight: sel ? 13 : 10, opacity: w.gm ? .55 : .38, interactive: false, smoothFactor: sf}));
   // whole reach (unknown / private) dashed, public stretches solid
   if (sat) g.addLayer(L.polyline(line, {color: col, weight: 1, opacity: sel ? .9 : .55, interactive: false, smoothFactor: sf}));
   else g.addLayer(L.polyline(line, {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false, smoothFactor: sf}));
   if (!sat) for (const p of w.pub) g.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
   const hit = L.polyline(line, {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false, smoothFactor: 3});
-  hit.on('click', e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); });
+  hit.on('click', open);
   hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : w.gauge ? 'no data' : w.c.label}`, {sticky: true});
   g.addLayer(hit);
-  const mk = L.circleMarker(w.mid, {radius: sel ? 9 : map.getZoom() < 7 ? 5 : 7, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
+  if (t < 2 && !sel) return g;
+  const mk = L.circleMarker(w.mid, {radius: sel ? 9 : 6, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1, bubblingMouseEvents: false});
   mk.on('click', e => { L.DomEvent.stopPropagation(e); openWater(w.id); });
   mk.bindTooltip(esc(w.name), {direction: 'top'});
   g.addLayer(mk);
@@ -540,8 +553,9 @@ function drawWaters() {
   for (const g of S.gold) layerGold.addLayer(L.polyline(g.c, {color: '#c9971c', weight: 7, opacity: .55, interactive: false, smoothFactor: 1.6}));
   const ids = new Set(filtered().map(w => w.id));
   // lakes first so river lines draw on top
-  for (const w of S.lakes.concat(S.waters)) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
-  farOut = map.getZoom() < 8;
+  const top = w => w.c.color === COLORS.prime ? 1 : 0;   // fishing-well rivers go on last so nothing covers them
+  for (const w of S.lakes.concat(S.waters.slice().sort((a, b) => top(a) - top(b)))) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
+  tier = zTier();
 }
 // redraw just the waters whose selection state changed
 function redrawWater(id) {
@@ -1169,7 +1183,7 @@ function renderList() {
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
-  <div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div>
+  <details class="key"><summary>What the colors mean</summary><div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div><p class="sub">Lakes show up as you zoom in.</p></details>
   ${shown.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
     <span><b>${esc(w.name)}${topBadge(w, 1)}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${S.st === 'all' ? stOf(w) + ' · ' : ''}${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
     <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
