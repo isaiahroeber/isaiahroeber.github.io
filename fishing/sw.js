@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v53';
+const V = 'v54';
 const SHELL = 'shell-' + V, DATA = 'data-' + V, TILES = 'tiles', API = 'api-' + V;
 const SHELL_URLS = ['./', 'index.html', 'app.js', 'states.js', 'manifest.webmanifest', 'icons/kype-180.png', 'icons/kype-192.png', 'icons/kype-512.png', 'icons/kype-maskable-512.png', 'kype-fish.png', 'kype-topo.svg',
   'data/waters.json', 'data/gauges.json', 'data/usgs_sites.json', 'data/medians.json', 'data/hatches.json', 'data/reports.json',
@@ -33,7 +33,9 @@ async function cacheFirst(req, name) {
 async function staleWhileRevalidate(req, name) {
   const c = await caches.open(name);
   const hit = await caches.match(req, {ignoreSearch: true});   // any cache: the install step saves data in the shell cache
-  const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => null);
+  // only save it again if it changed: rewriting every data file on each open slowed phones down
+  const tag = r => r && (r.headers.get('etag') || '').replace('W/', '');
+  const net = fetch(req).then(r => { if (r.ok && !(hit && tag(r) && tag(r) === tag(hit))) c.put(req, r.clone()); return r; }).catch(() => null);
   return hit || (await net) || Response.error();
 }
 // app files and baked data: always try the network first so updates show on the next load,
