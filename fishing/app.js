@@ -1607,7 +1607,7 @@ async function shareWater(w) {
 }
 function goRow(w) {
   const g = wayTo(w);
-  return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access and roads</button>' : ''}<button class="btn shr${S.mode === 'today' ? ' ic' : ''}" id="shareBtn" aria-label="Share this water">${shareIcon}${S.mode === 'today' ? '' : 'Share'}</button></div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
+  return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access</button>' : ''}<button class="btn shr${S.mode === 'today' ? ' ic' : ''}" id="shareBtn" aria-label="Share this water">${shareIcon}${S.mode === 'today' ? '' : 'Share'}</button></div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
 }
 // the same five tabs for every water, with the ones that fit the page you came from first
 function tabBar(w) {
