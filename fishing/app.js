@@ -29,7 +29,7 @@ const RIBBON = {blue: ['Blue Ribbon', '600 lb or more of trout per mile'], red: 
 const topBadge = (w, short) => w.gm ? `<span class="gm">${short ? 'GOLD' : 'GOLD MEDAL'}</span>` : w.rib === 'blue' ? `<span class="gm bl">${short ? 'BLUE' : (isX(w) && cfg(w).ribName || 'Blue Ribbon').toUpperCase()}</span>` : '';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const S = {waters: [], byId: {}, gauges: {}, usgsSites: {}, medians: {}, hatches: null, reports: {items: {}}, gold: [], spots: null, ramps: null,
-  live: {}, temps: {}, liveAt: 0, offline: false, me: null, filter: 'all', sort: 'best', sel: null, tab: 'flies', fav: new Set(LS.get('fav', [])),
+  live: {}, temps: {}, liveAt: 0, offline: false, me: null, filter: 'all', reg: '', mode: 'today', sort: 'best', sel: null, tab: 'flies', fav: new Set(LS.get('fav', [])),
   closures: [], stats: {}, series: {}, wx: {}, st: LS.get('state', 'all'), fishBy: {}, rulesBy: {}, lakes: [], all: [], seasonal: {}, lakeRegs: [], lt: null, storage: {}, lakeByWc: {}};
 const now = () => new Date();
 const doy = (d = now()) => { const m = d.getMonth(), D = d.getDate(); return [0,31,60,91,121,152,182,213,244,274,305,335][m] + D - 1; };
@@ -47,7 +47,7 @@ window.__map = map; // handy for debugging from the console
 map.createPane('land').style.zIndex = 350;   // public land shading, under roads
 map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 if (!STATES[S.st]) S.st = 'all';
-const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, innerHeight * .44]});
+const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, innerHeight * .48]});
 fitState();
 // + and - zoom on the part of the map you can see, not the part hidden behind the list
 const seenMid = () => { const s = map.getSize(), r = $('#panel').getBoundingClientRect(); return innerWidth >= 900 ? L.point((r.right + s.x) / 2, s.y / 2) : L.point(s.x / 2, (110 + Math.max(200, Math.min(s.y, r.top))) / 2); };
@@ -121,12 +121,12 @@ const OVER = {
 function zoomLayers() {
   const z = map.getZoom();
   const seen = stSeen(), out = seen.filter(k => k !== 'CO');
-  if (overState.spots && z >= 10) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
-  if (overState.streams && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
-  if (overState.rest && z >= 11) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
-  if (overState.public && z >= 8) out.forEach(loadPaa);
+  if (layOn('spots') && z >= 10) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
+  if (layOn('streams') && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
+  if (layOn('rest') && z >= 11) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
+  if (layOn('public') && z >= 8) out.forEach(loadPaa);
   map.getPane('land').style.display = z < 8 ? 'none' : '';   // far out it's just the rivers
-  if (overState.gauges && z >= 10) layerGauges.addTo(map); else map.removeLayer(layerGauges);
+  if (layOn('gauges') && z >= 10) layerGauges.addTo(map); else map.removeLayer(layerGauges);
 }
 map.on('moveend', () => zoomLayers());
 // 0 far out: rivers only, 1 a region: small lake dots, 2 close: full pins and river markers
@@ -134,14 +134,22 @@ const zTier = () => { const z = map.getZoom(); return z < 6 ? -1 : z < 8 ? 0 : z
 let tier = null;
 map.on('zoomend', () => { if (zTier() !== tier && S.all.length) { drawWaters(); layerClosures.eachLayer(g => g.setStyle && g.setStyle(closureLook)); } });
 // lakes stay hidden far out unless you've picked something that's about particular lakes
-const lakesFar = () => !['all', 'rivers', 'gm', 'tail'].includes(S.filter) || !!(S.ff.sp || S.ff.min || S.ff.g);
+const lakesFar = () => S.mode === 'today' || !!S.reg || !['all', 'rivers', 'gm', 'tail'].includes(S.filter) || !!(S.ff.sp || S.ff.min || S.ff.g);
 const overState = Object.assign(Object.fromEntries(Object.entries(OVER).map(([k, v]) => [k, v.on])), LS.get('over', {}));
+
+// Today keeps the map to waters worth fishing; the land, road and access layers belong to Explore (or a water's Access tab)
+const deep = () => S.mode === 'explore' || (S.sel && S.tab === 'access');
+const layOn = k => overState[k] && deep(), layNow = {};
+function applyLayers() {
+  for (const k of Object.keys(OVER)) { if (k === 'waters') continue; const on = !!layOn(k); if (on === !!layNow[k]) continue; layNow[k] = on; (on ? OVER[k].add : OVER[k].rem)(); }
+  zoomLayers(); $('#layers').classList.toggle('lite', S.mode === 'today');
+}
 
 function buildLayerMenu() {
   $('#baseList').innerHTML = Object.entries(BASES).map(([k, b]) => `<label><input type="radio" name="base" value="${k}" ${k === baseKey ? 'checked' : ''}> ${esc(b.name)}</label>`).join('');
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
   $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
-  $('#overList').onchange = e => { const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); (overState[k] ? OVER[k].add : OVER[k].rem)(); };
+  $('#overList').onchange = e => { const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); if (k === 'waters') (overState[k] ? OVER[k].add : OVER[k].rem)(); else applyLayers(); };
   $('#usgsKey').value = usgsKey();
   $('#usgsKey').onchange = e => { LS.set('usgsKey', e.target.value.trim()); toast('Saved. Refreshing flows…'); loadLive(); };
 }
@@ -359,7 +367,7 @@ async function loadLive() {
     if (c) { S.live = c.live; S.temps = c.temps; S.dwrMeta = c.dwrMeta || {}; S.liveAt = c.at; }
     S.offline = true; st.classList.add('off'); st.textContent = c ? `Offline · flows from ${ago(c.at)}` : 'Offline · no flow data yet';
   }
-  computeAll(); drawWaters(); if (overState.gauges) drawGauges(); renderPanel();
+  computeAll(); drawWaters(); if (overState.gauges) drawGauges(); renderPanel(true);
 }
 const fresh = g => !!g && g.q != null && g.q >= 0 && (Date.now() - g.t) < 36 * 3600e3;
 const medianFor = (gid, d = doy()) => { if (!gid) return null; const meta = S.gauges[gid]; const u = meta && meta.usgs || (gid.startsWith('USGS-') ? gid : null); const arr = (u && S.medians[u]) || S.medians[gid]; return arr ? arr[d] : null; };
@@ -559,7 +567,7 @@ function waterGroup(w) {
 function drawWaters() {
   layerWaters.clearLayers(); layerGold.clearLayers();
   for (const g of S.gold) layerGold.addLayer(L.polyline(g.c, {color: '#c9971c', weight: 7, opacity: .55, interactive: false, smoothFactor: 1.6}));
-  const ids = new Set(filtered().map(w => w.id));
+  const ids = new Set(filtered().map(w => w.id)); if (S.sel) ids.add(S.sel);
   // lakes first so river lines draw on top
   const top = w => w.c.color === COLORS.prime ? 1 : 0;   // fishing-well rivers go on last so nothing covers them
   // zoomed out, small lake dots sit on top so a tap on one gets the lake
@@ -624,7 +632,7 @@ async function loadClosures() {
     const gj = L.geoJSON(c.geo, {style: closureLook, pointToLayer: (f, ll) => L.circleMarker(ll, {bubblingMouseEvents: false}), bubblingMouseEvents: false});
     gj.bindPopup(closureHtml(c)); layerClosures.addLayer(gj);
   }
-  if (S.closures.length) { computeAll(); drawWaters(); renderPanel(); }
+  if (S.closures.length) { computeAll(); drawWaters(); renderPanel(true); }
 }
 function closureHtml(c) {
   const p = c.props, link = /^https:/.test(p.URL || '') ? p.URL : null;
@@ -848,7 +856,7 @@ function nearIdx(idx, p, tol) {
 }
 function matchFrac(f, idx, tol = 30) { let n = 0, m = 0; for (const l of f.lines) for (const p of densify(l, 40)) { n++; if (nearIdx(idx, p, tol)) m++; } return n ? m / n : 0; }
 const isAuth = f => AUTH.has(f.src) && f.cat !== 'fsx';
-const roadsOn = () => overState.roads && map.getZoom() >= ROADZ;
+const roadsOn = () => layOn('roads') && map.getZoom() >= ROADZ;
 const ROADSTYLE = {pub: [3.6, null], lim: [3.6, null], fsx: [3, '7 6'], pvt: [3, '7 6'], perm: [3, '7 6'], unk: [3.4, '0.1 6.5']};
 const RORDER = {unk: 0, perm: 1, pvt: 2, fsx: 3, lim: 4, pub: 5};
 function visibleRoads(b) {
@@ -890,7 +898,7 @@ let roadDrawT = 0;
 const scheduleRoadDraw = () => { clearTimeout(roadDrawT); roadDrawT = setTimeout(drawRoads, 120); };
 function legendRoads() {
   const el = $('#roadLegend'); if (!el) return;
-  if (!overState.roads) { el.style.display = 'none'; return; }
+  if (!layOn('roads')) { el.style.display = 'none'; return; }
   el.style.display = 'block';
   if (map.getZoom() < 11) { el.style.display = 'none'; return; }
   if (map.getZoom() < ROADZ) { el.innerHTML = '<span class="rl-hint">Zoom in to see which roads are public</span>'; return; }
@@ -1109,6 +1117,7 @@ function fillWaysIn(w) {
 map.on('click', e => tapCheck(e.latlng));
 // tapping the open water's own line checks that spot too (the first tap on a water opens it)
 async function tapCheck(ll) {
+  if (!deep()) return;
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
   const p = [ll.lat, ll.lng];
   const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
@@ -1120,13 +1129,13 @@ async function tapCheck(ll) {
 // waters with a 3D view (data/3d/<id>.json, built by _build/build3d.py)
 const HAS3D = new Set(['elevenmile-canyon']);
 const REGIONS = ['South Platte & Front Range', 'Central Mountains', 'Gunnison & Southwest', 'Grand Valley & Western Slope', 'North & Northwest', 'Eastern Plains & Southeast'];
-const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal & Blue Ribbon'], ['tail', 'Tailwaters'], ...REGIONS.concat(...LIVE_ST.map(k => SC[k].regions)).map(r => ['r:' + r, r])];
-// what to show for the state picked: region chips only appear once a state is chosen
-const chipsNow = () => CHIPS.filter(([k]) => !k.startsWith('r:') || (S.st === 'CO' ? REGIONS : S.st === 'all' ? [] : SC[S.st].regions).includes(k.slice(2)))
-  .filter(([k]) => !(k === 'stock' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].stocked) && !(k === 'gm' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].gmChip)).map(([k, l]) => [k, k === 'gm' ? (S.st === 'CO' ? 'Gold Medal' : S.st === 'all' ? l : SC[S.st].gmChip) : l]);
+const CHIPS = [['all', 'All waters'], ['now', 'Fishing well now'], ['fav', 'Saved'], ['rivers', 'Rivers'], ['lakes', 'Lakes'], ['stock', 'Recently stocked'], ['alpine', 'Alpine lakes'], ['gm', 'Gold Medal & Blue Ribbon'], ['tail', 'Tailwaters']];
+const regionsNow = () => S.st === 'CO' ? REGIONS : S.st === 'all' ? [] : SC[S.st].regions;
+// what to show for the state picked
+const chipsNow = () => CHIPS.filter(([k]) => !(k === 'stock' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].stocked) && !(k === 'gm' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].gmChip)).map(([k, l]) => [k, k === 'gm' ? (S.st === 'CO' ? 'Gold Medal' : S.st === 'all' ? l : SC[S.st].gmChip) : l]);
 function setState(st, fit = true) {
-  S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; S.showN = 80;
-  S.sel = null; history.replaceState(null, '', location.pathname); buildChips(); drawWaters(); renderPanel(); setPanel('mid'); if (fit) fitState();
+  S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; if (!regionsNow().includes(S.reg)) S.reg = ''; S.showN = 80;
+  S.sel = null; history.replaceState(null, '', location.pathname); closeFish(); buildChips(); drawWaters(); renderPanel(); setPanel('mid'); applyLayers(); if (fit) S.mode === 'today' && S.me ? fitToday() : fitState();
 }
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
@@ -1159,39 +1168,103 @@ function drawFishSheet() {
   const names = allSp(), used = new Set(S.all.flatMap(w => fishOf(w).map(x => x.k))), f = S.ff, ks = Object.keys(names).filter(k => used.has(k) && k !== 'snake').sort((a, b) => names[a].localeCompare(names[b]));
   const opt = k => `<option value="${k}" ${f.sp === k ? 'selected' : ''}>${esc(k === 'cutthroat' ? 'Cutthroat trout (any kind)' : names[k])}</option>` + (k === 'cutthroat' ? SUBS.map(n => { const v = (n[0] === 'S' ? 'snake' : 'cutthroat') + '|' + n; return `<option value="${v}" ${f.sp === v ? 'selected' : ''}>\u00a0\u00a0${n}</option>`; }).join('') : '');
   const grp = Object.entries(FGROUP).map(([g, [l]]) => [l, ks.filter(k => FSET[g].has(k))]), rest = ks.filter(k => !Object.values(FSET).some(x => x.has(k)));
-  el.innerHTML = `<h3>Kind of fish</h3><div class="fbtns">${[['', 'Any'], ...Object.entries(FGROUP).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button data-fg="${k}" aria-pressed="${f.g === k && !(f.sp && !k)}">${esc(l)}</button>`).join('')}</div>
+  const regs = regionsNow();
+  el.innerHTML = `<h3>Show</h3><div class="fbtns">${chipsNow().map(([k, l]) => `<button data-k="${k}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('')}</div>
+  ${regs.length ? `<h3>Area</h3><select id="fReg" aria-label="Area"><option value="">All of ${esc(STATES[S.st].n)}</option>${regs.map(x => `<option ${S.reg === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
+  <h3>Kind of fish</h3><div class="fbtns">${[['', 'Any'], ...Object.entries(FGROUP).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button data-fg="${k}" aria-pressed="${f.g === k && !(f.sp && !k)}">${esc(l)}</button>`).join('')}</div>
   <h3>Species</h3><select id="fSp" aria-label="Species"><option value="">Any species</option>${[...grp, ['Other fish', rest]].map(([l, a]) => `<optgroup label="${esc(l)}">${a.map(opt).join('')}</optgroup>`).join('')}</select>
   <h3>Can grow to at least</h3><div class="fbtns">${[0, 12, 16, 18, 20, 24, 30, 40].map(n => `<button data-fm="${n}" aria-pressed="${f.min === n}">${n ? n + ' in' : 'Any size'}</button>`).join('')}</div>
   <p class="note">Size is what counts as a big one in that type of water. It's a guide, not a survey of each lake or river.</p>
-  <div class="row"><button class="btn primary" id="fShow">${filtered().length ? `Show ${filtered().length.toLocaleString()} waters` : "No matches"}</button>${fishOn() ? '<button class="btn" id="fClear">Clear</button>' : ''}</div>`;
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fg != null) setFish({g: b.dataset.fg, sp: ''}); else if (b.dataset.fm) setFish({min: +b.dataset.fm}); else if (b.id === 'fClear') setFish({g: '', sp: '', min: 0}); else if (b.id === 'fShow') { closeFish(); setPanel('mid'); } };
+  <div class="row fdone"><button class="btn primary" id="fShow">${filtered().length ? `Show ${filtered().length.toLocaleString()} waters` : "No matches"}</button>${filterCount() ? '<button class="btn" id="fClear">Clear all</button>' : ''}</div>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fg != null) setFish({g: b.dataset.fg, sp: ''}); else if (b.dataset.fm) setFish({min: +b.dataset.fm}); else if (b.dataset.k) { S.filter = b.dataset.k; setFish({}); } else if (b.id === 'fClear') clearFilters(); else if (b.id === 'fShow') { closeFish(); setPanel('mid'); } };
+  if ($('#fReg')) $('#fReg').onchange = e => { S.reg = e.target.value; setFish({}); };
   $('#fSp').onchange = e => setFish({sp: e.target.value, g: ''});
 }
-const closeFish = () => $('#fishSheet').classList.remove('open');
+const closeFish = () => { $('#fishSheet').classList.remove('open'); const c = $('#fishChip'); if (c) c.setAttribute('aria-expanded', 'false'); };
 map.on('click', closeFish);
 function filtered() {
+  if (S.mode === 'today') return todayPool();
   const f = S.filter;
-  return S.all.filter(w => !fishOn() || fishHit(fishOf(w))).filter(w => S.st === 'all' || S.st === stOf(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
-    || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'stock' && stockRecent(w)) || (f === 'alpine' && w.isLake && w.kind === 'alpine') || (f.startsWith('r:') && w.region === f.slice(2)));
+  return S.all.filter(w => !S.reg || w.region === S.reg).filter(w => !fishOn() || fishHit(fishOf(w))).filter(w => S.st === 'all' || S.st === stOf(w)).filter(w => f === 'all' || (f === 'now' && isNow(w)) || (f === 'gm' && (w.gm || w.rib === 'blue')) || (f === 'tail' && !w.isLake && /tailwater/i.test(w.type)) || (f === 'fav' && S.fav.has(w.id))
+    || (f === 'rivers' && !w.isLake) || (f === 'lakes' && w.isLake) || (f === 'stock' && stockRecent(w)) || (f === 'alpine' && w.isLake && w.kind === 'alpine') );
 }
+const filterCount = () => (S.filter !== 'all') + !!S.reg + !!(S.ff.sp || S.ff.g) + !!S.ff.min;
+const clearFilters = () => { S.filter = 'all'; S.reg = ''; setFish({g: '', sp: '', min: 0}); };
 function buildChips() {
-  const sx = $('#chips').scrollLeft;
-  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : S.st === k ? v.n : k}</button>`).join('')}</div>` + `<button class="chip" id="fishChip" aria-pressed="${!!(S.ff.sp || S.ff.min)}">${S.ff.sp || S.ff.min ? esc(fishText()) : 'Species & size'}</button>` + chipsNow().flatMap(([k, l], i) => i ? [[k, l]] : [[k, l], ...Object.entries(FGROUP).map(([g, v]) => ['g:' + g, v[0]])]).map(([k, l]) => k.startsWith('g:') ? `<button class="chip" data-g="${k.slice(2)}" aria-pressed="${S.ff.g === k.slice(2)}">${esc(l)}</button>` : `<button class="chip" data-k="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('');
-  $('#chips').scrollLeft = sx;
+  const n = filterCount(), chip = (k, l) => `<button class="chip on" data-off="${k}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">×</span></button>`;
+  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : k}</button>`).join('')}</div>`
+    + (S.mode === 'today' ? '' : `<button class="chip" id="fishChip" aria-expanded="${$('#fishSheet').classList.contains('open')}">Filters${n ? ` (${n})` : ''}</button>`
+    + (S.filter !== 'all' ? chip('f', chipsNow().find(c => c[0] === S.filter)[1]) : '') + (S.reg ? chip('r', S.reg) : '') + (S.ff.sp || S.ff.g || S.ff.min ? chip('s', fishText()) : ''));
   $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) return setState(g.dataset.st); const b = e.target.closest('.chip'); if (!b) return;
     if (b.id === 'fishChip') { $('#layers').classList.remove('open'); $('#fishSheet').classList.toggle('open'); return drawFishSheet(); }
-    if (b.dataset.g) { closeFish(); setFish({g: S.ff.g === b.dataset.g ? '' : b.dataset.g, sp: ''}); return setPanel('mid'); }
-    if (b.dataset.k === 'all' && fishOn()) { Object.assign(S.ff, {g: '', sp: '', min: 0}); filterSmall(); } closeFish(); S.showN = 80; S.filter = b.dataset.k; buildChips(); drawWaters(); S.sel = null; renderPanel(); setPanel('mid'); };
+    if (b.dataset.off === 'f') S.filter = 'all'; if (b.dataset.off === 'r') S.reg = ''; setFish(b.dataset.off === 's' ? {g: '', sp: '', min: 0} : {}); };
 }
 function sorted(list) {
   const by = {best: (a, b) => b.score - a.score, near: (a, b) => (a.dist ?? 1e9) - (b.dist ?? 1e9), rating: (a, b) => b.rating - a.rating || b.score - a.score, name: (a, b) => a.name.localeCompare(b.name)}[S.sort];
   return list.slice().sort(by);
 }
 function stars(r) { const f = Math.floor(r), h = r - f >= .5; return '★'.repeat(f) + (h ? '½' : '') ; }
+/* ---- Today: what's worth fishing right now, and why */
+const shopGood = w => w.c.code === 'good' && w.rv, flowGood = w => w.c.code !== 'good' && isNow(w) && w.c.code !== 'lowok';
+const todayHit = w => shopGood(w) || flowGood(w), inSt = w => S.st === 'all' || S.st === stOf(w);
+const todayPool = () => S.all.filter(w => (inSt(w) && todayHit(w)) || S.fav.has(w.id) && inSt(w));
+const md = s => { const m = /^\d{4}-(\d\d)-(\d\d)/.exec(s || ''); return m ? `${MON3[+m[1] - 1]} ${+m[2]}` : s || ''; };
+const shopName = rv => rv.r.source.replace(/\s*\(via [^)]*\)|:.*$/g, '');
+const miles = w => w.dist != null ? Math.round(w.dist * .621) : null;
+// one line on why it's listed: a dated shop report first, the flow second, and say so when it's only the flow
+function whyLine(w) {
+  const rv = w.rv;
+  if (rv && rv.v === 'good' && w.c.code === 'good') return `${shopName(rv)}, ${md(rv.r.date)}: fishing well`;
+  const shop = rv ? `${shopName(rv)}, ${md(rv.r.date)}: ${VLABEL[rv.v]}` : '';
+  if (w.c.code === 'prime') return `Flow is in the ideal range. ${shop || 'No recent shop report'}`;
+  return shop ? `${w.c.label}. ${shop}` : w.c.label;
+}
+function tRow(w) {
+  const f = w.f, q = !w.isLake && f && f.q != null ? `${f.typical ? '~' : ''}${fmtQ(f.q)}${f.est && !f.typical ? '*' : ''}<small>cfs</small>` : '';
+  return `<button class="wrow t" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i><span><b>${esc(w.name)}</b><span class="why">${esc(whyLine(w))}</span><small>${esc(stOf(w))} · ${esc(w.region)}${miles(w) != null ? ` · ${miles(w)} mi away` : ''}</small></span><span class="q">${q}</span></button>`;
+}
+function todayLists() {
+  const all = S.all.filter(inSt), mine = all.filter(w => S.fav.has(w.id)).sort((a, b) => b.score - a.score), hit = all.filter(w => todayHit(w) && !S.fav.has(w.id));
+  // shop reports count most, then how good the water is; a long drive or an old report counts against it
+  const val = w => w.score + (shopGood(w) ? 40 - w.rv.age * .5 : 0) - (miles(w) || 0) * .3, by = (a, b) => val(b) - val(a);
+  const near = S.me ? hit.filter(w => miles(w) <= 150) : hit, riv = w => w.isLake ? w.id : stOf(w) + w.river[0], seen = new Set(),
+    best = (near.length ? near : hit).slice().sort(by).filter(w => !seen.has(riv(w)) && seen.add(riv(w))).slice(0, 3),   // one stretch per river, so it's three real choices
+    rest = hit.filter(w => !best.includes(w)).sort(by);
+  return {mine, best, near: S.me && near.length > 0, shop: rest.filter(shopGood), flow: rest.filter(flowGood)};
+}
+function renderToday() {
+  const T = todayLists(), d = now(), place = S.st === 'all' ? '' : ` in ${STATES[S.st].n}`;
+  const more = (k, l) => { const n = (S.more || {})[k] || 8; return l.slice(0, n).map(tRow).join('') + (l.length > n ? `<button class="btn wide" data-more="${k}">Show ${Math.min(20, l.length - n)} more</button>` : ''); };
+  return `<div class="listHead"><h2>Fishing well today</h2>${S.me ? '' : '<button class="btn" id="nearMe">Near me</button>'}</div>
+  <div class="sub">${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)}</div>
+  ${T.mine.length ? `<h3 class="tH">Your waters</h3>${T.mine.map(tRow).join('')}` : ''}
+  ${T.best.length ? `<h3 class="tH">${T.near ? 'Best bets near you' : 'Best bets' + esc(place)}</h3>${T.best.map(tRow).join('')}` : `<p class="tNone">Nothing stands out${esc(place)} right now. Try another state, or look through everything on Explore.</p>`}
+  ${T.mine.length ? '' : '<p class="sub tTip">Tap the ☆ on any water to keep it at the top of this list.</p>'}
+  ${T.shop.length ? `<h3 class="tH">More with good shop reports</h3>${more('shop', T.shop)}` : ''}
+  ${T.flow.length ? `<h3 class="tH">Good conditions, but no good report yet</h3><p class="sub">Going by flow and season only. Call a shop before a long drive.</p>${more('flow', T.flow)}` : ''}
+  <p class="src" style="margin-top:14px">* estimated flow · ~ typical for today, not live. Shop reports are summarized once a day and count more than flow. Miles are straight-line. Flows: USGS and Colorado DWR.</p>`;
+}
+function fitToday() {
+  const T = todayLists(), pts = T.best.concat(T.near ? T.mine.filter(w => miles(w) <= 150) : T.mine).map(w => w.mid); if (S.me) pts.push(S.me);
+  if (pts.length < 2) return fitState();
+  map.fitBounds(L.latLngBounds(pts).pad(.15), {maxZoom: 9, paddingTopLeft: innerWidth >= 900 ? [430, 90] : [20, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [20, innerHeight * .5]});
+}
+const homeTab = () => S.mode === 'today' ? 'flies' : 'access';
+function setMode(m, fit = true) {
+  const same = S.mode === m; closeFish(); $('#layers').classList.remove('open');
+  if (same && S.sel) { const b = $('#back'); if (b) b.click(); return; }
+  if (same) { setPanel(panelState === 'mid' ? 'full' : 'mid'); $('#body').scrollTop = 0; return; }
+  S.mode = m; S.showN = 80; if (S.sel) S.tab = homeTab();
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-current', b.dataset.mode === m ? 'page' : 'false'));
+  map.closePopup(); buildChips(); drawWaters(); renderPanel(); if (panelState !== 'mid') setPanel('mid'); applyLayers();
+  if (fit && !S.sel && m === 'today') S.me ? fitToday() : fitState();
+}
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 function renderList() {
+  if (S.mode === 'today') return renderToday();
   const list = sorted(filtered()), shown = list.slice(0, S.showN || 80);
   const label = (chipsNow().find(c => c[0] === S.filter) || [])[1];
-  return `<div class="listHead"><h2>${esc(label === 'All waters' ? S.st === 'all' ? 'All rivers & lakes' : STATES[S.st].n + ' rivers & lakes' : label)}</h2>
+  return `<div class="listHead"><h2>${esc(label !== 'All waters' ? label : S.reg || (S.st === 'all' ? 'All rivers & lakes' : STATES[S.st].n + ' rivers & lakes'))}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
@@ -1207,12 +1280,12 @@ function renderList() {
 /* ------------------------------------------------------------------ detail */
 async function openWater(id, fly = true) {
   const w = S.byId[id]; if (!w) return;
-  if (S.sel !== id) layerWay.clearLayers();
-  const prev = S.sel; S.sel = id; if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
+  if (S.sel !== id) { layerWay.clearLayers(); S.tab = homeTab(); }
+  const prev = S.sel; S.sel = id; if (!waterGroups[id]) drawWaters(); if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
   if (w.isLake && !isX(w) && !spotsCo) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
-  if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .46]});
+  if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .5]});
   history.replaceState(null, '', '#w=' + id);
-  loadDetailData(w);
+  applyLayers(); loadDetailData(w);
 }
 async function loadDetailData(w) {
   if (w.isLake) {
@@ -1442,31 +1515,58 @@ function renderDetail() {
   if (f && med && !f.typical) { const p = f.q / med; pctTxt = `${Math.round(p * 100)}% of normal for ${MONTHS[now().getMonth()]} ${now().getDate()}` + (pc ? ` (typical range ${fmtQ(pc[1])}–${fmtQ(pc[3])} cfs, ${st.n} yrs)` : ''); }
   const rv = w.rv, al = w.alerts || [];
   const verdict = (!w.gauge && {open: w.spring ? 'Steady and fishable all year. Small flies, light tippet, slow feet.' : 'Rivers nearby are running about normal, so this one probably is too.', high: 'Rivers nearby are high. Expect fast, off-color water here.', lowok: 'Rivers nearby are low. Fish early, go small and watch the water temperature.', unk: /tailwater/i.test(w.type) ? 'No live flow here. Ask a shop before you drive.' : 'No live flow here or nearby.'}[c.code]) || {good: c.lowFlow ? 'A recent shop report says it is fishing well even though the gauge reads low (winter gauges are often ice-affected).' : 'A recent shop report says it is fishing well.', poor: `A recent shop report rates it poor right now. ${rv ? rv.r.summary : ''}`, avoid: `A recent shop report asks anglers to skip it for now. ${rv ? rv.r.summary : ''}`, prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: c.warm ? 'Winter on a warmwater river: fish are slow. Catfish and carp feed a little on the warmest afternoons in deep, slow holes; most anglers wait for spring.' : 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.winterEst ? 'No live reading. The number shown is a rough estimate, not a measurement.' : f && f.typical ? 'No live reading, so the number shown is the typical flow for this date, not a measurement.' : 'No live reading and no good estimate. Check a shop report (Flies tab).', closed: closure ? 'There is a CPW closure or advisory on this water.' : (al.find(a => a.level === 'closed') || {}).text || (rv ? rv.r.summary : 'Closed.')}[c.code];
-  const tabs = [['flies', 'Flies'], ['fish', 'Species'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
-  return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
-  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())} · ${w.mi} mi mapped</div>
-  ${closure ? `<div class="alert">${closureHtml(closure)}</div>` : ''}
-  ${alertsHtml(al)}
-  ${HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : ''}
-  <div class="hero">
-    <div class="big">${w.gauge ? '' : '<span class="cfs nog">No gauge</span>'}<span class="cfs"${w.gauge ? '' : ' hidden'}>${f ? fmtQ(f.q) : '—'}</span><span class="sub"${w.gauge ? '' : ' hidden'}>cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>
-      <span class="pill" style="background:${c.color}">${esc(c.label)}</span>${tr && f && !f.typical ? `<span class="sub">${tr.arrow} ${tr.label} (24 h)</span>` : ''}</div>
-    ${w.f && w.flow ? '<div class="scaleCap">Flow only</div>' : ''}${w.gauge ? scaleBar(w) : nearHtml(w)}
+  const today = S.mode === 'today', fold = foldOf;
+  const top = `<div class="big">${w.gauge ? `<span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>` : '<span class="cfs nog">No gauge</span>'}
+      <span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
+    <p class="verdict">${esc(c.code === 'good' && rv ? whyLine(w) + (c.lowFlow ? ', even though the gauge reads low. Winter gauges are often off because of ice' : '') + '.' : verdict)}</p>
+    ${rv && c.code !== 'good' ? `<p class="src">${repLine(rv)}</p>` : ''}
+    ${w.gauge ? `${w.f && w.flow ? '<div class="scaleCap">Flow only</div>' : ''}${scaleBar(w)}` : ''}
+    ${c.code === 'unk' ? '' : flowNote(w)}`;
+  const more = `<div class="facts"><div><b>${w.temp ? (w.temp.est ? '~' : '') + w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp${w.temp && w.temp.est ? ' (est.)' : ''}</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${tr && f && !f.typical ? `${tr.arrow} ${tr.label}` : '—'}</b><small>last 24 hours</small></div></div>
+    ${w.gauge ? '' : nearHtml(w)}
     ${pctTxt ? `<div class="sub" style="margin-top:6px">${esc(pctTxt)}</div>` : ''}
-    ${flowNote(w)}
-    <div class="facts"><div><b>${w.temp ? (w.temp.est ? '~' : '') + w.temp.f.toFixed(0) + '°F' : '—'}</b><small>water temp${w.temp && w.temp.est ? ' (est.)' : ''}</small></div><div><b>${f && f.t ? ago(f.t) : '—'}</b><small>last reading</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
     ${f && !f.typical ? sparkSVG(series, w) : ''}
-    <p class="verdict">${esc(verdict)}</p>
-    ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
     ${f && f.how ? `<p class="src">${esc(f.how)}</p>` : ''}
     ${w.temp && w.temp.est ? `<p class="src">${esc(w.temp.how)}</p>` : ''}
     ${gStatus(w)}
     ${w.gauge ? `<p class="src">Gauge: <a href="${esc(meta.url || '#')}" target="_blank" rel="noopener">${esc(gName(w.gauge))}</a>${f && f.qual ? ' · ' + esc(f.qual) : ''}${f && f.stale ? ' · reading is old' : ''}</p>` : ''}
-    ${runoffHtml(w)}
-    ${wxHtml(w)}
-  </div>
-  <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
+    ${runoffHtml(w)}`;
+  const cond = `${top}${today ? topFlies(w) + goRow(w) : ''}${fold('flow', 'Flow and water temperature', '', more)}${fold('wx', 'Weather', wxShort(w), wxHtml(w))}`;
+  const see3d = HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : '';
+  return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
+  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())}${today ? '' : ` · ${w.mi} mi mapped`}</div>
+  ${closure ? `<div class="alert">${closureHtml(closure)}</div>` : ''}
+  ${alertsHtml(al)}
+  ${today ? `<div class="hero">${cond}</div>${see3d}` : `${see3d}<div class="hero slim">${fold('cond', "How's it fishing?", condShort(w), cond)}${goRow(w)}</div>`}
+  ${tabBar(w)}`;
+}
+// folded sections: closed until tapped, and they stay open when the page refreshes itself
+const foldOf = (k, t, short, html) => `<details class="fold" data-f="${k}"${(S.open || {})[S.sel + k] ? ' open' : ''}><summary><span>${esc(t)}</span><small>${short}</small></summary><div>${html}</div></details>`;
+const condShort = w => `<i class="dot" style="background:${w.c.color}"></i>${esc(w.c.label)}`;
+function wxShort(w) { const x = wxFor(w), i = x ? x.dates.indexOf(ymd()) : -1; return i < 0 ? '' : `Today ${Math.round(x.tx[i])}° / ${Math.round(x.tn[i])}°, ${esc((WMO(x.wc[i]) || '').toLowerCase())}`; }
+// a few flies to start with: the newest shop report's picks, or what's usual this month
+function topFlies(w) {
+  const r = ((S.reports.items || {})[w.id] || []).filter(x => x.flies && x.flies.length && repAge(x) != null && repAge(x) <= 45).sort((a, b) => b.date.localeCompare(a.date))[0]; let l, src;
+  if (r) { l = r.flies.slice(0, 4); src = `${shopName({r})}, ${md(r.date)}`; }
+  else if (!w.isLake) { const m = now().getMonth(), H = hatchList(w).filter(b => b.m[m] >= 1).sort((a, b) => b.m[m] - a.m[m]).slice(0, 4); l = H.map(b => b.bug.flies[0]).filter(Boolean).map(x => x[0] + (x[1] ? ` ${/^\d/.test(x[1]) && !/in$/.test(x[1]) ? '#' : ''}${x[1]}` : '')); src = `usual for ${MONTHS[m]}`; }
+  return l && l.length ? `<div class="tf"><b>Start with</b> <span class="sub">${esc(src)}</span><div class="flies">${[...new Set(l)].map(x => `<span class="fly">${esc(x)}</span>`).join('')}</div></div>` : '';
+}
+// directions go to a listed access point or public stretch, never just the middle of the river
+function wayTo(w) {
+  if (w.isLake) return [w.ll, 'the lake'];
+  const sp = (w.spots || []).find(x => x.ll); if (sp) return [sp.ll, sp.n];
+  const pb = (w.pub || []).slice().sort((a, b) => b.mi - a.mi).find(x => x.acc !== 'RA' && x.c.length); return pb ? [pb.c[pb.c.length >> 1], pb.name] : null;
+}
+function goRow(w) {
+  const g = wayTo(w);
+  return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access and roads</button>' : ''}</div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
+}
+// the same five tabs for every water, with the ones that fit the page you came from first
+function tabBar(w) {
+  const n = {flies: w.isLake ? 'Tactics' : 'Flies', fish: 'Species', access: 'Access', regs: 'Regs', about: 'About'};
+  const o = S.mode === 'today' ? ['flies', 'access', 'fish', 'regs', 'about'] : ['access', 'fish', 'regs', 'flies', 'about'];
+  return `<div class="tabs" role="tablist">${o.map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${n[k]}</button>`).join('')}</div>
   <div id="tabBody">${tabFor(S.tab, w)}</div>`;
 }
 function tabFlies(w) {
@@ -1558,7 +1658,7 @@ function repVerdict(id) {
   if (strong && r.verdict !== 'good' && VRANK[strong.verdict] > VRANK[r.verdict]) r = strong;
   return {v: r.verdict, r, age: Math.round(repAge(r))};
 }
-const repLine = rv => `Shop report: <b style="display:inline">${esc(VLABEL[rv.v])}</b> (${esc(rv.r.source)}, ${esc(rv.r.date)}${rv.r.rating ? ', rated ' + esc(rv.r.rating) : ''}${rv.age > 14 ? ', ' + rv.age + ' days old' : ''})${rv.r.ice ? ' · Ice: ' + esc(rv.r.ice) : ''}`;
+const repLine = rv => `Shop report: <b style="display:inline">${esc(VLABEL[rv.v])}</b> (${esc(rv.r.source)}, ${esc(md(rv.r.date))}${rv.r.rating ? ', rated ' + esc(rv.r.rating) : ''}${rv.age > 14 ? ', ' + rv.age + ' days old' : ''})${rv.r.ice ? ' · Ice: ' + esc(rv.r.ice) : ''}`;
 function seasonalFor(w) {
   const out = (S.seasonal[w.id] || []).filter(s => inRange(s.from, s.to)).map(s => Object.assign({}, s));
   // CPW regulation text with a date-bounded fishing closure (usually for part of the water)
@@ -1663,24 +1763,23 @@ function lakeVerdict(w) {
 function renderLake(w) {
   const c = w.c, rv = w.rv, al = w.alerts || [], b = bandOf(w);
   const iceSeason = ['ice', 'freeze', 'thaw'].includes(w.season);
-  const tabs = [['flies', 'Tactics'], ['fish', 'Species'], ['access', 'Access'], ['regs', 'Regs'], ['about', 'About']];
+  const today = S.mode === 'today';
+  const top = `<div class="big"><span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
+    <p class="verdict">${esc(c.code === 'good' && rv ? whyLine(w) + (rv.r.ice ? '. Ice: ' + rv.r.ice : '') : lakeVerdict(w))}</p>
+    ${rv && c.code !== 'good' ? `<p class="src">${repLine(rv)}</p>` : ''}`;
+  const ice = `${iceSeason && !w.noIce && w.kind !== 'alpine' ? `<div class="warn"><b>Ice safety:</b> 2 in. or less, stay off · 4 in. of good, clear ice for one person on foot · 6 in. for a snowmobile or ATV. Ice varies across a lake: drill test holes as you go and stay away from inlets, outlets, springs and pressure ridges. <a href="https://cpw.state.co.us/icefishingsafety" target="_blank" rel="noopener">CPW ice safety</a></div>` : ''}`;
+  const more = `<div class="facts two"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing${isX(w) ? '' : ' (CPW)'}</small></div></div>
+    <p class="src">Typical ice season at ${w.el ? w.el.toLocaleString() + ' ft' : 'this elevation'}: ${esc(ICEWIN[b])}. This is a typical window for the elevation, not a live ice report.</p>
+    ${storageHtml(w)}
+    ${stockHtml(w)}`;
+  const cond = `${top}${today ? topFlies(w) + goRow(w) : ''}${foldOf('flow', 'Ice, water level and stocking', '', more)}${foldOf('wx', 'Weather', wxShort(w), wxHtml(w))}`;
   return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
   <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · ${w.el ? w.el.toLocaleString() + ' ft' : ''}${w.acres ? ' · ' + w.acres.toLocaleString() + ' acres' : ''}</div>
   ${alertsHtml(al)}
-  <div class="hero">
-    <div class="big"><span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
-    <div class="facts"><div><b>${esc(SEASONNAME[w.season] || '')}</b><small>typical season now</small></div><div><b>${esc(w.noIceWhy === 'regs' ? 'Prohibited' : w.ice || '—')}</b><small>ice fishing${isX(w) ? '' : ' (CPW)'}</small></div><div><b>${w.score}<span class="of">/100</span></b><small>fish-now score</small></div></div>
-    <p class="verdict">${esc(lakeVerdict(w))}</p>
-    ${rv ? `<p class="src">${repLine(rv)}</p>` : ''}
-    <p class="src">Typical ice season at ${w.el ? w.el.toLocaleString() + ' ft' : 'this elevation'}: ${esc(ICEWIN[b])}. This is a typical window for the elevation, not a live ice report.</p>
-    ${iceSeason && !w.noIce && w.kind !== 'alpine' ? `<div class="warn"><b>Ice safety:</b> 2 in. or less, stay off · 4 in. of good, clear ice for one person on foot · 6 in. for a snowmobile or ATV. Ice varies across a lake: drill test holes as you go and stay away from inlets, outlets, springs and pressure ridges. <a href="https://cpw.state.co.us/icefishingsafety" target="_blank" rel="noopener">CPW ice safety</a></div>` : ''}
-    ${storageHtml(w)}
-    ${stockHtml(w)}
-    ${wxHtml(w)}
-  </div>
-  <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
-  <div id="tabBody">${tabFor(S.tab, w)}</div>`;
+  ${today ? `<div class="hero">${cond}</div>` : `<div class="hero slim">${foldOf('cond', "How's it fishing?", condShort(w), cond)}${goRow(w)}</div>`}
+  ${ice}
+  ${tabBar(w)}`;
 }
 function lakeTactics(w) {
   const T = S.lt, reps = (S.reports.items || {})[w.id] || [];
@@ -1825,9 +1924,13 @@ function bindPanel() {
   const sel = $('#sortSel'); if (sel) sel.onchange = e => { S.sort = e.target.value; if (S.sort === 'near' && !S.me) locate(); renderPanel(); };
   body.querySelectorAll('.wrow').forEach(b => b.onclick = () => openWater(b.dataset.id));
   const more = $('#moreBtn'); if (more) more.onclick = () => { S.showN = (S.showN || 80) + 80; renderPanel(true); };
-  const back = $('#back'); if (back) back.onclick = () => { layerWay.clearLayers(); history.replaceState(null, '', location.pathname); const prev = S.sel; S.sel = null; redrawWater(prev); renderPanel(); };
+  body.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.more = S.more || {}; S.more[b.dataset.more] = (S.more[b.dataset.more] || 8) + 20; renderPanel(true); });
+  const nm = $('#nearMe'); if (nm) nm.onclick = () => locate();
+  body.querySelectorAll('.fold').forEach(d => d.ontoggle = () => { S.open = S.open || {}; S.open[S.sel + d.dataset.f] = d.open; });
+  body.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => { const t = body.querySelector(`.tab[data-tab=${b.dataset.tabgo}]`); t.click(); setPanel('full'); setTimeout(() => t.scrollIntoView({block: 'start', behavior: 'smooth'}), 60); });
+  const back = $('#back'); if (back) back.onclick = () => { layerWay.clearLayers(); history.replaceState(null, '', location.pathname); const prev = S.sel; S.sel = null; if (S.mode === 'today') drawWaters(); else redrawWater(prev); renderPanel(); applyLayers(); };
   const fav = $('#favBtn'); if (fav) fav.onclick = () => { S.fav.has(S.sel) ? S.fav.delete(S.sel) : S.fav.add(S.sel); LS.set('fav', [...S.fav]); renderPanel(true); };
-  body.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.tab; $('#tabBody').innerHTML = tabFor(S.tab, S.byId[S.sel]); body.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); bindPanelInner(); });
+  body.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.tab; $('#tabBody').innerHTML = tabFor(S.tab, S.byId[S.sel]); body.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); bindPanelInner(); applyLayers(); });
   bindPanelInner();
 }
 function bindPanelInner() {
@@ -1875,24 +1978,25 @@ $('#search').addEventListener('input', async e => {
   box.innerHTML = r.map((x, i) => `<button data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
   box.style.display = r.length ? 'block' : 'none';
   box.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const x = r[+b.dataset.i]; box.style.display = 'none'; $('#search').value = '';
-    if (x.k === 'f') { history.replaceState(null, '', location.pathname); setFish(x.f); return setPanel('mid'); }
-    if (x.k === 'w') openWater(x.id); else { map.setView(x.ll, 14); if (innerWidth < 900) setPanel('min'); } };
+    if (x.k === 'f') { setMode('explore', false); history.replaceState(null, '', location.pathname); setFish(x.f); return setPanel('mid'); }
+    if (x.k === 'w') openWater(x.id); else { setMode('explore', false); map.setView(x.ll, 14); if (innerWidth < 900) setPanel('min'); } };
 });
 $('#search').addEventListener('blur', () => setTimeout(() => $('#results').style.display = 'none', 200));
 
 /* ------------------------------------------------------------------ location */
 let meMarker;
-function locate() {
-  if (!navigator.geolocation) return toast('Location not available');
+function locate(quiet) {
+  quiet = quiet === true; if (!navigator.geolocation) return quiet || toast('Location not available');
   $('#btnLocate').setAttribute('aria-pressed', 'true');
   navigator.geolocation.getCurrentPosition(p => {
     S.me = [p.coords.latitude, p.coords.longitude];
     if (meMarker) map.removeLayer(meMarker);
     meMarker = L.circleMarker(S.me, {radius: 8, color: '#fff', weight: 3, fillColor: '#1d6fa5', fillOpacity: 1}).addTo(map);
-    map.setView(S.me, Math.max(map.getZoom(), 10)); S.sort = 'near'; computeAll(); renderPanel();
-  }, () => { toast('Couldn\'t get your location'); $('#btnLocate').setAttribute('aria-pressed', 'false'); }, {enableHighAccuracy: true, timeout: 12000});
+    computeAll(); if (S.mode === 'today') { renderPanel(quiet); if (!S.sel) fitToday(); return; }
+    if (!quiet) { map.setView(S.me, Math.max(map.getZoom(), 10)); S.sort = 'near'; } renderPanel(quiet);
+  }, () => { if (!quiet) toast('Couldn\'t get your location'); $('#btnLocate').setAttribute('aria-pressed', 'false'); }, {enableHighAccuracy: true, timeout: 12000});
 }
-$('#btnLocate').onclick = locate;
+$('#btnLocate').onclick = () => locate();
 
 /* ------------------------------------------------------------------ offline */
 function tileXY(ll, z) { const n = 2 ** z, x = Math.floor((ll.lng + 180) / 360 * n), r = ll.lat * Math.PI / 180, y = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); return [x, y]; }
@@ -1936,9 +2040,11 @@ addEventListener('offline', () => { $('#status').classList.add('off'); $('#statu
   if (hid && !S.byId[hid]) for (const k of rest) { mergeSt(k, await get1(k)); if (S.byId[hid]) break; }
   if (hid && S.byId[hid] && S.st !== 'all' && S.st !== stOf(S.byId[hid])) { S.st = 'all'; buildChips(); }
   computeAll(); drawWaters(); renderPanel();
-  for (const [k, on] of Object.entries(overState)) if (on && k !== 'waters') OVER[k].add(); else if (!on && k === 'waters') OVER[k].rem();
+  if (!overState.waters) OVER.waters.rem(); applyLayers();
   const m = location.hash.match(/w=([\w-]+)/); if (m && S.byId[m[1]]) openWater(m[1]);
   const live = loadLive();
+  // if you already said yes to location, use it without asking again
+  if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name: 'geolocation'}).then(x => { if (x.state === 'granted') locate(true); }).catch(() => {});
   // the other states follow, so the first screen doesn't wait for them
   for (const k of rest) if (!S.fishBy[k]) { mergeSt(k, await get1(k)); if (S.st === 'all' || S.st === k) { computeAll(); drawWaters(); if (!S.sel) renderPanel(true); } else computeAll(); }
   await live; loadClosures(); if (overState.gauges) { drawGauges(); zoomLayers(); }
