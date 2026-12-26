@@ -103,7 +103,7 @@ const SmaLand = L.GridLayer.extend({createTile(c, done) {
   img.src = `${SMA}${c.z}/${c.y}/${c.x}`; return t; }});
 const smaLand = new SmaLand({bounds: STATES.all.b, opacity: .38, pane: 'land', maxNativeZoom: 16, maxZoom: 18, attribution: 'BLM surface ownership'});
 const layerPaa = L.layerGroup(), paaP = {};
-function loadPaa(k) { return paaP[k] || (paaP[k] = fetchJSON(`data/${k.toLowerCase()}/paa.json`).then(a => a.forEach(x => layerPaa.addLayer(L.polygon(x.g, {pane: 'land', color: '#15803d', weight: 1.5, fillColor: '#22a558', fillOpacity: .3, interactive: false}))), () => { paaP[k] = null; })); }
+function loadPaa(k) { return paaP[k] || (paaP[k] = fetchJSON(`data/${k.toLowerCase()}/paa.json`).then(a => a.forEach(x => small(layerPaa, L.polygon(x.g, {pane: 'land', color: '#15803d', weight: 1.5, fillColor: '#22a558', fillOpacity: .3, interactive: false}), null, x.g)), () => { paaP[k] = null; })); }
 const hydro = L.tileLayer(USGS + 'USGSHydroCached/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, opacity: .85, zIndex: 4});
 
 const layerWaters = L.layerGroup().addTo(map);
@@ -128,6 +128,7 @@ const OVER = {
   ramps: {name: 'Boat ramps', on: false, add: async () => { await loadRamps(); layerRamps.addTo(map); }, rem: () => map.removeLayer(layerRamps)},
 };
 function zoomLayers() {
+  cullSmall();
   const z = map.getZoom();
   const seen = stSeen(), out = seen.filter(k => k !== 'CO');
   if (layOn('spots') && z >= 10) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
@@ -141,7 +142,9 @@ map.on('moveend', () => zoomLayers());
 // 0 far out: rivers only, 1 a region: small lake dots, 2 close: full pins and river markers
 const zTier = () => { const z = map.getZoom(); return z < 6 ? -1 : z < 8 ? 0 : z < 10 ? 1 : 2; };
 let tier = null;
-map.on('zoomend', () => { if (zTier() !== tier && S.all.length) { drawWaters(); layerClosures.eachLayer(g => g.setStyle && g.setStyle(closureLook)); } });
+// redraw when the zoom needs a different look or level of detail, or when you've moved past what's drawn
+let drawn = null;
+map.on('moveend', () => { if (!S.all.length || !drawn) return; const t = zTier() !== tier; if (!t && drawn.d === detail() && holds(drawn, viewBox(0))) return; drawWaters(); if (t) layerClosures.eachLayer(g => g.setStyle && g.setStyle(closureLook)); });
 // lakes stay hidden far out unless you've picked something that's about particular lakes
 const lakesFar = () => S.mode === 'today' || !!S.reg || !['all', 'rivers', 'gm', 'tail'].includes(S.filter) || !!(S.ff.sp || S.ff.min || S.ff.g);
 const overState = Object.assign(Object.fromEntries(Object.entries(OVER).map(([k, v]) => [k, v.on])), LS.get('over', {}));
@@ -199,12 +202,27 @@ function prepLake(l) {
   l.isLake = true; l.center = l.c; delete l.c; l.mid = l.center || l.ll; l.geo = l.poly && l.poly.length ? l.poly.flat() : [l.ll];
   l.river = [l.name]; l.type = KIND[l.kind] || 'Lake'; S.byId[l.id] = l; if (l.wc) S.lakeByWc[(isX(l) ? l.state : '') + l.wc] = l.id; return l;
 }
+const boxOf = a => { let s = 90, n = -90, w = 180, e = -180; const go = x => { if (typeof x[0] === 'number') { if (x[0] < s) s = x[0]; if (x[0] > n) n = x[0]; if (x[1] < w) w = x[1]; if (x[1] > e) e = x[1]; } else x.forEach(go); }; go(a); return [s, w, n, e]; };
+const viewBox = pad => { const b = map.getBounds().pad(pad); return [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()]; };
+const hits = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1], holds = (a, b) => a[0] <= b[0] && a[1] <= b[1] && a[2] >= b[2] && a[3] >= b[3];
+const detail = () => { const z = map.getZoom(); return z < 6 ? 6 : z < 8 ? 8 : z < 10 ? 10 : z < 12 ? 12 : 15; };
+const thinned = new WeakMap();
+function thin(pts, ring) {   // same line with fewer points: anything smaller than about half a pixel is dropped
+  if (pts.length < 5) return pts;
+  const d = detail(); let m = thinned.get(pts); if (!m) thinned.set(pts, m = {}); if (m[d]) return m[d];
+  const k = Math.cos(pts[0][0] * Math.PI / 180), o = L.LineUtil.simplify(pts.map(p => { const q = L.point(p[1] * k, p[0]); q.p = p; return q; }), .55 * 360 / (256 * 2 ** d)).map(q => q.p);
+  return m[d] = ring && o.length < 4 ? pts : o;
+}
 const SMALL = [];                                                   // every small lake, stream and dot, so the fish filter can hide the ones that don't match
-const small = (grp, l, fish) => { const o = {grp, l, fish, on: !fishOn() || fishHit(fish())}; SMALL.push(o); if (o.on) grp.addLayer(l); };
-function filterSmall() { for (const o of SMALL) { const on = !fishOn() || fishHit(o.fish()); if (on !== o.on) { o.on = on; on ? o.grp.addLayer(o.l) : o.grp.removeLayer(o.l); } } }
+let smallBox = null;                                                // the area whose small stuff is on the map right now
+const smallOn = o => !o.fish || !fishOn() || fishHit(o.fish());
+const showSmall = o => { const want = o.on && !!smallBox && hits(o.box, smallBox); if (want === o.in) return; o.in = want; if (!want) return void o.grp.removeLayer(o.l); o.grp.addLayer(o.l); if (o.line && map.hasLayer(o.l)) o.l.bringToBack(); };
+const small = (grp, l, fish, pts, line) => { const o = {grp, l, fish, line, in: false, box: boxOf(pts)}; o.on = smallOn(o); SMALL.push(o); showSmall(o); };
+function cullSmall() { if (map.getZoom() < 8 || (smallBox && holds(smallBox, viewBox(0)) && smallBox.z === map.getZoom())) return; smallBox = viewBox(.5); smallBox.z = map.getZoom(); SMALL.forEach(showSmall); }
+function filterSmall() { for (const o of SMALL) { o.on = smallOn(o); showSmall(o); } }
 const spotKind = s => s.t === 'Stream or River' ? 'river' : s.k === 'alpine' || (!s.st && s.e >= 10300) ? 'alpine' : 'lake';
 const addSpot = (s, r, fill, pop) => { const l = L.circleMarker(s.ll, {radius: r, color: '#0f4c81', weight: 2, fillColor: fill, fillOpacity: 1, bubblingMouseEvents: false}).bindPopup(() => pop(s));
-  if (s.t === 'Access') layerSpots.addLayer(l); else small(layerSpots, l, () => smallFish(s.sp || [], s.st || 'CO', spotKind(s))); };
+  small(layerSpots, l, s.t === 'Access' ? null : () => smallFish(s.sp || [], s.st || 'CO', spotKind(s)), s.ll); };
 let spotsCo = null; const spotsX = {}, streamsP = {};
 function loadSpots() {
   return spotsCo || (spotsCo = fetchJSON('data/spots.json').then(a => { S.spots = (S.spots || []).concat(a); a.forEach(s => addSpot(s, 5, s.t === 'Water Body' ? '#a9d8f2' : '#fff', spotPopup)); }, () => { spotsCo = null; }));
@@ -232,7 +250,7 @@ async function loadRest() {
     const k = i + '_' + j; if (restT[k]) continue;
     const t = await restTile(k); if (!t || t.drawn) continue; t.drawn = 1;
     for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 194]});
-      small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : []); }
+      small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : [], a); }
   }
 }
 const agName = st => st === 'CO' ? 'Colorado Parks and Wildlife' : SC[st].agl;
@@ -298,11 +316,9 @@ function loadStreams(st) {
   return streamsP[st] || (streamsP[st] = fetchJSON(`data/${st.toLowerCase()}/streams.json`).then(a => { for (const x of a) {
     const ls = x.g.map(f => { let y = f[0], z = f[1]; const o = [[y / 1e4, z / 1e4]]; for (let i = 2; i < f.length; i += 2) { y += f[i]; z += f[i + 1]; o.push([y / 1e4, z / 1e4]); } return o; });
     x.st = st; const l = L.polyline(ls, {...streamLook(x.c), smoothFactor: 1.5, bubblingMouseEvents: false}).on('click', e => { L.DomEvent.stopPropagation(e); streamPopup(x, e.latlng); }); l.kc = x.c;
-    small(layerStreams, l, () => smallFish(x.s, st, x.c === 'orange' ? 'warm' : 'small'));
-  } for (const w of S.waters) redrawTop(w); }, () => { streamsP[st] = null; }));
+    small(layerStreams, l, () => smallFish(x.s, st, x.c === 'orange' ? 'warm' : 'small'), ls, 1);
+  } }, () => { streamsP[st] = null; }));
 }
-// keep the featured rivers above the all-streams layer
-function redrawTop(w) { const g = isX(w) && waterGroups[w.id]; if (g) g.eachLayer(l => l.bringToFront && l.bringToFront()); }
 const areaRules = (a, st) => { const r = S.rulesBy[st]; return r && r.areas[a] || null; };
 const tribeNote = (st, r) => `<small class="rnote"><b style="display:inline">Reservation water:</b> ${esc(r === 1 || r === true ? 'tribal permit required.' : r)}</small>`;
 function streamPopup(x, ll) {
@@ -531,7 +547,7 @@ function hatchList(w) {
 }
 
 /* ------------------------------------------------------------------ drawing */
-const lineOf = w => w.geo;
+const lineOf = w => thin(w.geo);
 // each water gets its own layer group so selecting one only redraws that one, not the whole map
 const waterGroups = {};
 // on satellite views the lines get out of the way so the real water shows
@@ -542,7 +558,7 @@ function waterGroup(w) {
     if (t < 1 && !sel && !lakesFar()) return g;
     const open = e => { L.DomEvent.stopPropagation(e); if (S.sel === w.id && map.getZoom() >= 11) tapCheck(e.latlng); else openWater(w.id); };
     if (w.poly && (t > 0 || sel)) {
-      const pg = L.polygon(w.poly, {color: w.gm ? '#c9971c' : col, weight: sat ? 1 : sel ? 4 : w.gm ? 3 : 2, opacity: sat ? .7 : .95, fillColor: col, fillOpacity: sat ? 0.001 : sel ? .38 : .22, bubblingMouseEvents: false});
+      const pg = L.polygon(w.poly.map(x => thin(x, 1)), {color: w.gm ? '#c9971c' : col, weight: sat ? 1 : sel ? 4 : w.gm ? 3 : 2, opacity: sat ? .7 : .95, fillColor: col, fillOpacity: sat ? 0.001 : sel ? .38 : .22, bubblingMouseEvents: false});
       pg.on('click', open); pg.bindTooltip(`${esc(w.name)} · ${esc(w.c.label)}`, {sticky: true}); g.addLayer(pg);
     }
     if (t < 2 && !sel) {
@@ -567,7 +583,7 @@ function waterGroup(w) {
   // whole reach (unknown / private) dashed, public stretches solid
   if (sat) g.addLayer(L.polyline(line, {color: col, weight: 1, opacity: sel ? .9 : .55, interactive: false, smoothFactor: sf}));
   else g.addLayer(L.polyline(line, {color: col, weight: sel ? 5 : 3.5, opacity: .9, dashArray: '5 7', interactive: false, smoothFactor: sf}));
-  if (!sat) for (const p of w.pub) g.addLayer(L.polyline(p.c, {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
+  if (!sat) for (const p of w.pub) g.addLayer(L.polyline(thin(p.c), {color: col, weight: sel ? 8 : 6, opacity: 1, interactive: false, smoothFactor: sf}));
   const hit = L.polyline(line, {color: '#000', weight: 22, opacity: 0.001, bubblingMouseEvents: false, smoothFactor: 3});
   hit.on('click', open);
   hit.bindTooltip(`${esc(w.name)} · ${w.f ? fmtQ(w.f.q) + ' cfs' : w.gauge ? 'no data' : w.c.label}`, {sticky: true});
@@ -587,9 +603,13 @@ function drawWaters() {
   // lakes first so river lines draw on top
   const top = w => w.c.color === COLORS.prime ? 1 : 0;   // fishing-well rivers go on last so nothing covers them
   // zoomed out, small lake dots sit on top so a tap on one gets the lake
+  const box = drawn = map.getZoom() < 8 ? [-90, -180, 90, 180] : viewBox(.6); drawn.d = detail();
   const rv = S.waters.slice().sort((a, b) => top(a) - top(b));
-  for (const w of zTier() < 2 ? rv.concat(S.lakes) : S.lakes.concat(rv)) { if (!ids.has(w.id)) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
+  for (const w of zTier() < 2 ? rv.concat(S.lakes) : S.lakes.concat(rv)) { if (!ids.has(w.id) || (w.id !== S.sel && !hits(w.box || (w.box = boxOf(w.isLake ? [w.geo, w.center || w.ll] : w.geo)), box))) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
   tier = zTier();
+  // closures, gauges and small dots stay on top, so a tap on one isn't taken by the river under it
+  if (tier === 2) { for (const o of SMALL) if (o.in && !o.line && o.grp !== layerPaa && map.hasLayer(o.l)) o.l.bringToFront(); if (map.hasLayer(layerGauges)) layerGauges.eachLayer(l => l.bringToFront()); }
+  layerClosures.eachLayer(g => g.bringToFront && g.bringToFront());
 }
 // redraw just the waters whose selection state changed
 function redrawWater(id) {
@@ -1574,9 +1594,20 @@ function wayTo(w) {
   const sp = (w.spots || []).find(x => x.ll); if (sp) return [sp.ll, sp.n];
   const pb = (w.pub || []).slice().sort((a, b) => b.mi - a.mi).find(x => x.acc !== 'RA' && x.c.length); return pb ? [pb.c[pb.c.length >> 1], pb.name] : null;
 }
+const shareIcon = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// what a buddy gets: the water, how it's fishing and who says so, the flow if it's a real reading, and a link
+function shareText(w) {
+  const f = w.f, q = !w.isLake && f && f.q != null && !f.typical && !f.stale ? ` ${f.est ? 'About ' : 'Flow: '}${fmtQ(f.q)} cfs.` : '';
+  return `${w.name}, ${stOf(w)}. ${whyLine(w).replace(/[.]?$/, '.')}${q}`;
+}
+async function shareWater(w) {
+  const url = location.origin + location.pathname + '#w=' + w.id, text = shareText(w);
+  if (navigator.share) { try { await navigator.share({title: w.name + ' on Kype', text, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Copied. Paste it in a text.'); } catch (e) { toast('Couldn\'t copy the link'); }
+}
 function goRow(w) {
   const g = wayTo(w);
-  return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access and roads</button>' : ''}</div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
+  return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access</button>' : ''}<button class="btn shr${S.mode === 'today' ? ' ic' : ''}" id="shareBtn" aria-label="Share this water">${shareIcon}${S.mode === 'today' ? '' : 'Share'}</button></div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
 }
 // the same five tabs for every water, with the ones that fit the page you came from first
 function tabBar(w) {
@@ -1946,6 +1977,7 @@ function bindPanel() {
   body.querySelectorAll('.fold').forEach(d => d.ontoggle = () => { S.open = S.open || {}; S.open[S.sel + d.dataset.f] = d.open; });
   body.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => { const t = body.querySelector(`.tab[data-tab=${b.dataset.tabgo}]`); t.click(); setPanel('full'); setTimeout(() => t.scrollIntoView({block: 'start', behavior: 'smooth'}), 60); });
   const back = $('#back'); if (back) back.onclick = () => { layerWay.clearLayers(); history.replaceState(null, '', location.pathname); const prev = S.sel; S.sel = null; if (S.mode === 'today') drawWaters(); else redrawWater(prev); renderPanel(); applyLayers(); };
+  const sh = $('#shareBtn'); if (sh) sh.onclick = () => shareWater(S.byId[S.sel]);
   const fav = $('#favBtn'); if (fav) fav.onclick = () => { S.fav.has(S.sel) ? S.fav.delete(S.sel) : S.fav.add(S.sel); LS.set('fav', [...S.fav]); renderPanel(true); };
   body.querySelectorAll('.tab').forEach(t => t.onclick = () => { S.tab = t.dataset.tab; $('#tabBody').innerHTML = tabFor(S.tab, S.byId[S.sel]); body.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); bindPanelInner(); applyLayers(); });
   bindPanelInner();
