@@ -8,7 +8,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const LS = {get(k, d) { try { const v = localStorage.getItem('cofish.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
             set(k, v) { try { localStorage.setItem('cofish.' + k, JSON.stringify(v)); } catch {} }};
 const LIVE_BBOX = [-117.3, 36.95, -102.0, 49.05];
-const COLORS = {prime: '#1f9d55', good: '#1f9d55', open: '#178f8f', poor: '#d9622b', avoid: '#cf3e4f', unsafe: '#d9622b', snow: '#8b939c', noice: '#8b939c', cold: '#4b7bb8', lowok: '#d99a00', high: '#d99a00', low: '#cf3e4f', blown: '#cf3e4f', hot: '#cf3e4f', ice: '#4b7bb8', unk: '#8b939c', closed: '#cf3e4f'};
+// four colors: good, okay, poor or closed, no info. Ice is a snowflake, not a color of its own
+const TONE = {prime: 'g', good: 'g', open: 'a', cold: 'a', lowok: 'a', high: 'a', ice: 'a', poor: 'r', avoid: 'r', unsafe: 'r', low: 'r', blown: 'r', hot: 'r', closed: 'r', snow: 'n', noice: 'n', unk: 'n'};
+const COLORS = Object.fromEntries(Object.entries(TONE).map(([k, t]) => [k, {g: '#1f9d55', a: '#d99a00', r: '#cf3e4f', n: '#858e98'}[t]]));
+const FLAKE = '<path d="M12 5.500v13M6.400 8.750l11.200 6.500M17.600 8.750l-11.200 6.500M9.900 6.300 12 8.200l2.100-1.900M9.900 17.700 12 15.800l2.100 1.900" stroke-width="1.700"/>';
+const SYMP = {good: '<path d="m7 12.300 3.500 3.500 6.700-7"/>', a: '<path d="M7.200 12h9.600"/>', r: '<path d="m8 8 8 8M16 8l-8 8"/>', n: '<path d="M9.300 9.400a2.800 2.800 0 1 1 4.200 2.500c-1 .6-1.500 1.100-1.500 2.100M12 17.300v.1"/>'};
+// a filled check needs a shop report; good flow on its own gets a hollow one
+const symOf = (code, cold) => { const t = TONE[code] || 'n', ring = code === 'prime', ice = cold || ['ice', 'cold', 'snow', 'noice'].includes(code);
+  return `<svg class="sym t-${t}${ring ? ' ring' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${ring ? 9.4 : 10.5}"/><g>${ice ? FLAKE : t === 'g' ? SYMP.good : SYMP[t]}</g></svg>`; };
+const sym = w => symOf(w.c.code, w.c.code === 'unsafe' || (w.gauge && w.c.code === 'unk' && /ice/i.test(w.c.label)));
 const LEVEL = ['', 'Light', 'Good', 'Peak'];
 const LEVELC = ['#eee', '#cfe6d6', '#7cc596', '#1f9d55'];
 // ---- states: wording, sources and rules that differ. Everything about a state other than Colorado lives in states.js
@@ -47,7 +55,8 @@ window.__map = map; // handy for debugging from the console
 map.createPane('land').style.zIndex = 350;   // public land shading, under roads
 map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 if (!STATES[S.st]) S.st = 'all';
-const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, innerHeight * .48]});
+const midPad = () => innerHeight * (S.mode === 'today' && !S.sel ? .52 : .43) + 64;   // how much of the map the list covers
+const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, midPad()]});
 fitState();
 // + and - zoom on the part of the map you can see, not the part hidden behind the list
 const seenMid = () => { const s = map.getSize(), r = $('#panel').getBoundingClientRect(); return innerWidth >= 900 ? L.point((r.right + s.x) / 2, s.y / 2) : L.point(s.x / 2, (110 + Math.max(200, Math.min(s.y, r.top))) / 2); };
@@ -145,7 +154,13 @@ function applyLayers() {
   zoomLayers(); $('#layers').classList.toggle('lite', S.mode === 'today');
 }
 
+function drawTheme() {
+  const t = LS.get('theme', 'auto');
+  $('#themeSeg').innerHTML = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match my phone']].map(([k, l]) => `<button data-t="${k}" aria-pressed="${t === k}">${l}</button>`).join('');
+  $('#themeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; LS.set('theme', b.dataset.t); setTheme(); drawTheme(); };
+}
 function buildLayerMenu() {
+  drawTheme();
   $('#baseList').innerHTML = Object.entries(BASES).map(([k, b]) => `<label><input type="radio" name="base" value="${k}" ${k === baseKey ? 'checked' : ''}> ${esc(b.name)}</label>`).join('');
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
   $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
@@ -565,6 +580,7 @@ function waterGroup(w) {
   return g;
 }
 function drawWaters() {
+  $('#map').classList.toggle('sat', isSat());
   layerWaters.clearLayers(); layerGold.clearLayers();
   for (const g of S.gold) layerGold.addLayer(L.polyline(g.c, {color: '#c9971c', weight: 7, opacity: .55, interactive: false, smoothFactor: 1.6}));
   const ids = new Set(filtered().map(w => w.id)); if (S.sel) ids.add(S.sel);
@@ -1221,13 +1237,13 @@ function whyLine(w) {
 }
 function tRow(w) {
   const f = w.f, q = !w.isLake && f && f.q != null ? `${f.typical ? '~' : ''}${fmtQ(f.q)}${f.est && !f.typical ? '*' : ''}<small>cfs</small>` : '';
-  return `<button class="wrow t" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i><span><b>${esc(w.name)}</b><span class="why">${esc(whyLine(w))}</span><small>${esc(stOf(w))} · ${esc(w.region)}${miles(w) != null ? ` · ${miles(w)} mi away` : ''}</small></span><span class="q">${q}</span></button>`;
+  return `<button class="wrow t" data-id="${w.id}">${sym(w)}<span><b>${esc(w.name)}</b><span class="why">${esc(whyLine(w))}</span><small>${esc(stOf(w))} · ${esc(w.region)}${miles(w) != null ? ` · ${miles(w)} mi away` : ''}</small></span><span class="q">${q}</span></button>`;
 }
 function todayLists() {
   const all = S.all.filter(inSt), mine = all.filter(w => S.fav.has(w.id)).sort((a, b) => b.score - a.score), hit = all.filter(w => todayHit(w) && !S.fav.has(w.id));
   // shop reports count most, then how good the water is; a long drive or an old report counts against it
   const val = w => w.score + (shopGood(w) ? 40 - w.rv.age * .5 : 0) - (miles(w) || 0) * .3, by = (a, b) => val(b) - val(a);
-  const near = S.me ? hit.filter(w => miles(w) <= 150) : hit, riv = w => w.isLake ? w.id : stOf(w) + w.river[0], seen = new Set(),
+  const near = S.me ? hit.filter(w => miles(w) <= 150) : hit, riv = w => w.isLake ? w.id : stOf(w) + w.name.split(/[:(]| (?:at|below|above|near) /)[0].trim(), seen = new Set(),
     best = (near.length ? near : hit).slice().sort(by).filter(w => !seen.has(riv(w)) && seen.add(riv(w))).slice(0, 3),   // one stretch per river, so it's three real choices
     rest = hit.filter(w => !best.includes(w)).sort(by);
   return {mine, best, near: S.me && near.length > 0, shop: rest.filter(shopGood), flow: rest.filter(flowGood)};
@@ -1247,7 +1263,7 @@ function renderToday() {
 function fitToday() {
   const T = todayLists(), pts = T.best.concat(T.near ? T.mine.filter(w => miles(w) <= 150) : T.mine).map(w => w.mid); if (S.me) pts.push(S.me);
   if (pts.length < 2) return fitState();
-  map.fitBounds(L.latLngBounds(pts).pad(.15), {maxZoom: 9, paddingTopLeft: innerWidth >= 900 ? [430, 90] : [20, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [20, innerHeight * .5]});
+  map.fitBounds(L.latLngBounds(pts).pad(.15), {maxZoom: 9, paddingTopLeft: innerWidth >= 900 ? [430, 90] : [20, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [20, midPad()]});
 }
 const homeTab = () => S.mode === 'today' ? 'flies' : 'access';
 function setMode(m, fit = true) {
@@ -1268,10 +1284,10 @@ function renderList() {
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
-  <details class="key"><summary>What the colors mean</summary><div class="legend"><span><i class="dot" style="background:${COLORS.prime}"></i>Prime / fishing well</span><span><i class="dot" style="background:${COLORS.lowok}"></i>Low or high</span><span><i class="dot" style="background:${COLORS.cold}"></i>Cold / ice season</span><span><i class="dot" style="background:${COLORS.open}"></i>Open water (lakes)</span><span><i class="dot" style="background:${COLORS.low}"></i>Poor / closed / unsafe</span><span><i class="dot" style="background:${COLORS.unk}"></i>No data / snowbound</span><span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div><p class="sub">Lakes show up as you zoom in.</p></details>
-  ${shown.map(w => `<button class="wrow" data-id="${w.id}"><i class="dot" style="background:${w.c.color}"></i>
+  <details class="key"><summary>What the colors mean</summary><div class="legend">${[['good', 'Fishing well: a shop says so'], ['prime', 'Good flow, no good report yet'], ['lowok', 'Okay: low, high or typical'], ['cold', 'Cold or ice: check first'], ['closed', 'Poor, unsafe or closed'], ['unk', 'No live info']].map(([k, l]) => `<span>${symOf(k)}${l}</span>`).join('')}<span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div><p class="sub">Lakes show up as you zoom in.</p></details>
+  ${shown.map(w => `<button class="wrow" data-id="${w.id}">${sym(w)}
     <span><b>${esc(w.name)}${topBadge(w, 1)}${w.isLake ? `<span class="lkb">${w.kind === 'alpine' ? 'ALPINE' : 'LAKE'}</span>` : ''}</b><small>${S.st === 'all' ? stOf(w) + ' · ' : ''}${esc(w.region)} · <span class="stars">${stars(w.rating)}</span>${w.dist != null ? ' · ' + Math.round(w.dist * .621) + ' mi' : ''}</small></span>
-    <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small style="color:${w.c.color}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
+    <span class="q">${w.isLake ? `<span class="qs">${w.el ? w.el.toLocaleString() + ' ft' : 'lake'}</span>` : w.f ? (w.f.typical ? '~' + fmtQ(w.f.q) : fmtQ(w.f.q) + (w.f.est ? '*' : '')) : '—'}<small class="tx-${TONE[w.c.code]}">${esc(w.c.label)}</small></span></button>`).join('') || '<p class="sub">No waters match this filter right now.</p>'}
   ${list.length > shown.length ? `<button class="btn" id="moreBtn" style="width:100%;margin-top:12px">Show ${Math.min(80, list.length - shown.length)} more of ${list.length - shown.length}</button>` : ''}
   ${S.filter === 'stock' ? stockOthers() : ''}
   <p class="src" style="margin-top:14px">Rivers: * estimated flow · ~ typical for today (gauge offline or iced). Lakes: ice status is the typical season for the lake's elevation unless a dated report says otherwise. Flows: USGS Water Data${['CO', 'all'].includes(S.st) ? ' &amp; Colorado DWR' : ''} (live). Access and regulations: ${esc(S.st === 'CO' ? 'CPW, COMaP, PAD-US' : S.st === 'all' ? 'each state\'s fish and wildlife agency, BLM, PAD-US, the National Park Service and the tribes' : SC[S.st].listSrc)}. Fly reports: local shops, summarized daily. Always confirm regulations and posted boundaries on the water.</p>`;
@@ -1283,7 +1299,7 @@ async function openWater(id, fly = true) {
   if (S.sel !== id) { layerWay.clearLayers(); S.tab = homeTab(); }
   const prev = S.sel; S.sel = id; if (!waterGroups[id]) drawWaters(); if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
   if (w.isLake && !isX(w) && !spotsCo) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
-  if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, innerHeight * .5]});
+  if (fly) map.fitBounds(L.latLngBounds(w.geo).pad(w.isLake && w.geo.length < 3 ? 0 : .25), {maxZoom: w.isLake ? 14 : 18, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, midPad()]});
   history.replaceState(null, '', '#w=' + id);
   applyLayers(); loadDetailData(w);
 }
@@ -1517,7 +1533,7 @@ function renderDetail() {
   const verdict = (!w.gauge && {open: w.spring ? 'Steady and fishable all year. Small flies, light tippet, slow feet.' : 'Rivers nearby are running about normal, so this one probably is too.', high: 'Rivers nearby are high. Expect fast, off-color water here.', lowok: 'Rivers nearby are low. Fish early, go small and watch the water temperature.', unk: /tailwater/i.test(w.type) ? 'No live flow here. Ask a shop before you drive.' : 'No live flow here or nearby.'}[c.code]) || {good: c.lowFlow ? 'A recent shop report says it is fishing well even though the gauge reads low (winter gauges are often ice-affected).' : 'A recent shop report says it is fishing well.', poor: `A recent shop report rates it poor right now. ${rv ? rv.r.summary : ''}`, avoid: `A recent shop report asks anglers to skip it for now. ${rv ? rv.r.summary : ''}`, prime: 'Flows are in the sweet spot. Go fish.', lowok: 'Fishable, but low and clear. Stealth and small flies.', cold: c.warm ? 'Winter on a warmwater river: fish are slow. Catfish and carp feed a little on the warmest afternoons in deep, slow holes; most anglers wait for spring.' : 'Winter freestone: fish the warmest hours (11 am to 3 pm) in slow, deep runs, and watch for shelf ice and slush. A tailwater will usually fish better until spring.', high: 'High but fishable from the edges if you wade carefully.', low: 'Very low water: tough fishing and stressed fish. Consider another river.', blown: 'Too high to wade safely. Try a tailwater (see below).', hot: 'Too warm: give the trout a break, or fish at dawn on a colder river.', ice: 'Gauge is iced up: flows are uncertain; expect shelf ice and slush.', unk: f && f.winterEst ? 'No live reading. The number shown is a rough estimate, not a measurement.' : f && f.typical ? 'No live reading, so the number shown is the typical flow for this date, not a measurement.' : 'No live reading and no good estimate. Check a shop report (Flies tab).', closed: closure ? 'There is a CPW closure or advisory on this water.' : (al.find(a => a.level === 'closed') || {}).text || (rv ? rv.r.summary : 'Closed.')}[c.code];
   const today = S.mode === 'today', fold = foldOf;
   const top = `<div class="big">${w.gauge ? `<span class="cfs">${f ? fmtQ(f.q) : '—'}</span><span class="sub">cfs${f && f.winterEst ? ' (rough estimate, not live)' : f && f.typical ? ' (typical for today, not live)' : f && f.est ? ' (estimated)' : ''}</span>` : '<span class="cfs nog">No gauge</span>'}
-      <span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
+      <span class="pill p-${TONE[c.code]}">${esc(c.label)}</span></div>
     <p class="verdict">${esc(c.code === 'good' && rv ? whyLine(w) + (c.lowFlow ? ', even though the gauge reads low. Winter gauges are often off because of ice' : '') + '.' : verdict)}</p>
     ${rv && c.code !== 'good' ? `<p class="src">${repLine(rv)}</p>` : ''}
     ${w.gauge ? `${w.f && w.flow ? '<div class="scaleCap">Flow only</div>' : ''}${scaleBar(w)}` : ''}
@@ -1533,9 +1549,9 @@ function renderDetail() {
     ${runoffHtml(w)}`;
   const cond = `${top}${today ? topFlies(w) + goRow(w) : ''}${fold('flow', 'Flow and water temperature', '', more)}${fold('wx', 'Weather', wxShort(w), wxHtml(w))}`;
   const see3d = HAS3D.has(w.id) ? `<a class="btn3d" href="3d.html?w=${w.id}"><b>See it in 3D</b><span>Fly the canyon and check sun and shade</span></a>` : '';
-  return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  return `<div class="hd"><div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
-  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())}${today ? '' : ` · ${w.mi} mi mapped`}</div>
+  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · pressure ${esc(w.pressure.toLowerCase())}${today ? '' : ` · ${w.mi} mi mapped`}</div></div>
   ${closure ? `<div class="alert">${closureHtml(closure)}</div>` : ''}
   ${alertsHtml(al)}
   ${today ? `<div class="hero">${cond}</div>${see3d}` : `${see3d}<div class="hero slim">${fold('cond', "How's it fishing?", condShort(w), cond)}${goRow(w)}</div>`}
@@ -1543,7 +1559,7 @@ function renderDetail() {
 }
 // folded sections: closed until tapped, and they stay open when the page refreshes itself
 const foldOf = (k, t, short, html) => `<details class="fold" data-f="${k}"${(S.open || {})[S.sel + k] ? ' open' : ''}><summary><span>${esc(t)}</span><small>${short}</small></summary><div>${html}</div></details>`;
-const condShort = w => `<i class="dot" style="background:${w.c.color}"></i>${esc(w.c.label)}`;
+const condShort = w => `${sym(w)}${esc(w.c.label)}`;
 function wxShort(w) { const x = wxFor(w), i = x ? x.dates.indexOf(ymd()) : -1; return i < 0 ? '' : `Today ${Math.round(x.tx[i])}° / ${Math.round(x.tn[i])}°, ${esc((WMO(x.wc[i]) || '').toLowerCase())}`; }
 // a few flies to start with: the newest shop report's picks, or what's usual this month
 function topFlies(w) {
@@ -1764,7 +1780,7 @@ function renderLake(w) {
   const c = w.c, rv = w.rv, al = w.alerts || [], b = bandOf(w);
   const iceSeason = ['ice', 'freeze', 'thaw'].includes(w.season);
   const today = S.mode === 'today';
-  const top = `<div class="big"><span class="pill" style="background:${c.color}">${esc(c.label)}</span></div>
+  const top = `<div class="big"><span class="pill p-${TONE[c.code]}">${esc(c.label)}</span></div>
     <p class="verdict">${esc(c.code === 'good' && rv ? whyLine(w) + (rv.r.ice ? '. Ice: ' + rv.r.ice : '') : lakeVerdict(w))}</p>
     ${rv && c.code !== 'good' ? `<p class="src">${repLine(rv)}</p>` : ''}`;
   const ice = `${iceSeason && !w.noIce && w.kind !== 'alpine' ? `<div class="warn"><b>Ice safety:</b> 2 in. or less, stay off · 4 in. of good, clear ice for one person on foot · 6 in. for a snowmobile or ATV. Ice varies across a lake: drill test holes as you go and stay away from inlets, outlets, springs and pressure ridges. <a href="https://cpw.state.co.us/icefishingsafety" target="_blank" rel="noopener">CPW ice safety</a></div>` : ''}`;
@@ -1773,9 +1789,9 @@ function renderLake(w) {
     ${storageHtml(w)}
     ${stockHtml(w)}`;
   const cond = `${top}${today ? topFlies(w) + goRow(w) : ''}${foldOf('flow', 'Ice, water level and stocking', '', more)}${foldOf('wx', 'Weather', wxShort(w), wxHtml(w))}`;
-  return `<div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  return `<div class="hd"><div class="dHead"><button class="iconBtn" id="back" aria-label="Back to list"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h2>${esc(w.name)}</h2><button class="iconBtn" id="favBtn" aria-pressed="${S.fav.has(w.id)}" aria-label="${S.fav.has(w.id) ? 'Remove from saved' : 'Save this water'}">${S.fav.has(w.id) ? '★' : '☆'}</button></div>
-  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · ${w.el ? w.el.toLocaleString() + ' ft' : ''}${w.acres ? ' · ' + w.acres.toLocaleString() + ' acres' : ''}</div>
+  <div class="meta">${esc(w.region)} · ${esc(w.type)}${topBadge(w) ? ' · ' + topBadge(w) : ''}<br><span class="stars">${stars(w.rating)}</span> ${w.rating}/5 quality · ${w.el ? w.el.toLocaleString() + ' ft' : ''}${w.acres ? ' · ' + w.acres.toLocaleString() + ' acres' : ''}</div></div>
   ${alertsHtml(al)}
   ${today ? `<div class="hero">${cond}</div>` : `<div class="hero slim">${foldOf('cond', "How's it fishing?", condShort(w), cond)}${goRow(w)}</div>`}
   ${ice}
@@ -1914,6 +1930,7 @@ let panelState = 'mid';
 function setPanel(s) { panelState = s; const p = $('#panel'); p.classList.toggle('full', s === 'full'); p.classList.toggle('min', s === 'min'); }
 function renderPanel(keepScroll) {
   const body = $('#body'), y = body.scrollTop;
+  $('#panel').classList.toggle('det', !!S.sel); $('#panel').classList.toggle('today', S.mode === 'today' && !S.sel);
   body.innerHTML = S.sel ? renderDetail() : renderList();
   if (keepScroll) body.scrollTop = y; else body.scrollTop = 0;
   bindPanel();
