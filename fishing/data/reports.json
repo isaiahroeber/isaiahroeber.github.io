@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T05:50:26-07:00",
+  "updated": "2026-12-27T05:49:10-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -333,13 +333,6 @@
         "summary": "East Portal Road has closed for the winter, so there is no driving access until spring. Reaching water below the tunnel now means hiking in through the Gorge.",
         "flies": [],
         "verdict": "closed"
-      },
-      {
-        "date": "2026-11-11",
-        "source": "Ed's Fly Shop",
-        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
-        "summary": "East Portal release around 205 cfs, which the shop describes as the quiet season. (Note: East Portal Road usually closes for winter; check NPS road status.)",
-        "flies": []
       }
     ],
     "gunnison-gorge": [
@@ -373,6 +366,14 @@
     ],
     "bear-creek": [
       {
+        "date": "2026-12-26",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-bear-creek",
+        "summary": "Shop asks anglers to give Bear Creek a voluntary rest. A Dec 24 local reading near Morrison was about 9–11 cfs with heavy icing and little winter holding water. A later ~14 cfs reading is unconfirmed and may be ice-affected.",
+        "flies": [],
+        "verdict": "avoid"
+      },
+      {
         "date": "2026-12-24",
         "source": "Front Range Anglers",
         "url": "https://frontrangeanglers.com/pages/bear-creek",
@@ -386,13 +387,6 @@
         ],
         "verdict": "poor",
         "rating": "2/5"
-      },
-      {
-        "date": "2026-12-23",
-        "source": "Blue Quill Angler",
-        "url": "https://bluequillangler.com/pages/river-page-bear-creek",
-        "summary": "Shop asks for a voluntary rest: Morrison flow roughly 11-12 cfs on Dec 22 with extensive ice and little usable winter habitat. Suggests fishing a sturdier tailwater instead and gives no current fly picks.",
-        "verdict": "avoid"
       }
     ],
     "clear-creek": [
@@ -1036,6 +1030,14 @@
       }
     ],
     "antero-res": [
+      {
+        "date": "2026-12-23",
+        "source": "Royal Gorge Anglers (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/antero-reservoir",
+        "summary": "Antero is closed to all fishing, recreation and camping for 2026 while it is drained because of drought. Check back for 2027.",
+        "flies": [],
+        "verdict": "closed"
+      },
       {
         "date": "2026-12-09",
         "source": "Royal Gorge Anglers (via Orvis)",
@@ -2834,6 +2836,14 @@
     ],
     "laramie-upper": [
       {
+        "date": "2026-12-24",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/laramie-river-fishing-report",
+        "summary": "The shop says the small stream has gone into winter dormancy and its low flows usually keep it iced over until spring. The Glendevey gauge is off. They suggest fishing the Poudre or Big Thompson in Colorado instead.",
+        "flies": [],
+        "verdict": "poor"
+      },
+      {
         "date": "2026-12-22",
         "source": "St. Peter's Fly Shop",
         "url": "https://stpetes.com/pages/laramie-river-fishing-report",
@@ -3359,6 +3369,36 @@
         "source": "Spokesman-Review (Alan Liere)",
         "url": "https://www.spokesman.com/stories/2026/dec/17/alan-lieres-hunting-and-fishing-report-for-dec-17-/",
         "summary": "Lower Selway noted as offering good winter whitefish opportunities; no flows or tackle details given.",
+        "verdict": "fair"
+      }
+    ],
+    "yellowstone-gardiner": [
+      {
+        "date": "2026-12-18",
+        "source": "Montana Outdoor (pointing to Yellowstone Angler)",
+        "url": "https://www.montanaoutdoor.com/2026/12/cast-shiver-repeat-yellowstone-winter-fishing-12-17-26/",
+        "summary": "Snow, strong wind and building snowpack; trout are sluggish. The river ran about 1,040 cfs at Carter's Bridge. Fish slow pools, foam eddies and soft pockets with small midge and nymph rigs; slow streamers can work on windy days.",
+        "flies": [
+          "Griffith's Gnat",
+          "Zebra Midge",
+          "Perdigon",
+          "Streamer (slow-stripped)"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "yellowstone-columbus": [
+      {
+        "date": "2026-12-18",
+        "source": "Montana Outdoor (pointing to Yellowstone Angler)",
+        "url": "https://www.montanaoutdoor.com/2026/12/cast-shiver-repeat-yellowstone-winter-fishing-12-17-26/",
+        "summary": "Snow, strong wind and building snowpack; trout are sluggish. The river ran about 1,040 cfs at Carter's Bridge. Fish slow pools, foam eddies and soft pockets with small midge and nymph rigs; slow streamers can work on windy days.",
+        "flies": [
+          "Griffith's Gnat",
+          "Zebra Midge",
+          "Perdigon",
+          "Streamer (slow-stripped)"
+        ],
         "verdict": "fair"
       }
     ]
