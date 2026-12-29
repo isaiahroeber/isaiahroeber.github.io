@@ -193,7 +193,7 @@ for r in R:
             if len(s['c'])>2: s['c']=[[round(x,5),round(y,5)] for x,y in LineString(s['c']).simplify(.0001).coords]
         buf=lm.buffer(400); near=[]
         for x,p in fpt:
-            if buf.contains(p): near.append({'n':x['n'],'w':x['w'],'ll':x['ll'],'a':x['t'],'pr':x['o'],'u':x.get('u',''),'d':round(lm.project(p)/1609.34,2)})
+            if buf.contains(p) or x.get('id')==r['id']: near.append({'n':x['n'],'w':x['w'],'ll':x['ll'],'a':x['t'],'pr':x['o'],'u':x.get('u',''),'d':round(lm.project(p)/1609.34,2)})
         near.sort(key=lambda x:x['d']); keep=[]
         for x in near:
             q=next((k for k in keep if x['n']==k['n'] or math.dist(to_m(k['ll'][1],k['ll'][0]),to_m(x['ll'][1],x['ll'][0]))<200),None)

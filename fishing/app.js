@@ -1765,6 +1765,9 @@ function lakeCondition(w) {
   else if (season === 'thaw') c = {code: 'unsafe', label: 'Ice-off · unsafe ice'};
   else if (season === 'winter') c = {code: 'open', label: 'Open water · winter'};
   else c = {code: 'open', label: 'Open water · ' + season};
+  // someone saw open water in the last week: say so instead of the usual guess (the ice warning stays)
+  const seen = w.seenOpen = ['ice', 'freeze', 'thaw'].includes(season) && c.code !== 'snow' ? ((S.reports.items || {})[w.id] || []).find(r => r.source === 'Angler report' && /^open water/i.test(r.summary) && repAge(r) != null && repAge(r) <= 7) : null;
+  if (seen) c = {code: 'open', label: 'Open water, seen ' + md(seen.date)};
   c.color = COLORS[c.code];
   return applyOverrides(w, c);
 }
@@ -1804,6 +1807,7 @@ function lakeVerdict(w) {
   if (c.code === 'noice') return w.noIceWhy === 'regs' ? 'Usually iced over now, and CPW regulations prohibit ice fishing here.' : 'Usually iced over now, and CPW does not list it for ice fishing (it may be closed, unsafe or hard to reach in winter).';
   if (c.code === 'ice') return 'Usually iced over now. Nothing here measures ice: thickness changes daily and varies across the lake, so check a dated report and drill test holes as you go.';
   if (c.code === 'unsafe') return w.season === 'freeze' ? 'Ice is usually forming now and is not reliable. Stay off until it is clearly solid; shore fishing in open water near inlets can still work.' : 'Ice is usually breaking up now. Stay off it; ice-off fishing from shore starts as soon as the edges open.';
+  if (w.seenOpen) return `An angler saw open water here on ${md(w.seenOpen.date)}. It can skim over again on a cold night, so check before you drive. Fish from shore and stay off any ice.`;
   if (w.season === 'winter') return 'Low lake that rarely holds safe ice: cold, open water. Slow, deep presentations.';
   return {spring: 'Open water. The weeks after ice-off are prime on most lakes, with fish cruising the shallows.', summer: 'Open water. Fish early and late; go deeper at midday.', fall: 'Open water. Fish move shallow and feed as the water cools.'}[w.season] || '';
 }

@@ -40,6 +40,9 @@ def nice(n):
     n=re.sub(r'\s+(?:[A-Z]{1,3}-?\d+|NBS|GT|BT|BOULDER BT|L-?\d+)$','',n.strip()); n=re.sub(r'^(.*?),\s*(.*)$',r'\2 \1',n) if ',' in n else n
     t=[{'L':'Lake','RES':'Reservoir','RESERVOI':'Reservoir','CR':'Creek','CYN':'Canyon','MT':'Mountain','FK':'Fork','SP':'Spring','SPS':'Springs','PD':'Pond','PDS':'Ponds','P':'Pond','NO':'No.','LK':'Lake','LKS':'Lakes','R':'River','E':'East','W':'West','N':'North','S':'South','U':'Upper'}.get(w,w.title() if not re.match(r'^[IVX]+$',w) else w) for w in n.split()]
     return ' '.join(t).replace("'S","'s")
+# added by hand: ways in to a named river that no agency layer lists
+FAC+=[{"n": "Powerhouse Lane trailhead", "w": "Mill Creek", "t": "Trailhead, small lot", "o": "BLM land", "nt": "Park only in the lot. The main creek is the right fork; the left fork is the busy waterfall trail.", "u": "https://www.blm.gov/programs/national-conservation-lands/utah/mill-creek-canyon-wsa", "ll": [38.5619, -109.5169], "id": "mill-creek-moab"}, {"n": "Flat Pass road", "w": "Mill Creek", "t": "Park and walk", "o": "About 1.2 miles to the creek on a steep dirt road", "nt": "Starts by the Ken's Lake campground. Rough jeep trail past the creek.", "ll": [38.4766, -109.4221], "id": "mill-creek-moab"}]
+
 def spots():
     out=[]
     for i,ps in LP.items():
