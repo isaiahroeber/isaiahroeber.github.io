@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T06:04:50-07:00",
+  "updated": "2026-12-30T05:53:10-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -47,17 +47,16 @@
         "verdict": "good"
       },
       {
-        "date": "2026-12-26",
-        "source": "Angler's Covey",
-        "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/",
-        "summary": "Flows below Cheesman down slightly from early December to about 94 cfs; low, clear winter water. Trout are holding tight in deep troughs, pools and slow seams and spook easily, so approach carefully.",
+        "date": "2026-12-27",
+        "source": "Blue Quill Angler",
+        "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon",
+        "summary": "Flow dropped to about 75 cfs from roughly 94. Clear water and shy fish; look to deeper runs and soft water beside the current. Milder week ahead, but the Gill Trail and shaded rocks may be icy.",
         "flies": [
-          "Top Secret Midge #20-24",
-          "Bling Midge #20-22",
-          "Massacre Midge brown #20-22",
-          "Parachute BWO #20-24",
-          "Pine Squirrel Leech #10-12"
-        ]
+          "Mercury Blood Midge #20-22",
+          "Mercury Black Beauty #20-22",
+          "Top Secret Midge #20-24"
+        ],
+        "verdict": "fair"
       }
     ],
     "dream-stream": [
@@ -89,30 +88,16 @@
     ],
     "fryingpan": [
       {
-        "date": "2026-12-21",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "date": "2026-12-29",
+        "source": "Taylor Creek Fly Shop (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
-        "summary": "Ruedi's outlet is back to normal, so the upper river near 39 cfs runs clear again. Bank ice below mile marker 6, heavier on the lower river. Midges with some BWOs; dries best early and late. All sections rated 6/10.",
+        "summary": "Upper Pan about 39 cfs and gin clear; middle and lower clear with bank ice below mile marker 6, heavy ice on the lower river. Shop rates all three sections 6/10. Small baetis and midges, Mysis up top.",
         "flies": [
-          "Epoxy Mysis Shrimp #16-18",
-          "RS2 #20-22",
-          "Sparkle Dun #20-22",
-          "HOH Spent Midge #22-24",
-          "Griffith's Gnat #20-22"
-        ],
-        "verdict": "fair",
-        "rating": "6/10"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/fryingpan-river",
-        "summary": "Upper river about 39 cfs; the top two miles run murky because Ruedi is releasing through a different outlet, while the middle and lower river are clear. All sections rated 6/10; BWO and midge dries fish best mornings and afternoons.",
-        "flies": [
-          "Epoxy Mysis Shrimp #16-18",
-          "RS2 #20-22",
-          "Sparkle Dun #20-22",
-          "HOH Spent Midge #22-24"
+          "Tim's Mysis #16-18",
+          "Skinny Pheasant Tail #20-24",
+          "Mole Midge #20-24",
+          "Parachute Adams #20-22",
+          "Jigged JJ Nymph BWO #18-20"
         ],
         "verdict": "fair",
         "rating": "6/10"
@@ -120,31 +105,18 @@
     ],
     "roaring-fork-upper": [
       {
-        "date": "2026-12-21",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "date": "2026-12-29",
+        "source": "Taylor Creek Fly Shop (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 115 cfs below Maroon Creek and clear. Light BWO and midge activity morning and evening; otherwise fish tiny, flashy nymphs in deeper, faster runs. River is low and slow. Rated 7/10.",
+        "summary": "Upper Fork about 115 cfs below Maroon Creek, low, slow and clear; fish hold in the faster, oxygenated water. BWOs and midges hatch. Shop rates it 7/10.",
         "flies": [
-          "Sparklewing RS2 #20-22",
-          "Tungsten Rainbow Warrior #20-22",
+          "TC Sparkledun BWO #18-22",
+          "Trailing Shuck Midge #22-26",
           "Prince Nymph #14-18",
-          "TC Sparkledun BWO #18-22"
+          "Sparklewing RS2 #20-22",
+          "Cat Poop Stone #8-12"
         ],
-        "verdict": "fair",
-        "rating": "7/10"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "Upper river near 115 cfs and clear, rated 7/10. Trout hold in the fastest, best-oxygenated water; small BWO and midge hatches morning and evening, plus tiny flashy nymphs in deeper runs.",
-        "flies": [
-          "Fly Formerly Known As Prince #14-16",
-          "Sparkle Dun #22-24",
-          "Birchell's Hatching Midge #20",
-          "BLM #18-20"
-        ],
-        "verdict": "fair",
+        "verdict": "good",
         "rating": "7/10"
       }
     ],
@@ -285,14 +257,16 @@
     ],
     "taylor-hogtrough": [
       {
-        "date": "2026-12-15",
-        "source": "Willowfly Anglers (via Orvis)",
+        "date": "2026-12-28",
+        "source": "Willowfly Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/taylor-river",
-        "summary": "Catch-and-release water below the dam at about 58 cfs, expected to hold near 55-60 cfs all winter; open year-round. Nymphing leads, with dries on warm afternoons. Browns are spawning, so stay off redds.",
+        "summary": "Catch-and-release water near 58 cfs, expected to hold at 55-60 through winter; Almont gauge iced. Nymphing leads, dries on warm sunny afternoons. Browns are spawning: avoid walking or fishing over redds.",
         "flies": [
-          "Mole Fly #18-24",
-          "Miller's D-Midge #18-22",
-          "Flashback Pheasant Tail #18-22"
+          "Black Beauty #18-24",
+          "Jigged Pheasant Tail #16-20",
+          "Rainbow Warrior #18-22",
+          "Mole Fly #20-24",
+          "CDC RS2 #20-24"
         ],
         "verdict": "fair"
       }
@@ -511,6 +485,19 @@
     "big-thompson": [
       {
         "date": "2026-12-28",
+        "source": "Sunrise Anglers (Orvis report)",
+        "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
+        "summary": "Browns have finished spawning below Lake Estes. Midges and an occasional baetis hatch; fish double dries on long leaders in bigger slicks or nymph under an indicator. Best from sunrise to about 2 pm. Adams Tunnel back up near 550 cfs.",
+        "flies": [
+          "RS2 #18-20",
+          "Birchell's Hatching Midge #18",
+          "I Can See It Midge #18-20",
+          "Cripple Dun BWO #18-20",
+          "Reverse Pupa #18"
+        ]
+      },
+      {
+        "date": "2026-12-28",
         "source": "St. Peter's Fly Shop",
         "url": "https://stpetes.com/pages/big-thompson-fishing-report",
         "summary": "Iced over above Lake Estes. Below Olympus Dam the flow is only about 2 cfs, and the lower stretches are freezing, so stay near the dam for open water. Attractor leeches, scuds and worms near the dam; small midges farther down.",
@@ -520,19 +507,6 @@
           "San Juan worm",
           "Poison Tung",
           "midge nymph (small)"
-        ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-27",
-        "source": "St. Peter's Fly Shop",
-        "url": "https://stpetes.com/pages/big-thompson-fishing-report",
-        "summary": "Icing up above Lake Estes; the tailwater below the dam still fishes and offers the most open water as lower stretches freeze. Fish sit in slow, deep pools. Attractor leech, scud or worm, then small midges.",
-        "flies": [
-          "Leech / scud / worm attractors",
-          "Small midge nymphs and emergers",
-          "Poison Tung #18",
-          "Grey Foam Wing RS2 #18"
         ],
         "verdict": "fair"
       }
@@ -676,19 +650,33 @@
     ],
     "taylor-canyon": [
       {
-        "date": "2026-12-15",
-        "source": "Willowfly Anglers (via Orvis)",
+        "date": "2026-12-28",
+        "source": "Willowfly Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/taylor-river",
-        "summary": "The Almont gauge is iced, so flow is an estimate (about 100 cfs). Winter nymphing with small midges and Black Beauties; yellow or black streamers near Almont.",
+        "summary": "Catch-and-release water near 58 cfs, expected to hold at 55-60 through winter; Almont gauge iced. Nymphing leads, dries on warm sunny afternoons. Browns are spawning: avoid walking or fishing over redds.",
         "flies": [
-          "Black Beauty",
-          "Tunghead Pheasant Tail Jig #16-20",
-          "Parachute Adams"
+          "Black Beauty #18-24",
+          "Jigged Pheasant Tail #16-20",
+          "Rainbow Warrior #18-22",
+          "Mole Fly #20-24",
+          "CDC RS2 #20-24"
         ],
         "verdict": "fair"
       }
     ],
     "rmnp-moraine": [
+      {
+        "date": "2026-12-28",
+        "source": "Sunrise Anglers (Orvis report)",
+        "url": "https://fishingreports.orvis.com/west/colorado/rocky-mountain-national-park",
+        "summary": "Full winter mode: very cold nights and water near 32F. Fish tight water with a high-stick, tight-line approach; sinking lines for any high lakes that are fishable.",
+        "flies": [
+          "BWO Parachute #18",
+          "Elk Hair Caddis tan #14-16",
+          "Royal Wulff #10-18",
+          "dark streamer #6"
+        ]
+      },
       {
         "date": "2026-12-28",
         "source": "St. Peter's Fly Shop",
@@ -697,19 +685,6 @@
         "flies": [
           "midge larva (small)",
           "midge dry with emerger dropper"
-        ],
-        "verdict": "poor"
-      },
-      {
-        "date": "2026-12-27",
-        "source": "St. Peter's Fly Shop",
-        "url": "https://stpetes.com/pages/rocky-mountain-national-park-fishing-report",
-        "summary": "Park waters are in winter mode: about 3 cfs at Moraine Park, very cold and starting to ice over, alpine lakes frozen. Shop says the season is nearly done; small midges under an indicator if you go.",
-        "flies": [
-          "Small midge nymph under indicator",
-          "Midge dry with emerger",
-          "Hotwire Prince",
-          "Small purple foam dry"
         ],
         "verdict": "poor"
       }
@@ -776,59 +751,31 @@
     ],
     "roaring-fork-basalt": [
       {
-        "date": "2026-12-21",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "date": "2026-12-29",
+        "source": "Taylor Creek Fly Shop (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "Basalt to Carbondale near 245 cfs and clear. A few olives and midges at low light, but most fish come subsurface on small worm or egg patterns trailed by a tiny nymph; shorter, suspended rigs suggested. Rated 7/10.",
+        "summary": "Middle Fork about 245 cfs at Basalt and clear. BWOs (18-22) and midges (18-24) hatch; mornings and evenings are best. Shop rates the middle river 7/10.",
         "flies": [
+          "Prince Nymph #14-18",
           "Jigged Hare's Ear #16-18",
           "Barr's Emerger #18-22",
-          "Stott's Juggernaut #20",
-          "Bling Midge #20-24"
+          "Sparkle Dun BWO #22-24"
         ],
-        "verdict": "fair",
-        "rating": "7/10"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 245 cfs at Basalt, clear, rated 7/10. Small worm and egg patterns trailed by a bright nymph are working; fish are spread through riffles and tailouts, so use short rigs at this low water.",
-        "flies": [
-          "Fly Formerly Known As Prince #14-16",
-          "TH 20 Incher #20-22",
-          "Buckskin #16-18",
-          "BLM #18-20"
-        ],
-        "verdict": "fair",
+        "verdict": "good",
         "rating": "7/10"
       }
     ],
     "roaring-fork-glenwood": [
       {
-        "date": "2026-12-21",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
+        "date": "2026-12-29",
+        "source": "Taylor Creek Fly Shop (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 561 cfs in Glenwood and clear. Mostly indicator nymphing with a stonefly lead and baetis or midge trailer deep in the center; cloudy days bring the best hatches. Spawning closures marked at 3 and 4 Mile Creek mouths. Rated 6/10.",
+        "summary": "Lower Fork about 561 cfs in Glenwood Springs, clear unless it rained overnight. Small BWOs and midges; streamers worth swinging. Shop rates the lower river 6/10.",
         "flies": [
           "Cat Poop Stonefly #8-12",
-          "BMW Foam Top RS2 #20-22",
-          "Pandemic BWO Emerger #20-22",
-          "Parachute Adams #18-24"
-        ],
-        "verdict": "fair",
-        "rating": "6/10"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Taylor Creek Fly Shops (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/roaring-fork-river",
-        "summary": "About 561 cfs at Glenwood, rated 6/10. Mostly indicator nymphing: stonefly nymphs over small baetis or midge droppers run deep through the middle, with a hopper-dropper along shelves.",
-        "flies": [
-          "TH 20 Incher #20-22",
-          "BLM #18-20",
-          "Tungsten Cone Head Woolly Bugger #4-8",
-          "Buckskin #16-18"
+          "Tungsten Two Bead Nymph #18-20",
+          "Mercury Bead RS2 #22",
+          "Craven's Swim Coach"
         ],
         "verdict": "fair",
         "rating": "6/10"
@@ -900,10 +847,10 @@
     ],
     "cimarron": [
       {
-        "date": "2026-12-16",
-        "source": "RIGS Fly Shop (via Orvis)",
+        "date": "2026-12-22",
+        "source": "RIGS Fly Shop (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/colorado/cimarron-river-co",
-        "summary": "Some rain has touched the drainage but the river stays fishable, with lower flows that are about normal for the season.",
+        "summary": "Flows below average for the date; recent rain but still fishable. Fish have moved to deeper runs and pools, where subsurface nymphing works best. Snow could close roads around Silver Jack Reservoir.",
         "flies": [
           "Adams",
           "Tactical Peeping Caddis TH Jig",
@@ -1005,6 +952,20 @@
     ],
     "elevenmile-res": [
       {
+        "date": "2026-12-24",
+        "source": "11 Mile Marina",
+        "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw-7lcfk-zksrg",
+        "summary": "Lake about 99.9% iced. Marina rates trout good to very good (cuttbows 16-19 in., chartreuse working; Stoll Mountain busy) and pike fair to good, mostly small. Newly frozen ice from Goose Island to the North Shore is sketchy; wear cleats.",
+        "flies": [
+          "Krystal Lazer ice jig",
+          "Tiny Tots ice jig",
+          "chartreuse jigs",
+          "live waterdog (pike)"
+        ],
+        "verdict": "good",
+        "ice": "Marina's 12/24 report: most ice 5-11 in., marina 5-8 in.; fresh ice Goose Island to North Shore still sketchy"
+      },
+      {
         "date": "2026-12-17",
         "source": "11 Mile Marina",
         "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw-7lcfk",
@@ -1018,19 +979,6 @@
         ],
         "verdict": "good",
         "ice": "Marina's 12/18 update: 4-8 in. at access areas; west end (Cross Creek to Stoll Mtn) 3-7 in. with cracks and pressure ridges; open water from North Shore Marina to Goose Island and Rocky Flats"
-      },
-      {
-        "date": "2026-12-10",
-        "source": "11 Mile Marina",
-        "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw",
-        "summary": "Early-ice trout bite rated fair to good with some shore action. Marina issued an extreme-caution advisory: wind is shifting the ice and pressure ridges are present.",
-        "flies": [
-          "Krystal Lazer ice jig",
-          "Tiny Tots ice jig",
-          "Tube jig"
-        ],
-        "verdict": "fair",
-        "ice": "12/16 update: about 94% covered; Corral Cove 4-6 in.; Cross Creek to Suckers Cove and Stoll Mtn 3-6 in. (1-4 in. found in spots at Cross Creek); open water near North Shore and Goose Island"
       }
     ],
     "antero-res": [
@@ -1068,13 +1016,13 @@
     ],
     "dillon-res": [
       {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Still largely open water as of this update. Ice is building fast near the Snake River inlet, but the shop has not yet confirmed walkable ice and will post again once it does.",
+        "summary": "Dillon is still mostly open water, with ice forming quickly near the Snake River inlet. The shop has not found fishable ice yet and will update when it does.",
         "flies": [],
         "verdict": "poor",
-        "ice": "Mostly open; ice forming around Snake River inlet, no thickness given (12/21)"
+        "ice": "Mostly open; ice forming near the Snake River inlet, no thickness given (Dec 28)"
       },
       {
         "date": "2026-12-15",
@@ -1094,6 +1042,16 @@
     ],
     "north-delaney": [
       {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/stillwater-fishing-report",
+        "summary": "The shop reports the Delaney Buttes lakes iced over, opening the ice-fishing season. No thickness given; it warns against walking onto ice even when warm days open some water.",
+        "flies": [
+          "Jumbo Juju chironomid",
+          "Parachute Ant #16"
+        ]
+      },
+      {
         "date": "2026-12-15",
         "source": "North Park Anglers",
         "url": "https://northparkanglers.com/fishing-report/",
@@ -1103,6 +1061,16 @@
       }
     ],
     "south-delaney": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/stillwater-fishing-report",
+        "summary": "The shop reports the Delaney Buttes lakes iced over, opening the ice-fishing season. No thickness given; it warns against walking onto ice even when warm days open some water.",
+        "flies": [
+          "Jumbo Juju chironomid",
+          "Parachute Ant #16"
+        ]
+      },
       {
         "date": "2026-12-15",
         "source": "North Park Anglers",
@@ -1123,6 +1091,16 @@
       }
     ],
     "east-delaney": [
+      {
+        "date": "2026-12-22",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/stillwater-fishing-report",
+        "summary": "The shop reports the Delaney Buttes lakes iced over, opening the ice-fishing season. No thickness given; it warns against walking onto ice even when warm days open some water.",
+        "flies": [
+          "Jumbo Juju chironomid",
+          "Parachute Ant #16"
+        ]
+      },
       {
         "date": "2026-12-15",
         "source": "North Park Anglers",
@@ -1165,48 +1143,29 @@
     ],
     "green-mountain-res": [
       {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Shop says the reservoir has frozen over and early-ice anglers are out at the inlet and dam end. Tube jigs are the key bait, with paddle tails and spoons as backups. Shop suggests at least 4 inches of ice before going out.",
+        "summary": "Shop reports Green Mountain frozen and good to go. The reservoir is low; the north/dam side is the easiest access. Fish shallow structure and drop-offs under about 20 ft.",
         "flies": [
-          "Tube jig 2.75-4 in",
-          "Paddle tail",
-          "Spoon"
+          "tube jig 2.75-4 in.",
+          "paddle tail",
+          "spoon",
+          "tungsten jig tipped with bait"
         ],
-        "ice": "Frozen over, anglers seen at inlet and dam side; no thickness given (12/21)"
-      },
-      {
-        "date": "2026-12-11",
-        "source": "Cutthroat Anglers",
-        "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Frozen at the inlet end, and a guide saw anglers ice fishing there. Shop suggests tube jigs, paddle tails and spoons, and reminds anglers to look for at least 4 in. of ice and carry a spud bar and picks.",
-        "flies": [
-          "Tube jig 2.75-4 in.",
-          "Paddle-tail swimbait",
-          "Spoon",
-          "Jake's Tube 2.75 in."
-        ],
-        "ice": "12/11: frozen at the inlet; no thickness reported"
+        "verdict": "good",
+        "ice": "Frozen; no thickness stated (Dec 28)"
       }
     ],
     "twin-lakes": [
       {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Not ready for ice fishing yet. The upper lake has begun to skim over while the lower lake remains open water.",
+        "summary": "The upper lake is forming ice while the lower lake remains open. No fishable ice reported yet.",
         "flies": [],
         "verdict": "poor",
-        "ice": "Upper lake forming some ice; lower lake still open (12/21)"
-      },
-      {
-        "date": "2026-12-11",
-        "source": "Cutthroat Anglers",
-        "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Upper lake is starting to ice over while the lower lake remains open water. No fishing details given yet.",
-        "flies": [],
-        "ice": "12/11: upper lake forming ice, lower lake open; no thickness reported"
+        "ice": "Upper lake forming ice; lower lake open (Dec 28)"
       }
     ],
     "poudre-fort-collins": [
@@ -1509,6 +1468,20 @@
     ],
     "grey-reef": [
       {
+        "date": "2026-12-29",
+        "source": "St. Peter's Fly Shop",
+        "url": "https://stpetes.com/pages/grey-reef-fishing-report",
+        "summary": "Grey Reef release about 449 cfs. The shop says the Reef keeps fishing well through the cold. Nymphing does most of the work, with an attractor leech or worm ahead of a small midge; slow-stripped leech or crayfish streamers in deep pools.",
+        "flies": [
+          "Sparkle Worm red #10",
+          "Pine Squirrel Leech #10",
+          "Sparkle Wing RS2 #18",
+          "small midge nymphs",
+          "crayfish streamer"
+        ],
+        "verdict": "good"
+      },
+      {
         "date": "2026-12-28",
         "source": "Crazy Rainbow Fly Fishing",
         "url": "https://crazyrainbow.net/2026/12/28/quick-report-12-28-2027/",
@@ -1517,20 +1490,6 @@
           "midge patterns",
           "BWO nymphs",
           "streamers"
-        ],
-        "verdict": "good"
-      },
-      {
-        "date": "2026-12-27",
-        "source": "St. Peter's Fly Shop",
-        "url": "https://stpetes.com/pages/grey-reef-fishing-report",
-        "summary": "Shop says the Reef keeps fishing well through the cold at about 448 cfs. Nymph rigs lead: an attractor leech, worm or annelid ahead of a small midge. Slowly stripped leech or crayfish streamers work in deeper pools.",
-        "flies": [
-          "Leech nymph (attractor)",
-          "Worm / annelid patterns",
-          "Small midge nymphs",
-          "Crayfish streamer",
-          "Blue Wing Olive dry"
         ],
         "verdict": "good"
       }
@@ -1591,6 +1550,19 @@
     ],
     "snake-dam": [
       {
+        "date": "2026-12-29",
+        "source": "WorldCast Anglers (Orvis report)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
+        "summary": "Snake is at low, clear winter flows that should hold for about four months; water near 38F. Midday is best. Small dries, nymph rigs and streamers all have a role.",
+        "flies": [
+          "TH Zebra Midge #16-20",
+          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
+          "Birchell's Hatching Midge #16-20",
+          "Pat's Rubberlegs #6-12",
+          "Kreelex #4-10"
+        ]
+      },
+      {
         "date": "2026-12-21",
         "source": "WorldCast Anglers",
         "url": "https://worldcastanglers.com/snake-river-fishing-report-worldcast-anglers/",
@@ -1599,26 +1571,25 @@
           "Midges",
           "Small nymphs",
           "Streamers"
-        ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "WorldCast Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
-        "summary": "Low, clear winter flows expected to hold for the next four months, with water near 38 degrees. Small dries during midge and BWO activity, nymph rigs, and streamers are the suggested approaches.",
-        "flies": [
-          "TH Zebra Midge #16-20",
-          "Hickey's Tungsten Bead Auto Emerger BWO #16-20",
-          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
-          "Pat's Rubberlegs brown #6-12",
-          "Kreelex #4-10"
         ],
         "verdict": "fair"
       }
     ],
     "snake-wilson": [
       {
+        "date": "2026-12-29",
+        "source": "WorldCast Anglers (Orvis report)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
+        "summary": "Snake is at low, clear winter flows that should hold for about four months; water near 38F. Midday is best. Small dries, nymph rigs and streamers all have a role.",
+        "flies": [
+          "TH Zebra Midge #16-20",
+          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
+          "Birchell's Hatching Midge #16-20",
+          "Pat's Rubberlegs #6-12",
+          "Kreelex #4-10"
+        ]
+      },
+      {
         "date": "2026-12-21",
         "source": "WorldCast Anglers",
         "url": "https://worldcastanglers.com/snake-river-fishing-report-worldcast-anglers/",
@@ -1629,47 +1600,20 @@
           "Streamers"
         ],
         "verdict": "fair"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "WorldCast Anglers (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
-        "summary": "Low, clear winter flows expected to hold for the next four months, with water near 38 degrees. Small dries during midge and BWO activity, nymph rigs, and streamers are the suggested approaches.",
-        "flies": [
-          "TH Zebra Midge #16-20",
-          "Hickey's Tungsten Bead Auto Emerger BWO #16-20",
-          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
-          "Pat's Rubberlegs brown #6-12",
-          "Kreelex #4-10"
-        ],
-        "verdict": "fair"
       }
     ],
     "shoshone-cody": [
       {
-        "date": "2026-12-21",
-        "source": "North Fork Anglers (via Orvis)",
+        "date": "2026-12-29",
+        "source": "North Fork Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
-        "summary": "Shop rates fishing excellent after flows dropped (no cfs given). Indicator nymphing and streamers are most consistent; BWO and midges hatch roughly 11am-3pm on cloudy days. Best water runs from Buffalo Bill Dam to Willwood.",
-        "flies": [
-          "Prince Nymph 12-16",
-          "Bead Head Caddis Pupa 12-16",
-          "Griffith's Gnat 16-20",
-          "Sculpzilla 4-6",
-          "Hot Cone Woolly Bugger 6-12"
-        ],
-        "verdict": "good"
-      },
-      {
-        "date": "2026-12-14",
-        "source": "Orvis",
-        "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
-        "summary": "Flows have dropped and fishing has been excellent. Nymphs under an indicator are the steadiest bet, streamers work too, and BWOs and midges come off from 11 to 3 on cloudy days.",
+        "summary": "Shop says fishing has been excellent on winter low flows. Nymphs under an indicator and streamers are most consistent; watch for BWOs and midges from about 11 to 3 on overcast days. Good weather expected through the weekend.",
         "flies": [
           "Bead Head Caddis Pupa #12-16",
           "Prince Nymph #12-16",
-          "Black Woolly Bugger #6-12",
-          "Griffith's Gnat #16-20"
+          "Griffith's Gnat #16-20",
+          "Hot Cone Woolly Bugger #6-12",
+          "Sculpzilla #4-6"
         ],
         "verdict": "good"
       }
@@ -2101,14 +2045,14 @@
     ],
     "madison-upper": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://yellowdogflyfishing.com/pages/upper-madison-fishing-reports",
-        "summary": "Shop rates the upper Madison good. The river is low and steady; cloudy days have fished better, and afternoons are best. Nymphing leads, dries second. Highs reach the 40s this weekend before more snow and cold.",
+        "summary": "Shop rates the upper Madison good. The river is holding low and consistent. Cloudy days have fished better; afternoon nymphing leads, and midge dries need calm, overcast weather. Highs in the 40s this weekend, then more snow and cold.",
         "flies": [
-          "Stonefly nymph #10-14",
-          "Pheasant Tail",
+          "stonefly nymph #10-14",
           "Black Lite Brite Perdigon",
+          "Manhattan Midge",
           "BWO Comparadun #18",
           "Griffith's Gnat #18"
         ],
@@ -2132,14 +2076,14 @@
     ],
     "madison-middle": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://yellowdogflyfishing.com/pages/upper-madison-fishing-reports",
-        "summary": "Shop rates the upper Madison good. The river is low and steady; cloudy days have fished better, and afternoons are best. Nymphing leads, dries second. Highs reach the 40s this weekend before more snow and cold.",
+        "summary": "Shop rates the upper Madison good. The river is holding low and consistent. Cloudy days have fished better; afternoon nymphing leads, and midge dries need calm, overcast weather. Highs in the 40s this weekend, then more snow and cold.",
         "flies": [
-          "Stonefly nymph #10-14",
-          "Pheasant Tail",
+          "stonefly nymph #10-14",
           "Black Lite Brite Perdigon",
+          "Manhattan Midge",
           "BWO Comparadun #18",
           "Griffith's Gnat #18"
         ],
@@ -2163,16 +2107,16 @@
     ],
     "madison-lower": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/lower-madison-fishing-reports",
-        "summary": "Shop rates the lower Madison good. Water is low, stable and clear and should stay mostly free of ice with a milder weekend. Afternoon midge activity; nymphing works best, and a small Griffith's Gnat covers risers.",
+        "summary": "Shop rates the lower Madison good. Water is low, stable, clear and mostly ice-free, with temperatures in the 40s. Afternoons fish best; nymph first, then midge dries for risers.",
         "flies": [
           "Olive Micro Mayfly",
-          "Tan Zirdle",
           "Manhattan Midge",
           "Pheasant Tail #18-20",
-          "Griffith's Gnat #18"
+          "Griffith's Gnat #18",
+          "Mini Dungeon"
         ],
         "verdict": "good",
         "rating": "Good"
@@ -2188,16 +2132,16 @@
     ],
     "madison-beartrap": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/lower-madison-fishing-reports",
-        "summary": "Shop rates the lower Madison good. Water is low, stable and clear and should stay mostly free of ice with a milder weekend. Afternoon midge activity; nymphing works best, and a small Griffith's Gnat covers risers.",
+        "summary": "Shop rates the lower Madison good. Water is low, stable, clear and mostly ice-free, with temperatures in the 40s. Afternoons fish best; nymph first, then midge dries for risers.",
         "flies": [
           "Olive Micro Mayfly",
-          "Tan Zirdle",
           "Manhattan Midge",
           "Pheasant Tail #18-20",
-          "Griffith's Gnat #18"
+          "Griffith's Gnat #18",
+          "Mini Dungeon"
         ],
         "verdict": "good",
         "rating": "Good"
@@ -2265,15 +2209,15 @@
     ],
     "missouri-holter": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://yellowdogflyfishing.com/pages/missouri-river-fishing-reports",
-        "summary": "Shop rates the Missouri as good. Flows are low but stable; nymphing stays productive from late morning into evening while dry-fly action is spotty. Midges are hatching and BWO nymphs are getting active.",
+        "summary": "Shop rates the Missouri good. Flows remain low but stable. Nymphing has stayed productive while dry-fly action is spotty; late morning to evening is the window. Slightly warmer around Craig through Sunday.",
         "flies": [
-          "Split Case BWO",
           "Zebra Midge",
-          "Perdigon",
+          "Split Case BWO",
           "Pheasant Tail #18-20",
+          "Rusty Spinner #18",
           "BWO Comparadun #18"
         ],
         "verdict": "good",
@@ -2293,15 +2237,15 @@
     ],
     "missouri-canyon": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://yellowdogflyfishing.com/pages/missouri-river-fishing-reports",
-        "summary": "Shop rates the Missouri as good. Flows are low but stable; nymphing stays productive from late morning into evening while dry-fly action is spotty. Midges are hatching and BWO nymphs are getting active.",
+        "summary": "Shop rates the Missouri good. Flows remain low but stable. Nymphing has stayed productive while dry-fly action is spotty; late morning to evening is the window. Slightly warmer around Craig through Sunday.",
         "flies": [
-          "Split Case BWO",
           "Zebra Midge",
-          "Perdigon",
+          "Split Case BWO",
           "Pheasant Tail #18-20",
+          "Rusty Spinner #18",
           "BWO Comparadun #18"
         ],
         "verdict": "good",
@@ -2321,16 +2265,16 @@
     ],
     "yellowstone-paradise": [
       {
-        "date": "2026-12-24",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/yellowstone-river-fishing-reports",
-        "summary": "Shop rates the Yellowstone good, with the river dropping slowly over the past week. Afternoons are best. Run a small stonefly with a caddis nymph or perdigon 4-5 ft under an indicator; Griffith's Gnat for midge risers.",
+        "summary": "Shop rates the Yellowstone good. Flows have been slowly dropping for a week. Afternoon nymphing is best, and fish rise to midges when conditions line up. Highs in the 40s this weekend after a cold stretch.",
         "flies": [
           "Soft Hackle Pheasant Tail",
           "Olive Bird of Prey",
           "Olive Micro May",
           "Griffith's Gnat",
-          "BWO Sparkle Dun"
+          "Sparkle Minnow"
         ],
         "verdict": "good",
         "rating": "Good"
@@ -2348,16 +2292,16 @@
     ],
     "yellowstone-livingston": [
       {
-        "date": "2026-12-24",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/yellowstone-river-fishing-reports",
-        "summary": "Shop rates the Yellowstone good, with the river dropping slowly over the past week. Afternoons are best. Run a small stonefly with a caddis nymph or perdigon 4-5 ft under an indicator; Griffith's Gnat for midge risers.",
+        "summary": "Shop rates the Yellowstone good. Flows have been slowly dropping for a week. Afternoon nymphing is best, and fish rise to midges when conditions line up. Highs in the 40s this weekend after a cold stretch.",
         "flies": [
           "Soft Hackle Pheasant Tail",
           "Olive Bird of Prey",
           "Olive Micro May",
           "Griffith's Gnat",
-          "BWO Sparkle Dun"
+          "Sparkle Minnow"
         ],
         "verdict": "good",
         "rating": "Good"
@@ -2398,15 +2342,15 @@
     ],
     "bighorn-upper": [
       {
-        "date": "2026-12-24",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/bighorn-river-fishing-reports",
-        "summary": "Shop rates the Bighorn really good: stable flows, clearing water and pleasant weather before cold arrives next week. Afternoons fish best. Nymph a sowbug or scud with a midge or perdigon 4-5 ft under an indicator.",
+        "summary": "Shop rates the Bighorn really good. Flows are stable and the river has cleared. Afternoons fish best; nymphing leads, with midges the main hatch for dries. Pleasant this week, colder next.",
         "flies": [
           "Tailwater Sowbug",
           "Manhattan Midge",
-          "Perdigon",
           "Pheasant Tail #18-20",
+          "Parachute Adams #20",
           "Massacre Midge #20"
         ],
         "verdict": "good",
@@ -2428,15 +2372,15 @@
     ],
     "bighorn-lower-mt": [
       {
-        "date": "2026-12-24",
+        "date": "2026-12-30",
         "source": "Yellow Dog Flyfishing",
         "url": "https://www.yellowdogflyfishing.com/pages/bighorn-river-fishing-reports",
-        "summary": "Shop rates the Bighorn really good: stable flows, clearing water and pleasant weather before cold arrives next week. Afternoons fish best. Nymph a sowbug or scud with a midge or perdigon 4-5 ft under an indicator.",
+        "summary": "Shop rates the Bighorn really good. Flows are stable and the river has cleared. Afternoons fish best; nymphing leads, with midges the main hatch for dries. Pleasant this week, colder next.",
         "flies": [
           "Tailwater Sowbug",
           "Manhattan Midge",
-          "Perdigon",
           "Pheasant Tail #18-20",
+          "Parachute Adams #20",
           "Massacre Midge #20"
         ],
         "verdict": "good",
@@ -2631,13 +2575,13 @@
     ],
     "utah-lake": [
       {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "source": "Fish Tech Outfitters",
         "url": "https://fishtechoutfitters.com/pages/ice-reports",
-        "summary": "Only 1-2 inches of ice in the harbors and the main lake is open; the shop says stay off.",
+        "summary": "Ice in the harbors and forming on the main lake, but the shop says it is not safe yet.",
         "flies": [],
         "verdict": "poor",
-        "ice": "1-2 in. in harbors, not safe; main lake open (Dec 24)"
+        "ice": "1-2 in.; harbors iced, main lake forming, not safe (Dec 28)"
       },
       {
         "date": "2026-12-04",
@@ -2713,6 +2657,15 @@
     ],
     "fish-lake-ut": [
       {
+        "date": "2026-12-28",
+        "source": "Fish Tech Outfitters",
+        "url": "https://fishtechoutfitters.com/pages/ice-reports",
+        "summary": "Ice has formed in the marinas and is still forming on the main lake. Not yet a reliable ice-fishing option.",
+        "flies": [],
+        "verdict": "poor",
+        "ice": "0-3 in.; ice in the marinas, main lake still forming (Dec 28)"
+      },
+      {
         "date": "2026-12-04",
         "source": "Utah DWR Southern Region report",
         "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/4350bb0",
@@ -2754,12 +2707,12 @@
     ],
     "wolford-res": [
       {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "source": "Cutthroat Anglers",
         "url": "https://fishcolorado.com/pages/ice-fishing-report",
-        "summary": "Shop reports the reservoir iced over apart from a small open area near the dam. They had not measured the ice themselves, so conditions are unverified; their general advice is a 4-inch minimum.",
+        "summary": "Wolford has frozen over, but the shop has not tested thickness yet. Carry a spud bar and picks and look for at least 4 in. before walking out.",
         "flies": [],
-        "ice": "Frozen except small open pocket by dam; thickness not tested by shop (12/21)"
+        "ice": "Frozen over; thickness not yet tested (Dec 28)"
       }
     ],
     "yuba": [
@@ -3092,16 +3045,16 @@
     ],
     "shoshone-willwood": [
       {
-        "date": "2026-12-21",
-        "source": "North Fork Anglers (via Orvis)",
+        "date": "2026-12-29",
+        "source": "North Fork Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/wyoming/shoshone-river",
-        "summary": "Shop rates fishing excellent after flows dropped (no cfs given). Indicator nymphing and streamers are most consistent; BWO and midges hatch roughly 11am-3pm on cloudy days. Best water runs from Buffalo Bill Dam to Willwood.",
+        "summary": "Shop says fishing has been excellent on winter low flows. Nymphs under an indicator and streamers are most consistent; watch for BWOs and midges from about 11 to 3 on overcast days. Good weather expected through the weekend.",
         "flies": [
-          "Prince Nymph 12-16",
-          "Bead Head Caddis Pupa 12-16",
-          "Griffith's Gnat 16-20",
-          "Sculpzilla 4-6",
-          "Hot Cone Woolly Bugger 6-12"
+          "Bead Head Caddis Pupa #12-16",
+          "Prince Nymph #12-16",
+          "Griffith's Gnat #16-20",
+          "Hot Cone Woolly Bugger #6-12",
+          "Sculpzilla #4-6"
         ],
         "verdict": "good"
       },
@@ -3148,14 +3101,14 @@
     ],
     "snake-moose": [
       {
-        "date": "2026-12-21",
-        "source": "WorldCast Anglers (via Orvis)",
+        "date": "2026-12-29",
+        "source": "WorldCast Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
-        "summary": "Snake River is at winter levels: low, clear flows that should hold for about four months, with water near 38°F. Small BWO and midge nymphs plus rubber legs and streamers are the shop's picks.",
+        "summary": "Snake is at low, clear winter flows that should hold for about four months; water near 38F. Midday is best. Small dries, nymph rigs and streamers all have a role.",
         "flies": [
-          "Tungsten Bead Auto Emerger BWO #16-20",
-          "Zebra Midge #16-20",
-          "Hot Spot Pheasant Tail Jig #14-16",
+          "TH Zebra Midge #16-20",
+          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
+          "Birchell's Hatching Midge #16-20",
           "Pat's Rubberlegs #6-12",
           "Kreelex #4-10"
         ]
@@ -3163,14 +3116,14 @@
     ],
     "snake-canyon": [
       {
-        "date": "2026-12-21",
-        "source": "WorldCast Anglers (via Orvis)",
+        "date": "2026-12-29",
+        "source": "WorldCast Anglers (Orvis report)",
         "url": "https://fishingreports.orvis.com/west/wyoming/snake-river",
-        "summary": "Snake River is at winter levels: low, clear flows that should hold for about four months, with water near 38°F. Small BWO and midge nymphs plus rubber legs and streamers are the shop's picks.",
+        "summary": "Snake is at low, clear winter flows that should hold for about four months; water near 38F. Midday is best. Small dries, nymph rigs and streamers all have a role.",
         "flies": [
-          "Tungsten Bead Auto Emerger BWO #16-20",
-          "Zebra Midge #16-20",
-          "Hot Spot Pheasant Tail Jig #14-16",
+          "TH Zebra Midge #16-20",
+          "Tunghead Hot Spot Pheasant Tail Jig #14-16",
+          "Birchell's Hatching Midge #16-20",
           "Pat's Rubberlegs #6-12",
           "Kreelex #4-10"
         ]
@@ -4004,6 +3957,54 @@
         "source": "Angler report",
         "summary": "Open water, not frozen. Not fished.",
         "flies": []
+      }
+    ],
+    "thompson-lakes": [
+      {
+        "date": "2026-12-29",
+        "source": "Chancy's Fish Camp (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/dont-let-the-snow-fool-you-nw-montana-ice-update-12-29-26/",
+        "summary": "Middle lobe of Upper Thompson Lake has fishable ice with a good perch bite; conditions on the other two lobes are unknown. Heavy snow insulates ice and slows growth, so keep checking thickness and bring picks, rope and a partner.",
+        "flies": [],
+        "verdict": "good",
+        "ice": "Upper Thompson middle lobe 4-6 in.; other lobes unknown (Dec 29)"
+      }
+    ],
+    "echo-lake-mt": [
+      {
+        "date": "2026-12-29",
+        "source": "Chancy's Fish Camp (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/dont-let-the-snow-fool-you-nw-montana-ice-update-12-29-26/",
+        "summary": "Echo Lake is mostly frozen, but the report calls the ice unsafe. Snow cover slows ice growth across the northwest Montana lakes; check thickness often.",
+        "flies": [],
+        "verdict": "poor",
+        "ice": "Mostly frozen but reported unsafe (Dec 29)"
+      }
+    ],
+    "ackley-lake": [
+      {
+        "date": "2026-12-27",
+        "source": "Montana Outdoor (angler report)",
+        "url": "https://www.montanaoutdoor.com/2026/12/a-little-company-on-the-frozen-frontier/",
+        "summary": "An angler measured nine inches of ice at Ackley Lake on Dec 27. The article notes thickness can vary across the lake, so keep checking as you move.",
+        "flies": [],
+        "ice": "9 in. measured by an angler (Dec 27); varies across the lake"
+      }
+    ],
+    "cda-main": [
+      {
+        "date": "2026-12-24",
+        "source": "House of Fly",
+        "url": "https://houseoffly.com/coeur-d-alene-river-fly-fishing-report",
+        "summary": "Coeur d'Alene River about 810 cfs at Cataldo, water high 30s to low 40s after a snowy front. Colder week ahead, so expect slower trout fishing; work streamers and nymphs low and slow near the bottom.",
+        "flies": [
+          "Tungsten Zebra Midge #12-14",
+          "Pat's Rubberlegs",
+          "Slump Buster",
+          "Kamikaze Sculpin",
+          "Jigged Pheasant Tail"
+        ],
+        "verdict": "fair"
       }
     ]
   }
