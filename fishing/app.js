@@ -55,7 +55,7 @@ window.__map = map; // handy for debugging from the console
 map.createPane('land').style.zIndex = 350;   // public land shading, under roads
 map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 if (!STATES[S.st]) S.st = 'all';
-const midPad = () => innerHeight * (S.mode === 'today' && !S.sel ? .45 : .43) + 64;   // how much of the map the list covers
+const midPad = () => S.mode === 'explore' && !S.sel ? 130 : innerHeight * (S.mode === 'today' && !S.sel ? .45 : .43) + 64;   // how much of the map the list covers
 const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, midPad()]});
 fitState();
 // + and - zoom on the part of the map you can see, not the part hidden behind the list
@@ -1191,7 +1191,7 @@ const regionsNow = () => S.st === 'CO' ? REGIONS : S.st === 'all' ? [] : SC[S.st
 const chipsNow = () => CHIPS.filter(([k]) => !(k === 'stock' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].stocked) && !(k === 'gm' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].gmChip)).map(([k, l]) => [k, k === 'gm' ? (S.st === 'CO' ? 'Gold Medal' : S.st === 'all' ? l : SC[S.st].gmChip) : l]);
 function setState(st, fit = true) {
   S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; if (!regionsNow().includes(S.reg)) S.reg = ''; S.showN = 80;
-  S.sel = null; history.replaceState(null, '', location.pathname); closeFish(); buildChips(); drawWaters(); renderPanel(); setPanel('mid'); applyLayers(); if (fit) S.mode === 'today' && S.me ? fitToday() : fitState();
+  S.sel = null; history.replaceState(null, '', location.pathname); closeFish(); buildChips(); drawWaters(); renderPanel(); setPanel(S.mode === 'explore' && innerWidth < 900 ? 'min' : 'mid'); applyLayers(); if (fit) S.mode === 'today' && S.me ? fitToday() : fitState();
 }
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
@@ -1316,6 +1316,7 @@ function setMode(m, fit = true) {
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-current', b.dataset.mode === m ? 'page' : 'false'));
   map.closePopup(); buildChips(); drawWaters(); renderPanel(); setPanel(m === 'explore' && !S.sel && innerWidth < 900 ? 'min' : 'mid'); applyLayers();
   if (fit && !S.sel && m === 'today') S.me ? fitToday() : fitState();
+  if (fit && !S.sel && m === 'explore' && map.getZoom() < 8) fitState();   // still looking at the whole state: center it in the bigger map
 }
 document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 function renderList() {
