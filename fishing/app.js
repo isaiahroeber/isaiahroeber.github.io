@@ -153,23 +153,43 @@ const deep = () => S.mode === 'explore' || (S.sel && S.tab === 'access');
 const layOn = k => overState[k] && deep(), layNow = {};
 function applyLayers() {
   for (const k of Object.keys(OVER)) { if (k === 'waters') continue; const on = !!layOn(k); if (on === !!layNow[k]) continue; layNow[k] = on; (on ? OVER[k].add : OVER[k].rem)(); }
-  zoomLayers(); $('#layers').classList.toggle('lite', S.mode === 'today');
+  zoomLayers(); sync3d(); $('#layers').classList.toggle('lite', S.mode === 'today');
 }
 
 function drawTheme() {
   const t = LS.get('theme', 'auto');
   $('#themeSeg').innerHTML = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match my phone']].map(([k, l]) => `<button data-t="${k}" aria-pressed="${t === k}">${l}</button>`).join('');
-  $('#themeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; LS.set('theme', b.dataset.t); setTheme(); drawTheme(); };
+  $('#themeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; LS.set('theme', b.dataset.t); setTheme(); drawTheme(); sync3d(); };
 }
 function buildLayerMenu() {
   drawTheme();
   $('#baseList').innerHTML = Object.entries(BASES).map(([k, b]) => `<label><input type="radio" name="base" value="${k}" ${k === baseKey ? 'checked' : ''}> ${esc(b.name)}</label>`).join('');
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
-  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
-  $('#overList').onchange = e => { const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); if (k === 'waters') (overState[k] ? OVER[k].add : OVER[k].rem)(); else applyLayers(); };
+  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; if (!is3d()) BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
+  $('#overList').onchange = e => { setTimeout(() => sync3d(), 0); const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); if (k === 'waters') (overState[k] ? OVER[k].add : OVER[k].rem)(); else applyLayers(); };
 }
 $('#btnLayers').onclick = () => { const o = $('#layers').classList.toggle('open'); $('#btnLayers').setAttribute('aria-expanded', o); };
 map.on('click', () => $('#layers').classList.remove('open'));
+
+/* ------------------------------------------------------------------ 3d view */
+// the terrain view (view3d.js) and its engine load only when someone taps 3D, so the flat map stays light
+let v3 = null, v3load = null;
+const is3d = () => !!(v3 && v3.isOn()), sync3d = () => { if (is3d()) v3.refresh(); };
+const addFile = (tag, at) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), at); e.onload = ok; e.onerror = () => { e.remove(); no(Error('load')); }; document.head.append(e); });
+const load3d = () => v3load || (v3load = Promise.all([window.maplibregl ? 0 : addFile('script', {src: 'lib/maplibre-gl.js'}), addFile('link', {rel: 'stylesheet', href: 'lib/maplibre-gl.css'})]).then(() => addFile('script', {src: 'view3d.js'}))
+  .then(() => { v3 = window.kype3d({S, L, map, $, overState, layOn, openWater, filtered, SMALL, layerPaa, layerRoads, SMA, base: () => baseKey}); }).catch(e => { v3load = null; throw e; }));
+async function set3d(want) {
+  const b = $('#btn3d');
+  if (want && !is3d()) {
+    b.setAttribute('aria-busy', 'true');
+    try { await load3d(); const at = map.containerPointToLatLng(seenMid()); if (innerWidth < 900) setPanel('min'); await new Promise(r => setTimeout(r, 230)); v3.open(at); map.removeLayer(BASES[baseKey].layer); if (!LS.get('seen3d')) { LS.set('seen3d', 1); toast(matchMedia('(pointer:coarse)').matches ? 'Slide two fingers up or down to tilt. Twist to turn.' : 'Hold the right mouse button and drag to tilt and turn.', 6000); } }
+    catch (e) { console.warn(e); toast(v3 ? 'This phone or browser can\'t draw 3D maps.' : 'Couldn\'t load 3D. Check your signal and try again.', 4000); }
+    b.removeAttribute('aria-busy');
+  } else if (!want && is3d()) { v3.close(); BASES[baseKey].layer.addTo(map); }
+  const y = is3d(); document.documentElement.classList.toggle('in3d', y); b.setAttribute('aria-pressed', y); b.textContent = y ? '2D' : '3D'; b.setAttribute('aria-label', y ? 'Back to the flat map' : 'See this area in 3D');
+}
+if ($('#btn3d')) $('#btn3d').onclick = () => set3d(!is3d());   // a page saved before v60 has no 3D button
+if ($('#btnNorth')) $('#btnNorth').onclick = () => is3d() && v3.north();
 
 /* ------------------------------------------------------------------ data loading */
 async function loadStatic() {
@@ -603,14 +623,14 @@ function drawWaters() {
   const box = drawn = map.getZoom() < 8 ? [-90, -180, 90, 180] : viewBox(.6); drawn.d = detail();
   const rv = S.waters.slice().sort((a, b) => top(a) - top(b));
   for (const w of zTier() < 2 ? rv.concat(S.lakes) : S.lakes.concat(rv)) { if (!ids.has(w.id) || (w.id !== S.sel && !hits(w.box || (w.box = boxOf(w.isLake ? [w.geo, w.center || w.ll] : w.geo)), box))) { delete waterGroups[w.id]; continue; } layerWaters.addLayer(waterGroups[w.id] = waterGroup(w)); }
-  tier = zTier();
+  tier = zTier(); sync3d();
   // closures, gauges and small dots stay on top, so a tap on one isn't taken by the river under it
   if (tier === 2) { for (const o of SMALL) if (o.in && !o.line && o.grp !== layerPaa && map.hasLayer(o.l)) o.l.bringToFront(); if (map.hasLayer(layerGauges)) layerGauges.eachLayer(l => l.bringToFront()); }
   layerClosures.eachLayer(g => g.bringToFront && g.bringToFront());
 }
 // redraw just the waters whose selection state changed
 function redrawWater(id) {
-  const w = S.byId[id], old = waterGroups[id]; if (!w || !old) return;
+  const w = S.byId[id], old = waterGroups[id]; sync3d(); if (!w || !old) return;
   layerWaters.removeLayer(old); layerWaters.addLayer(waterGroups[id] = waterGroup(w));
 }
 let gaugeDrawn = false;
@@ -925,6 +945,7 @@ function drawRoads() {
     }
     layerGates.addTo(map);
   } else map.removeLayer(layerGates);
+  sync3d();
   legendRoads();
 }
 let roadDrawT = 0;
@@ -1959,7 +1980,7 @@ function tabFor(k, w) {
 
 /* ------------------------------------------------------------------ panel */
 let panelState = 'mid';
-function setPanel(s) { panelState = s; const p = $('#panel'); p.classList.toggle('full', s === 'full'); p.classList.toggle('min', s === 'min'); }
+function setPanel(s) { panelState = s; if (is3d()) setTimeout(() => v3.repad(), 260); const p = $('#panel'); p.classList.toggle('full', s === 'full'); p.classList.toggle('min', s === 'min'); }
 function renderPanel(keepScroll) {
   const body = $('#body'), y = body.scrollTop;
   $('#panel').classList.toggle('det', !!S.sel); $('#panel').classList.toggle('today', S.mode === 'today' && !S.sel);
