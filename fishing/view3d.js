@@ -117,7 +117,7 @@ window.kype3d = function (K) {
       {id: 'rivers', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'g']}, paint: {'line-color': ['get', 'c'], 'line-width': lw(2, 4, 7)}},
       {id: 'dots', type: 'circle', source: 'dots', paint: {'circle-radius': ['+', ['get', 'r'], 1], 'circle-color': ['get', 'f'], 'circle-opacity': ['max', .25, ['get', 'o']], 'circle-stroke-color': ['get', 'e'], 'circle-stroke-width': 2}},
       {id: 'lakept', type: 'circle', source: 'lakept', minzoom: 7, paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 3, 11, 7], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2}},
-      {id: 'names', type: 'symbol', source: 'names', minzoom: 9, layout: {'text-field': ['get', 'n'], 'text-font': ['Overpass Bold'], 'text-size': 14, 'text-offset': [0, -1.2], 'text-anchor': 'bottom', 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 's']]}, paint: {'text-color': '#14304f', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 2}}],
+      {id: 'names', type: 'symbol', source: 'names', minzoom: 9.6, layout: {'text-field': ['get', 'n'], 'text-font': ['Overpass Bold'], 'text-size': 14, 'text-offset': [0, -1.2], 'text-anchor': 'bottom', 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 's']]}, paint: {'text-color': '#14304f', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 2}}],
     terrain: {source: 'dem', exaggeration: 1},
     sky: {'sky-color': '#5b93cf', 'horizon-color': '#dbe8f4', 'fog-color': '#c9d9e8', 'sky-horizon-blend': .6, 'horizon-fog-blend': .6, 'fog-ground-blend': .8}});
 
@@ -160,14 +160,14 @@ window.kype3d = function (K) {
     let shut = 0; m.on('sourcedata', () => { if (shut > 3) return; const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { shut++; a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } });   // credits start folded behind the (i)
     m.on('style.load', () => { look(); waters(); smalls(); grounded().then(() => { if (on && !m.isMoving() && m.getPitch() < 5) { m._elevationFreeze = false; m.triggerRepaint(); m.once('render', () => m.easeTo({pitch: 62, zoom: z + .2, duration: 1500})); } }); });
     m.on('idle', () => { thaw(); above(); });
-    m.on('movestart', e => { if (e.originalEvent) { drive = false; clearTimeout(flyT); } });
+    m.on('movestart', e => { if (e.originalEvent) { drive = false; clearTimeout(flyT); if (K.foldList) setTimeout(K.foldList, 0); } });
     m.on('moveend', () => { if (!on) return; drive = false; setTimeout(thaw, 0); moveFlat(); clearTimeout(padT); padT = setTimeout(smalls, 350); });
-    m.on('rotate', () => { $('#btnNorth').firstElementChild.style.transform = `rotate(${-m.getBearing()}deg)`; });
+    m.on('rotate', () => { $('#btnNorth').firstElementChild.style.transform = `rotate(${-m.getBearing()}deg)`; $('#btnNorth').classList.toggle('on', Math.abs(m.getBearing()) > 4); });
     return m;
   }
   function close() {
     if (!on) return; moveFlat(); on = false; clearTimeout(padT); clearTimeout(dataT); clearTimeout(flyT); drive = false; if (pop) pop.remove(); pop = null;
-    m.remove(); m = null; $('#map3d').hidden = true; $('#map3d').innerHTML = '';
+    $('#btnNorth').classList.remove('on'); m.remove(); m = null; $('#map3d').hidden = true; $('#map3d').innerHTML = '';
   }
   return {open, close, refresh, smalls: () => { clearTimeout(padT); padT = setTimeout(smalls, 200); }, look, isOn: () => on, repad: () => on && !drive && m.easeTo({padding: pad(), duration: 250}), north: () => m && m.easeTo({bearing: 0, duration: 500})};
 };
