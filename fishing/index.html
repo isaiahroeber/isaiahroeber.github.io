@@ -231,11 +231,9 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:6px}
   <div id="overList"></div>
   <p class="note ovn">Colorado's public land shading comes from CPW (COMaP and State Wildlife Areas). In the other states it comes from BLM: yellow is BLM, green is national forest, blue is state land, purple is a national park and orange is a reservation. Bright green outlines are state fishing access areas. Road colors come from CDOT, WYDOT, the Forest Service, BLM, USGS and OpenStreetMap. Tap any road or spot on the map to check who owns it.</p>
   <h3>Offline</h3>
-  <p class="note">Saves USGS topo tiles for what's on screen (this zoom +3 levels), plus the guide's data, so the map works without signal.</p>
+  <p class="note">Saves the Topo map for what's on screen, plus Kype's info, for when you have no signal. Zoom in on your spot first, and pick Topo when you're out there.</p>
   <div class="row"><button class="btn primary" id="btnSaveArea">Save this area</button><button class="btn" id="btnClearTiles">Clear saved tiles</button></div>
   <div id="offlineProg"></div>
-  <h3 style="margin-top:14px">Settings</h3>
-  <label style="display:block">USGS API key (optional, raises rate limits)<input id="usgsKey" type="text" style="width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-top:4px;background:var(--paper)" placeholder="Paste key from api.waterdata.usgs.gov/signup"></label>
   <button class="btn" style="margin-top:14px" onclick="showWelcome()">About Kype</button>
   <details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">How to read this map</summary>
   <ul class="note" style="padding-left:18px;margin-top:8px">

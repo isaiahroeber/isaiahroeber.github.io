@@ -68,9 +68,9 @@ new ZoomSeen({position: 'bottomright'}).addTo(map);
 L.control.scale({imperial: true, metric: false, position: 'bottomright'}).addTo(map);
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
 const BASES = {
-  topo: {name: 'USGS Topo', offline: true, layer: L.tileLayer(USGS + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, attribution: 'USGS The National Map'})},
-  sat: {name: 'Satellite (Esri World Imagery)', layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 19, maxZoom: 19, attribution: 'Esri, Maxar, Earthstar Geographics'})},
-  otm: {name: 'OpenTopoMap (contours)', layer: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {subdomains: 'abc', maxNativeZoom: 17, maxZoom: 18, attribution: '© OpenStreetMap contributors, SRTM | OpenTopoMap (CC-BY-SA)'})},
+  topo: {name: 'Topo', offline: true, layer: L.tileLayer(USGS + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, attribution: 'USGS The National Map'})},
+  sat: {name: 'Satellite', layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 19, maxZoom: 19, attribution: 'Esri, Maxar, Earthstar Geographics'})},
+  otm: {name: 'Topo (bold lines)', layer: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {subdomains: 'abc', maxNativeZoom: 17, maxZoom: 18, attribution: '© OpenStreetMap contributors, SRTM | OpenTopoMap (CC-BY-SA)'})},
 };
 let baseKey = LS.get('base', 'topo'); if (baseKey === 'imgtopo') baseKey = 'sat'; /* that combined map was removed */ if (!BASES[baseKey]) baseKey = 'topo';
 BASES[baseKey].layer.addTo(map);
@@ -167,8 +167,6 @@ function buildLayerMenu() {
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
   $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
   $('#overList').onchange = e => { const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); if (k === 'waters') (overState[k] ? OVER[k].add : OVER[k].rem)(); else applyLayers(); };
-  $('#usgsKey').value = usgsKey();
-  $('#usgsKey').onchange = e => { LS.set('usgsKey', e.target.value.trim()); toast('Saved. Refreshing flows…'); loadLive(); };
 }
 $('#btnLayers').onclick = () => { const o = $('#layers').classList.toggle('open'); $('#btnLayers').setAttribute('aria-expanded', o); };
 map.on('click', () => $('#layers').classList.remove('open'));
