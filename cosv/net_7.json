@@ -1,0 +1,156 @@
+{
+  "fields": [
+    {
+      "display_key": "activity",
+      "display_name": "Activity"
+    },
+    {
+      "display_key": "amphibian",
+      "display_name": "Amphibian"
+    },
+    {
+      "display_key": "amphibians",
+      "display_name": "Amphibians"
+    },
+    {
+      "display_key": "arachnid",
+      "display_name": "Arachnid"
+    },
+    {
+      "display_key": "asset_type",
+      "display_name": "Asset Type"
+    },
+    {
+      "display_key": "avian",
+      "display_name": "Avian"
+    },
+    {
+      "display_key": "family",
+      "display_name": "Class"
+    },
+    {
+      "display_key": "committee",
+      "display_name": "Committee"
+    },
+    {
+      "display_key": "county",
+      "display_name": "County"
+    },
+    {
+      "display_key": "cPWRegion",
+      "display_name": "CPW Region"
+    },
+    {
+      "display_key": "crustacean",
+      "display_name": "Crustacean"
+    },
+    {
+      "display_key": "events",
+      "display_name": "Events"
+    },
+    {
+      "display_key": "family1",
+      "display_name": "Family"
+    },
+    {
+      "display_key": "familyClass",
+      "display_name": "Family-Class"
+    },
+    {
+      "display_key": "fish",
+      "display_name": "Fish"
+    },
+    {
+      "display_key": "gender",
+      "display_name": "Gender"
+    },
+    {
+      "display_key": "gISAdmin",
+      "display_name": "GIS Admin"
+    },
+    {
+      "display_key": "gISDataCategory1",
+      "display_name": "GIS DataCategory"
+    },
+    {
+      "display_key": "gISResearch1",
+      "display_name": "GIS Research"
+    },
+    {
+      "display_key": "gISFileType",
+      "display_name": "GISFileType"
+    },
+    {
+      "display_key": "gISMapType",
+      "display_name": "GISMapType"
+    },
+    {
+      "display_key": "grants",
+      "display_name": "Grants"
+    },
+    {
+      "display_key": "image_type",
+      "display_name": "Image Type"
+    },
+    {
+      "display_key": "insect",
+      "display_name": "Insect"
+    },
+    {
+      "display_key": "invasiveSpecies",
+      "display_name": "Invasive Species"
+    },
+    {
+      "display_key": "landscapeFeature",
+      "display_name": "Landscape Feature"
+    },
+    {
+      "display_key": "language",
+      "display_name": "Language"
+    },
+    {
+      "display_key": "mammal",
+      "display_name": "Mammal"
+    },
+    {
+      "display_key": "month",
+      "display_name": "Month"
+    },
+    {
+      "display_key": "occupation",
+      "display_name": "Occupation"
+    },
+    {
+      "display_key": "project",
+      "display_name": "Project"
+    },
+    {
+      "display_key": "reptile",
+      "display_name": "Reptile"
+    },
+    {
+      "display_key": "season",
+      "display_name": "Season"
+    },
+    {
+      "display_key": "statePark",
+      "display_name": "State Park"
+    },
+    {
+      "display_key": "transportation",
+      "display_name": "Transportation"
+    },
+    {
+      "display_key": "usage_rights",
+      "display_name": "Usage Rights"
+    },
+    {
+      "display_key": "weather",
+      "display_name": "Weather"
+    },
+    {
+      "display_key": "year",
+      "display_name": "Year"
+    }
+  ]
+}

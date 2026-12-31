@@ -1,0 +1,19 @@
+topo 10 avg KB 25.8 ok 36 of 36 {('*', 'image/jpeg')}
+topo 13 avg KB 24.5 ok 36 of 36 {('*', 'image/jpeg')}
+topo 14 avg KB 20.9 ok 36 of 36 {('*', 'image/jpeg')}
+topo 15 avg KB 18.3 ok 36 of 36 {('*', 'image/jpeg')}
+topo 16 avg KB 12.8 ok 36 of 36 {('*', 'image/jpeg')}
+sat 10 avg KB 25.7 ok 36 of 36 {('*', 'image/jpeg')}
+sat 13 avg KB 21.9 ok 36 of 36 {('*', 'image/jpeg')}
+sat 14 avg KB 25.4 ok 36 of 36 {('*', 'image/jpeg')}
+sat 15 avg KB 26.6 ok 36 of 36 {('*', 'image/jpeg')}
+sat 16 avg KB 26.3 ok 36 of 36 {('*', 'image/jpeg')}
+elev 10 avg KB 62.0 ok 36 of 36 {('*', 'image/png')}
+elev 12 avg KB 126.2 ok 36 of 36 {('*', 'image/png')}
+elev 13 avg KB 117.4 ok 36 of 36 {('*', 'image/png')}
+elev 14 avg KB 108.2 ok 36 of 36 {('*', 'image/png')}
+land 10 avg KB 5.0 ok 36 of 36 {('https://isaiahroeber.github.io', 'image/png')}
+land 12 avg KB 2.6 ok 36 of 36 {('https://isaiahroeber.github.io', 'image/png'), ('https://isaiahroeber.github.io', 'image/jpeg')}
+land 13 avg KB 2.2 ok 36 of 36 {('https://isaiahroeber.github.io', 'image/png'), ('https://isaiahroeber.github.io', 'image/jpeg')}
+land 14 avg KB 2.1 ok 36 of 36 {('https://isaiahroeber.github.io', 'image/png'), ('https://isaiahroeber.github.io', 'image/jpeg')}
+land image (18651, 'https://isaiahroeber.github.io', 'image/png')
