@@ -77,6 +77,9 @@ for st in('co','wy','ut','id','mt'):
                 y,z=f[0],f[1]; o=[(z/1e4,y/1e4)]
                 for i in range(2,len(f),2): y+=f[i]; z+=f[i+1]; o.append((z/1e4,y/1e4))
                 if len(o)>1: KS.append((x['n'],0)); KG.append(o)
+for s in J(D+'spots.json'):      # Colorado lists fish by point, not by stream line
+    if s['t']=='Stream or River': KS.append((s.get('w') or s.get('n'),0)); KG.append([(s['ll'][1],s['ll'][0]),(s['ll'][1]+1e-5,s['ll'][0])])
+PT={i for i,c in enumerate(KG) if len(c)==2 and abs(c[0][0]-c[1][0])<2e-5}
 SG=[];SI=[]
 for i,c in enumerate(KG):
     c=np.array(c); c=np.column_stack(TO.transform(c[:,0],c[:,1]))
@@ -140,13 +143,15 @@ for main,rest,tot,loop,rr in T:
         at=None if loop or ml.distance(g)>130 else ml.project(shapely.ops.nearest_points(ml,g)[0])/MI
         W.append([w[2],w[3],at,round(w[0][0],4),round(w[0][1],4),w[4]])
     sm=collections.defaultdict(float)
-    for j in ST.query(whole,predicate='dwithin',distance=90):
-        x=whole.intersection(SG[j].buffer(90,quad_segs=2)).length
+    for j in ST.query(whole,predicate='dwithin',distance=250):
+        pt=SI[j] in PT
+        if not pt and whole.distance(SG[j])>90: continue
+        x=200 if pt else whole.intersection(SG[j].buffer(90,quad_segs=2)).length
         sm[SI[j]]+=x
     byn={}
     for i,x in sm.items():
         n,wid=KS[i]; o=byn.setdefault(n,[0,0]); o[0]+=x; o[1]=o[1] or wid
-    R2=sorted(([n,min(round(x/MI,1),round(tot/MI,1)),wid] for n,(x,wid) in byn.items() if x>150),key=lambda r:-r[1])[:6]
+    R2=sorted(([title(n),min(round(x/MI,1),round(tot/MI,1)),wid] for n,(x,wid) in byn.items() if x>150),key=lambda r:-r[1])[:6]
     r0=rr[0]; name=collections.Counter(r[2] for r in rr).most_common(1)[0][0]; no=collections.Counter(r[3] for r in rr).most_common(1)[0][0]
     if not name and not no and not (W and L>150) and not (R2 and L>800): continue
     if not W and not R2 and L<800: continue
@@ -212,7 +217,12 @@ for i,c in enumerate(C):
     r=[i,c['n'],c['no'],c['use'],c['who'],round(c['L']/MI,2),round(c['tot']/MI,2) if c['tot']>c['L']*1.05 else 0,1 if c['loop'] else 0,e or 0,W,c['S'],[enc(c['ml'])]+[enc(shapely.simplify(l,10)) for l in c['al'][1:]]]
     st['miles']+=c['L']/MI; pts=np.vstack([shapely.get_coordinates(l) for l in c['al']]); lo,la=FR.transform(pts[:,0],pts[:,1])
     for k in {(math.floor(a),math.floor(b)) for a,b in zip(la,lo)}: CELL[k].append(r)
-nm=[]
+nm=[]; SP=dict(zip(re.findall(r'^([A-Z]{2}): \{',src,re.M),P)); ids=set()
+for (a,b),l in CELL.items():
+    for r in l:
+        if r[0] in ids or not r[1] or not(r[9] or r[10] or r[5]>=1): continue
+        ids.add(r[0]); y,x=r[11][0][0]/1e5,r[11][0][1]/1e5; nm.append([r[0],r[1],f'{a}_{b}',round(r[5],1),next((k for k,g in SP.items() if g.contains(shapely.Point(x,y))),'CO')])
+nm.sort(key=lambda x:(x[1],-x[3])); json.dump(nm,open(OUT+'/names.json','w'),separators=(',',':'),ensure_ascii=False); say('search names',len(nm),collections.Counter(x[4] for x in nm))
 for (a,b),l in CELL.items(): json.dump(l,open(f'{OUT}/{a}_{b}.json','w'),separators=(',',':'),ensure_ascii=False)
 json.dump({'v':time.strftime('%Y-%m'),'tiles':sorted(f'{a}_{b}' for a,b in CELL)},open(OUT+'/index.json','w'),separators=(',',':'))
 sz=sorted(((os.path.getsize(f),os.path.basename(f)) for f in glob.glob(OUT+'/*')),reverse=True); say('done',dict(st),'files',len(sz),'MB',round(sum(s for s,_ in sz)/1e6,1),'biggest',sz[:6])
