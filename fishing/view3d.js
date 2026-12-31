@@ -65,18 +65,21 @@ window.kype3d = function (K) {
   let dots = [];
   function smalls() {
     if (!m || !m.getSource('dots')) return;
-    const p = [], l = [], a = []; dots = [];
+    const p = [], l = [], a = [], tr = [], ts = []; dots = [];
     for (const o of K.SMALL) {
       if (!o.in || !map.hasLayer(o.grp)) continue; const q = o.l.options || {};
       if (o.l.getRadius) { const g = o.l.getLatLng(); p.push({type: 'Feature', properties: {i: dots.push(o) - 1, f: q.fill === false ? '#ffffff' : q.fillColor || '#fff', o: q.fillOpacity ?? 1, e: q.color || '#0f4c81', r: Math.max(4, q.radius || 4)}, geometry: {type: 'Point', coordinates: [g.lng, g.lat]}}); }
+      else if (K.layerTrails && o.grp === K.layerTrails) { const i = dots.push(o) - 1; for (const s of K.trLines(o.l.tr)) if (s.length > 1) tr.push({type: 'Feature', properties: {i, c: q.color}, geometry: {type: 'LineString', coordinates: xy(s)}}); }
       else if (o.l.getLatLngs && o.grp !== K.layerPaa) { const g = o.l.getLatLngs(); for (const s of Array.isArray(g[0]) ? g : [g]) if (s.length > 1) l.push({type: 'Feature', properties: {i: dots.push(o) - 1, c: q.color || '#2f6f9f'}, geometry: {type: 'LineString', coordinates: s.map(v => [v.lng, v.lat])}}); }
       else if (o.grp === K.layerPaa) { const flat = g => g.length && g[0].lat !== undefined ? [g] : g.flatMap(flat); for (const s of flat(o.l.getLatLngs())) if (s.length > 2) a.push({type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [ring(s.map(v => [v.lat, v.lng]))]}}); }
     }
+    if (S.trail) for (const s of K.trLines(S.trail)) if (s.length > 1) ts.push({type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: xy(s)}});
+    m.getSource('trails').setData(FC(tr)); m.getSource('trsel').setData(FC(ts));
     const rd = [];
     if (map.hasLayer(K.layerRoads)) K.layerRoads.eachLayer(o => { const c = o.options.color; if (c === '#fff') return; const g = o.getLatLngs(); for (const s of Array.isArray(g[0]) ? g : [g]) if (s.length > 1) rd.push({type: 'Feature', properties: {c, d: o.options.dashArray ? 1 : 0}, geometry: {type: 'LineString', coordinates: s.map(v => [v.lng, v.lat])}}); });
     m.getSource('roads').setData(FC(rd)); m.getSource('dots').setData(FC(p)); m.getSource('streams').setData(FC(l)); m.getSource('paa').setData(FC(a));
   }
-  const refresh = () => { clearTimeout(dataT); dataT = setTimeout(() => { if (on) { waters(); smalls(); look(); } }, 60); };
+  const refresh = () => { clearTimeout(dataT); dataT = setTimeout(() => { if (on) { waters(); smalls(); look(); pins(); } }, 60); };
 
   /* ---- base map, theme and land shading */
   function look() {
@@ -99,7 +102,7 @@ window.kype3d = function (K) {
       land: raster(K.SMA + '{z}/{y}/{x}?v=3d', 16, 'BLM surface ownership'),
       dem: {type: 'raster-dem', tiles: ['kdem://{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 256, maxzoom: 14, attribution: 'Elevation: USGS 3DEP, AWS Terrain Tiles'},
       dem2: {type: 'raster-dem', tiles: ['kdem://{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 256, maxzoom: 13},
-      ...Object.fromEntries(['rivers', 'lakes', 'lakept', 'names', 'dots', 'streams', 'paa', 'roads'].map(k => [k, {type: 'geojson', data: FC([]), tolerance: .3}]))},
+      ...Object.fromEntries(['rivers', 'lakes', 'lakept', 'names', 'dots', 'streams', 'paa', 'roads', 'trails', 'trsel'].map(k => [k, {type: 'geojson', data: FC([]), tolerance: .3}]))},
     layers: [
       {id: 'bg', type: 'background', paint: {'background-color': '#cfd6cb'}},
       ...['topo', 'sat', 'otm'].map(k => ({id: k, type: 'raster', source: k, layout: {visibility: 'none'}, paint: {'raster-fade-duration': 150}})),
@@ -109,12 +112,15 @@ window.kype3d = function (K) {
       {id: 'roadcase', type: 'line', source: 'roads', layout: {'line-cap': 'round'}, paint: {'line-color': '#fff', 'line-width': lw(1, 3, 7), 'line-opacity': .8}},
       {id: 'road1', type: 'line', source: 'roads', filter: ['==', ['get', 'd'], 0], layout: {'line-cap': 'round'}, paint: {'line-color': ['get', 'c'], 'line-width': lw(.8, 2, 4)}},
       {id: 'road2', type: 'line', source: 'roads', filter: ['==', ['get', 'd'], 1], paint: {'line-color': ['get', 'c'], 'line-width': lw(.8, 2, 4), 'line-dasharray': [2.5, 1.8]}},
+      {id: 'trails', type: 'line', source: 'trails', paint: {'line-color': ['get', 'c'], 'line-width': lw(1, 2, 3.2), 'line-dasharray': [2.2, 1.6]}},
       {id: 'streams', type: 'line', source: 'streams', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': ['get', 'c'], 'line-width': lw(1, 1.8, 3), 'line-opacity': .9}},
       {id: 'lakes', type: 'fill', source: 'lakes', paint: {'fill-color': ['get', 'c'], 'fill-opacity': ['case', ['==', ['get', 's'], 1], .45, .25]}},
       {id: 'lakeline', type: 'line', source: 'lakes', paint: {'line-color': ['get', 'c'], 'line-width': ['case', ['==', ['get', 's'], 1], 4, 2]}},
       {id: 'rcase', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#fff', 'line-opacity': .9, 'line-width': lw(3, 6, 10)}},
       {id: 'rsel', type: 'line', source: 'rivers', filter: ['==', ['get', 's'], 1], layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#0f1d30', 'line-width': lw(5, 9, 13)}},
       {id: 'rivers', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'g']}, paint: {'line-color': ['get', 'c'], 'line-width': lw(2, 4, 7)}},
+      {id: 'trcase', type: 'line', source: 'trsel', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#fff', 'line-width': lw(5, 8, 11)}},
+      {id: 'trsel', type: 'line', source: 'trsel', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#c2410c', 'line-width': lw(3, 4.5, 6.5)}},
       {id: 'dots', type: 'circle', source: 'dots', paint: {'circle-radius': ['+', ['get', 'r'], 1], 'circle-color': ['get', 'f'], 'circle-opacity': ['max', .25, ['get', 'o']], 'circle-stroke-color': ['get', 'e'], 'circle-stroke-width': 2}},
       {id: 'lakept', type: 'circle', source: 'lakept', minzoom: 7, paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 3, 11, 7], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2}},
       {id: 'names', type: 'symbol', source: 'names', minzoom: 9.6, layout: {'text-field': ['get', 'n'], 'text-font': ['Overpass Bold'], 'text-size': 14, 'text-offset': [0, -1.2], 'text-anchor': 'bottom', 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 's']]}, paint: {'text-color': '#14304f', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 2}}],
@@ -124,14 +130,25 @@ window.kype3d = function (K) {
   function tap(e) {
     $('#layers').classList.remove('open'); if (pop) { pop.remove(); pop = null; }
     const p = e.point, near = (ids, r) => m.queryRenderedFeatures([[p.x - r, p.y - r], [p.x + r, p.y + r]], {layers: ids})[0];
-    const f = near(['lakept', 'names'], 9) || near(['dots'], 11) || near(['rivers'], 12) || near(['lakes'], 2) || near(['streams'], 9); if (!f) return;
+    const f = near(['lakept', 'names'], 9) || near(['dots'], 11) || near(['rivers'], 12) || near(['lakes'], 2) || near(['trails'], 11) || near(['streams'], 9);
+    if (S.trail && !(f && dots[f.properties.i] && dots[f.properties.i].l.tr === S.trail)) K.closeTrail();
+    if (!f) { if (K.pinBtn && K.layOn('pins') && m.getZoom() > 10.5) card(e.lngLat, `<div class="lp"><b>This spot</b><small>${[m.queryTerrainElevation(e.lngLat)].map(h => h > 1 ? Math.round(h * 3.28084).toLocaleString() + ' ft' : '').join('')}</small>${K.pinBtn([e.lngLat.lat, e.lngLat.lng])}</div>`); return; }
     if (f.properties.id) { if (f.properties.id !== S.sel) openWater(f.properties.id); return; }
-    const o = dots[f.properties.i], b = o && o.l.getPopup && o.l.getPopup(); if (!b) return;
+    const o = dots[f.properties.i]; if (o && o.l.tr) return K.openTrail(o.l.tr, false); const b = o && o.l.getPopup && o.l.getPopup(); if (!b) return;
     let h = b.getContent(); if (typeof h === 'function') h = h(o.l);
-    pop = new maplibregl.Popup({maxWidth: '290px', className: 'pop3d', padding: {top: 110}}).setLngLat(e.lngLat); if (typeof h === 'string') pop.setHTML(h); else pop.setDOMContent(h);
+    card(e.lngLat, h);
+  }
+  function card(at, h, off = 0) {
+    if (pop) pop.remove();
+    pop = new maplibregl.Popup({maxWidth: '290px', className: 'pop3d', offset: off, padding: {top: 110}}).setLngLat(at); if (typeof h === 'string') pop.setHTML(h); else pop.setDOMContent(h);
     pop.addTo(m);
     const r = pop.getElement().getBoundingClientRect(), dx = r.left < 10 ? r.left - 10 : r.right > innerWidth - 10 ? r.right - innerWidth + 10 : 0, dy = r.top < 118 ? r.top - 118 : 0;   // slide the map if the card runs off the screen
     if (dx || dy) m.panBy([dx, dy], {duration: 250});
+  }
+  let flags = [];
+  function pins() {   // my spots
+    flags.forEach(f => f.remove()); flags = []; if (!m || !K.layerPins || !map.hasLayer(K.layerPins)) return;
+    for (const p of S.pins) { const el = document.createElement('div'); el.innerHTML = K.PINSVG; el.className = 'pinIco'; el.setAttribute('aria-label', p.n); el.onclick = e => { e.stopPropagation(); card({lng: p.ll[1], lat: p.ll[0]}, K.pinCard(p), 34); }; flags.push(new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat([p.ll[1], p.ll[0]]).addTo(m)); }
   }
   /* ---- keep the camera above ground. The engine stops re-reading ground height after an automatic move (its _elevationFreeze flag),
      so elevation that loads late would leave the view under the mountain; and a steep tilt in a tight valley can back into the hill behind you. */
@@ -158,7 +175,7 @@ window.kype3d = function (K) {
     m.on('error', e => console.warn('3D', e.error && e.error.message));
     m.on('click', tap);
     let shut = 0; m.on('sourcedata', () => { if (shut > 3) return; const a = el.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show'); if (a) { shut++; a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } });   // credits start folded behind the (i)
-    m.on('style.load', () => { look(); waters(); smalls(); grounded().then(() => { if (on && !m.isMoving() && m.getPitch() < 5) { m._elevationFreeze = false; m.triggerRepaint(); m.once('render', () => m.easeTo({pitch: 62, zoom: z + .2, duration: 1500})); } }); });
+    m.on('style.load', () => { look(); waters(); smalls(); pins(); grounded().then(() => { if (on && !m.isMoving() && m.getPitch() < 5) { m._elevationFreeze = false; m.triggerRepaint(); m.once('render', () => m.easeTo({pitch: 62, zoom: z + .2, duration: 1500})); } }); });
     m.on('idle', () => { thaw(); above(); });
     m.on('movestart', e => { if (e.originalEvent) { drive = false; clearTimeout(flyT); if (K.foldList) setTimeout(K.foldList, 0); } });
     m.on('moveend', () => { if (!on) return; drive = false; setTimeout(thaw, 0); moveFlat(); clearTimeout(padT); padT = setTimeout(smalls, 350); });
@@ -169,5 +186,5 @@ window.kype3d = function (K) {
     if (!on) return; moveFlat(); on = false; clearTimeout(padT); clearTimeout(dataT); clearTimeout(flyT); drive = false; if (pop) pop.remove(); pop = null;
     $('#btnNorth').classList.remove('on'); m.remove(); m = null; $('#map3d').hidden = true; $('#map3d').innerHTML = '';
   }
-  return {open, close, refresh, smalls: () => { clearTimeout(padT); padT = setTimeout(smalls, 200); }, look, isOn: () => on, repad: () => on && !drive && m.easeTo({padding: pad(), duration: 250}), north: () => m && m.easeTo({bearing: 0, duration: 500})};
+  return {open, close, refresh, pins, unpop: () => { if (pop) { pop.remove(); pop = null; } }, smalls: () => { clearTimeout(padT); padT = setTimeout(smalls, 200); }, look, isOn: () => on, repad: () => on && !drive && m.easeTo({padding: pad(), duration: 250}), north: () => m && m.easeTo({bearing: 0, duration: 500})};
 };
