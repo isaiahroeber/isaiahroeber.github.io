@@ -222,6 +222,7 @@
     try {
       const r = await fetch(url, { signal: ctl.signal, headers: opt.headers });
       if (!r.ok) throw new Error(r.status);
+      if (fetchJSON.keep) fetchJSON.keep(url, r.clone()); // a trip being saved keeps a copy
       return await r.json();
     } finally {
       clearTimeout(to);
@@ -329,6 +330,9 @@
         ov.setUrl(src);
         ov.setBounds(b);
       };
+      img.onerror = () => {
+        if (ov.options.saved && S.trips.length) showSavedLand(); // no signal: use the picture saved with the trip
+      };
       img.src = src;
     };
     map.on('moveend', upd);
@@ -347,6 +351,7 @@
   }
   const NDIS = 'https://ndismaps.nrel.colostate.edu/arcgis/rest/services/FishingAtlas2025/';
   const publicLand = dynLayer(NDIS + 'LandAccess2025/MapServer', '0,5', 0.42);
+  publicLand.layer.options.saved = true;
   const cpwRegs = dynLayer(NDIS + 'FishingInfo2025/MapServer', '9,33', 0.9);
   // outside Colorado: BLM's surface-ownership tiles, cut out over Colorado, which has its own layer
   const SMA =
@@ -361,7 +366,11 @@
         a = map.project([COBOX[1][0], COBOX[0][1]], c.z).subtract(o),
         b = map.project([COBOX[0][0], COBOX[1][1]], c.z).subtract(o);
       const img = new Image();
-      img.onerror = () => done(null, t);
+      img.onerror = () =>
+        overzoom('land', c)
+          .then(o => o && t.getContext('2d').drawImage(o, 0, 0, z.x, z.y))
+          .catch(() => {})
+          .finally(() => done(null, t));
       img.onload = () => {
         const g = t.getContext('2d');
         g.drawImage(img, 0, 0, z.x, z.y);
@@ -439,12 +448,14 @@
       on: true,
       add: () => {
         publicLand.add();
+        landShown.addTo(map);
         smaLand.addTo(map);
         layerPaa.addTo(map);
         zoomLayers();
       },
       rem: () => {
         publicLand.remove();
+        map.removeLayer(landShown);
         map.removeLayer(smaLand);
         map.removeLayer(layerPaa);
       },
@@ -1160,7 +1171,7 @@
   <div class="rhead" style="margin-top:6px"><i style="background:${k === 'seen' ? '#5fb0e0' : k === 'maybe' ? '#2b7bbb' : '#7d8791'}"></i>${restHead(k, st)}</div>
   ${k === 'seen' ? seenHtml(a[6]) : k === 'no' ? "<small>That usually means it's too shallow or freezes out in winter.</small>" : `<small>${noRec(st)}</small>`}
   ${lis ? `<ul class="tight" style="margin:6px 0">${lis}</ul>` : ''}${k !== 'seen' && k !== 'no' && a[2] < 4 && a[4] > 9000 ? '<small>Small, high lakes can freeze out in winter.</small>' : ''}
-  ${trailSlot(p)}<div class="links">${navLinks(p)}</div>${pinBtn(p)}<small>Lakes and stream connections: USGS.</small></div>`;
+  ${trailSlot(p)}<div class="links">${navLinks(p)}</div>${pinBtn(p)} ${offBtn('p', p + ',' + (a[3] || 'My trip'), 'lnk')}<small>Lakes and stream connections: USGS.</small></div>`;
   }
   // what water is under a tap: the nearest mapped stream or small lake
   const NHDQ = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/';
@@ -1340,7 +1351,7 @@
   <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>${bigSlot(s.st, s.n, s.ll, 1)}
   ${s.sy ? `<small>Last stocked: ${esc(s.sy)}</small>` : ''}${s.r ? tribeNote(s.st, s.r) : ''}
   ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + iceUp(C, s.ll))])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
-  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div>${trailSlot(s.ll)}${pinBtn(s.ll)}<small>Source: ${esc(C.lakeSrc)}</small></div>`;
+  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div>${trailSlot(s.ll)}${pinBtn(s.ll)} ${offBtn('p', s.ll + ',' + (s.n || 'My trip'), 'lnk')}<small>Source: ${esc(C.lakeSrc)}</small></div>`;
   }
   async function loadRamps() {
     if (S.ramps) return;
@@ -1381,7 +1392,7 @@
   }
   ${S.lakeByWc[s.wc] ? `<div class="links"><a href="#w=${S.lakeByWc[s.wc]}">Open lake guide</a></div>` : ''}
   <div class="links">${navLinks(s.ll)}${s.u && /^https:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Property info</a>` : ''}${s.sv && /^https?:/.test(s.sv) ? `<a href="${esc(s.sv)}" target="_blank" rel="noopener">CPW survey</a>` : ''}</div>
-  ${s.t === 'Water Body' ? trailSlot(s.ll) : ''}${pinBtn(s.ll)}<small>Source: CPW Colorado Fishing Atlas</small></div>`;
+  ${s.t === 'Water Body' ? trailSlot(s.ll) : ''}${pinBtn(s.ll)} ${offBtn('p', s.ll + ',' + (s.n || 'My trip'), 'lnk')}<small>Source: CPW Colorado Fishing Atlas</small></div>`;
   }
   const navLinks = (ll, z = 15) =>
     `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">Directions</a>` +
@@ -4067,7 +4078,7 @@
     ]
       .map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`)
       .join('')}</select></div>
-  ${pinsHtml()}
+  ${pinsHtml()}${tripsHtml()}
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
   <details class="key"><summary>What the colors mean</summary><div class="legend">${[
@@ -4788,7 +4799,7 @@
   }
   function goRow(w) {
     const g = wayTo(w);
-    return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access</button>' : ''}<button class="btn shr${S.mode === 'today' ? ' ic' : ''}" id="shareBtn" aria-label="Share this water">${shareIcon}${S.mode === 'today' ? '' : 'Share'}</button></div>${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
+    return `<div class="goRow">${g ? `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g[0][0]},${g[0][1]}" target="_blank" rel="noopener">Directions</a>` : ''}${S.mode === 'today' ? '<button class="btn" data-tabgo="access">Access</button>' : ''}<button class="btn shr${S.mode === 'today' ? ' ic' : ''}" id="shareBtn" aria-label="Share this water">${shareIcon}${S.mode === 'today' ? '' : 'Share'}</button></div>${offBtn('w', w.id)}${g && !w.isLake ? `<p class="src">Directions go to ${esc(g[1])}.</p>` : ''}`;
   }
   // the same five tabs for every water, with the ones that fit the page you came from first
   function tabBar(w) {
@@ -6086,7 +6097,7 @@
   <div class="facts" style="margin-top:0"><div><b>${miFmt(T.mi)} mi</b><small>${T.loop ? 'loop' : 'one way'}</small></div><div><b>${T.e ? kFt(T.e[0]) + ' ft' : '—'}</b><small>climb</small></div><div><b>${trTime(T)}</b><small>${T.loop ? 'around' : 'hiking, one way'}</small></div></div>
   ${trChart(T)}
   ${snow ? `<div class="warn">${snow}</div>` : ''}
-  <div class="goRow"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${start[0]},${start[1]}" target="_blank" rel="noopener">Directions to the ${T.loop ? 'start' : 'low end'}</a>${is3d() ? '' : '<button class="btn" id="tr3d">See it in 3D</button>'}</div>
+  <div class="goRow"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${start[0]},${start[1]}" target="_blank" rel="noopener">Directions to the ${T.loop ? 'start' : 'low end'}</a>${is3d() ? '' : '<button class="btn" id="tr3d">See it in 3D</button>'}</div>${offBtn('t', T.i)}
   ${
     W.length
       ? `<h3 class="tH">Lakes on this trail</h3>${W.slice(0, 12)
@@ -6239,7 +6250,7 @@
   const PINSVG =
     '<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 34C6 23 3 18.500 3 13.500a12 12 0 0 1 24 0C27 18.500 24 23 15 34Z" fill="#14304f" stroke="#fff" stroke-width="2"/><path d="m15 6.500 2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5-3.600-3.500 5-.7Z" fill="#f0c95a"/></svg>';
   const pinCard = p =>
-    `<div class="lp"><b>${esc(p.n)}</b><small>Saved ${md(p.t)}. Only you can see this.</small>${p.note ? `<p style="margin:6px 0;white-space:pre-wrap">${esc(p.note)}</p>` : ''}<div class="links">${navLinks(p.ll)}</div><button class="lnk" data-pinid="${p.id}">Edit or delete</button></div>`;
+    `<div class="lp"><b>${esc(p.n)}</b><small>Saved ${md(p.t)}. Only you can see this.</small>${p.note ? `<p style="margin:6px 0;white-space:pre-wrap">${esc(p.note)}</p>` : ''}<div class="links">${navLinks(p.ll)}</div><button class="lnk" data-pinid="${p.id}">Edit or delete</button> ${offBtn('p', p.ll + ',' + p.n, 'lnk')}</div>`;
   function drawPins() {
     layerPins.clearLayers();
     for (const p of S.pins)
@@ -6481,6 +6492,8 @@
     Object.assign(document.createElement('style'), {
       textContent: `
 .lnk{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:#1d5f9a;text-decoration:underline;text-align:left}html[data-theme=dark] .lnk{color:#8fc3ef}.lp .bigs .lnk{font-size:14px}
+#kSheet label.ck{display:flex;align-items:center;gap:10px;font-weight:600}#kSheet .ck input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+.trip{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.trip .tn{flex:1;border:0;background:none;text-align:left;padding:0;color:inherit}.trip .tn b,.trip .tn small{display:block}.trip .tn small{color:var(--mute);font-size:14px}.lnk+.lnk{margin-left:14px}
 .pinIco{background:none;border:0}.pinIco svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .trCh{width:100%;display:block;margin-top:12px}div.wrow{cursor:default}
 #kSheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,36,.5);display:flex;align-items:flex-end;justify-content:center}#kSheet form{position:relative;width:100%;max-width:480px;max-height:calc(100% - 40px - var(--safe-top));overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + var(--safe-bot))}
@@ -6539,43 +6552,468 @@
       y = Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n);
     return [x, y];
   }
-  $('#btnSaveArea').onclick = async () => {
-    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller)
-      return toast('Offline saving needs the installed site (reload once).');
-    const urls = [],
-      z0 = Math.max(8, map.getZoom()),
-      bnd = map.getBounds();
-    for (let z = z0; z <= Math.min(16, z0 + 3); z++) {
-      const [x1, y1] = tileXY(bnd.getNorthWest(), z),
-        [x2, y2] = tileXY(bnd.getSouthEast(), z);
-      for (let x = x1; x <= x2; x++)
-        for (let y = y1; y <= y2; y++) urls.push(`${USGS}USGSTopo/MapServer/tile/${z}/${y}/${x}`);
+  /* ------------------------------------------------------------------ offline trips */
+  /* A trip is everything Kype needs in one area when there's no signal: maps, 3D, trails, lakes and roads.
+     Each one gets its own storage, named trip-<id>, so app updates and map browsing never erase it. sw.js looks
+     in there whenever a download fails. The list of trips (name, size, date) is kept like My spots.
+       tripFiles()  -> list every file the area needs
+       saveTrip()   -> download them, six at a time, and remember which ones made it
+       overzoom()   -> with no signal, stretch a saved map tile when you zoom in past what was saved */
+  const IMG = USGS + 'USGSImageryOnly/MapServer/tile/',
+    ELEV = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
+  S.trips = LS.get('trips', []);
+  S.dl = null; // the download that's running, if there is one
+  const canSave = 'caches' in window;
+
+  // The area: a set of points and how many miles around each one. A lake is one point, a river is a string of them.
+  function every(line, step) {
+    const o = [line[0]];
+    let d = 0;
+    for (let i = 1; i < line.length; i++) {
+      d += km(line[i - 1], line[i]) * 0.6214;
+      if (d >= step) {
+        o.push(line[i]);
+        d = 0;
+      }
     }
-    if (urls.length > 3000) return toast(`That's ${urls.length} tiles. Zoom in closer (max 3,000).`, 4000);
-    $('#offlineProg').textContent = `Saving ${urls.length} tiles…`;
-    navigator.serviceWorker.controller.postMessage({ type: 'prefetch', urls });
-    // road ownership for the same area (the service worker keeps these responses)
-    if (overState.roads)
-      cellsIn(bnd.getSouth(), bnd.getWest(), bnd.getNorth(), bnd.getEast())
-        .slice(0, 40)
-        .forEach(loadRoadCell);
+    o.push(line[line.length - 1]);
+    return o.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]);
+  }
+  const areaOf = {
+    spot: ll => ({ pts: [[+(+ll[0]).toFixed(4), +(+ll[1]).toFixed(4)]], r: 5 }),
+    line: g => ({ pts: every(g, 0.6), r: 1.5 }),
+  };
+  // the box r miles around a point, as [south, west, north, east]
+  const around = (p, r) => {
+    const a = r / 69,
+      b = a / Math.cos((p[0] * Math.PI) / 180);
+    return [p[0] - a, p[1] - b, p[0] + a, p[1] + b];
+  };
+  const boxesOf = (A, r) => (A.box ? [A.box] : A.pts.map(p => around(p, r)));
+  const outer = A => {
+    const b = boxesOf(A, A.r);
+    return [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...b.map(x => x[i])));
+  };
+  // every tile at zoom z that touches the boxes, each one once
+  function tilesIn(boxes, z) {
+    const s = new Set();
+    for (const [a, b, c, d] of boxes) {
+      const [x1, y1] = tileXY({ lat: c, lng: b }, z),
+        [x2, y2] = tileXY({ lat: a, lng: d }, z);
+      for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) s.add(x + ' ' + y);
+    }
+    return [...s].map(k => k.split(' ').map(Number));
+  }
+  const cellsOf = A => {
+    const s = new Set();
+    for (const [a, b, c, d] of boxesOf(A, A.r))
+      for (let i = Math.floor(a); i <= Math.floor(c); i++)
+        for (let j = Math.floor(b); j <= Math.floor(d); j++) s.add(i + '_' + j);
+    return [...s];
+  };
+  const here = u => new URL(u, location.href.split(/[?#]/)[0]).href;
+
+  // Step 1: list every file the area needs. k is the kind, so the size can be estimated before anything downloads.
+  async function tripFiles(A, sat) {
+    const out = [],
+      wide = z => (z <= 9 ? 25 : z <= 11 ? Math.max(A.r, 10) : z === 16 ? A.r / 2 : A.r), // miles saved around the area at each zoom
+      add = (k, zs, url) =>
+        zs.forEach(z =>
+          tilesIn(boxesOf(A, wide(z)), z).forEach(([x, y]) => out.push({ k, u: url(z, x, y) })),
+        );
+    add(
+      'topo',
+      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      (z, x, y) => `${USGS}USGSTopo/MapServer/tile/${z}/${y}/${x}`,
+    );
+    add('elev', [6, 7, 8, 9, 10, 11, 12, 13, 14], (z, x, y) => `${ELEV}${z}/${x}/${y}.png`);
+    add('land', [8, 9, 10, 11, 12, 13, 14], (z, x, y) => `${SMA}${z}/${y}/${x}`);
+    if (sat) add('sat', [8, 9, 10, 11, 12, 13, 14, 15, 16], (z, x, y) => `${IMG}${z}/${y}/${x}`);
+    const [ti, li] = await Promise.all([trIndex(), restIndex()]);
+    const f = [
+      'data/trails/index.json',
+      'data/all/index.json',
+      'lib/maplibre-gl.js',
+      'lib/maplibre-gl.css',
+      'view3d.js',
+    ];
+    for (const k of cellsOf(A)) {
+      if (ti && ti.has(k)) f.push(`data/trails/${k}.json`);
+      if (li && li.has.has(k)) f.push(`data/all/${k}.json`);
+    }
+    f.forEach(u => out.push({ k: 'data', u: here(u) }));
+    return out;
+  }
+  const TILEKB = { topo: 17, elev: 110, land: 3, sat: 26, data: 150 }; // average size of each kind, measured Dec 31, 2026
+  const mbOf = l => l.reduce((a, f) => a + TILEKB[f.k], 0) / 1024;
+  const mbTxt = m =>
+    m < 1 ? 'under 1 MB' : m < 1000 ? Math.round(m) + ' MB' : (m / 1024).toFixed(1) + ' GB';
+
+  // Colorado's public land comes as one picture of whatever is on screen, so a trip keeps one picture of its whole area
+  const landUrl = id => `https://kype.offline/land/${id}`;
+  async function saveLand(c, T) {
+    const b = T.box;
+    if (b[0] > COBOX[1][0] || b[2] < COBOX[0][0] || b[1] > COBOX[1][1] || b[3] < COBOX[0][1]) return;
+    const p1 = L.CRS.EPSG3857.project(L.latLng(b[0], b[1])),
+      p2 = L.CRS.EPSG3857.project(L.latLng(b[2], b[3])),
+      w = p2.x - p1.x,
+      h = p2.y - p1.y,
+      k = 1800 / Math.max(w, h);
+    const u = `${NDIS}LandAccess2025/MapServer/export?bbox=${p1.x},${p1.y},${p2.x},${p2.y}&bboxSR=3857&imageSR=3857&size=${Math.max(64, Math.round(w * k))},${Math.max(64, Math.round(h * k))}&format=png32&transparent=true&dpi=96&layers=show:0,5&f=image&trip=1`;
+    const r = await fetch(u);
+    if (!r.ok || !/image/.test(r.headers.get('content-type') || 'image')) throw Error('land');
+    const bl = await r.blob();
+    await c.put(landUrl(T.id), new Response(bl, { headers: { 'content-type': 'image/png' } }));
+    return bl.size;
+  }
+  const landShown = L.layerGroup();
+  async function showSavedLand() {
+    const v = viewBox(0);
+    for (const T of S.trips) {
+      if (T.landOn || !hits(T.box, v)) continue;
+      T.landOn = 1;
+      const r = await (await caches.open('trip-' + T.id)).match(landUrl(T.id));
+      if (r)
+        landShown.addLayer(
+          L.imageOverlay(
+            URL.createObjectURL(await r.blob()),
+            [
+              [T.box[0], T.box[1]],
+              [T.box[2], T.box[3]],
+            ],
+            {
+              opacity: 0.42,
+              interactive: false,
+              pane: 'land',
+            },
+          ),
+        );
+    }
+  }
+
+  // Step 2: download the list. What's already in the trip is skipped, so an interrupted save picks up where it stopped.
+  async function saveTrip(T) {
+    if (S.dl) return toast('One save at a time. The other one is still going.');
+    const dl = (S.dl = { id: T.id, done: 0, tot: 1, bytes: 0, stop: false });
+    let lock = null,
+      full = false,
+      miss = 0,
+      bad = 0; // failures in a row: bars but no real connection
+    try {
+      drawTrips();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen').catch(() => null); // keep the screen on so the phone doesn't pause it
+      const c = await caches.open('trip-' + T.id),
+        list = await tripFiles(T.area, T.sat),
+        have = new Map();
+      for (const k of await c.keys()) have.set(k.url, 1);
+      const cells = roadCells(T.area);
+      dl.tot = list.length + cells.length * 4 + 1;
+      const q = list.slice();
+      const worker = async () => {
+        while (q.length && !dl.stop && !full) {
+          const f = q.shift();
+          if (!have.has(f.u)) {
+            let ok = false;
+            for (let t = 0; t < 3 && !ok && !dl.stop; t++) {
+              try {
+                // ?trip=1 tells sw.js to stay out of it, so the file isn't stored twice
+                const r = await fetch(f.u + '?trip=1');
+                if (r.status === 404 || r.status === 403) {
+                  ok = true; // no tile there, which is normal at the edges
+                  break;
+                }
+                if (!r.ok) throw Error(r.status);
+                const b = await r.blob();
+                try {
+                  await c.put(
+                    f.u,
+                    new Response(b, { headers: { 'content-type': b.type || 'application/octet-stream' } }),
+                  );
+                } catch (e) {
+                  full = true;
+                  break;
+                }
+                dl.bytes += b.size;
+                ok = true;
+              } catch (e) {
+                if (!navigator.onLine) dl.stop = true;
+                else await new Promise(r => setTimeout(r, 500 * (t + 1)));
+              }
+            }
+            if (ok) bad = 0;
+            else {
+              miss++;
+              if (++bad >= 12) dl.stop = true;
+            }
+          }
+          dl.done++;
+          tripTick();
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      if (!dl.stop && !full) {
+        try {
+          dl.bytes += (await saveLand(c, T)) || 0;
+        } catch (e) {
+          miss++;
+        }
+        dl.done++;
+        // roads: ask for them the normal way and keep a copy of each answer
+        const puts = [];
+        fetchJSON.keep = (u, r) => {
+          if (!/api\.waterdata|dwr\.state|api\.weather/.test(u) && /^https:/.test(u))
+            puts.push(
+              r
+                .blob()
+                .then(
+                  b => (
+                    (dl.bytes += b.size),
+                    c.put(u, new Response(b, { headers: { 'content-type': 'application/json' } }))
+                  ),
+                )
+                .catch(() => {}),
+            );
+        };
+        for (const x of cells) {
+          if (dl.stop) break;
+          RD.cells.delete(x[0] + ':' + x[1]);
+          await loadRoadCell(x).catch(() => {});
+          dl.done += 4;
+          tripTick();
+        }
+        fetchJSON.keep = null;
+        await Promise.all(puts);
+      }
+      let bytes = 0;
+      for (const k of await c.keys()) bytes += +((await (await c.match(k)).blob()).size || 0);
+      Object.assign(T, {
+        mb: +(bytes / 1048576).toFixed(1),
+        ok: !dl.stop && !full && miss <= list.length * 0.01,
+        t: isoDay(),
+        miss,
+      });
+    } catch (e) {
+      console.warn(e);
+      T.ok = false;
+    } finally {
+      fetchJSON.keep = null;
+      if (lock) lock.release().catch(() => {});
+    }
+    S.dl = null;
+    if (!S.trips.includes(T)) return void caches.delete('trip-' + T.id); // deleted while it was saving
+    keepTrips();
+    toast(
+      T.ok
+        ? `${T.n} is saved. It works with no signal.`
+        : full
+          ? 'Your phone is out of space for Kype. Delete an old trip and try again.'
+          : `${T.n} didn't finish. Tap Resume when you have a good signal.`,
+      5000,
+    );
+  }
+  const roadCells = A => {
+    const s = new Map();
+    for (const b of boxesOf(A, Math.min(A.r, 5))) for (const x of cellsIn(...b)) s.set(x.join(), x);
+    return [...s.values()].slice(0, 60);
+  };
+  const keepTrips = () => {
+    LS.set(
+      'trips',
+      S.trips.map(({ landOn, ...t }) => t),
+    );
+    drawTrips();
+  };
+
+  // Step 3: what you see. The same list shows under Map layers and on Explore.
+  const tripSub = T => {
+    if (S.dl && S.dl.id === T.id)
+      return `Saving, ${Math.floor((100 * S.dl.done) / S.dl.tot)}%. Keep Kype open.`;
+    return T.ok ? `${mbTxt(T.mb)}${T.sat ? ' with satellite' : ''}, saved ${md(T.t)}` : 'Not finished';
+  };
+  const tripRows = () =>
+    S.trips
+      .map(
+        T =>
+          `<div class="trip"><button class="tn" data-tripgo="${T.id}"><b>${esc(T.n)}</b><small data-tripsub="${T.id}">${tripSub(T)}</small></button>${
+            S.dl && S.dl.id === T.id
+              ? `<button class="btn" data-tripstop="1">Stop</button>`
+              : `${T.ok ? '' : `<button class="btn" data-tripres="${T.id}">Resume</button>`}<button class="btn" data-tripdel="${T.id}">Delete</button>`
+          }</div>`,
+      )
+      .join('');
+  const tripsHtml = () =>
+    !S.trips.length
+      ? ''
+      : foldOf(
+          'trips',
+          'Saved for offline',
+          String(S.trips.length),
+          `<div class="tripList">${tripRows()}</div>`,
+        );
+  function drawTrips() {
+    document.querySelectorAll('.tripList').forEach(e => (e.innerHTML = tripRows()));
+    if (S.mode === 'explore' && !S.sel && !S.trail && !!S.trips.length !== !!$('#body .tripList'))
+      renderPanel(true);
+  }
+  let tickAt = 0;
+  function tripTick() {
+    if (Date.now() - tickAt < 250 || !S.dl) return;
+    tickAt = Date.now();
+    const T = S.trips.find(t => t.id === S.dl.id);
+    if (T) document.querySelectorAll(`[data-tripsub="${T.id}"]`).forEach(e => (e.textContent = tripSub(T)));
+  }
+  const offBtn = (kind, key, cls = 'btn wide') =>
+    canSave ? `<button class="${cls}" data-off="${kind}:${esc(key)}">Save for offline</button>` : '';
+  async function tripSheet(name, area) {
+    if (!navigator.onLine) return toast('You need a signal to save a trip.');
+    const el = sheet(
+      `<h2>Save for offline</h2><p class="sub" style="margin:0">Maps, 3D, trails, lakes and roads for this area, so Kype works with no signal.</p><label>Name<input name="n" maxlength="60" value="${esc(name)}" autocomplete="off"></label><label class="ck"><input type="checkbox" name="sat"> Add satellite pictures</label><p class="sub" id="tripSize">Checking the size…</p><p class="src">Use Wi-Fi if you can. Flows and shop reports stay as they were the last time you had signal.</p><div class="goRow"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-x>Cancel</button></div>`,
+      'Save for offline',
+    );
+    const f = $('form', el),
+      base = mbOf(await tripFiles(area, false)),
+      withSat = mbOf(await tripFiles(area, true));
+    const est =
+        navigator.storage && navigator.storage.estimate
+          ? await navigator.storage.estimate().catch(() => null)
+          : null,
+      free = est ? (est.quota - est.usage) / 1048576 : Infinity;
+    const size = () => {
+      const m = f.sat.checked ? withSat : base,
+        e = $('#tripSize');
+      if (e)
+        e.textContent = `About ${mbTxt(m)}.${m > free ? ' That is more than this phone has free for Kype.' : ''}`;
+    };
+    $('[data-x]', el).onclick = closeSheet;
+    f.sat.onchange = size;
+    size();
+    f.onsubmit = e => {
+      e.preventDefault();
+      if (S.dl) return toast('One save at a time. The other one is still going.');
+      const T = {
+        id: Date.now().toString(36),
+        n: f.n.value.trim() || 'My trip',
+        area,
+        box: outer(area),
+        sat: f.sat.checked,
+        ok: false,
+        mb: 0,
+        t: isoDay(),
+      };
+      S.trips.unshift(T);
+      keepTrips();
+      closeSheet();
+      toast('Saving. You can keep using Kype, just leave it open.', 4500);
+      saveTrip(T);
+    };
+  }
+  document.addEventListener('click', e => {
+    const b =
+      e.target.closest &&
+      e.target.closest('[data-off],[data-tripgo],[data-tripdel],[data-tripres],[data-tripstop]');
+    if (!b) return;
+    const d = b.dataset,
+      find = id => S.trips.find(t => t.id === id);
+    if (d.off) {
+      const [kind, key] = [d.off.slice(0, d.off.indexOf(':')), d.off.slice(d.off.indexOf(':') + 1)];
+      if (kind === 'w') {
+        const w = S.byId[key];
+        tripSheet(w.name, w.isLake ? areaOf.spot(w.mid) : areaOf.line(w.geo));
+      } else if (kind === 't') {
+        const T = TRAILS.get(+key);
+        tripSheet(trName(T), areaOf.line(trLines(T)[0]));
+      } else {
+        const [a, o, ...n] = key.split(',');
+        map.closePopup();
+        if (v3 && v3.unpop) v3.unpop();
+        tripSheet(n.join(',') || 'My trip', areaOf.spot([a, o]));
+      }
+    } else if (d.tripgo) {
+      const T = find(d.tripgo);
+      $('#layers').classList.remove('open');
+      if (S.mode !== 'explore' || S.sel) setMode('explore', false);
+      map.fitBounds([
+        [T.box[0], T.box[1]],
+        [T.box[2], T.box[3]],
+      ]);
+      if (innerWidth < 900) setPanel('min');
+    } else if (d.tripstop) {
+      if (S.dl) S.dl.stop = true;
+    } else if (d.tripres) saveTrip(find(d.tripres));
+    else if (d.tripdel) {
+      if (!b.dataset.sure) {
+        b.dataset.sure = 1;
+        b.textContent = 'Sure?';
+        return;
+      }
+      S.trips = S.trips.filter(t => t.id !== d.tripdel);
+      caches.delete('trip-' + d.tripdel);
+      keepTrips();
+      toast('Deleted. That space is free again.');
+    }
+  });
+
+  // Step 4: with no signal, the map can ask for a tile closer in than what was saved. Cut that piece out of the
+  // nearest saved tile and stretch it: blurry beats blank.
+  const TILEKIND = {
+    topo: (z, x, y) => [`${USGS}USGSTopo/MapServer/tile/${z}/${y}/${x}`],
+    sat: (z, x, y) => [`${IMG}${z}/${y}/${x}`, `${USGS}USGSTopo/MapServer/tile/${z}/${y}/${x}`],
+    land: (z, x, y) => [`${SMA}${z}/${y}/${x}`],
+  };
+  TILEKIND.otm = TILEKIND.topo;
+  async function overzoom(kind, { z, x, y }) {
+    if (!canSave || !S.trips.length) return null;
+    const cs = await Promise.all(S.trips.map(T => caches.open('trip-' + T.id)));
+    for (let k = 0; k <= 5 && z - k >= 6; k++)
+      for (const u of TILEKIND[kind](z - k, x >> k, y >> k))
+        for (const c of cs) {
+          const r = await c.match(u);
+          if (!r) continue;
+          const im = await createImageBitmap(await r.blob()),
+            n = 2 ** k,
+            s = im.width / n,
+            cv = document.createElement('canvas');
+          cv.width = cv.height = 256;
+          cv.getContext('2d').drawImage(im, (x % n) * s, (y % n) * s, s, s, 0, 0, 256, 256);
+          return cv;
+        }
+    return null;
+  }
+  for (const k of Object.keys(BASES))
+    BASES[k].layer.on('tileerror', e => {
+      if (e.tile.kz) return;
+      e.tile.kz = 1;
+      overzoom(k, e.coords)
+        .then(c => {
+          if (c) e.tile.src = c.toDataURL('image/jpeg', 0.9);
+        })
+        .catch(() => {});
+    });
+  if (canSave)
+    caches.keys().then(
+      ks =>
+        ks
+          .filter(k => k.startsWith('trip-') && !S.trips.some(T => 'trip-' + T.id === k))
+          .forEach(k => caches.delete(k)),
+      () => {},
+    ); // left over from a trip that's gone
+  $('#btnSaveArea').onclick = () => {
+    const b = viewBox(0);
+    if ((b[2] - b[0]) * 69 > 22) return toast('Zoom in closer first. A save can cover about 20 miles.', 4000);
+    $('#layers').classList.remove('open');
+    tripSheet('My trip', { box: b.map(v => +v.toFixed(4)), r: 5 });
   };
   $('#btnClearTiles').onclick = () => {
     navigator.serviceWorker &&
       navigator.serviceWorker.controller &&
       navigator.serviceWorker.controller.postMessage({ type: 'clearTiles' });
-    $('#offlineProg').textContent = 'Saved tiles cleared.';
+    $('#offlineProg').textContent = 'Cleared. Your saved trips are still here.';
   };
+  $('#offlineProg').insertAdjacentHTML('afterend', '<div class="tripList"></div>');
+  drawTrips();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    navigator.serviceWorker.addEventListener('message', e => {
-      const d = e.data || {};
-      if (d.type === 'progress')
-        $('#offlineProg').textContent =
-          d.done >= d.total
-            ? `Saved ${d.ok} of ${d.total} tiles for offline use.`
-            : `Saving… ${d.done}/${d.total}`;
-    });
   }
   addEventListener('online', () => loadLive());
   addEventListener('hashchange', () => {
