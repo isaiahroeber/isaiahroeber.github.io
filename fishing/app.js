@@ -252,7 +252,7 @@
     map.fitBounds(
       STATES[S.st].b,
       innerWidth >= 900
-        ? { paddingTopLeft: [420, 90], paddingBottomRight: [10, 10] }
+        ? { paddingTopLeft: [LS.get('side0') ? 10 : 420, 90], paddingBottomRight: [10, 10] }
         : { paddingTopLeft: [5, 110], paddingBottomRight: [5, midPad()] },
     );
   fitState();
@@ -261,7 +261,7 @@
     const s = map.getSize(),
       r = $('#panel').getBoundingClientRect();
     return innerWidth >= 900
-      ? L.point((r.right + s.x) / 2, s.y / 2)
+      ? L.point((Math.max(0, r.right) + s.x) / 2, s.y / 2)
       : L.point(s.x / 2, (110 + Math.max(200, Math.min(s.y, r.top))) / 2);
   };
   const ZoomSeen = L.Control.Zoom.extend({
@@ -4113,6 +4113,7 @@
     const w = S.byId[id];
     if (!w) return;
     closeTrail();
+    setSide(true);
     if (S.sel !== id) {
       layerWay.clearLayers();
       S.tab = homeTab();
@@ -5532,6 +5533,38 @@
     p.classList.toggle('full', s === 'full');
     p.classList.toggle('min', s === 'min');
   }
+  // Computers only: hide the sidebar so the map gets the whole window. Opening a river, lake or trail brings it back.
+  function setSide(open) {
+    document.documentElement.classList.toggle('side0', !open);
+    $('#panel').inert = $('#modes').inert = !open && innerWidth >= 900;
+    const b = $('#sideBtn');
+    b.setAttribute('aria-expanded', open);
+    b.setAttribute('aria-label', open ? 'Hide the sidebar' : 'Show the sidebar');
+    b.title = b.getAttribute('aria-label');
+    if (is3d()) setTimeout(() => v3.repad(), 260);
+  }
+  document.head.append(
+    Object.assign(document.createElement('style'), {
+      textContent: `#sideBtn{display:none}
+@media(min-width:900px){
+#sideBtn{display:grid;place-items:center;position:fixed;z-index:24;left:420px;top:50%;width:26px;height:64px;margin-top:-32px;padding:0;border:0;border-radius:0 12px 12px 0;background:var(--card);color:var(--ink);box-shadow:3px 0 10px rgba(0,0,0,.18);cursor:pointer}
+#sideBtn svg{transition:transform .28s ease}html.side0 #sideBtn svg{transform:rotate(180deg)}
+#panel,#modes,#sideBtn,#top,#chips,#roadLegend{transition:transform .28s ease,left .28s ease}
+html.side0 #panel#panel,html.side0 #modes{transform:translateX(-440px)}
+html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}html.side0 #roadLegend#roadLegend,html.side0 #fishSheet{left:10px}}`,
+    }),
+  );
+  $('#panel').insertAdjacentHTML(
+    'afterend',
+    '<button id="sideBtn" aria-controls="panel"><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M10 4 4 11l6 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
+  );
+  $('#sideBtn').onclick = () => {
+    const open = document.documentElement.classList.contains('side0');
+    LS.set('side0', !open);
+    setSide(open);
+  };
+  setSide(!LS.get('side0'));
+  addEventListener('resize', () => setSide(!document.documentElement.classList.contains('side0')));
   // Redraws the panel at the bottom: a trail, a water, or the list, whichever is open.
   function renderPanel(keepScroll) {
     const body = $('#body'),
@@ -6025,6 +6058,7 @@
       );
   }
   function openTrail(T, fit = true) {
+    setSide(true);
     map.closePopup();
     S.trail = T;
     drawTrailSel();
