@@ -132,7 +132,7 @@ a{color:var(--river)}
 #results button small{display:block;color:var(--mute)}
 .fab{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
 .fab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#chips{position:fixed;z-index:19;left:0;right:0;top:calc(64px + var(--safe-top));display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;scrollbar-width:none}
+#chips{position:fixed;z-index:19;left:0;right:62px;top:calc(64px + var(--safe-top));display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;scrollbar-width:none}
 #chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:15px;font-weight:600;white-space:nowrap}
 /* look D */
@@ -140,7 +140,7 @@ a{color:var(--river)}
 .t-g,.tx-g{color:var(--tg)!important}.t-a{color:#b87400}.tx-a{color:var(--ta)!important}.t-r,.tx-r{color:var(--tr)!important}.t-n,.tx-n{color:var(--tn)!important}html[data-theme=dark] .t-a{color:#eab04a}
 .p-g{background:#157a43}.p-a{background:#8f5a00}.p-r{background:#b3293a}.p-n{background:#56626f}
 .fold>summary .sym{width:18px;height:18px;margin-right:6px;vertical-align:-4px}.legend .sym{width:18px;height:18px}
-#panel.today{transform:translateY(calc(100% - 52vh))}#panel.today.full{transform:translateY(0)}#panel.today.min{transform:translateY(calc(100% - 62px))}
+#panel.today{transform:translateY(calc(100% - 45vh))}#panel.today.full{transform:translateY(0)}#panel.today.min{transform:translateY(calc(100% - 62px))}
 #panel{overflow:hidden}#panel.det #grab{background:var(--navy)}#panel.det #grab::before{background:rgba(244,236,216,.45)}
 .hd{margin:0 -16px 14px;padding:0 16px;color:#f4ecd8;background:url(kype-topo.svg) 72% 36%/900px auto,var(--navy)}
 .hd .dHead{margin:0;padding:2px 0 4px}.hd .dHead h2{font-size:25px;padding-top:5px}.hd .iconBtn{background:none;border-color:rgba(244,236,216,.45);color:#f4ecd8;width:44px;height:44px;border-radius:22px}.hd .meta{margin:0;padding:2px 0 16px 52px;color:#cfdbe8}.hd .stars{color:#ecc65f}
@@ -167,9 +167,10 @@ html[data-theme=dark] #status.off{background:#4a1d26;color:#ffd3d9}html[data-the
 .chip.on{padding:0 11px}.chip[aria-pressed=true],.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #status{position:fixed;z-index:18;right:10px;top:calc(114px + var(--safe-top));background:var(--card);border-radius:12px;padding:4px 10px;font-size:13px;color:var(--mute);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 #status{right:66px}#status.off{background:#fde8e8;color:#8a1f2b}
-#map3d{position:fixed;inset:0;z-index:2;background:#8fb3d6}#btn3d,#btnNorth{position:fixed;z-index:18;right:10px}
-#btn3d{top:calc(110px + var(--safe-top));font:800 16px Overpass,system-ui,sans-serif}#btn3d[aria-busy]{animation:b3 1s infinite alternate}@keyframes b3{to{opacity:.4}}
-#btnNorth{top:calc(164px + var(--safe-top));display:none}.in3d #btnNorth{display:grid}.in3d #map{visibility:hidden}
+#map3d{position:fixed;inset:0;z-index:2;background:#8fb3d6}#btn3d,#btnNorth,#btnLocate{position:fixed;z-index:18;right:10px}#btnLocate{top:calc(120px + var(--safe-top))}
+#status:not(.off):not(.busy){display:none}.keyBtn{border:0;background:none;padding:3px 0;font:inherit;font-weight:600;color:inherit;display:flex;align-items:center;gap:4px}.keyBtn .rl{width:10px}
+#btn3d{top:calc(66px + var(--safe-top));font:800 16px Overpass,system-ui,sans-serif}#btn3d[aria-busy]{animation:b3 1s infinite alternate}@keyframes b3{to{opacity:.4}}
+#btnNorth{top:calc(174px + var(--safe-top));display:none}.in3d #btnNorth.on{display:grid}.in3d #map{visibility:hidden}
 #map3d .maplibregl-ctrl-attrib{font-size:11px;color:#14304f}#map3d .maplibregl-ctrl-bottom-right{z-index:3}.pop3d{z-index:4}.pop3d .maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:12px;padding:14px 16px;font:inherit}.pop3d .maplibregl-popup-close-button{font-size:22px;width:36px;height:36px;color:inherit}.pop3d.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--card)}.pop3d.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:var(--card)}
 @media(max-width:899px){#map3d .maplibregl-ctrl-bottom-right{bottom:calc(122px + var(--safe-bot))}#roadLegend#roadLegend{max-width:calc(100vw - 76px)}}#roadLegend#roadLegend span{white-space:normal}
 </style>
@@ -179,10 +180,10 @@ html[data-theme=dark] #status.off{background:#4a1d26;color:#ffd3d9}html[data-the
     <input id="search" type="search" placeholder="Search waters, fish or sizes" autocomplete="off" aria-label="Search">
     <div id="results" role="listbox"></div>
   </div>
-  <button class="fab" id="btnLocate" aria-label="Show my location" title="My location"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   <button class="fab" id="btnLayers" aria-label="Map layers" aria-expanded="false" title="Layers"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="currentColor"/><path d="m2 13 10 5 10-5M2 17.5l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 </header>
 <nav id="chips" aria-label="Filters"></nav>
+<button class="fab" id="btnLocate" aria-label="Show my location" title="My location"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <button class="fab" id="btn3d" aria-pressed="false" aria-label="See this area in 3D">3D</button>
 <button class="fab" id="btnNorth" aria-label="Turn north up"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 16 12H8Z" fill="#cf3e4f"/><path d="M12 21 8 12h8Z" fill="currentColor" opacity=".55"/></svg></button>
 <div id="status" aria-live="polite">Loading live flows…</div>
@@ -206,7 +207,7 @@ html[data-theme=dark] #status.off{background:#4a1d26;color:#ffd3d9}html[data-the
 .alert.info{background:#e4f0fb;border-left-color:#2f6f9f;color:#0f2e4a}
 html[data-theme=dark] .alert.info{background:#1b3550;color:#d6e8f8}
 details summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:6px}
-#roadLegend{position:fixed;z-index:18;left:10px;top:calc(144px + var(--safe-top));max-width:calc(100vw - 20px);background:var(--card);border-radius:12px;padding:5px 10px;font-size:13px;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.1);display:none;line-height:1.5}
+#roadLegend{position:fixed;z-index:18;left:10px;top:calc(112px + var(--safe-top));max-width:calc(100vw - 20px);background:var(--card);border-radius:12px;padding:5px 10px;font-size:13px;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.1);display:none;line-height:1.5}
 #roadLegend span{display:inline-flex;align-items:center;gap:5px;margin-right:9px;white-space:nowrap}
 .rl{display:inline-block;width:18px;height:4px;border-radius:2px}
 .rl.dash,.rk.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)!important}

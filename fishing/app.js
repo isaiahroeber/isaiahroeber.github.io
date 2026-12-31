@@ -55,7 +55,7 @@ window.__map = map; // handy for debugging from the console
 map.createPane('land').style.zIndex = 350;   // public land shading, under roads
 map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 if (!STATES[S.st]) S.st = 'all';
-const midPad = () => innerHeight * (S.mode === 'today' && !S.sel ? .52 : .43) + 64;   // how much of the map the list covers
+const midPad = () => innerHeight * (S.mode === 'today' && !S.sel ? .45 : .43) + 64;   // how much of the map the list covers
 const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, midPad()]});
 fitState();
 // + and - zoom on the part of the map you can see, not the part hidden behind the list
@@ -112,6 +112,7 @@ const layerSpots = L.layerGroup();
 const layerRamps = L.layerGroup();
 const layerStreams = L.layerGroup();
 const layerRest = L.layerGroup();                                  // every other lake: no record, seen, maybe or listed as unsuitable
+const layerBare = L.layerGroup();                                  // the ones with nothing on record
 const layerClosures = L.layerGroup().addTo(map);
 const OVER = {
   waters: {name: 'Featured rivers & lakes (colored by conditions)', on: true, add: () => layerWaters.addTo(map), rem: () => map.removeLayer(layerWaters)},
@@ -120,7 +121,7 @@ const OVER = {
   gauges: {name: 'All live stream gauges (cfs)', on: true, add: () => { drawGauges(); zoomLayers(); }, rem: () => map.removeLayer(layerGauges)},
   spots: {name: 'More lakes and access points (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerSpots)},
   streams: {name: 'More fishing streams outside Colorado (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerStreams)},
-  rest: {name: 'Every other lake, with or without fish records (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerRest)},
+  rest: {name: 'Every other lake, with or without fish records (zoom in)', on: true, add: () => zoomLayers(), rem: () => { map.removeLayer(layerRest); map.removeLayer(layerBare); }},
   gold: {name: 'Gold Medal water (Colorado)', on: false, add: () => layerGold.addTo(map), rem: () => map.removeLayer(layerGold)},
   regs: {name: 'Special regulation stretches (Colorado)', on: false, add: () => cpwRegs.add(), rem: () => cpwRegs.remove()},
   hydro: {name: 'All streams & lakes (USGS hydrography)', on: false, add: () => hydro.addTo(map), rem: () => map.removeLayer(hydro)},
@@ -130,12 +131,13 @@ function zoomLayers() {
   cullSmall();
   const z = map.getZoom();
   const seen = stSeen(), out = seen.filter(k => k !== 'CO');
-  if (layOn('spots') && z >= 10) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
-  if (layOn('streams') && z >= 9) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
-  if (layOn('rest') && z >= 11) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
+  if (layOn('spots') && z >= 11) { layerSpots.addTo(map); if (seen.includes('CO')) loadSpots(); out.forEach(loadSpotsX); } else map.removeLayer(layerSpots);
+  if (layOn('streams') && z >= 10) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
+  if (layOn('rest') && z >= 12) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
+  if (layOn('rest') && z >= 13) layerBare.addTo(map); else map.removeLayer(layerBare);   // lakes with no fish on record come last
   if (layOn('public') && z >= 8) out.forEach(loadPaa);
   map.getPane('land').style.display = z < 8 ? 'none' : '';   // far out it's just the rivers
-  if (layOn('gauges') && z >= 10) layerGauges.addTo(map); else map.removeLayer(layerGauges);
+  if (layOn('gauges') && z >= 12) layerGauges.addTo(map); else map.removeLayer(layerGauges);
 }
 map.on('moveend', () => zoomLayers());
 // 0 far out: rivers only, 1 a region: small lake dots, 2 close: full pins and river markers
@@ -177,7 +179,7 @@ let v3 = null, v3load = null;
 const is3d = () => !!(v3 && v3.isOn()), sync3d = () => { if (is3d()) v3.refresh(); };
 const addFile = (tag, at) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), at); e.onload = ok; e.onerror = () => { e.remove(); no(Error('load')); }; document.head.append(e); });
 const load3d = () => v3load || (v3load = Promise.all([window.maplibregl ? 0 : addFile('script', {src: 'lib/maplibre-gl.js'}), addFile('link', {rel: 'stylesheet', href: 'lib/maplibre-gl.css'})]).then(() => addFile('script', {src: 'view3d.js'}))
-  .then(() => { v3 = window.kype3d({S, L, map, $, overState, layOn, openWater, filtered, SMALL, layerPaa, layerRoads, SMA, base: () => baseKey}); }).catch(e => { v3load = null; throw e; }));
+  .then(() => { v3 = window.kype3d({S, L, map, $, overState, layOn, openWater, foldList: () => foldList(), filtered, SMALL, layerPaa, layerRoads, SMA, base: () => baseKey}); }).catch(e => { v3load = null; throw e; }));
 async function set3d(want) {
   const b = $('#btn3d');
   if (want && !is3d()) {
@@ -267,7 +269,7 @@ async function loadRest() {
     const k = i + '_' + j; if (restT[k]) continue;
     const t = await restTile(k); if (!t || t.drawn) continue; t.drawn = 1;
     for (const a of t.l) { const l = L.circleMarker([a[0], a[1]], {radius: a[3] ? 4.5 : 3.5, bubblingMouseEvents: false, ...RLOOK[restKind(a)]}).bindPopup(() => restPopup(a), {maxWidth: 290, autoPanPaddingTopLeft: [10, 194]});
-      small(layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : [], a); }
+      small(['none', 'no'].includes(restKind(a)) ? layerBare : layerRest, l, () => a[5] === 1 ? smallFish(a[6][0].map(x => spN(x[0])), stAt([a[0], a[1]]), a[4] > 9000 ? 'alpine' : 'lake') : [], a); }
   }
 }
 const agName = st => st === 'CO' ? 'Colorado Parks and Wildlife' : SC[st].agl;
@@ -653,7 +655,7 @@ function drawGauges() {
 // permanent cfs labels only for gauges on screen (hundreds of off-screen labels made panning and zooming stutter)
 function gaugeLabels() {
   if (!overState.gauges || !gaugeDrawn) return;
-  const on = map.getZoom() >= 11, b = map.getBounds().pad(.15); let n = 0;
+  const on = map.getZoom() >= 12, b = map.getBounds().pad(.15); let n = 0;
   layerGauges.eachLayer(l => {
     const want = on && n < 80 && b.contains(l.getLatLng()), t = l.getTooltip(), is = !!(t && t.options.permanent);
     if (want) n++;
@@ -953,9 +955,9 @@ const scheduleRoadDraw = () => { clearTimeout(roadDrawT); roadDrawT = setTimeout
 function legendRoads() {
   const el = $('#roadLegend'); if (!el) return;
   if (!layOn('roads')) { el.style.display = 'none'; return; }
-  el.style.display = 'block';
-  if (map.getZoom() < 11) { el.style.display = 'none'; return; }
-  if (map.getZoom() < ROADZ) { el.innerHTML = '<span class="rl-hint">Zoom in to see which roads are public</span>'; return; }
+  if (map.getZoom() < ROADZ) { el.style.display = 'none'; return; }
+  el.style.display = 'block'; el.onclick = () => { S.keyOpen = !S.keyOpen; legendRoads(); };
+  if (!S.keyOpen) { el.innerHTML = `<button class="keyBtn" aria-expanded="false"><i class="rl" style="background:${RCAT.pub.c}"></i><i class="rl" style="background:${RCAT.lim.c}"></i><i class="rl" style="background:${RCAT.pvt.c}"></i> Road colors</button>`; return; }
   const down = ['cdot', 'wydot', 'mvum', 'blm'].filter(s => RD.fail[s]);
   el.innerHTML = `<span><i class="rl" style="background:${RCAT.pub.c}"></i>Public road</span><span><i class="rl" style="background:${RCAT.lim.c}"></i>Closed now / limited</span><span><i class="rl dash" style="color:${RCAT.pvt.c}"></i>Private</span><span><i class="rl dot" style="color:${RCAT.unk.c}"></i>No public record</span>${RD.busy ? '<span class="rl-hint">loading roads…</span>' : ''}${down.length ? `<span class="rl-hint" style="color:#b42318">Some road records didn't load (${down.map(s => ({cdot: 'county/state', wydot: 'state highway', mvum: 'Forest Service', blm: 'BLM'}[s])).join(', ')})</span>` : ''}`;
 }
@@ -1246,10 +1248,12 @@ const filterCount = () => (S.filter !== 'all') + !!S.reg + !!(S.ff.sp || S.ff.g)
 const clearFilters = () => { S.filter = 'all'; S.reg = ''; setFish({g: '', sp: '', min: 0}); };
 function buildChips() {
   const n = filterCount(), chip = (k, l) => `<button class="chip on" data-off="${k}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">×</span></button>`;
-  $('#chips').innerHTML = `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : k}</button>`).join('')}</div>`
-    + (S.mode === 'today' ? '' : `<button class="chip" id="fishChip" aria-expanded="${$('#fishSheet').classList.contains('open')}">Filters${n ? ` (${n})` : ''}</button>`
+  $('#chips').innerHTML = (S.stOpen ? `<div class="stseg" role="group" aria-label="State">${Object.entries(STATES).map(([k, v]) => `<button data-st="${k}" aria-label="${v.n}" aria-pressed="${S.st === k}">${k === 'all' ? 'All' : k}</button>`).join('')}</div>`
+    : `<button class="chip" id="stChip" aria-expanded="false" aria-label="Change state, now ${esc(STATES[S.st].n)}">${S.st === 'all' ? 'All states' : esc(STATES[S.st].n)} <span aria-hidden="true">▾</span></button>`)
+    + (S.mode === 'today' || S.stOpen ? '' : `<button class="chip" id="fishChip" aria-expanded="${$('#fishSheet').classList.contains('open')}">Filters${n ? ` (${n})` : ''}</button>`
     + (S.filter !== 'all' ? chip('f', chipsNow().find(c => c[0] === S.filter)[1]) : '') + (S.reg ? chip('r', S.reg) : '') + (S.ff.sp || S.ff.g || S.ff.min ? chip('s', fishText()) : ''));
-  $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) return setState(g.dataset.st); const b = e.target.closest('.chip'); if (!b) return;
+  $('#chips').onclick = e => { const g = e.target.closest('[data-st]'); if (g) { S.stOpen = false; if (g.dataset.st === S.st) return buildChips(); return setState(g.dataset.st); } const b = e.target.closest('.chip'); if (!b) return;
+    if (b.id === 'stChip') { S.stOpen = true; return buildChips(); }
     if (b.id === 'fishChip') { $('#layers').classList.remove('open'); $('#fishSheet').classList.toggle('open'); return drawFishSheet(); }
     if (b.dataset.off === 'f') S.filter = 'all'; if (b.dataset.off === 'r') S.reg = ''; setFish(b.dataset.off === 's' ? {g: '', sp: '', min: 0} : {}); };
 }
@@ -1310,7 +1314,7 @@ function setMode(m, fit = true) {
   if (same) { setPanel(panelState === 'mid' ? 'full' : 'mid'); $('#body').scrollTop = 0; return; }
   S.mode = m; S.showN = 80; if (S.sel) S.tab = homeTab();
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-current', b.dataset.mode === m ? 'page' : 'false'));
-  map.closePopup(); buildChips(); drawWaters(); renderPanel(); if (panelState !== 'mid') setPanel('mid'); applyLayers();
+  map.closePopup(); buildChips(); drawWaters(); renderPanel(); setPanel(m === 'explore' && !S.sel && innerWidth < 900 ? 'min' : 'mid'); applyLayers();
   if (fit && !S.sel && m === 'today') S.me ? fitToday() : fitState();
 }
 document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
@@ -1980,6 +1984,8 @@ function tabFor(k, w) {
 
 /* ------------------------------------------------------------------ panel */
 let panelState = 'mid';
+const foldList = () => { if (innerWidth < 900 && panelState === 'mid') setPanel('min'); if (S.stOpen) { S.stOpen = false; buildChips(); } };
+map.on('dragstart', foldList);
 function setPanel(s) { panelState = s; if (is3d()) setTimeout(() => v3.repad(), 260); const p = $('#panel'); p.classList.toggle('full', s === 'full'); p.classList.toggle('min', s === 'min'); }
 function renderPanel(keepScroll) {
   const body = $('#body'), y = body.scrollTop;
