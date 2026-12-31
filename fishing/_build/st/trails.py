@@ -2,7 +2,7 @@
 Writes trails/<lat>_<lng>.json (one per square degree) and trails/index.json."""
 import os,sys,json,re,math,time,collections,io,glob,gzip
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np,shapely,networkx as nx
+import numpy as np,shapely,shapely.ops,networkx as nx
 from shapely import STRtree
 from pyproj import Transformer
 from PIL import Image
@@ -137,7 +137,7 @@ for main,rest,tot,loop,rr in T:
         w=WL[j]; g=LG[j]; pc=shapely.Point(*TO.transform(w[0][1],w[0][0]))
         if any(pc.distance(s)<max(120,r) for s,r in seenw): continue
         seenw.append((pc,math.sqrt(max(w[6],2)*4047/math.pi)))
-        at=None if loop or ml.distance(g)>130 else ml.project(shapely.ops.nearest_points(ml,g)[0])/MI if ml.distance(g)>0 else ml.project(shapely.Point(ml.intersection(g).representative_point()))/MI
+        at=None if loop or ml.distance(g)>130 else ml.project(shapely.ops.nearest_points(ml,g)[0])/MI
         W.append([w[2],w[3],at,round(w[0][0],4),round(w[0][1],4),w[4]])
     sm=collections.defaultdict(float)
     for j in ST.query(whole,predicate='dwithin',distance=90):
