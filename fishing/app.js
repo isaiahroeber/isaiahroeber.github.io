@@ -69,11 +69,10 @@ L.control.scale({imperial: true, metric: false, position: 'bottomright'}).addTo(
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
 const BASES = {
   topo: {name: 'USGS Topo', offline: true, layer: L.tileLayer(USGS + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, attribution: 'USGS The National Map'})},
-  imgtopo: {name: 'USGS Imagery + Topo', offline: true, layer: L.tileLayer(USGS + 'USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 16, maxZoom: 18, attribution: 'USGS The National Map'})},
   sat: {name: 'Satellite (Esri World Imagery)', layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 19, maxZoom: 19, attribution: 'Esri, Maxar, Earthstar Geographics'})},
   otm: {name: 'OpenTopoMap (contours)', layer: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {subdomains: 'abc', maxNativeZoom: 17, maxZoom: 18, attribution: '© OpenStreetMap contributors, SRTM | OpenTopoMap (CC-BY-SA)'})},
 };
-let baseKey = LS.get('base', 'topo'); if (!BASES[baseKey]) baseKey = 'topo';
+let baseKey = LS.get('base', 'topo'); if (baseKey === 'imgtopo') baseKey = 'sat'; /* that combined map was removed */ if (!BASES[baseKey]) baseKey = 'topo';
 BASES[baseKey].layer.addTo(map);
 
 // ArcGIS dynamic export as an image overlay (no extra library)
@@ -551,7 +550,7 @@ const lineOf = w => thin(w.geo);
 // each water gets its own layer group so selecting one only redraws that one, not the whole map
 const waterGroups = {};
 // on satellite views the lines get out of the way so the real water shows
-const isSat = () => baseKey === 'sat' || baseKey === 'imgtopo';
+const isSat = () => baseKey === 'sat';
 function waterGroup(w) {
   const g = L.layerGroup(), col = w.c.color, sel = S.sel === w.id, sat = isSat(), t = zTier();
   if (w.isLake) {
@@ -2054,13 +2053,11 @@ $('#btnLocate').onclick = () => locate();
 /* ------------------------------------------------------------------ offline */
 function tileXY(ll, z) { const n = 2 ** z, x = Math.floor((ll.lng + 180) / 360 * n), r = ll.lat * Math.PI / 180, y = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); return [x, y]; }
 $('#btnSaveArea').onclick = async () => {
-  const b = BASES[baseKey].offline ? baseKey : 'topo';
   if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return toast('Offline saving needs the installed site (reload once).');
   const urls = [], z0 = Math.max(8, map.getZoom()), bnd = map.getBounds();
-  const tpl = b === 'imgtopo' ? 'USGSImageryTopo' : 'USGSTopo';
   for (let z = z0; z <= Math.min(16, z0 + 3); z++) {
     const [x1, y1] = tileXY(bnd.getNorthWest(), z), [x2, y2] = tileXY(bnd.getSouthEast(), z);
-    for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) urls.push(`${USGS}${tpl}/MapServer/tile/${z}/${y}/${x}`);
+    for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) urls.push(`${USGS}USGSTopo/MapServer/tile/${z}/${y}/${x}`);
   }
   if (urls.length > 3000) return toast(`That's ${urls.length} tiles. Zoom in closer (max 3,000).`, 4000);
   $('#offlineProg').textContent = `Saving ${urls.length} tiles…`;
