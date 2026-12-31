@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v65';
+const V = 'v66';
 const SHELL = 'shell-' + V,
   DATA = 'data-' + V,
   TILES = 'tiles',
