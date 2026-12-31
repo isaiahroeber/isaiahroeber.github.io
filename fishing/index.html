@@ -234,6 +234,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:6px}
   <p class="note">Saves the Topo map for what's on screen, plus Kype's info, for when you have no signal. Zoom in on your spot first, and pick Topo when you're out there.</p>
   <div class="row"><button class="btn primary" id="btnSaveArea">Save this area</button><button class="btn" id="btnClearTiles">Clear saved tiles</button></div>
   <div id="offlineProg"></div>
+  <input id="usgsKey" type="hidden"><!-- not shown; app.js copies saved before v58 still look for it -->
   <button class="btn" style="margin-top:14px" onclick="showWelcome()">About Kype</button>
   <details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">How to read this map</summary>
   <ul class="note" style="padding-left:18px;margin-top:8px">
