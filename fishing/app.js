@@ -55,7 +55,7 @@ window.__map = map; // handy for debugging from the console
 map.createPane('land').style.zIndex = 350;   // public land shading, under roads
 map.createPane('roads').style.zIndex = 390;  // road access lines, under the featured rivers
 if (!STATES[S.st]) S.st = 'all';
-const midPad = () => S.mode === 'explore' && !S.sel ? 130 : innerHeight * (S.mode === 'today' && !S.sel ? .45 : .43) + 64;   // how much of the map the list covers
+const midPad = () => S.mode === 'explore' && !S.sel && !S.trail ? 130 : innerHeight * (S.mode === 'today' && !S.sel ? .45 : .43) + 64;   // how much of the map the list covers
 const fitState = () => map.fitBounds(STATES[S.st].b, innerWidth >= 900 ? {paddingTopLeft: [420, 90], paddingBottomRight: [10, 10]} : {paddingTopLeft: [5, 110], paddingBottomRight: [5, midPad()]});
 fitState();
 // + and - zoom on the part of the map you can see, not the part hidden behind the list
@@ -114,6 +114,7 @@ const layerStreams = L.layerGroup();
 const layerRest = L.layerGroup();                                  // every other lake: no record, seen, maybe or listed as unsuitable
 const layerBare = L.layerGroup();                                  // the ones with nothing on record
 const layerClosures = L.layerGroup().addTo(map);
+const layerTrails = L.layerGroup(), layerTrailSel = L.layerGroup().addTo(map), layerPins = L.layerGroup();
 const OVER = {
   waters: {name: 'Featured rivers & lakes (colored by conditions)', on: true, add: () => layerWaters.addTo(map), rem: () => map.removeLayer(layerWaters)},
   public: {name: 'Public land and state access areas', on: true, add: () => { publicLand.add(); smaLand.addTo(map); layerPaa.addTo(map); zoomLayers(); }, rem: () => { publicLand.remove(); map.removeLayer(smaLand); map.removeLayer(layerPaa); }},
@@ -122,6 +123,8 @@ const OVER = {
   spots: {name: 'More lakes and access points (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerSpots)},
   streams: {name: 'More fishing streams outside Colorado (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerStreams)},
   rest: {name: 'Every other lake, with or without fish records (zoom in)', on: true, add: () => zoomLayers(), rem: () => { map.removeLayer(layerRest); map.removeLayer(layerBare); }},
+  trails: {name: 'Hiking trails (zoom in)', on: true, add: () => zoomLayers(), rem: () => map.removeLayer(layerTrails)},
+  pins: {name: 'My spots', on: true, add: () => layerPins.addTo(map), rem: () => map.removeLayer(layerPins)},
   gold: {name: 'Gold Medal water (Colorado)', on: false, add: () => layerGold.addTo(map), rem: () => map.removeLayer(layerGold)},
   regs: {name: 'Special regulation stretches (Colorado)', on: false, add: () => cpwRegs.add(), rem: () => cpwRegs.remove()},
   hydro: {name: 'All streams & lakes (USGS hydrography)', on: false, add: () => hydro.addTo(map), rem: () => map.removeLayer(hydro)},
@@ -135,6 +138,7 @@ function zoomLayers() {
   if (layOn('streams') && z >= 10) { layerStreams.addTo(map); out.forEach(loadStreams); } else map.removeLayer(layerStreams);
   if (layOn('rest') && z >= 12) { layerRest.addTo(map); loadRest(); } else map.removeLayer(layerRest);
   if (layOn('rest') && z >= 13) layerBare.addTo(map); else map.removeLayer(layerBare);   // lakes with no fish on record come last
+  if (layOn('trails') && z >= 12) { layerTrails.addTo(map); loadTrails(); } else map.removeLayer(layerTrails);
   if (layOn('public') && z >= 8) out.forEach(loadPaa);
   map.getPane('land').style.display = z < 8 ? 'none' : '';   // far out it's just the rivers
   if (layOn('gauges') && z >= 12) layerGauges.addTo(map); else map.removeLayer(layerGauges);
@@ -167,7 +171,7 @@ function buildLayerMenu() {
   drawTheme();
   $('#baseList').innerHTML = Object.entries(BASES).map(([k, b]) => `<label><input type="radio" name="base" value="${k}" ${k === baseKey ? 'checked' : ''}> ${esc(b.name)}</label>`).join('');
   $('#overList').innerHTML = Object.entries(OVER).map(([k, o]) => `<label><input type="checkbox" value="${k}" ${overState[k] ? 'checked' : ''}> ${esc(o.name)}</label>`).join('');
-  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; if (!is3d()) BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); if (S.all.length) drawWaters(); };
+  $('#baseList').onchange = e => { map.removeLayer(BASES[baseKey].layer); baseKey = e.target.value; if (!is3d()) BASES[baseKey].layer.addTo(map); LS.set('base', baseKey); layerStreams.eachLayer(l => l.setStyle && l.setStyle(streamLook(l.kc))); for (const T of TRAILS.values()) if (T.line) T.line.setStyle(trLook()); if (S.all.length) drawWaters(); };
   $('#overList').onchange = e => { setTimeout(() => sync3d(), 0); const k = e.target.value; overState[k] = e.target.checked; LS.set('over', overState); if (k === 'waters') (overState[k] ? OVER[k].add : OVER[k].rem)(); else applyLayers(); };
 }
 $('#btnLayers').onclick = () => { const o = $('#layers').classList.toggle('open'); $('#btnLayers').setAttribute('aria-expanded', o); };
@@ -179,7 +183,7 @@ let v3 = null, v3load = null;
 const is3d = () => !!(v3 && v3.isOn()), sync3d = () => { if (is3d()) v3.refresh(); };
 const addFile = (tag, at) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), at); e.onload = ok; e.onerror = () => { e.remove(); no(Error('load')); }; document.head.append(e); });
 const load3d = () => v3load || (v3load = Promise.all([window.maplibregl ? 0 : addFile('script', {src: 'lib/maplibre-gl.js'}), addFile('link', {rel: 'stylesheet', href: 'lib/maplibre-gl.css'})]).then(() => addFile('script', {src: 'view3d.js'}))
-  .then(() => { v3 = window.kype3d({S, L, map, $, overState, layOn, openWater, foldList: () => foldList(), filtered, SMALL, layerPaa, layerRoads, SMA, base: () => baseKey}); }).catch(e => { v3load = null; throw e; }));
+  .then(() => { v3 = window.kype3d({S, L, map, $, overState, layOn, openWater, foldList: () => foldList(), filtered, SMALL, layerPaa, layerRoads, layerTrails, trLines, trLook, openTrail, closeTrail: () => S.trail && closeTrail(true), pinCard, pinBtn, PINSVG, layerPins, SMA, base: () => baseKey}); }).catch(e => { v3load = null; throw e; }));
 async function set3d(want) {
   const b = $('#btn3d');
   if (want && !is3d()) {
@@ -299,7 +303,7 @@ function restPopup(a) {
   <div class="rhead" style="margin-top:6px"><i style="background:${k === 'seen' ? '#5fb0e0' : k === 'maybe' ? '#2b7bbb' : '#7d8791'}"></i>${restHead(k, st)}</div>
   ${k === 'seen' ? seenHtml(a[6]) : k === 'no' ? '<small>That usually means it\'s too shallow or freezes out in winter.</small>' : `<small>${noRec(st)}</small>`}
   ${lis ? `<ul class="tight" style="margin:6px 0">${lis}</ul>` : ''}${k !== 'seen' && k !== 'no' && a[2] < 4 && a[4] > 9000 ? '<small>Small, high lakes can freeze out in winter.</small>' : ''}
-  <div class="links">${navLinks(p)}</div><small>Lakes and stream connections: USGS.</small></div>`;
+  ${trailSlot(p)}<div class="links">${navLinks(p)}</div>${pinBtn(p)}<small>Lakes and stream connections: USGS.</small></div>`;
 }
 // what water is under a tap: the nearest mapped stream or small lake
 const NHDQ = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/';
@@ -356,7 +360,7 @@ function xSpotPopup(s) {
   <div style="margin-top:6px"><small>${esc(C.fishLabel)}: ${esc(s.sp.join(', '))}</small></div>${bigSlot(s.st, s.n, s.ll, 1)}
   ${s.sy ? `<small>Last stocked: ${esc(s.sy)}</small>` : ''}${s.r ? tribeNote(s.st, s.r) : ''}
   ${s.e ? `<small>Typical ice: ${esc(ICEWIN[band(s.e + iceUp(C, s.ll))])}</small>` : ''}${s.pv ? '<small class="rnote"><b style="display:inline">Bordered by some private land.</b> Check access first.</small>' : ''}
-  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div><small>Source: ${esc(C.lakeSrc)}</small></div>`;
+  <div class="links">${a ? `<a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(C.areaLink(s.ar, a))}</a>` : ''}${navLinks(s.ll)}</div>${trailSlot(s.ll)}${pinBtn(s.ll)}<small>Source: ${esc(C.lakeSrc)}</small></div>`;
 }
 async function loadRamps() {
   if (S.ramps) return;
@@ -373,7 +377,7 @@ function spotPopup(s) {
   ${s.rg && s.rg.length ? `<details><summary>Special regulations (CPW)</summary><ul class="tight">${s.rg.flatMap(i => (S.lakeRegs[i] || {}).regs || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
   ${S.lakeByWc[s.wc] ? `<div class="links"><a href="#w=${S.lakeByWc[s.wc]}">Open lake guide</a></div>` : ''}
   <div class="links">${navLinks(s.ll)}${s.u && /^https:/.test(s.u) ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">Property info</a>` : ''}${s.sv && /^https?:/.test(s.sv) ? `<a href="${esc(s.sv)}" target="_blank" rel="noopener">CPW survey</a>` : ''}</div>
-  <small>Source: CPW Colorado Fishing Atlas</small></div>`;
+  ${s.t === 'Water Body' ? trailSlot(s.ll) : ''}${pinBtn(s.ll)}<small>Source: CPW Colorado Fishing Atlas</small></div>`;
 }
 const navLinks = (ll, z = 15) => `<a href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">Directions</a>`
   + `<a href="https://earth.google.com/web/@${ll[0]},${ll[1]},2200a,2500d,35y,0h,45t,0r" target="_blank" rel="noopener">Google Earth</a>`
@@ -1069,7 +1073,7 @@ function tapHtml(p, road, land) {
     h += `<div class="rhead"><i style="background:${open ? '#2e8b57' : '#d97706'}"></i>${open ? 'Public land here' : land.items.some(x => x.name === 'Reservation land') ? 'Reservation land: permit needed' : 'Public land, but closed to the public right now'}</div>` + land.items.map(x => `<div><b style="display:inline">${esc(x.name)}</b><small>${esc(x.sub)}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">rules</a>` : ''}</small>${x.note ? `<small class="rnote">${esc(x.note)}</small>` : ''}</div>`).join('');
   } else h += '<div class="rhead"><i style="background:#dc2626"></i>No public land on record here</div>' + (land.partial ? '<small>The federal land record didn\'t load, so this may be incomplete.</small>' : '');
   if (!land.offline) h += `<p class="advice">${esc(tapAdvice(road, land, stAt(p)))}</p>`;
-  return h + `<div class="links">${navLinks(p)}</div><small>Road records: ${stAt(p) === 'CO' ? 'CDOT, ' : SC[stAt(p)].dot}USFS, BLM, USGS, OpenStreetMap. Land: ${stAt(p) === 'CO' ? 'COMaP, CPW' : SC[stAt(p)].ag + ', BLM'}, PAD-US. Both can lag or be off at the edges; posted signs win.</small></div>`;
+  return h + `<div class="links">${navLinks(p)}</div>${pinBtn(p)}<small>Road records: ${stAt(p) === 'CO' ? 'CDOT, ' : SC[stAt(p)].dot}USFS, BLM, USGS, OpenStreetMap. Land: ${stAt(p) === 'CO' ? 'COMaP, CPW' : SC[stAt(p)].ag + ', BLM'}, PAD-US. Both can lag or be off at the edges; posted signs win.</small></div>`;
 }
 
 // ---- "Ways in": where an open public road reaches public land along a water's public stretches
@@ -1174,6 +1178,8 @@ map.on('click', e => tapCheck(e.latlng));
 // tapping the open water's own line checks that spot too (the first tap on a water opens it)
 async function tapCheck(ll) {
   if (!deep()) return;
+  const tr = trailAt(ll); if (tr) return openTrail(tr, false);
+  if (S.trail) closeTrail(true);
   if (map.getZoom() < 11) { if (map.getZoom() >= 8) toast('Zoom in further, then tap a road or a spot to check who owns it'); return; }
   const p = [ll.lat, ll.lng];
   const pop = L.popup({maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}).setLatLng(ll).setContent('<small>Checking the road and the land here…</small>').openOn(map);
@@ -1191,7 +1197,7 @@ const regionsNow = () => S.st === 'CO' ? REGIONS : S.st === 'all' ? [] : SC[S.st
 const chipsNow = () => CHIPS.filter(([k]) => !(k === 'stock' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].stocked) && !(k === 'gm' && S.st !== 'all' && S.st !== 'CO' && !SC[S.st].gmChip)).map(([k, l]) => [k, k === 'gm' ? (S.st === 'CO' ? 'Gold Medal' : S.st === 'all' ? l : SC[S.st].gmChip) : l]);
 function setState(st, fit = true) {
   S.st = st; LS.set('state', st); if (!chipsNow().some(c => c[0] === S.filter)) S.filter = 'all'; if (!regionsNow().includes(S.reg)) S.reg = ''; S.showN = 80;
-  S.sel = null; history.replaceState(null, '', location.pathname); closeFish(); buildChips(); drawWaters(); renderPanel(); setPanel(S.mode === 'explore' && innerWidth < 900 ? 'min' : 'mid'); applyLayers(); if (fit) S.mode === 'today' && S.me ? fitToday() : fitState();
+  closeTrail(); S.sel = null; history.replaceState(null, '', location.pathname); closeFish(); buildChips(); drawWaters(); renderPanel(); setPanel(S.mode === 'explore' && innerWidth < 900 ? 'min' : 'mid'); applyLayers(); if (fit) S.mode === 'today' && S.me ? fitToday() : fitState();
 }
 const isNow = w => w.isLake ? (w.c.code === 'good' || (w.c.code === 'open' && ['spring', 'fall'].includes(w.season) && w.rating >= 4 && w.score >= 70))
                             : (['prime', 'lowok', 'good'].includes(w.c.code) && w.score >= 65);
@@ -1309,7 +1315,8 @@ function fitToday() {
 }
 const homeTab = () => S.mode === 'today' ? 'flies' : 'access';
 function setMode(m, fit = true) {
-  const same = S.mode === m; closeFish(); $('#layers').classList.remove('open');
+  const same = S.mode === m, tr = S.trail; closeTrail(); closeFish(); $('#layers').classList.remove('open');
+  if (same && tr) return renderPanel();
   if (same && S.sel) { const b = $('#back'); if (b) b.click(); return; }
   if (same) { setPanel(panelState === 'mid' ? 'full' : 'mid'); $('#body').scrollTop = 0; return; }
   S.mode = m; S.showN = 80; if (S.sel) S.tab = homeTab();
@@ -1325,6 +1332,7 @@ function renderList() {
   const label = (chipsNow().find(c => c[0] === S.filter) || [])[1];
   return `<div class="listHead"><h2>${esc(label !== 'All waters' ? label : S.reg || (S.st === 'all' ? 'All rivers & lakes' : STATES[S.st].n + ' rivers & lakes'))}</h2>
     <select id="sortSel" aria-label="Sort">${[['best', 'Best right now'], ['near', 'Nearest'], ['rating', 'Top rated'], ['name', 'A–Z']].map(([k, l]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  ${pinsHtml()}
   ${fishOn() ? `<div class="ffbar"><span>${esc(fishText())}</span><button id="ffClear">Clear</button></div><p class="sub">Small lakes and streams on the map are filtered too. Zoom in to see them.</p>` : ''}
   <div class="sub">${list.length} ${['lakes', 'alpine', 'stock'].includes(S.filter) ? 'lakes' : 'waters'} · flows ${S.offline ? 'saved ' : ''}${ago(S.liveAt)} · ${MONTHS[now().getMonth()]} hatches</div>
   <details class="key"><summary>What the colors mean</summary><div class="legend">${[['good', 'Fishing well: a shop says so'], ['prime', 'Good flow, no good report yet'], ['lowok', 'Okay: low, high or typical'], ['cold', 'Cold or ice: check first'], ['closed', 'Poor, unsafe or closed'], ['unk', 'No live info']].map(([k, l]) => `<span>${symOf(k)}${l}</span>`).join('')}<span>Rivers: solid = public, dashed = private/unknown</span><span><i class="dot" style="background:#a9d8f2;border:2px solid #0f4c81"></i>Small lake, fish on record</span><span><i class="dot" style="background:#fff;border:2px solid #2b7bbb"></i>May have fish</span><span><i class="dot" style="background:#fff;border:2px solid #7d8791"></i>No record</span></div><p class="sub">Lakes show up as you zoom in.</p></details>
@@ -1338,7 +1346,7 @@ function renderList() {
 
 /* ------------------------------------------------------------------ detail */
 async function openWater(id, fly = true) {
-  const w = S.byId[id]; if (!w) return;
+  const w = S.byId[id]; if (!w) return; closeTrail();
   if (S.sel !== id) { layerWay.clearLayers(); S.tab = homeTab(); }
   const prev = S.sel; S.sel = id; if (!waterGroups[id]) drawWaters(); if (prev && prev !== id) redrawWater(prev); redrawWater(id); renderPanel(); setPanel('mid');
   if (w.isLake && !isX(w) && !spotsCo) loadSpots().then(() => { if (S.sel === w.id) renderPanel(true); });
@@ -1648,6 +1656,7 @@ function tabFlies(w) {
   const flyRow = fl => `<span class="fly">${esc(fl[0])}${fl[1] ? ` <em>${/^\d/.test(fl[1]) && !/in$/.test(fl[1]) ? '#' : ''}${esc(fl[1])}</em>` : ''}</span>`;
   return `<div class="sec">
   ${reps.length ? `<h3>${reps.every(r => r.source === 'Angler report') ? 'Latest report' : 'Latest shop report'}</h3>${reps.map(r => `<div class="card"><b>${esc(r.source)}</b> <span class="src">· ${esc(r.date)}</span><p style="margin:6px 0">${esc(r.summary)}</p>${r.flies && r.flies.length ? `<div class="flies">${r.flies.map(x => `<span class="fly">${esc(x)}</span>`).join('')}</div>` : ''}${/^https:/.test(r.url) ? `<div class="links"><a href="${esc(r.url)}" target="_blank" rel="noopener">Read full report</a></div>` : ''}</div>`).join('')}<p class="src">Reports summarized ${ago(Date.parse(S.reports.updated))}. Updated daily.</p>` : `<div class="card"><b>No recent shop report for this exact water.</b><p class="sub" style="margin:4px 0">Check: ${w.shops.map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s + ' ' + w.river[0] + ' fishing report')}" target="_blank" rel="noopener">${esc(s)}</a>`).join(', ')}</p></div>`}
+  ${anglerHtml(w)}
   <h3>Tactics for today's conditions</h3><ul class="tight">${t.map(x => `<li>${esc(x)}</li>`).join('')}${w.tactics.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   ${alt.length ? `<div class="warn"><b>Fishing well nearby:</b> ${alt.map(a => `<a href="#w=${a.o.id}" data-go="${a.o.id}">${esc(a.o.name)}</a> (${Math.round(a.d * .621)} mi)`).join(' · ')}</div>` : ''}
   <h3>${/^(warm|plains)/.test(w.profile) ? 'What\'s biting' : 'What\'s hatching'} in ${MONTHS[m]}</h3>
@@ -1673,6 +1682,7 @@ function tabAccess(w) {
   <div class="card">${esc(w.access)}</div>
   <h3>Public stretches</h3>
   ${segs.length ? `<div class="card">${segs.map(s => `<div class="seg"><span><b>${esc(s.name)}</b><br><small class="sub">${esc(s.mgr)} · ${s.mi.toFixed(1)} mi${s.n > 1 ? ' in ' + s.n + ' pieces' : ''}${s.acc === 'RA' ? ' · restricted access' : ''}${/STL/.test(s.mgr) ? ' · State Trust Land: closed Mar 1–Aug 31 unless posted otherwise' : ''}</small></span><button class="btn" data-zoom='${esc(JSON.stringify(s.pts))}'>Show</button></div><div class="links" style="margin:-2px 0 8px">${navLinks(mid(s))}${s.url && /^https:/.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${isX(w) ? 'Site info' : 'CPW rules'}</a>` : ''}</div>`).join('')}</div>` : '<p class="sub">No mapped public land along this stretch. Access may exist via easements, town parks or leases; check the notes above and posted signs.</p>'}
+  <div id="trailsHere"></div>
   <h3>Ways in from public roads</h3>
   <div id="waysIn"><p class="sub">Checking which public roads reach the public water…</p></div>
   ${roadKey()}
@@ -1865,6 +1875,7 @@ function lakeTactics(w) {
   const shops = (w.shops && w.shops.length ? w.shops : ['local fly shop']).map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s + ' ' + w.name + ' fishing report')}" target="_blank" rel="noopener">${esc(s)}</a>`).join(', ');
   return `<div class="sec">
   ${reps.length ? `<h3>Latest report</h3>${reps.map(r => `<div class="card"><b>${esc(r.source)}</b> <span class="src">· ${esc(r.date)}${r.verdict ? ' · ' + esc(VLABEL[r.verdict]) : ''}</span>${r.ice ? `<p style="margin:6px 0 0"><b style="display:inline">Ice:</b> ${esc(r.ice)}</p>` : ''}<p style="margin:6px 0">${esc(r.summary)}</p>${r.flies && r.flies.length ? `<div class="flies">${r.flies.map(x => `<span class="fly">${esc(x)}</span>`).join('')}</div>` : ''}${/^https:/.test(r.url) ? `<div class="links"><a href="${esc(r.url)}" target="_blank" rel="noopener">Read full report</a></div>` : ''}</div>`).join('')}` : `<div class="card"><b>No recent report for this lake.</b><p class="sub" style="margin:4px 0">Search: ${shops}</p></div>`}
+  ${anglerHtml(w)}
   <h3>Tactics now: ${esc(SEASONNAME[w.season] || '')}</h3>${note ? `<p class="sub">${esc(note)}</p>` : ''}
   ${groups.slice(0, 5).map(g => { const e = T.groups[g][key] || {}; const body = (key === 'ice' ? sec('Ice', e.ice) : '') + sec('Fly', e.fly) + sec('Spin & bait', e.spin);
     return body ? `<div class="card"><b>${esc(T.groups[g].name)}</b>${body}</div>` : ''; }).join('') || '<p class="sub">No species-specific tactics for this season.</p>'}
@@ -1872,7 +1883,7 @@ function lakeTactics(w) {
   <p class="src">Tactics are general for the species ${isX(w) ? 'listed' : 'CPW lists'} here and the typical season at this elevation. Bait, second rods and snagging are legal only where the regulations allow them.</p></div>`;
 }
 function lakeAccess(w) {
-  if (isX(w)) return `<div class="sec">${xPermit(w)}<h3>Getting there</h3><div class="card">${esc(w.access)}</div><div class="links">${navLinks(w.ll)}</div>
+  if (isX(w)) return `<div class="sec">${xPermit(w)}<h3>Getting there</h3><div class="card">${esc(w.access)}</div><div class="links">${navLinks(w.ll)}</div><div id="trailsHere"></div>
   ${w.priv ? '<div class="warn"><b>Some private shoreline:</b> stay on the public side and use the listed access.</div>' : ''}
   ${w.ramps && w.ramps.length ? `<h3>Boat ramps</h3><div class="card">${w.ramps.map(r => `<div class="seg"><span><b>${esc(r.n)}</b>${r.p ? `<br><small class="sub">${esc(r.p)}</small>` : ''}</span></div><div class="links" style="margin:-2px 0 8px">${navLinks(r.ll)}</div>`).join('')}</div>` : ''}
   ${w.acc && w.acc.length ? `<h3>Parking, camping and piers</h3><div class="card">${w.acc.map(r => `<div class="seg"><span><b>${esc(r.n)}</b><br><small class="sub">${esc(r.a)}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(r.ll)}</div>`).join('')}</div>` : ''}
@@ -1880,7 +1891,7 @@ function lakeAccess(w) {
   ${roadKey()}<p class="src">Ramps and facilities: ${esc(cfg(w).rampSrc)}.</p></div>`;
   const pts = (S.spots || []).filter(s => s.wc && s.wc === w.wc);
   return `<div class="sec"><h3>Getting there</h3><div class="card">${esc(w.access)}${w.p ? `<br><small class="sub">CPW property: ${esc(w.p)}${w.u && /^https:/.test(w.u) ? ` · <a href="${esc(w.u)}" target="_blank" rel="noopener">rules &amp; info</a>` : ''}</small>` : ''}</div>
-  <div class="links">${navLinks(w.ll)}</div>
+  <div class="links">${navLinks(w.ll)}</div><div id="trailsHere"></div>
   ${w.ramps && w.ramps.length ? `<h3>Boat ramps</h3><div class="card">${w.ramps.map(r => `<div class="seg"><span><b>${esc(r.n || r.p)}</b><br><small class="sub">${esc(r.p || '')}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(r.ll)}</div>`).join('')}</div>` : ''}
   ${pts.length ? `<h3>CPW access points</h3><div class="card">${pts.map(s => `<div class="seg"><span><b>${esc(s.p || s.n)}</b><br><small class="sub">Access ${esc(s.a || '?')} · pressure ${esc(s.pr || '?')} · boating ${esc(s.b || '?')}</small></span></div><div class="links" style="margin:-2px 0 8px">${navLinks(s.ll)}</div>`).join('')}</div>` : ''}
   <div class="card"><b>From CPW:</b> boating ${esc(w.b || '?')} · access ${esc((w.a || '?').toLowerCase())} · pressure ${esc((w.pr || '?').toLowerCase())}${w.st && w.st !== 'No' ? ' · stocked (' + esc(w.st.toLowerCase()) + ')' : ''}</div>
@@ -1990,16 +2001,17 @@ map.on('dragstart', foldList);
 function setPanel(s) { panelState = s; if (is3d()) setTimeout(() => v3.repad(), 260); const p = $('#panel'); p.classList.toggle('full', s === 'full'); p.classList.toggle('min', s === 'min'); }
 function renderPanel(keepScroll) {
   const body = $('#body'), y = body.scrollTop;
-  $('#panel').classList.toggle('det', !!S.sel); $('#panel').classList.toggle('today', S.mode === 'today' && !S.sel);
-  body.innerHTML = S.sel ? renderDetail() : renderList();
+  $('#panel').classList.toggle('det', !!(S.sel || S.trail)); $('#panel').classList.toggle('today', S.mode === 'today' && !S.sel && !S.trail);
+  body.innerHTML = S.trail ? renderTrail(S.trail) : S.sel ? renderDetail() : renderList();
   if (keepScroll) body.scrollTop = y; else body.scrollTop = 0;
-  bindPanel();
+  S.trail ? bindTrail(S.trail) : bindPanel();
 }
 function bindPanel() {
   const body = $('#body');
   const ffc = $('#ffClear'); if (ffc) ffc.onclick = () => setFish({g: '', sp: '', min: 0});
   const sel = $('#sortSel'); if (sel) sel.onchange = e => { S.sort = e.target.value; if (S.sort === 'near' && !S.me) locate(); renderPanel(); };
-  body.querySelectorAll('.wrow').forEach(b => b.onclick = () => openWater(b.dataset.id));
+  body.querySelectorAll('.wrow[data-id]').forEach(b => b.onclick = () => openWater(b.dataset.id));
+  body.querySelectorAll('[data-pingo]').forEach(b => b.onclick = () => goPin(S.pins.find(p => p.id === +b.dataset.pingo)));
   const more = $('#moreBtn'); if (more) more.onclick = () => { S.showN = (S.showN || 80) + 80; renderPanel(true); };
   body.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.more = S.more || {}; S.more[b.dataset.more] = (S.more[b.dataset.more] || 8) + 20; renderPanel(true); });
   const nm = $('#nearMe'); if (nm) nm.onclick = () => locate();
@@ -2015,6 +2027,8 @@ function bindPanelInner() {
   $('#body').querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); openWater(a.dataset.go); });
   $('#body').querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { map.fitBounds(L.latLngBounds(JSON.parse(b.dataset.zoom)).pad(.3)); if (innerWidth < 900) setPanel('min'); });
   if ($('#waysIn')) fillWaysIn(S.byId[S.sel]);
+  if ($('#trailsHere')) fillTrails();
+  $('#body').querySelectorAll('[data-post]').forEach(b => b.onclick = () => postSheet(S.byId[b.dataset.post]));
 }
 // drag handle for the bottom sheet
 (() => {
@@ -2047,19 +2061,192 @@ function searchIdx(q) {
   for (const w of S.all) if ((w.name + ' ' + w.river.join(' ') + ' ' + w.region + (w.isLake ? ' lake reservoir ' + (w.sp || []).join(' ') : '')).toLowerCase().includes(q)) out.push({k: 'w', id: w.id, t: w.name, s: (w.isLake ? (w.kind === 'alpine' ? 'Alpine lake · ' : 'Lake · ') : '') + w.region});
   for (const [id, v] of Object.entries(S.usgsSites)) if (v[0].toLowerCase().includes(q)) out.push({k: 'g', id, t: v[0], s: 'USGS gauge', ll: [v[1], v[2]]});
   for (const s of S.spots || []) if (((s.p || '') + ' ' + (s.w || '')).toLowerCase().includes(q)) out.push({k: 's', t: s.p || s.n, s: s.st ? (s.t === 'Access' ? (s.w || '') + ` · ${SC[s.st].n} access` : `${SC[s.st].n} lake`) : (s.w || '') + ' · CPW access', ll: s.ll});
+  if (S.trNames && !pf) { let n = 0; for (const x of S.trNames) if (x[1].toLowerCase().includes(q)) { out.push({k: 't', i: x[0], c: x[2], t: trName({n: x[1]}), s: `Trail, ${x[3]} mi, ${STATES[x[4]].n}`}); if (++n > 5) break; } }
+  for (const p of S.pins) if ((p.n + ' ' + p.note).toLowerCase().includes(q)) out.unshift({k: 'p', p, t: p.n, s: 'My spot'});
   if (S.restNames && !pf) for (const x of S.restNames) if (x[0].toLowerCase().includes(q)) { out.push({k: 's', t: x[0], s: STATES[stAt([x[1], x[2]])].n + ' lake, ' + ['no fish records', 'fish seen here', 'listed as unsuitable'][x[3]], ll: [x[1], x[2]]}); if (out.length > 60) break; }
   return out.slice(0, 25);
 }
 $('#search').addEventListener('input', async e => {
-  loadSpots(); LIVE_ST.forEach(loadSpotsX); if (!S.restNames && !loadRest.nm) { loadRest.nm = 1; fetchJSON('data/all/names.json').then(x => { S.restNames = x; const q = $('#search'); if (q.value) q.dispatchEvent(new Event('input')); }).catch(() => { loadRest.nm = 0; }); }
+  loadSpots(); LIVE_ST.forEach(loadSpotsX); if (!S.restNames && !loadRest.nm) { loadRest.nm = 1; fetchJSON('data/all/names.json').then(x => { S.restNames = x; const q = $('#search'); if (q.value) q.dispatchEvent(new Event('input')); }).catch(() => { loadRest.nm = 0; }); fetchJSON('data/trails/names.json').then(x => { S.trNames = x; const q = $('#search'); if (q.value) q.dispatchEvent(new Event('input')); }).catch(() => {}); }
   const r = searchIdx(e.target.value), box = $('#results');
   box.innerHTML = r.map((x, i) => `<button data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`).join('');
   box.style.display = r.length ? 'block' : 'none';
   box.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const x = r[+b.dataset.i]; box.style.display = 'none'; $('#search').value = '';
     if (x.k === 'f') { setMode('explore', false); history.replaceState(null, '', location.pathname); setFish(x.f); return setPanel('mid'); }
+    if (x.k === 'p') { setMode('explore', false); return goPin(x.p); }
+    if (x.k === 't') { setMode('explore', false); S.sel = null; trTile(x.c).then(() => { const T = TRAILS.get(x.i); if (T) openTrail(T); }); return; }
     if (x.k === 'w') openWater(x.id); else { setMode('explore', false); map.setView(x.ll, 14); if (innerWidth < 900) setPanel('min'); } };
 });
 $('#search').addEventListener('blur', () => setTimeout(() => $('#results').style.display = 'none', 200));
+
+/* ------------------------------------------------------------------ hiking trails */
+/* data/trails/<lat>_<lng>.json, one file per square degree (built by _build/st/trails.py)
+   trail: [id, name, number, uses, who runs it, miles one way, miles with branches, loop, [climb, drop, low, high, heights in tens of feet], lakes, streams, lines]
+   lake: [name, fish on record, mile (-1 unknown), lat, lng, water id]; miles count from the low end, where the first line starts */
+let trIx = null; const trP = {}, TRAILS = new Map();
+const trIndex = () => trIx || (trIx = fetchJSON('data/trails/index.json').then(x => new Set(x.tiles), () => { trIx = null; return null; }));
+const trTile = async k => { const ix = await trIndex(); if (!ix || !ix.has(k)) return []; return trP[k] || (trP[k] = fetchJSON(`data/trails/${k}.json`, {timeout: 40000}).then(a => a.map(r => { let T = TRAILS.get(r[0]); if (!T) { T = {i: r[0], n: r[1], no: r[2], use: r[3], who: r[4], mi: r[5], tot: r[6], loop: r[7], e: r[8], W: r[9], S: r[10], raw: r[11]}; TRAILS.set(T.i, T); } return T; }), () => { trP[k] = null; return []; })); };
+const trLines = T => T.g || (T.g = T.raw.map(f => { let y = 0, x = 0; const o = []; for (let i = 0; i < f.length; i += 2) { y += f[i]; x += f[i + 1]; o.push([y / 1e5, x / 1e5]); } return o; }));
+const trName = T => !T.n ? (T.no ? 'Trail ' + T.no : 'Unnamed trail') : /trail|path|loop|route|road|cutoff|greenway|walk|track/i.test(T.n) ? T.n : T.n + ' Trail';
+const TRWHO = {FS: 'Forest Service', USFS: 'Forest Service', NPS: 'National Park Service', BLM: 'BLM'};
+const trLook = () => isSat() ? {color: '#ffd592', weight: 2, dashArray: '5 5', opacity: .95} : {color: '#7b3f12', weight: 2, dashArray: '5 5', opacity: .85};
+const kFt = v => Math.round(v).toLocaleString();
+async function loadTrails() {
+  const b = map.getBounds();
+  for (let i = Math.floor(b.getSouth()); i <= Math.floor(b.getNorth()); i++) for (let j = Math.floor(b.getWest()); j <= Math.floor(b.getEast()); j++) {
+    const l = await trTile(i + '_' + j); if (l.drawn) continue; l.drawn = 1; let n = 0;
+    for (const T of l) { if (T.line) continue; const g = trLines(T); T.line = L.polyline(g, {...trLook(), interactive: false, smoothFactor: 1.2}); T.line.tr = T; small(layerTrails, T.line, null, g, 1); if (++n % 250 === 0) await new Promise(r => setTimeout(r)); }
+    if (is3d()) v3.smalls();
+  }
+}
+// the trail under a tap, if one is within a fingertip
+function trailAt(ll) {
+  if (!map.hasLayer(layerTrails)) return null; const q = map.latLngToLayerPoint(ll), c = [ll.lat, ll.lng], pad = .004; let best = null, bd = 11;
+  for (const T of TRAILS.values()) {
+    if (!T.line) continue; const o = T.box || (T.box = boxOf(T.g)); if (c[0] < o[0] - pad || c[0] > o[2] + pad || c[1] < o[1] - pad || c[1] > o[3] + pad) continue;
+    for (const l of T.g) for (let i = 1; i < l.length; i++) { if (Math.abs(l[i][0] - c[0]) > .03 && Math.abs(l[i - 1][0] - c[0]) > .03) continue; const d = L.LineUtil.pointToSegmentDistance(q, map.latLngToLayerPoint(l[i - 1]), map.latLngToLayerPoint(l[i])); if (d < bd) { bd = d; best = T; } }
+  }
+  return best;
+}
+function drawTrailSel() {
+  layerTrailSel.clearLayers(); const T = S.trail; if (!T) return; const g = trLines(T);
+  layerTrailSel.addLayer(L.polyline(g, {color: '#fff', weight: 8, opacity: .9, interactive: false})).addLayer(L.polyline(g, {color: '#c2410c', weight: 4, opacity: 1, interactive: false}));
+  if (!T.loop) layerTrailSel.addLayer(L.circleMarker(g[0][0], {radius: 6, color: '#fff', weight: 2, fillColor: '#c2410c', fillOpacity: 1, interactive: false}));
+}
+function openTrail(T, fit = true) {
+  map.closePopup(); S.trail = T; drawTrailSel(); renderPanel(); setPanel('mid'); if (is3d()) v3.smalls();
+  if (fit) map.fitBounds(L.latLngBounds(trLines(T).flat()).pad(.12), {maxZoom: 15, paddingTopLeft: innerWidth >= 900 ? [430, 80] : [10, 120], paddingBottomRight: innerWidth >= 900 ? [20, 20] : [10, midPad()]});
+}
+function closeTrail(draw) { if (!S.trail) return; S.trail = null; layerTrailSel.clearLayers(); if (is3d()) v3.smalls(); if (draw) renderPanel(); }
+const trTime = T => { const m = T.mi * 30 + (T.e ? T.e[0] * .03 : 0), r = Math.max(5, m < 60 ? Math.round(m / 5) * 5 : Math.round(m / 15) * 15); return r < 60 ? r + ' min' : r % 60 ? `${Math.floor(r / 60)} h ${r % 60} min` : r / 60 + ' h'; };
+const miFmt = m => m < 10 ? m.toFixed(1) : String(Math.round(m));
+function trChart(T) {
+  if (!T.e || T.e[4].length < 3) return ''; const h = T.e[4].map(v => v * 10), lo = Math.min(...h), hi = Math.max(...h, lo + 200), W = 340, H = 92, x = i => 4 + i / (h.length - 1) * (W - 8), y = v => 12 + (1 - (v - lo) / (hi - lo)) * (H - 20), at = f => { const p = f * (h.length - 1), i = Math.min(h.length - 2, Math.floor(p)); return h[i] + (h[i + 1] - h[i]) * (p - i); };
+  const pts = h.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const dots = T.W.filter(w => w[2] >= 0).slice(0, 12).map(w => { const f = Math.min(1, w[2] / T.mi); return `<circle cx="${(4 + f * (W - 8)).toFixed(1)}" cy="${y(at(f)).toFixed(1)}" r="5" fill="${w[1] ? '#2b7bbb' : '#fff'}" stroke="${w[1] ? '#fff' : '#7d8791'}" stroke-width="2"/>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="trCh" role="img" aria-label="Elevation from ${kFt(T.e[2])} to ${kFt(T.e[3])} feet"><path d="M4,${H - 4} L${pts.replace(/ /g, ' L')} L${W - 4},${H - 4}Z" fill="#c2410c" opacity=".16"/><polyline points="${pts}" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>
+  <div class="scaleLbl"><span>${T.loop ? 'Start' : 'Low end'}, ${kFt(h[0])} ft</span><span>${miFmt(T.mi)} mi, ${kFt(h[h.length - 1])} ft</span></div>${dots ? '<p class="src" style="margin:2px 0 0">Blue dots are lakes with fish on record.</p>' : ''}`;
+}
+const trFacts = T => `${miFmt(T.mi)} mi${T.loop ? ' loop' : ' one way'}${T.e ? T.e[0] < 50 ? ', mostly flat' : `, climbs ${kFt(T.e[0])} ft` : ''}`;
+function renderTrail(T) {
+  const g = trLines(T), start = g[0][0], m = now().getMonth(), hi = T.e ? T.e[3] : 0, W = T.W.slice().sort((a, b) => b[1] - a[1]), moto = T.use.includes('m');
+  const snow = hi > 7500 && (m >= 10 || m <= 4) ? 'Expect snow on this trail now. Check the avalanche forecast before you go.' : hi > 10500 && (m === 5 || m === 6) ? 'Snow can last into July up here.' : '';
+  return `<div class="hd"><div class="dHead"><button class="iconBtn" id="trBack" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${esc(trName(T))}</h2></div>
+  <div class="meta">Trail${T.no && T.n ? ' ' + esc(T.no) : ''}${TRWHO[T.who] ? ' · ' + TRWHO[T.who] : ''}</div></div>
+  <div class="facts" style="margin-top:0"><div><b>${miFmt(T.mi)} mi</b><small>${T.loop ? 'loop' : 'one way'}</small></div><div><b>${T.e ? kFt(T.e[0]) + ' ft' : '—'}</b><small>climb</small></div><div><b>${trTime(T)}</b><small>${T.loop ? 'around' : 'hiking, one way'}</small></div></div>
+  ${trChart(T)}
+  ${snow ? `<div class="warn">${snow}</div>` : ''}
+  <div class="goRow"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${start[0]},${start[1]}" target="_blank" rel="noopener">Directions to the ${T.loop ? 'start' : 'low end'}</a>${is3d() ? '' : '<button class="btn" id="tr3d">See it in 3D</button>'}</div>
+  ${W.length ? `<h3 class="tH">Lakes on this trail</h3>${W.slice(0, 12).map(w => `<button class="wrow tw" data-tw="${T.W.indexOf(w)}"><i class="dot" style="margin-top:5px;background:${w[1] ? '#5fb0e0' : 'transparent'};border:2px solid ${w[1] ? '#2b7bbb' : '#7d8791'}"></i><span><b>${esc(w[0] || 'Unnamed lake')}</b><small>${w[1] ? 'Fish on record' : 'No fish record'}</small></span><span class="q">${w[2] >= 0 ? `${w[2].toFixed(1)}<small>mi in</small>` : ''}</span></button>`).join('')}${W.length > 12 ? `<p class="sub">And ${W.length - 12} more. Zoom in to see them.</p>` : ''}` : ''}
+  ${T.S.length ? `<h3 class="tH">Fishing streams beside it</h3>${T.S.map(s => { const id = s[2] && S.byId[s[2]] ? s[2] : ''; return `<${id ? `button data-tid="${esc(id)}"` : 'div'} class="wrow tw"><i class="dot" style="margin-top:5px;background:#5fb0e0;border:2px solid #2b7bbb"></i><span><b>${esc(s[0])}</b><small>${s[1] >= .3 ? `Close by for about ${s[1]} mi` : 'Crosses or touches it'}</small></span><span></span></${id ? 'button' : 'div'}>`; }).join('')}` : ''}
+  <p class="sub" style="margin-top:14px">${[T.tot ? `${miFmt(T.tot)} mi counting side branches.` : '', T.e && T.e[1] > 200 && !T.loop ? `It also drops ${kFt(T.e[1])} ft along the way.` : '', moto ? 'Open to motor vehicles.' : '', T.use.includes('b') ? 'Bikes allowed.' : ''].filter(Boolean).join(' ')}</p>
+  <p class="src">Trail map: USGS and the agency that runs the trail. Miles, climb and hiking time are our estimates, counted from the low end, which isn't always the trailhead. Check for closures before you go.</p>`;
+}
+function bindTrail(T) {
+  $('#trBack').onclick = () => { closeTrail(); renderPanel(); };
+  const d = $('#tr3d'); if (d) d.onclick = async () => { await set3d(true); if (is3d()) openTrail(T); };
+  $('#body').querySelectorAll('[data-tid]').forEach(b => b.onclick = () => openWater(b.dataset.tid));
+  $('#body').querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { const w = T.W[+b.dataset.tw]; if (w[5] && S.byId[w[5]]) return openWater(w[5]); map.setView([w[3], w[4]], 15); if (innerWidth < 900) setPanel('min'); });
+}
+// trails that reach a lake: by its id, or by where it is
+const trCell = ll => Math.floor(ll[0]) + '_' + Math.floor(ll[1]);
+async function trailsTo(ll, id) {
+  const l = await trTile(trCell(ll)), o = [];
+  for (const T of l) { const w = T.W.find(w => (id && w[5] === id) || km([w[3], w[4]], ll) < .12); if (w && (T.n || T.no)) o.push([T, w[2]]); }
+  return o.sort((a, b) => (b[0].mi > .5) - (a[0].mi > .5) || a[0].mi - b[0].mi).slice(0, 6);
+}
+const trRow = (T, sub) => `<button class="wrow tw" data-trail="${T.i}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 9 9l4 6 3-5 5 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>${esc(trName(T))}</b><small>${sub}</small></span><span></span></button>`;
+async function fillTrails() {
+  const w = S.byId[S.sel], el = $('#trailsHere'); if (!w || !el) return; let h = '';
+  if (w.isLake) h = (await trailsTo(w.ll, w.id)).map(([T, at]) => trRow(T, trFacts(T) + (at > .2 && at < T.mi - .2 ? `. The lake is ${at.toFixed(1)} mi from the low end` : ''))).join('');
+  else {
+    const ks = new Set(w.geo.map(trCell)), by = new Map(); for (const k of ks) for (const T of await trTile(k)) { const s = T.S.find(s => s[2] === w.id); if (s && s[1] >= .3 && (T.n || T.no)) by.set(T, s[1]); }
+    h = [...by].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([T, mi]) => trRow(T, `Close to the river for about ${mi} mi`)).join('');
+  }
+  const e = $('#trailsHere'); if (e && S.sel === w.id && h) e.innerHTML = `<h3>${w.isLake ? 'Trails to this lake' : 'Trails along this river'}</h3>${h}`;
+}
+let trN = 0;
+function trailSlot(ll) {
+  const id = 'ts' + ++trN;
+  trailsTo(ll).then(l => { const el = document.getElementById(id); if (!l.length || !el) return; el.innerHTML = `<div class="bigs"><b>Trails that reach it</b>${l.slice(0, 3).map(([T]) => `<button class="lnk" data-trail="${T.i}">${esc(trName(T))}</button> <span class="sub">${trFacts(T)}</span>`).join('<br>')}</div>`; popFit(); });
+  return `<div id="${id}"></div>`;
+}
+const popFit = () => { const p = map._popup; if (p && p.isOpen()) { p._updateLayout(); p._updatePosition(); p._adjustPan(); } };
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-trail],[data-pin],[data-pinid]'); if (!t) return; const d = t.dataset; if (v3 && v3.unpop) v3.unpop();
+  if (d.trail) { const T = TRAILS.get(+d.trail); if (!T) return; if (S.mode !== 'explore') { const s = S.sel; setMode('explore', false); S.sel = s; } openTrail(T); }
+  else if (d.pin) { const [a, b] = d.pin.split(',').map(Number); map.closePopup(); pinSheet({ll: [a, b], n: '', note: ''}); }
+  else if (d.pinid) { const p = S.pins.find(x => x.id === +d.pinid); map.closePopup(); if (p) pinSheet(p); }
+});
+
+/* ------------------------------------------------------------------ my spots: private pins, kept on this phone only */
+S.pins = LS.get('pins', []);
+const pinBtn = ll => `<button class="lnk" data-pin="${(+ll[0]).toFixed(5)},${(+ll[1]).toFixed(5)}">Save to my spots</button>`;
+const PINSVG = '<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 34C6 23 3 18.500 3 13.500a12 12 0 0 1 24 0C27 18.500 24 23 15 34Z" fill="#14304f" stroke="#fff" stroke-width="2"/><path d="m15 6.500 2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5-3.600-3.500 5-.7Z" fill="#f0c95a"/></svg>';
+const pinCard = p => `<div class="lp"><b>${esc(p.n)}</b><small>Saved ${md(p.t)}. Only you can see this.</small>${p.note ? `<p style="margin:6px 0;white-space:pre-wrap">${esc(p.note)}</p>` : ''}<div class="links">${navLinks(p.ll)}</div><button class="lnk" data-pinid="${p.id}">Edit or delete</button></div>`;
+function drawPins() {
+  layerPins.clearLayers();
+  for (const p of S.pins) layerPins.addLayer(L.marker(p.ll, {icon: L.divIcon({className: 'pinIco', html: PINSVG, iconSize: [30, 36], iconAnchor: [15, 35], popupAnchor: [0, -32]}), title: p.n, alt: p.n, zIndexOffset: 900}).bindPopup(() => pinCard(p), {maxWidth: 290, autoPanPaddingTopLeft: [10, 194]}));
+  if (is3d() && v3.pins) v3.pins();
+}
+function savePins() { LS.set('pins', S.pins); drawPins(); if (S.mode === 'explore' && !S.sel && !S.trail) renderPanel(true); }
+drawPins();
+const isoDay = (d = now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function sheet(html, label) {   // one dialog for spots and reports
+  let el = $('#kSheet'); if (!el) { el = document.createElement('div'); el.id = 'kSheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.append(el); el.addEventListener('click', e => { if (e.target === el) closeSheet(); }); el.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); }); }
+  el.setAttribute('aria-label', label); el.innerHTML = `<form>${html}</form>`; el.hidden = false; return el;
+}
+const closeSheet = () => { const el = $('#kSheet'); if (el) { el.hidden = true; el.innerHTML = ''; } };
+function pinSheet(p) {
+  const el = sheet(`<h2>${p.id ? 'Edit spot' : 'Save this spot'}</h2><label>Name<input name="n" maxlength="60" value="${esc(p.n)}" placeholder="Bend below the bridge" autocomplete="off"></label><label>Notes<textarea name="note" rows="4" maxlength="1000" placeholder="What worked, where to park">${esc(p.note)}</textarea></label><p class="src">Only on this phone. Nobody else can see it, and clearing your browser data erases it.</p><div class="goRow"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-x>Cancel</button></div>${p.id ? '<button class="btn wide" type="button" data-del>Delete this spot</button>' : ''}`, 'Save a spot');
+  const f = $('form', el); f.n.focus(); $('[data-x]', el).onclick = closeSheet;
+  f.onsubmit = e => { e.preventDefault(); const o = {id: p.id || Date.now(), ll: p.ll, n: f.n.value.trim() || 'My spot', note: f.note.value.trim(), t: p.t || isoDay()}; S.pins = S.pins.filter(x => x.id !== o.id).concat(o); savePins(); closeSheet(); toast('Saved to my spots'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); };
+  const d = $('[data-del]', el); if (d) d.onclick = () => { if (d.dataset.sure) { S.pins = S.pins.filter(x => x.id !== p.id); savePins(); closeSheet(); toast('Spot deleted'); } else { d.dataset.sure = 1; d.textContent = 'Tap again to delete it for good'; } };
+}
+const pinsHtml = () => !S.pins.length ? '' : foldOf('pins', 'My spots', String(S.pins.length), `${S.pins.slice().sort((a, b) => b.id - a.id).map(p => `<button class="wrow tw" data-pingo="${p.id}"><i class="dot" style="margin-top:5px;background:#f0c95a;border:2px solid #14304f"></i><span><b>${esc(p.n)}</b><small>${esc((p.note || '').split('\n')[0].slice(0, 60))}</small></span><span></span></button>`).join('')}<p class="src">Kept on this phone only.</p>`);
+function goPin(p) { map.setView(p.ll, 15); if (innerWidth < 900) setPanel('min'); }
+
+/* ------------------------------------------------------------------ angler reports: anyone can post, they show once approved */
+/* data/post.json holds the address of the small script that takes them in (_build/post). No address, no button. */
+S.ar = {}; S.post = null;
+const HOW = {good: 'Fishing well', fair: 'Fair', slow: 'Slow', look: 'Just looked'}, SAWN = {caught: 'Caught fish', saw: 'Saw fish', none: 'No fish seen'}, WAT = {clear: 'Clear', stained: 'Stained', muddy: 'Muddy', open: 'Open, no ice', some: 'Some ice', iced: 'Iced over'};
+async function loadAngler() {
+  if (!S.post) { const p = await fetchJSON('data/post.json').catch(() => null); if (!p || !/^https:\/\//.test(p.url || '')) return; S.post = p.url; }
+  const use = l => { S.ar = {}; const old = Date.now() - 45 * 864e5; for (const r of l) if (r && r.w && Date.parse(r.d) > old) (S.ar[r.w] = S.ar[r.w] || []).push(r); };
+  use(LS.get('ar', [])); sendQueued();
+  try { const j = await fetchJSON(S.post, {timeout: 25000}); if (Array.isArray(j.r)) { LS.set('ar', j.r.slice(0, 400)); use(j.r); } } catch {}
+  if (S.sel && !S.trail && (S.ar[S.sel] || []).length) renderPanel(true);
+}
+function anglerHtml(w) {
+  if (!S.post) return ''; const l = (S.ar[w.id] || []).slice(0, 6);
+  return `<h3>From anglers</h3>${l.map(r => `<div class="card"><b>${esc(HOW[r.h] || '')}${SAWN[r.f] ? '. ' + SAWN[r.f] : ''}</b> <span class="src">· ${md(r.d)}${r.by ? ', ' + esc(r.by) : ''}</span>${r.c ? `<p style="margin:6px 0 0">Caught: ${esc(r.c)}</p>` : ''}${r.n ? `<p style="margin:6px 0 0">${esc(r.n)}</p>` : ''}${WAT[r.k] ? `<p class="sub" style="margin:4px 0 0">Water: ${WAT[r.k].toLowerCase()}</p>` : ''}${r.x ? `<div class="flies"><span class="fly">${esc(r.x)}</span></div>` : ''}</div>`).join('') || '<p class="sub">No angler reports here in the last 45 days.</p>'}<button class="btn wide" data-post="${esc(w.id)}">Post a report</button>`;
+}
+function postSheet(w) {
+  const pick = (k, l, o) => `<fieldset><legend>${l}</legend><div class="fbtns">${Object.entries(o).map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div></fieldset>`, ice = w.isLake || [11, 0, 1, 2].includes(now().getMonth());
+  const el = sheet(`<h2>Report: ${esc(w.name)}</h2>${pick('h', 'How was it?', HOW)}${pick('f', 'Any fish?', SAWN)}<label>What did you catch?<input name="c" maxlength="120" placeholder="2 browns, 12 and 14 in"></label><label>What worked?<input name="x" maxlength="120" placeholder="Size 20 midge, silver spoon"></label>${pick('k', 'The water', ice ? WAT : {clear: WAT.clear, stained: WAT.stained, muddy: WAT.muddy})}<label>Anything else?<textarea name="n" rows="3" maxlength="500" placeholder="Crowds, road, bugs. Keep exact holes to yourself."></textarea></label><label>When<select name="d"><option value="0">Today</option><option value="1">Yesterday</option><option value="2">2 days ago</option><option value="3">3 days ago</option></select></label><label>First name or nickname, if you want<input name="by" maxlength="24" autocomplete="off"></label><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="src">Everyone who opens Kype can see this once it's approved.</p><div class="goRow"><button class="btn primary" type="submit">Post</button><button class="btn" type="button" data-x>Cancel</button></div>`, 'Post a report');
+  const f = $('form', el), v = {}; $('[data-x]', el).onclick = closeSheet;
+  el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const on = v[b.dataset.k] === b.dataset.v; v[b.dataset.k] = on ? '' : b.dataset.v; el.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b && !on)); });
+  f.onsubmit = async e => {
+    e.preventDefault(); if (!v.h) return toast('Pick how it was first');
+    const d = new Date(Date.now() - +f.d.value * 864e5), r = {w: w.id, wn: w.name, st: stOf(w), d: isoDay(d), h: v.h, f: v.f || '', k: v.k || '', c: f.c.value.trim(), x: f.x.value.trim(), n: f.n.value.trim(), by: f.by.value.trim(), hp: f.hp.value, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7)};
+    LS.set('q', LS.get('q', []).concat(r)); closeSheet(); toast((await sendQueued()) ? 'Thanks. It shows up once it\'s approved.' : 'Saved. It will send when you have signal and open Kype.', 4500);
+  };
+}
+let sending = null;
+const sendQueued = () => sending || (sending = (async () => {
+  let ok = true; for (const r of LS.get('q', [])) {
+    try { const a = await fetch(S.post, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(r)}); const j = await a.json(); if (!j.ok && !j.drop) throw Error('busy'); LS.set('q', LS.get('q', []).filter(x => x.id !== r.id)); } catch { ok = false; }
+  } return ok; })().finally(() => { sending = null; }));
+addEventListener('online', () => S.post && sendQueued());
+
+document.head.append(Object.assign(document.createElement('style'), {textContent: `
+.lnk{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:#1d5f9a;text-decoration:underline;text-align:left}html[data-theme=dark] .lnk{color:#8fc3ef}.lp .bigs .lnk{font-size:14px}
+.pinIco{background:none;border:0}.pinIco svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.trCh{width:100%;display:block;margin-top:12px}div.wrow{cursor:default}
+#kSheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,36,.5);display:flex;align-items:flex-end;justify-content:center}#kSheet form{position:relative;width:100%;max-width:480px;max-height:calc(100% - 40px - var(--safe-top));overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + var(--safe-bot))}
+@media(min-width:900px){#kSheet{align-items:center}#kSheet form{border-radius:18px}}
+#kSheet h2{margin:0 0 6px;font-size:22px;line-height:1.15;font-weight:800}#kSheet label,#kSheet legend{display:block;font-weight:700;font-size:15px;margin-top:14px;padding:0}#kSheet fieldset{border:0;margin:14px 0 0;padding:0}#kSheet legend{margin:0}#kSheet .fbtns{margin-top:6px}#kSheet .fbtns button{min-height:44px}
+#kSheet input,#kSheet textarea,#kSheet select{display:block;width:100%;margin-top:5px;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:var(--card);color:inherit}`}));
 
 /* ------------------------------------------------------------------ location */
 let meMarker;
@@ -2069,7 +2256,7 @@ function locate(quiet) {
   navigator.geolocation.getCurrentPosition(p => {
     S.me = [p.coords.latitude, p.coords.longitude];
     if (meMarker) map.removeLayer(meMarker);
-    meMarker = L.circleMarker(S.me, {radius: 8, color: '#fff', weight: 3, fillColor: '#1d6fa5', fillOpacity: 1}).addTo(map);
+    meMarker = L.circleMarker(S.me, {radius: 8, color: '#fff', weight: 3, fillColor: '#1d6fa5', fillOpacity: 1, bubblingMouseEvents: false}).addTo(map).bindPopup(() => `<div class="lp"><b>You're here</b>${pinBtn(S.me)}</div>`);
     computeAll(); if (S.mode === 'today') { renderPanel(quiet); if (!S.sel) fitToday(); return; }
     if (!quiet) { map.setView(S.me, Math.max(map.getZoom(), 10)); S.sort = 'near'; } renderPanel(quiet);
   }, () => { if (!quiet) toast('Couldn\'t get your location'); $('#btnLocate').setAttribute('aria-pressed', 'false'); }, {enableHighAccuracy: true, timeout: 12000});
@@ -2123,7 +2310,7 @@ addEventListener('offline', () => { $('#status').classList.add('off'); $('#statu
   if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name: 'geolocation'}).then(x => { if (x.state === 'granted') locate(true); }).catch(() => {});
   // the other states follow, so the first screen doesn't wait for them
   for (const k of rest) if (!S.fishBy[k]) { mergeSt(k, await get1(k)); if (S.st === 'all' || S.st === k) { computeAll(); drawWaters(); if (!S.sel) renderPanel(true); } else computeAll(); }
-  await live; loadClosures(); if (overState.gauges) { drawGauges(); zoomLayers(); }
+  await live; loadAngler(); loadClosures(); if (overState.gauges) { drawGauges(); zoomLayers(); }
   setInterval(loadLive, 15 * 60e3);
 })();
 })();
