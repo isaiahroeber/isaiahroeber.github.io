@@ -1,16 +1,16 @@
-/* Kype angler reports.
-   Runs in your own Google account. New reports land in a spreadsheet called "Kype reports" in your Drive,
-   you get an email with Approve and Delete links, and Kype only ever shows the approved ones. */
+/* Cutbank angler reports.
+   Runs in your own Google account. New reports land in a spreadsheet called "Cutbank reports" in your Drive,
+   you get an email with Approve and Delete links, and Cutbank only ever shows the approved ones. */
 
 function setup() {   // run this once
   var p = PropertiesService.getScriptProperties();
   if (!p.getProperty('sheet')) {
-    var ss = SpreadsheetApp.create('Kype reports'), sh = ss.getSheets()[0];
+    var ss = SpreadsheetApp.create('Cutbank reports'), sh = ss.getSheets()[0];
     sh.appendRow(['id', 'status', 'received', 'water', 'state', 'date', 'how', 'fish', 'conditions', 'caught', 'worked', 'note', 'name', 'water id']);
     sh.setFrozenRows(1); p.setProperty('sheet', ss.getId());
   }
   if (!p.getProperty('key')) p.setProperty('key', Utilities.getUuid().replace(/-/g, ''));
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Kype reports are set up', 'New angler reports will come to this address for you to approve.');
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Cutbank reports are set up', 'New angler reports will come to this address for you to approve.');
 }
 function sheet_() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('sheet')).getSheets()[0]; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -41,9 +41,9 @@ function mail_(v) {
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
   var line = function (l, x) { return x ? '<p style="margin:4px 0"><b>' + l + ':</b> ' + esc(x) + '</p>' : ''; };
   var btn = function (a, t, c) { return '<a href="' + u + a + '" style="display:inline-block;padding:12px 22px;margin:14px 10px 0 0;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold;background:' + c + '">' + t + '</a>'; };
-  MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), subject: 'Kype report: ' + v[3] + ' (' + v[6] + ')', name: 'Kype', htmlBody:
+  MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), subject: 'Cutbank report: ' + v[3] + ' (' + v[6] + ')', name: 'Cutbank', htmlBody:
     '<h2 style="margin:0 0 8px">' + esc(v[3]) + ', ' + v[4] + '</h2>' + line('Date', v[5]) + line('How it was', v[6]) + line('Fish', v[7]) + line('Water', v[8]) + line('Caught', v[9]) + line('What worked', v[10]) + line('Note', v[11]) + line('Name', v[12]) +
-    btn('ok', 'Approve', '#157a43') + btn('no', 'Delete', '#b3293a') + '<p style="color:#666;margin-top:16px">Nothing shows on Kype unless you approve it.</p>'});
+    btn('ok', 'Approve', '#157a43') + btn('no', 'Delete', '#b3293a') + '<p style="color:#666;margin-top:16px">Nothing shows on Cutbank unless you approve it.</p>'});
 }
 function doGet(e) {
   var q = e.parameter || {}, p = PropertiesService.getScriptProperties();
@@ -52,7 +52,7 @@ function doGet(e) {
     if (q.k && q.k === p.getProperty('key')) {
       var sh = sheet_(), v = sh.getDataRange().getValues(); msg = 'That report is already gone.';
       for (var i = 1; i < v.length; i++) if (v[i][0] === q.id) {
-        if (q.a === 'ok') { sh.getRange(i + 1, 2).setValue('ok'); msg = 'Approved. It\'s on Kype now.'; } else { sh.getRange(i + 1, 2).setValue('no'); msg = 'Deleted. It won\'t show on Kype.'; }
+        if (q.a === 'ok') { sh.getRange(i + 1, 2).setValue('ok'); msg = 'Approved. It\'s on Cutbank now.'; } else { sh.getRange(i + 1, 2).setValue('no'); msg = 'Deleted. It won\'t show on Cutbank.'; }
         break;
       }
       CacheService.getScriptCache().remove('list');

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kype</title>
-<meta name="application-name" content="Kype">
-<meta property="og:site_name" content="Kype">
-<meta property="og:title" content="Kype">
+<title>Cutbank</title>
+<meta name="application-name" content="Cutbank">
+<meta property="og:site_name" content="Cutbank">
+<meta property="og:title" content="Cutbank">
 <meta property="og:description" content="Colorado, Wyoming, Utah, Idaho and Montana fishing map: live flows, public access, flies and shop reports.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://isaiahroeber.github.io/fishing/">
-<meta property="og:image" content="https://isaiahroeber.github.io/fishing/kype-preview.png">
+<meta property="og:image" content="https://isaiahroeber.github.io/fishing/cutbank-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kype: Colorado, Wyoming, Utah, Idaho and Montana fishing map">
+<meta property="og:image:alt" content="Cutbank: Colorado, Wyoming, Utah, Idaho and Montana fishing map">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kype">
-<meta name="twitter:image" content="https://isaiahroeber.github.io/fishing/kype-preview.png">
-<meta name="description" content="Kype: interactive map of Colorado, Wyoming, Utah, Idaho and Montana trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, state and park regulations, hatch charts and fly recommendations by season.">
+<meta name="twitter:title" content="Cutbank">
+<meta name="twitter:image" content="https://isaiahroeber.github.io/fishing/cutbank-preview.png">
+<meta name="description" content="Cutbank: interactive map of Colorado, Wyoming, Utah, Idaho and Montana trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, state and park regulations, hatch charts and fly recommendations by season.">
 <meta name="theme-color" content="#1c3d63">
 <script>
 /* light, dark, or whatever the phone is set to (picked under Map layers) */
@@ -28,7 +28,7 @@ setTheme();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('chang
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/kype-192.png">
 <link rel="apple-touch-icon" href="icons/kype-180.png">
-<meta name="apple-mobile-web-app-title" content="Kype">
+<meta name="apple-mobile-web-app-title" content="Cutbank">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@ a{color:var(--river)}
 #welcome.leaving{opacity:0;pointer-events:none}
 #welcome .wi{width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column}
 #welcome .fish{width:100%;max-width:360px;aspect-ratio:1000/398;background:url(kype-fish.png) center/contain no-repeat;margin:0 0 18px -6px}
-#welcome h1{font-size:88px;line-height:.9;font-weight:800;letter-spacing:-2px;margin:0}
+#welcome h1{font-size:min(88px,18.5vw);line-height:.9;font-weight:800;letter-spacing:-2px;margin:0}
 #welcome .by{font-size:16px;line-height:1.35;font-weight:700;color:#f4ecd8;margin:20px 0 0}
 #welcome .kd{font-size:14px;line-height:1.45;color:#9fbadb;margin:12px 0 0;max-width:380px}#welcome .kd b{color:#cfe0f2;font-weight:800}
 #welcome .lead{font-size:20px;line-height:1.35;font-weight:600;margin:26px 0 22px;color:#f4ecd8}
@@ -78,15 +78,15 @@ a{color:var(--river)}
 #welcome .go{height:54px;border:0;border-radius:12px;background:#f4ecd8;color:#1c3d63;font:800 18px Overpass,system-ui,sans-serif;cursor:pointer}
 #welcome .go:focus-visible{outline:3px solid #9fbadb;outline-offset:3px}
 #welcome .fine{font-size:13px;line-height:1.45;color:#9fbadb;margin:16px 0 0}
-@media (max-height:720px){#welcome h1{font-size:68px}#welcome .fish{max-width:280px;margin-bottom:12px}#welcome .lead{font-size:18px;margin:18px 0 16px}#welcome li{padding:9px 0}#welcome ul{margin-bottom:22px}}
+@media (max-height:720px){#welcome h1{font-size:min(68px,18.5vw)}#welcome .fish{max-width:280px;margin-bottom:12px}#welcome .lead{font-size:18px;margin:18px 0 16px}#welcome li{padding:9px 0}#welcome ul{margin-bottom:22px}}
 @media (prefers-reduced-motion:reduce){#welcome{transition:none}}
 </style>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wi">
     <div class="fish" role="img" aria-label="Line drawing of a male brown trout"></div>
-    <h1 id="wTitle">Kype</h1>
+    <h1 id="wTitle">Cutbank</h1>
     <p class="by">Made by Isaiah Roeber</p>
-    <p class="kd"><b>kype</b> /kaɪp/ <i>n.</i> A hooked outgrowth of the lower jaw (dentary) that develops in mature male salmonids, such as brown trout (<i>Salmo trutta</i>), before spawning.</p>
+    <p class="kd"><b>cutbank</b> /ˈkʌtˌbæŋk/ <i>n.</i> The steep outside bank of a river bend, carved by the current. The deep, shaded water below it often holds large trout, such as brown trout (<i>Salmo trutta</i>).</p>
     <p class="lead">Built by anglers, for anglers. Know where Colorado, Wyoming, Utah, Idaho and Montana are fishing before you make the drive.</p>
     <ul>
       <li><b>Live flows and shop reports</b></li>
@@ -94,7 +94,7 @@ a{color:var(--river)}
       <li><b>Flies and tactics for every water</b></li>
     </ul>
     <button class="go" id="wGo">See what's fishing</button>
-    <p class="fine" id="wInstall" hidden>To keep Kype on your phone, tap Share, then Add to Home Screen.</p>
+    <p class="fine" id="wInstall" hidden>To keep Cutbank on your phone, tap Share, then Add to Home Screen.</p>
     <p class="fine">Flows come from USGS and Colorado DWR gauges. Check regulations and ice before you go.</p>
   </div>
 </div>
@@ -244,7 +244,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:6px}
   <div class="row"><button class="btn primary" id="btnSaveArea">Save this area</button><button class="btn" id="btnClearTiles">Clear map history</button></div>
   <div id="offlineProg"></div>
   <input id="usgsKey" type="hidden"><!-- not shown; app.js copies saved before v58 still look for it -->
-  <button class="btn" style="margin-top:14px" onclick="showWelcome()">About Kype</button>
+  <button class="btn" style="margin-top:14px" onclick="showWelcome()">About Cutbank</button>
   <details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">How to read this map</summary>
   <ul class="note" style="padding-left:18px;margin-top:8px">
     <li><b>Today and Explore:</b> Today lists the waters worth fishing right now and why. Explore has every water, plus public land, roads, access points and small streams.</li>
@@ -261,7 +261,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:6px}
     <li><b>Roads</b> (zoom in): <b style="color:#15803d">green</b> = public road (state, county, city, or a Forest Service/BLM road open to vehicles); <b style="color:#d97706">amber</b> = public but closed now or limited (dashed amber = closed to vehicles, usually walkable on public land); <b style="color:#dc2626">red dashed</b> = private on record; <b style="color:#44403c">dark dotted</b> = no public road record, so treat it as private unless it's signed. Tap a road to see its record and who owns the land beside it. A public road doesn't make the land next to it public, and at bridges only the road right-of-way is public.</li>
     <li><b>Ways in</b> (a river's Access tab) lists spots where an open public road reaches public land along that river, with the walk to the water.</li>
     <li><b>Fly reports</b> refresh once a day from shop reports. Hatch charts are typical for the month, not live.</li>
-    <li><b>No gauge:</b> many rivers have no public gauge. Kype shows how the closest comparable gauge is running, never as that water's own flow.</li>
+    <li><b>No gauge:</b> many rivers have no public gauge. Cutbank shows how the closest comparable gauge is running, never as that water's own flow.</li>
     <li><b>Ribbon streams</b>: darker, thicker blue lines are the better trout streams. Wyoming’s hold more pounds of trout per mile. Utah’s are picked by its Blue Ribbon council. Montana’s come from the state’s fishery ratings.</li>
     <li><b>Regulations:</b> Colorado’s are CPW’s special regs as of December 2026, and new ones start April 1. Wyoming’s and Utah’s are the 2027 rules, which start January 1. Idaho’s are the 2025–2027 rules. Montana’s are the 2026 rules, good through February 28, 2027. They’re reworded to be short. National parks and reservations have their own permits. Check the official rules before you keep a fish.</li>
   </ul></details>
