@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T05:58:16-07:00",
+  "updated": "2027-01-01T06:05:00-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -437,6 +437,13 @@
     ],
     "yampa-stagecoach": [
       {
+        "date": "2026-12-30",
+        "source": "Steamboat Flyfisher (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/yampa-river",
+        "summary": "Shop says the Yampa tailwaters are closed until further notice. Town, Sarvis Creek and Chuck Lewis sections stay open.",
+        "verdict": "closed"
+      },
+      {
         "date": "2026-12-09",
         "source": "Steamboat Flyfisher (via Orvis)",
         "url": "https://fishingreports.orvis.com/west/colorado/yampa-river",
@@ -446,6 +453,18 @@
       }
     ],
     "yampa-steamboat": [
+      {
+        "date": "2026-12-30",
+        "source": "Steamboat Flyfisher (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/colorado/yampa-river",
+        "summary": "Shop names the town section the best option now, with Sarvis and Chuck Lewis also open (tailwaters closed). Water about 39 degrees. Expect a winter game of small BWO and midge nymphs, with streamers as a backup.",
+        "flies": [
+          "RS2",
+          "Pheasant Tail",
+          "Extended-body BWO",
+          "Zonker"
+        ]
+      },
       {
         "date": "2026-12-09",
         "source": "Steamboat Flyfisher (via Orvis)",
@@ -975,6 +994,19 @@
     ],
     "elevenmile-res": [
       {
+        "date": "2026-12-31",
+        "source": "11 Mile Marina",
+        "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw-7lcfk-zksrg-49gzy",
+        "summary": "Reservoir is fully ice-capped. Trout rated good to very good, with 16-19 inch cutbow hybrids and some bigger fish, plus a fresh North Shore stocking. Pike fair to good, kokanee poor to fair. The marina urges extreme caution on newer ice near Goose Island.",
+        "flies": [
+          "White tube jig tipped with sucker meat",
+          "Krystal Lazer ice jig",
+          "Tiny Tots ice jig"
+        ],
+        "verdict": "good",
+        "ice": "5-12 in. over most of the lake; ice toward Goose Island only a few days old, use extreme caution (11 Mile Marina, 2026-12-31)"
+      },
+      {
         "date": "2026-12-24",
         "source": "11 Mile Marina",
         "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw-7lcfk-zksrg",
@@ -987,21 +1019,6 @@
         ],
         "verdict": "good",
         "ice": "Marina's 12/24 report: most ice 5-11 in., marina 5-8 in.; fresh ice Goose Island to North Shore still sketchy"
-      },
-      {
-        "date": "2026-12-17",
-        "source": "11 Mile Marina",
-        "url": "https://www.11milesports.com/fishing-report/xjrt5cmhwgmhrjf-7abyg-7y523-habnb-pley2-b2xwk-8t3e5-leee4-5wxcf-gw6jw-7lcfk",
-        "summary": "Lake about 93% iced. Marina rates the trout bite good to very good (12-20 in. fish); pike fair, mostly small. Avoid the North Shore Marina area, go with a partner, test holes and wear cleats.",
-        "flies": [
-          "Kastmaster tipped with wax worm",
-          "Sierra Slammer",
-          "Krystal Lazer ice jig",
-          "Tiny Tots ice jig",
-          "Gulp Alive maggot"
-        ],
-        "verdict": "good",
-        "ice": "Marina's 12/18 update: 4-8 in. at access areas; west end (Cross Creek to Stoll Mtn) 3-7 in. with cracks and pressure ridges; open water from North Shore Marina to Goose Island and Rocky Flats"
       }
     ],
     "antero-res": [
@@ -1761,26 +1778,26 @@
     ],
     "weber-rockport-echo": [
       {
+        "date": "2026-12-28",
+        "source": "Falcon's Ledge (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/weber-river",
+        "summary": "Low winter flows, water about 38°. Work deep pools and runs with white streamers, nymph midday, switch to soft hackles and midges toward evening; watch for BWO/midge risers. Wanship area named best stretch, noon to 5 pm best window.",
+        "flies": [
+          "Blue Winged Olive #18",
+          "I Can See It Midge (black) #20",
+          "Bead Head Woolly Bugger (white) #8-10",
+          "Rainbow Warrior #18",
+          "Spanish Bullet (olive) #18"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-21",
         "source": "Trout Bum 2",
         "url": "https://troutbum2.com/blogs/fishing-reports/weber-river-fishing-report-2026-12-21",
         "summary": "Very low near Wanship at about 27 cfs. The shop suggests giving these fish a rest.",
         "flies": [],
         "verdict": "poor"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Fishwest",
-        "url": "https://fishwest.com/pages/fishing-report-weber-river",
-        "summary": "Light but steady flows from Rockport to Echo. Few dry-fly hatches, and fish spook easily in low water. Streamers and small jig nymphs work; rainbows hold in riffles below brown redds. Clean moss off flies often.",
-        "flies": [
-          "Mayhem #20-24",
-          "Black Zebra Midge #22-24",
-          "Pheasant Tail #20-24",
-          "Tailwater Sow Bug #18-20",
-          "Bling Midge #22-24"
-        ],
-        "verdict": "fair"
       }
     ],
     "scofield": [
@@ -2189,12 +2206,18 @@
         "rating": "Good"
       },
       {
-        "date": "2026-12-21",
-        "source": "Fly Fishing Bozeman",
-        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/lower-madison-river-fishing-report/",
-        "summary": "Cold and clear. Nymph the buckets in the afternoon, the most reliable window. Rated 3 of 5.",
-        "flies": [],
-        "verdict": "good"
+        "date": "2026-12-26",
+        "source": "Montana Angler (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/trout-ice-and-everything-nice-for-sw-mts-latest-fishing-report/",
+        "summary": "Bozeman-area rivers still fishable despite shelf ice forming. Nymphing deep, slow runs, seams and foam eddies works best; streamers may move a big brown but with fewer hookups. Hatches unlikely before February; avoid spawning redds.",
+        "flies": [
+          "Perdigons",
+          "Pheasant Tails",
+          "Midges",
+          "Rubberlegs",
+          "Worms / egg patterns"
+        ],
+        "verdict": "fair"
       }
     ],
     "madison-beartrap": [
@@ -2347,12 +2370,16 @@
         "rating": "Good"
       },
       {
-        "date": "2026-12-18",
-        "source": "Fly Fishing Bozeman",
-        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/yellowstone-river-fishing-report/",
-        "summary": "Cold and clear. Fish warm afternoons with nymphs in the deep buckets. Rated 2 of 5.",
+        "date": "2026-12-26",
+        "source": "Montana Angler (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/trout-ice-and-everything-nice-for-sw-mts-latest-fishing-report/",
+        "summary": "Bozeman-area rivers still fishable despite shelf ice forming. Nymphing deep, slow runs, seams and foam eddies works best; streamers may move a big brown but with fewer hookups. Hatches unlikely before February; avoid spawning redds.",
         "flies": [
-          "Midges"
+          "Perdigons",
+          "Pheasant Tails",
+          "Midges",
+          "Rubberlegs",
+          "Worms / egg patterns"
         ],
         "verdict": "fair"
       }
@@ -2374,12 +2401,16 @@
         "rating": "Good"
       },
       {
-        "date": "2026-12-18",
-        "source": "Fly Fishing Bozeman",
-        "url": "https://flyfishingbozeman.com/montana-fly-fishing-reports/yellowstone-river-fishing-report/",
-        "summary": "Cold and clear. Fish warm afternoons with nymphs in the deep buckets. Rated 2 of 5.",
+        "date": "2026-12-26",
+        "source": "Montana Angler (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/trout-ice-and-everything-nice-for-sw-mts-latest-fishing-report/",
+        "summary": "Bozeman-area rivers still fishable despite shelf ice forming. Nymphing deep, slow runs, seams and foam eddies works best; streamers may move a big brown but with fewer hookups. Hatches unlikely before February; avoid spawning redds.",
         "flies": [
-          "Midges"
+          "Perdigons",
+          "Pheasant Tails",
+          "Midges",
+          "Rubberlegs",
+          "Worms / egg patterns"
         ],
         "verdict": "fair"
       }
@@ -2494,6 +2525,20 @@
           "Frenchie"
         ],
         "verdict": "fair"
+      },
+      {
+        "date": "2026-12-11",
+        "source": "Blackfoot River Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/bitterroot-river",
+        "summary": "Cold snap expected to slow fish (water ~36°). Target the warmest hours and soft inside seams, tailouts and deeper runs; snow and highs in the 20s-30s forecast. No flow figures given.",
+        "flies": [
+          "Vernille San Juan Worm #10-14",
+          "Fly Formerly Known As Prince #12-14",
+          "Tunghead Soft Hackle Pheasant Tail #14-18",
+          "TJ Hooker #8-12",
+          "Sparkle Minnow #4-8"
+        ],
+        "verdict": "fair"
       }
     ],
     "bitterroot-lower": [
@@ -2507,6 +2552,20 @@
           "Rubber legs",
           "Zebra Midge",
           "Frenchie"
+        ],
+        "verdict": "fair"
+      },
+      {
+        "date": "2026-12-11",
+        "source": "Blackfoot River Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/bitterroot-river",
+        "summary": "Cold snap expected to slow fish (water ~36°). Target the warmest hours and soft inside seams, tailouts and deeper runs; snow and highs in the 20s-30s forecast. No flow figures given.",
+        "flies": [
+          "Vernille San Juan Worm #10-14",
+          "Fly Formerly Known As Prince #12-14",
+          "Tunghead Soft Hackle Pheasant Tail #14-18",
+          "TJ Hooker #8-12",
+          "Sparkle Minnow #4-8"
         ],
         "verdict": "fair"
       }
@@ -2591,6 +2650,20 @@
           "Zebra Midge",
           "Frenchie",
           "Perdigon"
+        ],
+        "verdict": "fair"
+      },
+      {
+        "date": "2026-12-11",
+        "source": "Blackfoot River Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/bitterroot-river",
+        "summary": "Cold snap expected to slow fish (water ~36°). Target the warmest hours and soft inside seams, tailouts and deeper runs; snow and highs in the 20s-30s forecast. No flow figures given.",
+        "flies": [
+          "Vernille San Juan Worm #10-14",
+          "Fly Formerly Known As Prince #12-14",
+          "Tunghead Soft Hackle Pheasant Tail #14-18",
+          "TJ Hooker #8-12",
+          "Sparkle Minnow #4-8"
         ],
         "verdict": "fair"
       }
@@ -3028,17 +3101,18 @@
         "verdict": "good"
       },
       {
-        "date": "2026-12-16",
-        "source": "Yellow Dog Flyfishing (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/montana/gallatin-river",
-        "summary": "Gallatin has been fishing well and should improve with cloud cover. Water near 35°F. A double nymph rig 4-5 ft deep is the top method; watch for fish rising to midges on calm, cloudy days.",
+        "date": "2026-12-26",
+        "source": "Montana Angler (via Montana Outdoor)",
+        "url": "https://www.montanaoutdoor.com/2026/12/trout-ice-and-everything-nice-for-sw-mts-latest-fishing-report/",
+        "summary": "Bozeman-area rivers still fishable despite shelf ice forming. Nymphing deep, slow runs, seams and foam eddies works best; streamers may move a big brown but with fewer hookups. Hatches unlikely before February; avoid spawning redds.",
         "flies": [
-          "Tunghead Pheasant Tail Jig olive #16",
-          "Pat's Rubberleg brown #10-14",
-          "Lite Brite Perdigon purple #14",
-          "PMD Comparadun #16"
+          "Perdigons",
+          "Pheasant Tails",
+          "Midges",
+          "Rubberlegs",
+          "Worms / egg patterns"
         ],
-        "verdict": "good"
+        "verdict": "fair"
       }
     ],
     "strawberry-ut": [
@@ -4037,6 +4111,20 @@
     ],
     "weber-echo-morgan": [
       {
+        "date": "2026-12-28",
+        "source": "Falcon's Ledge (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/weber-river",
+        "summary": "Low winter flows, water about 38°. Work deep pools and runs with white streamers, nymph midday, switch to soft hackles and midges toward evening; watch for BWO/midge risers. Wanship area named best stretch, noon to 5 pm best window.",
+        "flies": [
+          "Blue Winged Olive #18",
+          "I Can See It Midge (black) #20",
+          "Bead Head Woolly Bugger (white) #8-10",
+          "Rainbow Warrior #18",
+          "Spanish Bullet (olive) #18"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-21",
         "source": "Fish Tech Outfitters",
         "url": "https://fishtechoutfitters.com/fishing-reports/",
@@ -4239,6 +4327,20 @@
     ],
     "weber-upper": [
       {
+        "date": "2026-12-28",
+        "source": "Falcon's Ledge (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/weber-river",
+        "summary": "Low winter flows, water about 38°. Work deep pools and runs with white streamers, nymph midday, switch to soft hackles and midges toward evening; watch for BWO/midge risers. Wanship area named best stretch, noon to 5 pm best window.",
+        "flies": [
+          "Blue Winged Olive #18",
+          "I Can See It Midge (black) #20",
+          "Bead Head Woolly Bugger (white) #8-10",
+          "Rainbow Warrior #18",
+          "Spanish Bullet (olive) #18"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-09",
         "source": "Utah DWR Northern Region report",
         "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435f349",
@@ -4253,6 +4355,20 @@
     ],
     "weber-peoa": [
       {
+        "date": "2026-12-28",
+        "source": "Falcon's Ledge (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/weber-river",
+        "summary": "Low winter flows, water about 38°. Work deep pools and runs with white streamers, nymph midday, switch to soft hackles and midges toward evening; watch for BWO/midge risers. Wanship area named best stretch, noon to 5 pm best window.",
+        "flies": [
+          "Blue Winged Olive #18",
+          "I Can See It Midge (black) #20",
+          "Bead Head Woolly Bugger (white) #8-10",
+          "Rainbow Warrior #18",
+          "Spanish Bullet (olive) #18"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-09",
         "source": "Utah DWR Northern Region report",
         "url": "https://content.govdelivery.com/accounts/UTDWR/bulletins/435f349",
@@ -4266,6 +4382,20 @@
       }
     ],
     "weber-morgan-gateway": [
+      {
+        "date": "2026-12-28",
+        "source": "Falcon's Ledge (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/weber-river",
+        "summary": "Low winter flows, water about 38°. Work deep pools and runs with white streamers, nymph midday, switch to soft hackles and midges toward evening; watch for BWO/midge risers. Wanship area named best stretch, noon to 5 pm best window.",
+        "flies": [
+          "Blue Winged Olive #18",
+          "I Can See It Midge (black) #20",
+          "Bead Head Woolly Bugger (white) #8-10",
+          "Rainbow Warrior #18",
+          "Spanish Bullet (olive) #18"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-09",
         "source": "Utah DWR Northern Region report",
@@ -4412,6 +4542,66 @@
         "url": "https://worldcastanglers.com/jackson-hole-fishing-report/",
         "summary": "Low, clear and cold; the shop calls fishing just okay right now.",
         "flies": [],
+        "verdict": "fair"
+      }
+    ],
+    "bighorn-worland": [
+      {
+        "date": "2026-12-16",
+        "source": "Dunoir Fishing Adventures (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/bighorn-river-wy",
+        "summary": "Whole-river winter report: trout taking nymphs, some dries and streamers; concentrate on the deeper runs. Outlook called favorable for winter fishing. No flow figure given.",
+        "flies": [
+          "Bead Head Hare's Ear Flashback #16",
+          "Shaky Worm #16",
+          "Rouse's J-Dub Sow Bug #16"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "bighorn-lower": [
+      {
+        "date": "2026-12-16",
+        "source": "Dunoir Fishing Adventures (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/wyoming/bighorn-river-wy",
+        "summary": "Whole-river winter report: trout taking nymphs, some dries and streamers; concentrate on the deeper runs. Outlook called favorable for winter fishing. No flow figure given.",
+        "flies": [
+          "Bead Head Hare's Ear Flashback #16",
+          "Shaky Worm #16",
+          "Rouse's J-Dub Sow Bug #16"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "clark-fork-alberton": [
+      {
+        "date": "2026-12-11",
+        "source": "Blackfoot River Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/clark-fork-river",
+        "summary": "Cold has fish sluggish (water ~38°F); fish the warmest hours with slow drifts through deep, slow water. Shop calls the whole river in play but warns floaters about Beavertail-Kelly and Alberton Gorge; downed trees reported upstream near Turah.",
+        "flies": [
+          "Vernille San Juan Worm #10-12",
+          "TJ Hooker #8-12",
+          "Rubberlegs #8-12",
+          "Tunghead Pheasant Tail #12-14",
+          "Zebra Midge #18"
+        ],
+        "verdict": "fair"
+      }
+    ],
+    "clark-fork-paradise": [
+      {
+        "date": "2026-12-11",
+        "source": "Blackfoot River Outfitters (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/clark-fork-river",
+        "summary": "Cold has fish sluggish (water ~38°F); fish the warmest hours with slow drifts through deep, slow water. Shop calls the whole river in play but warns floaters about Beavertail-Kelly and Alberton Gorge; downed trees reported upstream near Turah.",
+        "flies": [
+          "Vernille San Juan Worm #10-12",
+          "TJ Hooker #8-12",
+          "Rubberlegs #8-12",
+          "Tunghead Pheasant Tail #12-14",
+          "Zebra Midge #18"
+        ],
         "verdict": "fair"
       }
     ]
