@@ -10,13 +10,13 @@
 <meta property="og:description" content="Colorado, Wyoming, Utah, Idaho and Montana fishing map: live flows, public access, flies and shop reports.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://isaiahroeber.github.io/fishing/">
-<meta property="og:image" content="https://isaiahroeber.github.io/fishing/cutbank-preview.png">
+<meta property="og:image" content="https://isaiahroeber.github.io/fishing/cutbank-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cutbank: Colorado, Wyoming, Utah, Idaho and Montana fishing map">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cutbank">
-<meta name="twitter:image" content="https://isaiahroeber.github.io/fishing/cutbank-preview.png">
+<meta name="twitter:image" content="https://isaiahroeber.github.io/fishing/cutbank-share.png">
 <meta name="description" content="Cutbank: interactive map of Colorado, Wyoming, Utah, Idaho and Montana trout streams and lakes with live USGS and Colorado DWR flows, reservoir storage, typical ice seasons, flow estimates for ungauged water, public vs. private access, state and park regulations, hatch charts and fly recommendations by season.">
 <meta name="theme-color" content="#1c3d63">
 <script>
@@ -26,8 +26,8 @@ function setTheme(){var t='auto';try{t=JSON.parse(localStorage.getItem('cofish.t
 setTheme();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTheme)}catch(e){}
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/kype-192.png">
-<link rel="apple-touch-icon" href="icons/kype-180.png">
+<link rel="icon" href="icons/cutbank-192.png">
+<link rel="apple-touch-icon" href="icons/cutbank-180.png">
 <meta name="apple-mobile-web-app-title" content="Cutbank">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -62,13 +62,13 @@ a{color:var(--river)}
 <body>
 <style>
 #welcome{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;overflow-y:auto;color:#f4ecd8;
-  background:url(kype-topo.svg) center/cover no-repeat,radial-gradient(120% 80% at 50% 28%,#2d5885 0,#1c3d63 60%,#122a47 100%);
+  background:url(kype-topo.svg) center/cover no-repeat,#16324f;
   padding:calc(28px + var(--safe-top,0px)) 28px calc(28px + env(safe-area-inset-bottom,0px));transition:opacity .35s ease}
 #welcome[hidden]{display:none}
 #welcome.leaving{opacity:0;pointer-events:none}
 #welcome .wi{width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column}
 #welcome .fish{width:100%;max-width:360px;aspect-ratio:1000/398;background:url(kype-fish.png) center/contain no-repeat;margin:0 0 18px -6px}
-#welcome h1{font-size:min(88px,18.5vw);line-height:.9;font-weight:800;letter-spacing:-2px;margin:0}
+#welcome h1{margin:0;line-height:0}#welcome h1 img{width:100%;max-width:400px;height:auto}
 #welcome .by{font-size:16px;line-height:1.35;font-weight:700;color:#f4ecd8;margin:20px 0 0}
 #welcome .kd{font-size:14px;line-height:1.45;color:#9fbadb;margin:12px 0 0;max-width:380px}#welcome .kd b{color:#cfe0f2;font-weight:800}
 #welcome .lead{font-size:20px;line-height:1.35;font-weight:600;margin:26px 0 22px;color:#f4ecd8}
@@ -78,13 +78,13 @@ a{color:var(--river)}
 #welcome .go{height:54px;border:0;border-radius:12px;background:#f4ecd8;color:#1c3d63;font:800 18px Overpass,system-ui,sans-serif;cursor:pointer}
 #welcome .go:focus-visible{outline:3px solid #9fbadb;outline-offset:3px}
 #welcome .fine{font-size:13px;line-height:1.45;color:#9fbadb;margin:16px 0 0}
-@media (max-height:720px){#welcome h1{font-size:min(68px,18.5vw)}#welcome .fish{max-width:280px;margin-bottom:12px}#welcome .lead{font-size:18px;margin:18px 0 16px}#welcome li{padding:9px 0}#welcome ul{margin-bottom:22px}}
+@media (max-height:720px){#welcome h1 img{max-width:300px}#welcome .fish{max-width:280px;margin-bottom:12px}#welcome .lead{font-size:18px;margin:18px 0 16px}#welcome li{padding:9px 0}#welcome ul{margin-bottom:22px}}
 @media (prefers-reduced-motion:reduce){#welcome{transition:none}}
 </style>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wi">
     <div class="fish" role="img" aria-label="Line drawing of a male brown trout"></div>
-    <h1 id="wTitle">Cutbank</h1>
+    <h1 id="wTitle"><img src="cutbank-logo.svg" alt="Cutbank" width="576" height="147"></h1>
     <p class="by">Made by Isaiah Roeber</p>
     <p class="kd"><b>cutbank</b> /ˈkʌtˌbæŋk/ <i>n.</i> The steep outside bank of a river bend, carved by the current. The deep, shaded water below it often holds large trout, such as brown trout (<i>Salmo trutta</i>).</p>
     <p class="lead">Built by anglers, for anglers. Know where Colorado, Wyoming, Utah, Idaho and Montana are fishing before you make the drive.</p>

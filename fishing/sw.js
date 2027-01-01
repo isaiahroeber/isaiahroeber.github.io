@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v67';
+const V = 'v68';
 const SHELL = 'shell-' + V,
   DATA = 'data-' + V,
   TILES = 'tiles',
@@ -11,10 +11,11 @@ const SHELL_URLS = [
   'states.js',
   'view3d.js',
   'manifest.webmanifest',
-  'icons/kype-180.png',
-  'icons/kype-192.png',
-  'icons/kype-512.png',
-  'icons/kype-maskable-512.png',
+  'icons/cutbank-180.png',
+  'icons/cutbank-192.png',
+  'icons/cutbank-512.png',
+  'icons/cutbank-maskable-512.png',
+  'cutbank-logo.svg',
   'kype-fish.png',
   'kype-topo.svg',
   'data/waters.json',

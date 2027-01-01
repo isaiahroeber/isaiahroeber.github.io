@@ -9,19 +9,19 @@
   "theme_color": "#1c3d63",
   "icons": [
     {
-      "src": "icons/kype-192.png",
+      "src": "icons/cutbank-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/kype-512.png",
+      "src": "icons/cutbank-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/kype-maskable-512.png",
+      "src": "icons/cutbank-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
