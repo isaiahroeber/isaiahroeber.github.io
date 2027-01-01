@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kype 3D</title>
+<title>Cutbank 3D</title>
 <meta name="theme-color" content="#122a47">
-<meta property="og:site_name" content="Kype"><meta property="og:title" content="Kype 3D"><meta property="og:description" content="Fly the river in 3D, with sun and shade through the day.">
-<meta property="og:image" content="https://isaiahroeber.github.io/fishing/kype-preview.png">
+<meta property="og:site_name" content="Cutbank"><meta property="og:title" content="Cutbank 3D"><meta property="og:description" content="Fly the river in 3D, with sun and shade through the day.">
+<meta property="og:image" content="https://isaiahroeber.github.io/fishing/cutbank-preview.png">
 <link rel="icon" href="icons/kype-192.png"><link rel="apple-touch-icon" href="icons/kype-180.png">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
@@ -44,7 +44,7 @@ input[type=date]{background:none;border:1px solid var(--line);border-radius:8px;
 </style></head><body>
 <div id="map"></div>
 <div class="top"><a class="btn" id="back" href="./" aria-label="Back to the map">&#8249; Back</a>
- <div class="title"><h1 id="name">Kype 3D</h1><p id="flow"></p></div>
+ <div class="title"><h1 id="name">Cutbank 3D</h1><p id="flow"></p></div>
  <span style="flex:0 1 0"></span><button class="btn" id="base" style="margin-left:auto" type="button">Topo</button></div>
 <div class="panel" id="panel" hidden>
  <div class="row"><button class="btn fly" id="fly" type="button">Fly river</button>
@@ -66,7 +66,7 @@ $('#back').href='./?from3d#w='+id;
 let D,W;
 try{[D,W]=await Promise.all([fetch('data/3d/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('data/waters.json').then(r=>r.json()).then(a=>a.find(w=>w.id===id))]);}
 catch(e){return msg('This water is not in 3D yet, or there is no signal.<br><br><a href="./?from3d#w='+id+'">Back to the map</a>');}
-$('#name').textContent=D.name; document.title=D.name+' in 3D | Kype';
+$('#name').textContent=D.name; document.title=D.name+' in 3D | Cutbank';
 const P=D.pts,n=P.length,RAD=Math.PI/180;
 /* ---- live flow (Colorado DWR gauges) */
 if(W&&/^DWR:/.test(W.gauge||''))fetch('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev='+W.gauge.slice(4)).then(r=>r.json()).then(j=>{

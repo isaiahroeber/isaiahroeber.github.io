@@ -1,8 +1,8 @@
-/* Kype. Colorado, Wyoming and neighbors: live flows, access, regs & flies.
+/* Cutbank. Colorado, Wyoming and neighbors: live flows, access, regs & flies.
    Data: USGS Water Data API, Colorado DWR HydroBase REST, CPW Colorado Fishing Atlas (COMaP, SWAs, regs),
    PAD-US, NWS forecasts. Static data in /data is rebuilt by build/build.py. */
 /* HOW TO READ THIS FILE
-   The order things happen when Kype opens (see "boot" at the very bottom):
+   The order things happen when Cutbank opens (see "boot" at the very bottom):
      loadStatic()  -> load rivers, lakes and fish from data/
      loadLive()    -> get live flows
      computeAll()  -> work out a condition and score for every water
@@ -770,7 +770,7 @@
   if ($('#btnNorth')) $('#btnNorth').onclick = () => is3d() && v3.north();
 
   /* ------------------------------------------------------------------ data loading */
-  // Step 1 at startup: load Kype's own data files.
+  // Step 1 at startup: load Cutbank's own data files.
   async function loadStatic() {
     const [
       waters,
@@ -4785,7 +4785,7 @@
       text = shareText(w);
     if (navigator.share) {
       try {
-        await navigator.share({ title: w.name + ' on Kype', text, url });
+        await navigator.share({ title: w.name + ' on Cutbank', text, url });
         return;
       } catch (e) {
         if (e.name === 'AbortError') return;
@@ -6449,7 +6449,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
           .join('')}</div></fieldset>`,
       ice = w.isLake || [11, 0, 1, 2].includes(now().getMonth());
     const el = sheet(
-      `<h2>Report: ${esc(w.name)}</h2>${pick('h', 'How was it?', HOW)}${pick('f', 'Any fish?', SAWN)}<label>What did you catch?<input name="c" maxlength="120" placeholder="2 browns, 12 and 14 in"></label><label>What worked?<input name="x" maxlength="120" placeholder="Size 20 midge, silver spoon"></label>${pick('k', 'The water', ice ? WAT : { clear: WAT.clear, stained: WAT.stained, muddy: WAT.muddy })}<label>Anything else?<textarea name="n" rows="3" maxlength="500" placeholder="Crowds, road, bugs. Keep exact holes to yourself."></textarea></label><label>When<select name="d"><option value="0">Today</option><option value="1">Yesterday</option><option value="2">2 days ago</option><option value="3">3 days ago</option></select></label><label>First name or nickname, if you want<input name="by" maxlength="24" autocomplete="off"></label><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="src">Everyone who opens Kype can see this once it's approved.</p><div class="goRow"><button class="btn primary" type="submit">Post</button><button class="btn" type="button" data-x>Cancel</button></div>`,
+      `<h2>Report: ${esc(w.name)}</h2>${pick('h', 'How was it?', HOW)}${pick('f', 'Any fish?', SAWN)}<label>What did you catch?<input name="c" maxlength="120" placeholder="2 browns, 12 and 14 in"></label><label>What worked?<input name="x" maxlength="120" placeholder="Size 20 midge, silver spoon"></label>${pick('k', 'The water', ice ? WAT : { clear: WAT.clear, stained: WAT.stained, muddy: WAT.muddy })}<label>Anything else?<textarea name="n" rows="3" maxlength="500" placeholder="Crowds, road, bugs. Keep exact holes to yourself."></textarea></label><label>When<select name="d"><option value="0">Today</option><option value="1">Yesterday</option><option value="2">2 days ago</option><option value="3">3 days ago</option></select></label><label>First name or nickname, if you want<input name="by" maxlength="24" autocomplete="off"></label><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="src">Everyone who opens Cutbank can see this once it's approved.</p><div class="goRow"><button class="btn primary" type="submit">Post</button><button class="btn" type="button" data-x>Cancel</button></div>`,
       'Post a report',
     );
     const f = $('form', el),
@@ -6489,7 +6489,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
       toast(
         (await sendQueued())
           ? "Thanks. It shows up once it's approved."
-          : 'Saved. It will send when you have signal and open Kype.',
+          : 'Saved. It will send when you have signal and open Cutbank.',
         4500,
       );
     };
@@ -6587,7 +6587,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
     return [x, y];
   }
   /* ------------------------------------------------------------------ offline trips */
-  /* A trip is everything Kype needs in one area when there's no signal: maps, 3D, trails, lakes and roads.
+  /* A trip is everything Cutbank needs in one area when there's no signal: maps, 3D, trails, lakes and roads.
      Each one gets its own storage, named trip-<id>, so app updates and map browsing never erase it. sw.js looks
      in there whenever a download fails. The list of trips (name, size, date) is kept like My spots.
        tripFiles()  -> list every file the area needs
@@ -6841,7 +6841,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
       T.ok
         ? `${T.n} is saved. It works with no signal.`
         : full
-          ? 'Your phone is out of space for Kype. Delete an old trip and try again.'
+          ? 'Your phone is out of space for Cutbank. Delete an old trip and try again.'
           : `${T.n} didn't finish. Tap Resume when you have a good signal.`,
       5000,
     );
@@ -6862,7 +6862,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
   // Step 3: what you see. The same list shows under Map layers and on Explore.
   const tripSub = T => {
     if (S.dl && S.dl.id === T.id)
-      return `Saving, ${Math.floor((100 * S.dl.done) / S.dl.tot)}%. Keep Kype open.`;
+      return `Saving, ${Math.floor((100 * S.dl.done) / S.dl.tot)}%. Keep Cutbank open.`;
     return T.ok ? `${mbTxt(T.mb)}${T.sat ? ' with satellite' : ''}, saved ${md(T.t)}` : 'Not finished';
   };
   const tripRows = () =>
@@ -6902,7 +6902,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
   async function tripSheet(name, area) {
     if (!navigator.onLine) return toast('You need a signal to save a trip.');
     const el = sheet(
-      `<h2>Save for offline</h2><p class="sub" style="margin:0">Maps, 3D, trails, lakes and roads for this area, so Kype works with no signal.</p><label>Name<input name="n" maxlength="60" value="${esc(name)}" autocomplete="off"></label><label class="ck"><input type="checkbox" name="sat"> Add satellite pictures</label><p class="sub" id="tripSize">Checking the size…</p><p class="src">Use Wi-Fi if you can. Flows and shop reports stay as they were the last time you had signal.</p><div class="goRow"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-x>Cancel</button></div>`,
+      `<h2>Save for offline</h2><p class="sub" style="margin:0">Maps, 3D, trails, lakes and roads for this area, so Cutbank works with no signal.</p><label>Name<input name="n" maxlength="60" value="${esc(name)}" autocomplete="off"></label><label class="ck"><input type="checkbox" name="sat"> Add satellite pictures</label><p class="sub" id="tripSize">Checking the size…</p><p class="src">Use Wi-Fi if you can. Flows and shop reports stay as they were the last time you had signal.</p><div class="goRow"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-x>Cancel</button></div>`,
       'Save for offline',
     );
     const f = $('form', el),
@@ -6917,7 +6917,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
       const m = f.sat.checked ? withSat : base,
         e = $('#tripSize');
       if (e)
-        e.textContent = `About ${mbTxt(m)}.${m > free ? ' That is more than this phone has free for Kype.' : ''}`;
+        e.textContent = `About ${mbTxt(m)}.${m > free ? ' That is more than this phone has free for Cutbank.' : ''}`;
     };
     $('[data-x]', el).onclick = closeSheet;
     f.sat.onchange = size;
@@ -6938,7 +6938,7 @@ html.side0 #sideBtn{left:0}html.side0 #top{left:10px}html.side0 #chips{left:0}ht
       S.trips.unshift(T);
       keepTrips();
       closeSheet();
-      toast('Saving. You can keep using Kype, just leave it open.', 4500);
+      toast('Saving. You can keep using Cutbank, just leave it open.', 4500);
       saveTrip(T);
     };
   }

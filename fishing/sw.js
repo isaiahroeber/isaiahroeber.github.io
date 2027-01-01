@@ -1,5 +1,5 @@
 /* Offline support: app shell + data precache, tile cache, network-first live APIs. */
-const V = 'v66';
+const V = 'v67';
 const SHELL = 'shell-' + V,
   DATA = 'data-' + V,
   TILES = 'tiles',
@@ -120,7 +120,7 @@ const API_HOSTS = [
 const MAX_API = 2500;
 const MAX_TILES = 8000;
 
-// Installing a new version: Kype can't run without these, so if one fails the old version stays put and we try again later.
+// Installing a new version: Cutbank can't run without these, so if one fails the old version stays put and we try again later.
 const CORE = u => !u.startsWith('data/') && !u.startsWith('icons/');
 self.addEventListener('install', e => {
   const get = (c, u) => c.add(u.startsWith('http') ? u : new Request(u, { cache: 'no-cache' }));
