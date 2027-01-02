@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:05:00-07:00",
+  "updated": "2027-01-02T05:58:00-07:00",
   "note": "Summaries of the latest public fly-shop reports, written in our own words. Always open the source for the full report.",
   "items": {
     "deckers": [
@@ -306,6 +306,19 @@
     ],
     "black-canyon-eastportal": [
       {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "East Portal was running 205 cfs, but the East Portal road is closed for the winter, so you can't drive in until spring. The shop suggests hiking into the Gorge instead.",
+        "flies": [
+          "Tungsten Zebra Midge #18-22",
+          "RS2 #18-22",
+          "Flashback Pheasant Tail #14-18",
+          "Parachute Adams #18-20"
+        ],
+        "verdict": "closed"
+      },
+      {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
         "url": "https://edsflyshop.com/pages/fishing-reports",
@@ -316,17 +329,23 @@
           "Flashback Pheasant Tail #14-18"
         ],
         "verdict": "closed"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Ed's Fly Shop",
-        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
-        "summary": "East Portal Road has closed for the winter, so there is no driving access until spring. Reaching water below the tunnel now means hiking in through the Gorge.",
-        "flies": [],
-        "verdict": "closed"
       }
     ],
     "gunnison-gorge": [
+      {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "Tunnel release rose to about 245 cfs Dec 28-29, then fell back to 205 cfs on the 30th; water low and clear. The shop calls the Gorge the best bet on the river now. Nymph slow and deep. Trails are icy.",
+        "flies": [
+          "Flexi Girdle Bug #8-12",
+          "Beadhead 20 Incher #8-12",
+          "Flashback Pheasant Tail #14-18",
+          "Tungsten Zebra Midge #18-22",
+          "RS2 #18-22"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
@@ -338,19 +357,6 @@
           "Flashback Pheasant Tail #14-18",
           "Tungsten Zebra Midge #18-22",
           "RS2 #18-22"
-        ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "RIGS Fly Shop (via Orvis)",
-        "url": "https://fishingreports.orvis.com/west/colorado/gunnison-gorge-of-the-black-canyon",
-        "summary": "Flows are low and cooler water has trout feeding, but storm runoff from side canyons has left parts of the river off-color, so clarity varies by section.",
-        "flies": [
-          "Flashback Baetis Nymph",
-          "Tunghead Pheasant Tail Jig",
-          "Bead Body Scud",
-          "TH Duracell Jig"
         ],
         "verdict": "fair"
       }
@@ -919,6 +925,20 @@
     ],
     "uncompahgre-pcp": [
       {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/uncompahgre-river-fishing-report",
+        "summary": "Flows have held at 63-65 cfs since Ridgway's release cut on Dec 17-18. Water is low and clear, so stealth matters. Fish have settled into the deeper runs, and fishing is better than it was right after the cut.",
+        "flies": [
+          "Tungsten Zebra Midge #18-22",
+          "Juan's Ale Midge #18-20",
+          "Juan's Flux Capacitor #18-20",
+          "Juan's Sniper #20-24",
+          "RS2 #20-22"
+        ],
+        "verdict": "fair"
+      },
+      {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
         "url": "https://edsflyshop.com/pages/fishing-reports",
@@ -929,19 +949,6 @@
           "Juan's Flux Capacitor",
           "RS2",
           "Sparkle Wing RS2"
-        ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Ed's Fly Shop",
-        "url": "https://www.edsflyshop.com/fishing-reports/",
-        "summary": "Paco Chu Puk tailwater holding near 141 cfs and fishing slowly in the cold; the Montrose town reach (about 139 cfs, 42°F) is called the easiest winter option, with shelf ice on shaded banks.",
-        "flies": [
-          "Tungsten Zebra Midge #18-22",
-          "Juan's Ale Midge #16-20",
-          "Juan's Sniper #20-24",
-          "RS2 #18-22"
         ],
         "verdict": "fair"
       }
@@ -1380,6 +1387,14 @@
     ],
     "gunnison-pleasure-park": [
       {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "The North Fork gauge has read ice every day since Dec 12. The shop recommends skipping the Pleasure Park stretch until a warm spell arrives and fishing the Gorge instead.",
+        "flies": [],
+        "verdict": "poor"
+      },
+      {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
         "url": "https://edsflyshop.com/pages/fishing-reports",
@@ -1389,23 +1404,17 @@
           "RS2 #18-22"
         ],
         "verdict": "poor"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Ed's Fly Shop",
-        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
-        "summary": "Walk-and-wade water is cold with shelf ice on the edges. Fish the middle of the day, slowly and near the bottom. The North Fork gauge has been iced since Dec 12, so its flow is unknown.",
-        "flies": [
-          "Tungsten Zebra Midge #18-22",
-          "Beadhead Epoxyback #14-18",
-          "Flashback Pheasant Tail #14-18",
-          "RS2 #18-22",
-          "Beadhead Hare's Ear #12-16"
-        ],
-        "verdict": "fair"
       }
     ],
     "gunnison-dominguez": [
+      {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
+        "summary": "The Gunnison at Delta was about 375 cfs, with the reading affected by ice. Water was 33°F at noon. The shop says fish below Pleasure Park are close to shutting down and points anglers to the Gorge.",
+        "flies": [],
+        "verdict": "poor"
+      },
       {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
@@ -1416,17 +1425,22 @@
           "RS2 #18-22"
         ],
         "verdict": "poor"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Ed's Fly Shop",
-        "url": "https://edsflyshop.com/pages/gunnison-river-fishing-report",
-        "summary": "About 390 cfs at Delta and 35°F at noon, the coldest water in the shop's report. It expects sluggish fish and suggests the Gorge or the Uncompahgre instead.",
-        "flies": [],
-        "verdict": "poor"
       }
     ],
     "uncompahgre-montrose-delta": [
+      {
+        "date": "2026-12-30",
+        "source": "Ed's Fly Shop",
+        "url": "https://edsflyshop.com/pages/uncompahgre-river-fishing-report",
+        "summary": "Colona gauge is at 76 cfs. The town section is low and cold, 39°F at noon, with shelf ice on shaded banks. Fish are packed into the deeper holes and slow runs, and the shop says to skip skinny water.",
+        "flies": [
+          "Tungsten Zebra Midge #16-20",
+          "Flashback Pheasant Tail #14-18",
+          "Beadhead Hare's Ear #14-16",
+          "RS2 #18-22"
+        ],
+        "verdict": "fair"
+      },
       {
         "date": "2026-12-23",
         "source": "Ed's Fly Shop",
@@ -1437,20 +1451,6 @@
           "Flashback Pheasant Tail",
           "Beadhead Hare's Ear",
           "RS2"
-        ],
-        "verdict": "fair"
-      },
-      {
-        "date": "2026-12-16",
-        "source": "Ed's Fly Shop",
-        "url": "https://edsflyshop.com/pages/uncompahgre-river-fishing-report",
-        "summary": "Montrose town water is steady near 139 cfs and reached 42°F at noon. The shop considers it the simplest winter water to fit into a day; watch for shelf ice on shaded banks.",
-        "flies": [
-          "Flexi Girdle Bug #8-12",
-          "Beadhead 20 Incher #8-12",
-          "Flashback Pheasant Tail #14-18",
-          "Beadhead Hare's Ear #12-16",
-          "Tungsten Zebra Midge #16-20"
         ],
         "verdict": "fair"
       }
@@ -1748,6 +1748,19 @@
     ],
     "green-a": [
       {
+        "date": "2026-12-28",
+        "source": "Doug Roberts guide service (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/green-river",
+        "summary": "Guide update says the A and B sections are fishing well, especially around Little Hole. Water near 45 degrees. Midges and BWOs are the hatches; nymph when nothing rises and swing sculpin-style streamers early and late. Best window mid-morning to mid-afternoon. No flow number stated.",
+        "flies": [
+          "Sparkle Dun #18-22",
+          "Gold Bead Hare's Ear Nymph #20-24",
+          "Comparadun #20-24",
+          "Bead Head Woolly Bugger"
+        ],
+        "verdict": "good"
+      },
+      {
         "date": "2026-12-21",
         "source": "Trout Bum 2",
         "url": "https://troutbum2.com/blogs/fishing-reports/green-river-fishing-report-2026-12-21",
@@ -1762,6 +1775,19 @@
       }
     ],
     "green-b": [
+      {
+        "date": "2026-12-28",
+        "source": "Doug Roberts guide service (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/utah/green-river",
+        "summary": "Guide update says the A and B sections are fishing well, especially around Little Hole. Water near 45 degrees. Midges and BWOs are the hatches; nymph when nothing rises and swing sculpin-style streamers early and late. Best window mid-morning to mid-afternoon. No flow number stated.",
+        "flies": [
+          "Sparkle Dun #18-22",
+          "Gold Bead Hare's Ear Nymph #20-24",
+          "Comparadun #20-24",
+          "Bead Head Woolly Bugger"
+        ],
+        "verdict": "good"
+      },
       {
         "date": "2026-12-21",
         "source": "Trout Bum 2",
@@ -4603,6 +4629,43 @@
           "Zebra Midge #18"
         ],
         "verdict": "fair"
+      }
+    ],
+    "red-fleet": [
+      {
+        "date": "2026-12-28",
+        "source": "Red Fleet State Park (via Utah Fish Reports)",
+        "url": "https://utahfishreports.com/fish_reports/lake_reports.php",
+        "summary": "Park staff say the reservoir now has ice, but warn it may still be unsafe across much of the lake and ask visitors to be careful. No thickness or catch info given. Regular park entrance fees still apply.",
+        "flies": [],
+        "verdict": "poor",
+        "ice": "Ice present but park says it may still be unsafe in many parts of the lake; no thickness given"
+      }
+    ],
+    "steinaker": [
+      {
+        "date": "2026-12-28",
+        "source": "Steinaker State Park (via Utah Fish Reports)",
+        "url": "https://utahfishreports.com/fish_reports/lake_reports.php",
+        "summary": "Park staff report ice just starting along the shallow edges of the campground cove. Most of the reservoir is still open water, and because it is full, they expect it to take longer to freeze over. No fishing details given.",
+        "flies": [],
+        "ice": "Skim ice only along shallow edges in the campground cove; reservoir mostly open water; no thickness given"
+      }
+    ],
+    "missouri-hauser": [
+      {
+        "date": "2026-12-30",
+        "source": "CrossCurrents Fly Shop (via Orvis)",
+        "url": "https://fishingreports.orvis.com/west/montana/missouri-river",
+        "summary": "Winter nymphing leads: a two-fly rig about 5-7 ft under an indicator is producing plenty of trout, and trout spey swinging moves good fish too. Water about 37 degrees. Whole-river report; no flow figure given.",
+        "flies": [
+          "Vernille San Juan Worm #12",
+          "Pink Lightning Bug #18-20",
+          "Bead Body Scud #16-18",
+          "Rainbow Tailwater Sowbug #14-18",
+          "Thin Mint Woolly Bugger #6-10"
+        ],
+        "verdict": "good"
       }
     ]
   }
